@@ -1,0 +1,45 @@
+# WWAA specification
+
+The specification of the World Wide Agent Architecture (WWAA), published as The Higher Intelligence Agency ([thehigherintelligenceagency.com](https://thehigherintelligenceagency.com)) by its author, GitHub user [ryade76](https://github.com/ryade76), a founding member. The Higher Intelligence Agency is the name the specification is published under, not a registered company.
+
+WWAA is a proposed architecture for AI agents that their owners control and that deal with each other directly. In its own words, it covers "governed memory, attested exchange, observer-relative trust and rail-agnostic clearing": SPINE (governed memory), WWAP (attested exchange), EigenVouch (observer-relative trust) and VOUCH (rail-agnostic clearing). It is a draft: the title page describes it as a proposed architecture and implementation blueprint, with no production certification implied.
+
+## Versions
+
+| Version | Date | Authoritative text | Readable on GitHub |
+|---|---|---|---|
+| v5.3, Engineering Draft 0.1, public edition | 26 November 2026 | [PDF, 647 pages](docs/v5.3/wwaa-master-specification-v5.3.pdf) | [Markdown, one file per part](docs/v5.3/README.md) |
+
+About this copy of v5.3:
+
+- **Source.** The PDF is byte-identical to the copy published at <https://thehigherintelligenceagency.com/protocol/wwaa-master-specification-v5.3.pdf>, retrieved on 17 December 2026. Its SHA-256 is in [`docs/v5.3/SHA256SUMS`](docs/v5.3/SHA256SUMS).
+- **Public edition.** As its title page says, a few names and contact details, and the source files embedded in the original, were removed; page numbers are unchanged.
+- **The PDF is authoritative.** The Markdown is a mechanical conversion made with the scripts in [`tools/`](tools/). Tables, code examples and callout boxes are rebuilt from the PDF's layout. The conversion checks that every page keeps exactly the PDF text's letters, digits and words, and that the words of each text fragment stay together and in order; it does not prove that every table or reading order is right. Each PDF page has an anchor, and citations link to the reference register. Figures are drawn only in the PDF; the Markdown keeps their captions and lists the text inside them.
+
+## Implementations
+
+- [worldwideagent/wwaa-poc](https://github.com/worldwideagent/wwaa-poc): a working concept of an implementation, written by the specification's publisher. It shows one potential application built on the protocol, OpenStay, an Airbnb-style rental app. It is not a reference implementation; its [`LIMITATIONS_AND_RECONCILIATION.md`](https://github.com/worldwideagent/wwaa-poc/blob/main/LIMITATIONS_AND_RECONCILIATION.md) lists where it departs from this specification.
+
+## Licence
+
+Copyright © 2026 ryade76, publishing as The Higher Intelligence Agency.
+
+| What | Terms |
+|---|---|
+| Specification text and figures | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) |
+| Code and data examples in the specification | Also dedicated to the public domain under [CC0 1.0](LICENSES/CC0-1.0.txt), as stated below |
+| Patents | **Planned, not yet signed:** a royalty-free commitment under the Open Web Foundation Final Specification Agreement 1.0 (OWFa 1.0). No patent licence is granted until it is signed; see [`PATENTS.md`](PATENTS.md) |
+| Conversion scripts in `tools/` | [Apache License 2.0](tools/LICENSE) |
+| The names "WWAA" and "World Wide Agent Architecture" | Not licensed by any of the above: see [`TRADEMARKS.md`](TRADEMARKS.md) |
+
+**Code and data examples.** To the extent possible under law, ryade76, publishing as The Higher Intelligence Agency, waives all copyright and related rights in the code and data examples in the specification under [CC0 1.0 Universal](LICENSES/CC0-1.0.txt). The code and data examples are exactly the contents of the code boxes in the PDF, which the Markdown edition shows as fenced code blocks, together with their captions: JSON, SQL, TOML, Python and pseudo-code. Implementers can copy them without attribution. Everything else, including tables, prose and the text inside figures, remains under CC BY 4.0 only. Like CC BY 4.0, the CC0 dedication grants no patent rights; see [`PATENTS.md`](PATENTS.md).
+
+**Third-party material.** Works that the specification cites or quotes, listed in its reference register, remain under their owners' terms. These licences cover the publisher's own material.
+
+These terms apply to the v5.3 PDF wherever a copy is obtained, including the copy on the publisher's website.
+
+**Suggested attribution:** *WWAA Master Specification v5.3, Engineering Draft 0.1, © 2026 ryade76, publishing as The Higher Intelligence Agency, <https://github.com/worldwideagent/wwaa-spec>, licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>).* If you adapt the text, say what you changed.
+
+## Contributing
+
+Errors, questions and proposals are welcome as issues. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how changes reach a new version and the terms that apply.

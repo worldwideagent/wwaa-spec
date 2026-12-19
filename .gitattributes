@@ -1,0 +1,3 @@
+*.pdf binary
+docs/*/*.md linguist-generated=true
+docs/*/SHA256SUMS text eol=lf

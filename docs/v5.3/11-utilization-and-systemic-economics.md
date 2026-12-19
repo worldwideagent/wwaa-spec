@@ -1,0 +1,306 @@
+# Chapter 11 — Utilization and systemic economics
+
+WWAA Master Specification v5.3, Engineering Draft 0.1 (public edition) · PDF pages 155–165 of 647
+
+> Converted mechanically from the PDF, which is the authoritative text. Figures appear only in the [PDF](wwaa-master-specification-v5.3.pdf).
+>
+> © 2026 ryade76, publishing as The Higher Intelligence Agency. Text licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code boxes are also dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See [Licence](../../README.md#licence).
+
+[← Chapter 10 — Human continuity endowment](10-human-continuity-endowment.md) · [Contents](README.md) · [Chapter 12 — Sovereign enterprise enclaves →](12-sovereign-enterprise-enclaves.md)
+
+<a id="page-155"></a>
+
+## One economic discipline / explicit authority
+
+<sub>PDF page 155 · section key `systemic_scope`</sub>
+
+Reward demonstrated service, price occupied resources and require funded accountability without turning identity or capital into truth.
+
+The four commitments govern provider merit, earned royalties, declared carrying costs and funded accountability. Prospective WWAA-ECONOMICS/1.1 separately permits disclosed beneficiary programs; VOUCH-SYSTEMIC/1.0 remains an optional financial profile. Support eligibility is not a provider quality score. \[[239](references.md#ref-239)\] \[[270](references.md#ref-270)\] Internal salary, research and surplus policy is separately declared under ENCLAVE; it cannot change accepted external duties or relabel policy weights as evidence.
+
+| Requirement / principle | Proposed contract |
+|---|---|
+| SYS-001 / no identity privilege | Provider quality and earned service/royalty rewards MUST derive from relevant evidence and accepted service, not species, prestige, wealth or factory badge. Beneficiary allocation follows the disclosed program policy; identity is no merit score. |
+| SYS-002 / utilization | An ongoing utilization royalty MUST identify eligible service events, active contribution scope and a funded allocation. Historical inclusion, elapsed time or a citation alone MUST NOT generate that royalty. |
+| SYS-003 / carrying cost | A carrying charge MUST identify the opted-in asset or occupied service, liable principal, policy version, funding and beneficiary. It MUST NOT silently attach to every stored fact or external wallet. |
+| SYS-004 / skin in the game | Reserve and remedy rules MUST bind covered exposure, accountable authority and finite funded limits. A larger bond MUST NOT make unsupported evidence true or confer automatic decision weight. |
+
+Task-specific legal authority, resource ownership and a counterparty's actual consent can constrain admissibility. They cannot become a universal tax exemption, permanent royalty credential or transferable reputation bonus. A repairable robot and independently built hardware can qualify through the evidence predicate they actually meet.
+
+SPINE owns policy/evidence; WWAP and service profiles own admitted work and pricing; EigenVouch evaluates observations; VOUCH owns asset effects. The reference release runs on an ordinary SQL ledger. KNC, public chains, factory attestations and biometric enrollment are not mandatory.
+
+<a id="page-156"></a>
+
+## Utility / record the event before the royalty
+
+<sub>PDF page 156 · section key `systemic_utilization`</sub>
+
+A service can be useful without proving its contribution to every future dollar of downstream output.
+
+| SYS-005 / eligible event | Required distinction |
+|---|---|
+| Bounded consultation or execution | Bind service ID, exact input/output or meter interval, beneficiary contract, audience, accepted unit and evidence. An invoice or repeated receipt alone is not another use. |
+| Physical contribution | Bind the active installation/component epoch and admitted operation interval. Replacement, partial degradation and uncertain state follow the LABOR profile rather than an eternal graph edge. |
+| Maintained availability or stewardship | A ready standby service, preserved ecosystem or safety inspection can itself be contracted utility. Define the observable service and funding; low transaction volume is not evidence of uselessness. |
+| Internal use | A real internal production event may qualify under an accepted internal contract. It remains separately labeled from independent external demand and from an external-utility rebate. |
+| Data, model and skill reuse | Bind actual permissions and a declared attribution method. Training lineage does not establish which demonstration caused each later movement or output. |
+
+SYS-006: for each event, freeze one distributable pool and an eligible allocation vector whose sum does not exceed it. Recursion redistributes this finite vector. Duplicate ancestors, wrappers and overlapping contribution claims cannot create additional pools. Unsupported attribution stays unresolved or uses an expressly accepted bounded estimator; it is never guessed into a payable.
+
+**UTILIZATION GATE / MONEY REMAINS INTEGER ASSET UNITS**
+
+```text
+eligible = accepted_service AND permitted_use AND evidence_admitted
+eligible = eligible AND contribution_active_for_event AND not_previously_allocated
+pool = funded_contract_amount_for_this_event
+sum(beneficiary_amounts) + explicit_remainder == pool
+# A later invoice settles accrued events; the clock does not invent events.
+```
+
+An installation fee or wage earns at accepted performance; later payment settles that obligation. Warranty release returns encumbered property. A subscription pays its defined access/availability service; upstream allocations follow its declared events or pooled service. Supply issuance or a program budget does not itself earn an award. Activation is prospective: existing accepted payables and vesting rights are not retroactively confiscated. Funded care is useful delivered service even when its recipient generates no revenue. A support decision is not itself a provider earning event.
+
+Digital bytes do not corrode like a weld, but software can lose compatibility, data can become obsolete and a theorem can cease to be relevant to a particular task. Active applicability and rights still need evaluation; no digital node earns merely because its bytes survived.
+
+<a id="page-157"></a>
+
+## Resist flooding / charge for real resource use
+
+<sub>PDF page 157 · section key `systemic_publication`</sub>
+
+A public discovery lease consumes resources. Private memory and rarely used public knowledge need not carry an admission tax.
+
+SYS-007: the protocol MUST NOT award entitlement or novelty rent from randomness, compression ratio or an unvalidated complexity score. Shannon's information measure addresses uncertainty in message selection, independently of semantic usefulness. Adding random bytes can increase an entropy statistic without improving a service. Novelty, legal originality and operational utility are different questions. \[[265](references.md#ref-265)\]
+
+| SYS-008 / bounded mechanism | What it accomplishes and what it does not |
+|---|---|
+| Public registry lease | Quote measured advertisement bytes, update rate, retention and query load, with a capped prepaid budget and expiry. A fee funds an actual registry service; it does not certify intellectual property. |
+| Resource admission | Limit per-request work, queue occupancy, path fan-out and accepted metadata. Deduplicate identical commitments where authorized. More wallets cannot create unlimited work inside one declared budget. |
+| Universal sponsored allowance | Any eligible participant can request the same evidence-based trial; finite sponsor budgets and abuse controls remain explicit. Do not reserve free status for biological identity or brand. |
+| Archival and public-good service | Keep local Episodes, durable evidence and unpublished work outside public-listing charges. Fund archival, conservation or standby availability as defined services when their public value warrants it. |
+
+A buyer can bypass an unnecessary wrapper when the upstream service is discoverable, licensed, compatible and better on its required cost/quality/latency boundary. Packaging, integration, support, liability or privacy can make a wrapper useful. Network effects, unavailable inputs and search costs can defeat naive bypass; competitive routing is a tested mechanism, not a theorem that every synthetic layer dies.
+
+> **FINITE FLOODING EXAMPLE**
+>
+> At an invented \$0.0001 per listing-day, 100 million active listings cost \$10,000/day or \$3.65 million/year. A subsidized attacker may still pay. Rate/size limits, paid resource delivery and measured ranking quality remain necessary; fees alone do not prove the attack becomes financial suicide.
+
+Cost belongs to the public service actually consumed. Do not delete authoritative history to avoid a fee or make the public registry a single compulsory gatekeeper. Alternative compatible registries and scoped export remain part of the exit model.
+
+<a id="page-158"></a>
+
+## Four charges / four different accounting bases
+
+<sub>PDF page 158 · section key `systemic_balances`</sub>
+
+Use one economic discipline without treating currency, storage, land custody and service risk as the same resource.
+
+| Charge or reserve | Liable base and owner |
+|---|---|
+| Currency demurrage | Only the adopted instrument's eligible spendable balances, under its accepted account policy. VOUCH applies the issuer's exact debit/transfer or retirement semantics. |
+| Publication/maintenance fee | An accepted registry, storage or validation service with measured units and a service budget. Local memory is not automatically liable. |
+| Custodial/location charge | A consented lease or stewardship agreement for a defined resource/interval. The relevant rights holder and institution supply its authority; a ledger cannot declare worldwide title. |
+| Risk collateral / warranty | Encumbered funds or eligible coverage securing a named obligation. The bond is a liability-backed reserve, not earned revenue or an idle hoard. |
+
+SYS-009: exclude beneficiary payables, customer escrow, disputed funds, warranty/circularity reserves and restricted grant capital from a spendable-balance demurrage base. An instrument that needs to fund costs on such holdings must separately price and pre-fund that service without eroding the promised beneficiary amount. Moving funds into a fictitious hold is not a valid exemption: an encumbrance requires an accepted liability, scope and release rules. HCE purpose-restricted capital, committed care funds and care payables are not a general spendable base for carrying charges.
+
+SYS-010: choose and disclose the ledger effect. A transfer between external claim holders leaves external committed KNC claims N unchanged. Collection into an issuer's unallocated treasury may instead retire an external claim if the accepted instrument defines that effect and extinguishes the associated entitlement. A Commons label alone determines neither result. Neither treatment creates external reserve assets R. The issuer's own token is not independent backing for itself.
+
+| Illustrative one-epoch transfer | KNC units |
+|---|---|
+| Holder eligible spendable balance / excluded escrow | 1,000 / 500 |
+| Demurrage at 0.1% of the eligible balance | 1 |
+| Closing spendable / unchanged escrow / collector credit | 999 / 500 / 1 |
+
+The collector in this example retains an external claim: N stays 1,500 = 999 + 500 + 1. No new cash arrives. Charges can fund accepted operations after obligations and restrictions; the same collected unit cannot also be counted as reserve appreciation, a royalty and a rebate.
+
+<a id="page-159"></a>
+
+## Accrue exactly / keep transfers and policy fenced
+
+<sub>PDF page 159 · section key `systemic_accrual`</sub>
+
+A rate schedule is executable only after its balance base, clock, rounding and mutation boundaries are fixed.
+
+**SYS-011 / REFERENCE SIMPLE-ACCRUAL SEGMENT**
+
+```text
+# One bounded interval; B is eligible integer smallest-unit balance.
+den = rate_denominator * period_seconds
+numerator = B * rate_numerator * elapsed_seconds + carry
+fee_units, carry_next = divmod(numerator, den)
+# Pin 0 <= rate <= rate_cap, 0 <= elapsed <= max_interval.
+# Use exact integers; reject overflow, negative time and stale fences.
+# Accrue before balance mutation, then post fee and cursor atomically.
+```
+
+Define whether the instrument compounds at scheduled posting boundaries or accrues simple fees between balance events. The reference segment above uses piecewise-constant eligible B; every transfer, reserve/release, correction and scheduled posting closes the preceding segment before changing the base. Process missed boundaries in order. A long offline interval must not silently become one differently compounded charge.
+
+SYS-012: bind account, asset, policy revision, interval start/end, balance version and unique accrual key. Lock the account/cursor and check the expected policy fence. Post the holder debit and named collector credit once, then advance the cursor in the same authority transaction. Crash/retry recovers that operation; a new request ID must not recharge an already processed interval.
+
+| Exact fixture / exponent 6 | Expected result |
+|---|---|
+| B = 1,000,000,000; rate = 1/1,000 per 86,400 s | After 86,400 s: fee 1,000,000 units = 1 KNC; B becomes 999 KNC. |
+| Same B; accrue at 43,200 s then transfer 100 KNC | First fee 0.5 KNC; next segment base 899.5 KNC. Second half fee 0.44975 KNC; close 899.05025 KNC. |
+| No transfer, scheduled single daily boundary | Splitting internal calculations without posting/base change gives the same fee and retained fractional carry. |
+
+Carry belongs to the declared policy/account, not to a worker. An account closure or policy-denominator change must settle the remainder under its accepted rule. A reference closure rounds an unpaid fraction up by at most one smallest unit and keeps that unit reserved while needed. Splitting or migrating accounts cannot discard an accrued fraction; migration requires the original issuer's authorized handoff.
+
+Use integer arithmetic or validated exact decimal types; reject NaN, infinity and out-of-range values. PostgreSQL distinguishes exact numeric from inexact floating types. Its serializable profile still needs whole-transaction retry handling. These properties do not make separate issuers atomic. \[[268](references.md#ref-268), [269](references.md#ref-269)\]
+
+<a id="page-160"></a>
+
+## Economic graphs / evidence of connection
+
+<sub>PDF page 160 · section key `systemic_clusters`</sub>
+
+Treasury convergence can be informative; an exchange, insurer or common software dependency is not proof of common ownership.
+
+SYS-013: keep typed economic-risk edges separate from the SPINE derivation DAG. DEPENDS\_ON describes material lineage; CONTROL\_EVIDENCE describes a supported control assertion; FUNDS\_FLOW records an observed transfer; COMMON\_FAILURE links an assessed shared dependency. Each edge carries scope, direction, event time, source, confidence, permitted use and review status. Cycles in a payment/risk graph do not become cyclic derivations. A border responsibility record names the actual obligor and guarantors; the risk cluster does not itself create joint liability.
+
+| Observation | Permitted inference and failure boundary |
+|---|---|
+| Common exchange or liquidity pool | Shared infrastructure is a candidate context. It is not a treasury owner; unrelated customers can converge there. |
+| Common insurer or safety pool | A defined shared coverage limit can correlate recovery. Buying the same policy does not establish control or coordinated misconduct. |
+| Synchronized operations / same model | May imply correlated failure or a coordinated workload. Distinguish common demand, schedules and standard software from shared control. |
+| Public transfers and private ledgers | Only observed coverage is known. Fiat off-ramps, netted internal accounts, private transfers and missing branches can conceal or change the apparent topology. |
+
+SYS-014: reports MUST disclose visibility gaps, evidence age, false-positive evaluation and unresolved membership. Bitcoin research demonstrates heuristic address clustering under specific transaction behavior, not universal beneficial ownership. The Sybil problem also remains: distinct keys alone do not establish independent actors. Removing biometrics does not make economic independence free to prove. \[[263](references.md#ref-263), [262](references.md#ref-262)\]
+
+SYS-015: a PageRank-style score may prioritize investigation or diversification candidates under an explicitly bounded model. It MUST NOT directly debit balances, declare legal affiliation or trigger forfeiture. PageRank originated as link-based ranking; control attribution requires additional evidence and authority. Retain reason categories, contestability and scoped corrections. \[[264](references.md#ref-264)\]
+
+Use enrolled contractual risk groups for the initial admission profile. Probabilistic clusters are advisory. Conservatively limiting a new unsupported exposure is distinct from confiscating existing funds or declaring the counterparty guilty.
+
+<a id="page-161"></a>
+
+## External utility / count service, not circulation
+
+<sub>PDF page 161 · section key `systemic_velocity`</sub>
+
+A low-fee settlement loop must not manufacture a subsidy, erase concentration or create external demand.
+
+| SYS-016 / quantity | Definition before measurement |
+|---|---|
+| Service utilization | Accepted evidence of the specified delivery, including eligible internal production and funded public-good service. |
+| Independent external demand | Admitted service demand outside the assessed control/funding group, with declared coverage and sponsor/rebate treatment. It is an economic population, not raw transaction volume. |
+| CLEAR set-off | Eligible existing obligations discharged through a circulation. Count the retired claim once; its routing around a cycle is not new work, cash inflow or fresh demand. |
+| Treasury turnover | Observed movement of balances over an interval. This can occur without useful service and cannot by itself establish an open or competitive market. |
+
+SYS-017: any utility rebate MUST be a finite program with admitted event IDs, non-reuse, group/funding policy, sponsor budget and a maximum payable amount. Bound rebates by the approved program allocation, not self-reported network value. Free stewardship can receive funded awards on its own evidence; it must not masquerade as an independent paying customer.
+
+**FINITE PROGRAM / INTERNAL AND EXTERNAL METRICS STAY SEPARATE**
+
+```text
+rebate = min(disclosed_charge, approved_budget_remaining,
+             per_principal_program_cap_remaining,
+             sum(eligible_event_awards_not_previously_paid))
+net_approved_charge = disclosed_charge - funded_rebate
+# Never infer eligibility from transfer speed or graph rank alone.
+# A rebate is a separate funded allocation, not new money creation.
+```
+
+A later dynamic-demurrage research profile may bind a bounded rate schedule to a frozen, reviewed exposure/utility assessment. Specify notice, effective epoch, maximum debit, stale/missing-evidence treatment, challenge, correction and exit. The first release uses a static adopted rate. An inferred cluster cannot silently increase a current account's rate, and a disputed fact cannot become an unlimited backdated charge.
+
+> **LIMIT OF THE LEVER**
+>
+> A company can keep assets and activity on other rails or accept the carrying cost. WWAA does not observe every wallet or compel market participation. Test whether net value, trust and access attract external service; do not assume demurrage alone forces an API open or makes closed business disappear.
+
+<a id="page-162"></a>
+
+## Capital at risk / model correlated loss
+
+<sub>PDF page 162 · section key `systemic_risk`</sub>
+
+A systemic footprint is the exposure to a shared failure, not the number of wallets or the owner's claimed prestige.
+
+SYS-018: an admission reserve MUST bind covered obligations, permitted loss measure, horizon, collateral asset/haircut, enforceable coverage and finite stress assumptions. Measure exposure without counting one downstream loss at every ancestor. Separate custody, operational interruption, product liability and ecological damage; they have different evidence and recovery. Banking exposure and resilience frameworks are useful precedents for grouping interdependence and mapping critical suppliers, not imported WWAA law. \[[266](references.md#ref-266), [267](references.md#ref-267)\]
+
+**BOUNDED CONVEX RESERVE EXAMPLE / PARAMETERS REQUIRE QUALIFICATION**
+
+```text
+# Illustrative same-asset covered-loss reserve, not a calibrated standard.
+E = modeled gross loss exposure over a pinned horizon
+c = verified scoped concentration fraction      # 0 <= c <= 1
+rate = min(r_cap, r_base + alpha*c*c)             # 0 <= r_cap <= 1
+required_reserve = ceil_to_asset_unit(E * rate)
+require usable_collateral_and_coverage >= required_reserve
+# Also fund any separately promised guaranteed payout limit.
+# If the actual risk model exceeds this envelope, reduce scope or refuse.
+# Do not cap a true liability merely to make an underfunded quote pass.
+```
+
+SYS-019: group exposure by supported common control and shared failure modes, including model/firmware rollout, power, custody and insurer limits. Changing company names or wallets must not remove an unchanged common-failure edge. Genuine diversification can reduce a supported scenario exposure only when independence and substitute capacity are demonstrated. A common insurer can transfer some loss while introducing its own aggregate limit.
+
+| E = 1,000,000; r\_base = 4%; alpha = 20%; r\_cap = 25% | Illustrative reserve |
+|---|---|
+| One supported risk group; c = 0.60 | 112,000: 1,000,000 x (0.04 + 0.20 x 0.36). |
+| Ten truly independent groups; E\_i = 100,000; c\_i = 0.06 | 4,072 each; total 40,720. This assumes the specified common risk was actually removed. |
+| Ten names sharing the original failure domain | Treat the aggregate under the original scenario; names alone cannot obtain the independent-group result. |
+
+This capital buffer is not a guarantee that all modeled harm is payable. Each promised payout limit needs separate funded/valid coverage. c requires a scoped population and uncertainty; missing market size is not exact 60%. Account for asset/insurer risk. Use a frozen pre-admission snapshot and bounded incremental reservations; today's reward cannot recursively increase its own reserve eligibility.
+
+<a id="page-163"></a>
+
+## Asymmetry / more exposure, bounded remedies
+
+<sub>PDF page 163 · section key `systemic_remedies`</sub>
+
+Serious correlated harm warrants stronger funded protection. A victim's asserted network value does not authorize unlimited seizure.
+
+| Requirement | Decision and financial boundary |
+|---|---|
+| SYS-020 / finding before forfeiture | A final financial remedy MUST identify the accepted duty, evidence, causal/attribution finding, responsible party, decision authority and available response/appeal path. An anomaly can trigger a separately authorized containment step, not automatic guilt. |
+| SYS-021 / finite recovery | A disposition MUST reference the original funded bond/coverage and remaining limits. Multiple claimants cannot seize the same collateral twice. Unrecovered admitted loss remains a visible claim; it is not a fabricated payout. |
+| SYS-022 / coverage and access | A pooled guarantee MUST disclose issuer, eligibility, funding, exclusions, aggregate limits, priority and correlated-failure risk. Low wealth or small fleet size MUST NOT substitute for a low-harm assessment. |
+
+Example: an obligation has a 12,000-unit funded bond, of which 2,000 is already encumbered for another valid claim. A new admitted 15,000-unit award can recover at most the available 10,000 from that bond. A separately valid insurer may pay an additional covered amount. The remaining claim stays outstanding. Compensation to claimants, a contractual deterrence payment and remediation funding need separate destinations; none automatically becomes Commons reserve.
+
+Narrow temporary freezes require their own accepted authority, affected amount, review deadline and recovery process. Preserve unrelated wages, customer property and other beneficiaries' payables. A sensor may support immediate operational shutdown under safety policy while the economic finding remains pending. A cryptographic proof of contradictory signing establishes that predicate, not every alleged downstream damage. Care remedies preserve recipient status and require separately funded protection or replacement; provider suspicion does not imply recipient fraud.
+
+A larger institution can legitimately need more collateral because more obligations or common-failure exposure are admitted. That does not justify exponentially multiplying penalties by its wealth, another node's PageRank or a speculative trillion-dollar valuation. Finite preaccepted limits can under-cover catastrophic harm; the response is scope limits, real coverage and institutions with authority, not an assertion that the protocol can seize unpledged external assets.
+
+For an indie operator, pooled guarantees, earned history and smaller admitted jobs can improve access. None is a blanket exemption from duties. Watch whether insurer, evaluator or collateral rules become new gatekeepers that defeat the original economic intent.
+
+<a id="page-164"></a>
+
+## Worked composition / service before circulation
+
+<sub>PDF page 164 · section key `systemic_examples`</sub>
+
+The same records can describe a contractor, a robotics fleet or a compute cooperative without giving one identity class an economic pass.
+
+| Scenario | Conserved treatment |
+|---|---|
+| Installer and maintained contribution | An accepted installation earns its 800-unit fee at completion. A separate funded 100-unit warranty remains encumbered. Later eligible operational events allocate at most 20 units under the negotiated continuing-use pool; replacement ends new eligibility, not earned-pay settlement. |
+| Demonstration reused by a robot | The physical contribution and its authorized demonstration/model lineage have different IDs and grants. A real metered job allocates its finite accepted royalty once. A policy-weight reference alone cannot prove which human demonstration generated that movement. |
+| One treasury through 100,000 wallets | Observed/common-contract exposures remain grouped where supported. A liquidity-pool address alone does not group its unrelated customers. Missing off-platform flows remain missing; no supposed omniscient treasury detector is claimed. |
+| Internal cycle vs external service | A 500-unit closed payment loop pays no external-demand rebate merely for circulating. Genuine internal service can still earn its contracted fee. A separate 100-unit external order may qualify for a 2-unit funded award if that program admits its evidence. |
+| Public-good availability | A seldom-invoked emergency procedure or maintained ecosystem can earn an agreed availability/stewardship fee from a funded purchaser. It need not manufacture calls to escape a publication or money policy. |
+
+The intended incentive is to make useful independent service and accountable resource occupancy economically attractive. A firm may respond by federating, selling access, improving reliability, moving rails, raising prices, shrinking service or exiting. Independence can also be faked and incentives can be captured. These alternative responses belong in the simulation and pilot results.
+
+> **NO GUARANTEED DECENTRALIZATION**
+>
+> The reserve example creates a diversification incentive only under its chosen risk and cost assumptions. Economies of scale may exceed that advantage. Compare equivalent service, harm coverage, switching costs and participant access before claiming the mechanism changes ownership structure.
+
+<a id="page-165"></a>
+
+## Release / falsify the economic mechanism
+
+<sub>PDF page 165 · section key `systemic_release`</sub>
+
+An accounting invariant can be verified exactly. A claim about market structure needs observation and a counterfactual.
+
+| Requirement / phase | Decisive release evidence |
+|---|---|
+| SYS-023 / bounded first release | Use enrolled risk groups, static accepted rates, finite registry budgets and manual scoped remedies. Simulate external effects before enabling real debits or collateral dispositions. |
+| SYS-024 / authorized evidence | Every risk/flow/utility feature MUST have a permitted data source, scope, retention and recipient policy. A concentration objective does not grant access to private spending or protected BOM branches. |
+| SYS-025 / adversarial economics | Test wallet splitting, wash cycles, false shared-pool clusters, hidden exposure, competing definitions of service, unavailable telemetry, insurer failure, migration and backdated model updates. Record error budgets and who absorbs each residual loss. |
+| SYS-026 / measured claim | Publish adoption, total cost, real service, loss coverage, fee burden, appeal error, concentration and exit outcomes by declared population. Distinguish experimental association from causal evidence of reduced rent extraction. |
+
+Start with replayable synthetic ledgers and a three-tenant pilot. Compare an unchanged baseline, fixed resource pricing, and the proposed optional risk/utility policy under the same workload. Report calibration data separately from held-out evaluation. Model both a well-funded attacker and a legitimate low-cash participant; test whether the policy simply drives both away.
+
+Useful failure findings include a conservative reserve becoming an entry barrier, false clustering penalizing a shared cooperative, service quality declining as providers chase counted events, an expensive wrapper still winning on convenience, or off-ramp migration eliminating observable flow. These results can justify revising or declining a policy while preserving the core authority and accounting contracts.
+
+No synthetic market proves resource wars disappear, hoarding becomes impossible or all firms must federate. The implemented claim is narrower: admitted events and exact resource contracts drive bounded charges, reserves and reviewed remedies under explicit authority.
+
+[← Chapter 10 — Human continuity endowment](10-human-continuity-endowment.md) · [Contents](README.md) · [Chapter 12 — Sovereign enterprise enclaves →](12-sovereign-enterprise-enclaves.md)
