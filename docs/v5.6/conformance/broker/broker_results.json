@@ -1,0 +1,104 @@
+{
+  "source": "https://github.com/worldwideagent/wwaa/tree/6b04d58e90952506ad4ea8fb17ae5ea7e23a5b5d",
+  "wwaa_core_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "broker.py": "17da1d2854cc62a4e9c3a35f220cb7696de4f1625bdc97f7c582284ca34d0fca",
+    "mandate.py": "f9a895f5e40a91c4c9ffe136b8df58fb0ec82033007de811e2cd5ca6199998e2",
+    "canonical.py": "dc26acfe0c6e15f327a0136d7e49440eba335a075166fd3fce32b126f016f621"
+  },
+  "python": "3.12.16",
+  "dependencies": {
+    "rfc8785": "0.1.4",
+    "cryptography": "50.0.0"
+  },
+  "method": "Fresh in-memory broker, original reserve repeated after dropped acknowledgement. Disposable Ed25519 fixture only.",
+  "scope": "Local budget decisions only. No native WWAA signer, merchant, inventory or payment rail.",
+  "budget": 10,
+  "reservation": 8,
+  "before_reconciliation": 2,
+  "matrix": [
+    {
+      "outcome": "not_found",
+      "fixture_signed": false,
+      "mismatched_field": null,
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "not_found",
+      "fixture_signed": true,
+      "mismatched_field": null,
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "expired",
+      "fixture_signed": true,
+      "mismatched_field": null,
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "cancelled",
+      "fixture_signed": true,
+      "mismatched_field": null,
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "rejected",
+      "fixture_signed": false,
+      "mismatched_field": null,
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "rejected",
+      "fixture_signed": true,
+      "mismatched_field": null,
+      "broker_verifier_calls": 1,
+      "local_status": "released",
+      "budget_remaining": 10
+    },
+    {
+      "outcome": "confirmed",
+      "fixture_signed": true,
+      "mismatched_field": null,
+      "broker_verifier_calls": 1,
+      "local_status": "captured",
+      "budget_remaining": 2
+    }
+  ],
+  "binding_controls": [
+    {
+      "outcome": "rejected",
+      "fixture_signed": true,
+      "mismatched_field": "operation_id",
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "rejected",
+      "fixture_signed": true,
+      "mismatched_field": "intent_cid",
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    },
+    {
+      "outcome": "rejected",
+      "fixture_signed": true,
+      "mismatched_field": "provider",
+      "broker_verifier_calls": 0,
+      "local_status": "unknown",
+      "budget_remaining": 2
+    }
+  ],
+  "checks": "passed"
+}

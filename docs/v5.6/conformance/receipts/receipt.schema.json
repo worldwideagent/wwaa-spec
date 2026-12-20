@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/wwaa/v5.6/receipt.schema.json",
+  "title": "WWAP-COMMERCE-CLOSE/1.0 owner receipt",
+  "description": "Draft shape for one scoped owner's report. An instance passing this schema conveys no authority by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "issuer_id", "provider_id", "principal_scope", "role",
+    "original_operation_id", "owner_operation_id", "action_intent_digest",
+    "quote_digest", "term_cid", "owner_set_digest", "slice_id",
+    "disposition", "reason", "owner_epoch", "fence_version", "effective_at",
+    "effect_refs", "evidence_digests", "child_refs", "signature"
+  ],
+  "properties": {
+    "schema": {"const": "WWAP-COMMERCE-CLOSE/1.0"},
+    "issuer_id": {"$ref": "#/$defs/text"},
+    "provider_id": {"$ref": "#/$defs/text"},
+    "principal_scope": {"$ref": "#/$defs/text"},
+    "role": {"enum": ["ORDER", "INVENTORY", "PAYMENT", "OTHER"]},
+    "original_operation_id": {"$ref": "#/$defs/text"},
+    "owner_operation_id": {
+      "$ref": "#/$defs/text",
+      "description": "The scoped operation key known to the owner, including before any booking record exists."
+    },
+    "action_intent_digest": {"$ref": "#/$defs/text"},
+    "quote_digest": {"$ref": "#/$defs/text"},
+    "term_cid": {"$ref": "#/$defs/text"},
+    "owner_set_digest": {
+      "$ref": "#/$defs/text",
+      "description": "Digest of the initial owner manifest. Follow child_refs separately."
+    },
+    "slice_id": {"$ref": "#/$defs/text"},
+    "disposition": {
+      "enum": ["FENCED_UNUSED", "EFFECT_REVERSED", "EFFECT_FINAL", "PENDING"]
+    },
+    "reason": {"$ref": "#/$defs/text"},
+    "owner_epoch": {"$ref": "#/$defs/decimal"},
+    "fence_version": {"$ref": "#/$defs/decimal"},
+    "effective_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "effect_refs": {"$ref": "#/$defs/refs"},
+    "evidence_digests": {"$ref": "#/$defs/refs"},
+    "child_refs": {"$ref": "#/$defs/refs"},
+    "signature": {
+      "$ref": "#/$defs/text",
+      "description": "Opaque placeholder for detached signature material. Shape validation cannot authenticate the signer."
+    },
+    "close_request_id": {"$ref": "#/$defs/text"},
+    "reservation_id": {"$ref": "#/$defs/text"},
+    "payment_operation_id": {"$ref": "#/$defs/text"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["disposition"],
+        "properties": {"disposition": {"enum": ["EFFECT_FINAL", "EFFECT_REVERSED"]}}
+      },
+      "then": {"properties": {"effect_refs": {"minItems": 1}}}
+    },
+    {
+      "if": {
+        "required": ["disposition"],
+        "properties": {"disposition": {"enum": ["FENCED_UNUSED", "EFFECT_REVERSED", "EFFECT_FINAL"]}}
+      },
+      "then": {
+        "properties": {
+          "fence_version": {"pattern": "^[1-9][0-9]*$"},
+          "evidence_digests": {"minItems": 1}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "decimal": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+    "refs": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true}
+  }
+}

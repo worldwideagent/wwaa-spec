@@ -1,0 +1,1304 @@
+[
+  {
+    "case": "missing-schema",
+    "expected_keyword": "required",
+    "receipt": {
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-issuer_id",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-provider_id",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-principal_scope",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-role",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-original_operation_id",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-owner_operation_id",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-action_intent_digest",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-quote_digest",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-term_cid",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-owner_set_digest",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-slice_id",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-disposition",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-reason",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-owner_epoch",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-fence_version",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-effective_at",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-effect_refs",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-evidence_digests",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-child_refs",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-signature",
+    "expected_keyword": "required",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": []
+    }
+  },
+  {
+    "case": "wrong-envelope",
+    "expected_keyword": "const",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/0.1",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "unknown-role",
+    "expected_keyword": "enum",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "SIGNER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "bare-not_found",
+    "expected_keyword": "enum",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "NOT_FOUND",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "bare-cancelled",
+    "expected_keyword": "enum",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "CANCELLED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "bare-expired",
+    "expected_keyword": "enum",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "EXPIRED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "bare-rejected",
+    "expected_keyword": "enum",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "REJECTED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "terminal-without-effect",
+    "expected_keyword": "minItems",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-5-owner-1",
+      "provider_id": "example-5-host-1",
+      "principal_scope": "example-5-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-5-order-op-1",
+      "owner_operation_id": "example-5-owner-op-1",
+      "action_intent_digest": "example-5-intent-1",
+      "quote_digest": "example-5-quote-1",
+      "term_cid": "example-5-terms-1",
+      "owner_set_digest": "example-5-manifest-1",
+      "slice_id": "example-5-line-1",
+      "disposition": "EFFECT_FINAL",
+      "reason": "ORDER_ACCEPTED",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "example-5-commit-1"
+      ],
+      "child_refs": [
+        "example-5-payment-op-1"
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "reservation_id": "example-5-reserve-1"
+    }
+  },
+  {
+    "case": "reversed-without-effect",
+    "expected_keyword": "minItems",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-4-owner-1",
+      "provider_id": "example-4-host-1",
+      "principal_scope": "example-4-tenant-9/buyer-3",
+      "role": "PAYMENT",
+      "original_operation_id": "example-4-order-op-1",
+      "owner_operation_id": "example-4-owner-op-1",
+      "action_intent_digest": "example-4-intent-1",
+      "quote_digest": "example-4-quote-1",
+      "term_cid": "example-4-terms-1",
+      "owner_set_digest": "example-4-manifest-1",
+      "slice_id": "example-4-line-1",
+      "disposition": "EFFECT_REVERSED",
+      "reason": "FINAL_VOID",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "example-4-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "payment_operation_id": "example-4-pay-1",
+      "close_request_id": "example-4-close-1"
+    }
+  },
+  {
+    "case": "zero-fence-fenced_unused",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "0",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "zero-fence-effect_reversed",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-4-owner-1",
+      "provider_id": "example-4-host-1",
+      "principal_scope": "example-4-tenant-9/buyer-3",
+      "role": "PAYMENT",
+      "original_operation_id": "example-4-order-op-1",
+      "owner_operation_id": "example-4-owner-op-1",
+      "action_intent_digest": "example-4-intent-1",
+      "quote_digest": "example-4-quote-1",
+      "term_cid": "example-4-terms-1",
+      "owner_set_digest": "example-4-manifest-1",
+      "slice_id": "example-4-line-1",
+      "disposition": "EFFECT_REVERSED",
+      "reason": "FINAL_VOID",
+      "owner_epoch": "0",
+      "fence_version": "0",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-4-auth-1",
+        "example-4-void-1"
+      ],
+      "evidence_digests": [
+        "example-4-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "payment_operation_id": "example-4-pay-1",
+      "close_request_id": "example-4-close-1"
+    }
+  },
+  {
+    "case": "zero-fence-effect_final",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-5-owner-1",
+      "provider_id": "example-5-host-1",
+      "principal_scope": "example-5-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-5-order-op-1",
+      "owner_operation_id": "example-5-owner-op-1",
+      "action_intent_digest": "example-5-intent-1",
+      "quote_digest": "example-5-quote-1",
+      "term_cid": "example-5-terms-1",
+      "owner_set_digest": "example-5-manifest-1",
+      "slice_id": "example-5-line-1",
+      "disposition": "EFFECT_FINAL",
+      "reason": "ORDER_ACCEPTED",
+      "owner_epoch": "0",
+      "fence_version": "0",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-5-booking-1"
+      ],
+      "evidence_digests": [
+        "example-5-commit-1"
+      ],
+      "child_refs": [
+        "example-5-payment-op-1"
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "reservation_id": "example-5-reserve-1"
+    }
+  },
+  {
+    "case": "terminal-no-evidence",
+    "expected_keyword": "minItems",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "numeric-fence",
+    "expected_keyword": "type",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": 1,
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "negative-epoch",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "-1",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "padded-fence",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "01",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "empty-owner",
+    "expected_keyword": "minLength",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "blank-signature",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "   "
+    }
+  },
+  {
+    "case": "empty-ref",
+    "expected_keyword": "minLength",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [
+        ""
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "duplicate-refs",
+    "expected_keyword": "uniqueItems",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [
+        "duplicate",
+        "duplicate"
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "missing-zone",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "invalid-calendar-date",
+    "expected_keyword": "format",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-02-31T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "date-with-invalid-offset",
+    "expected_keyword": "pattern",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03+24:00",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "null-ref",
+    "expected_keyword": "type",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "payment_operation_id": null
+    }
+  },
+  {
+    "case": "private-choice-id",
+    "expected_keyword": "additionalProperties",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "fixture-owner-1",
+      "provider_id": "fixture-host-1",
+      "principal_scope": "fixture-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "fixture-order-op-1",
+      "owner_operation_id": "fixture-owner-op-1",
+      "action_intent_digest": "fixture-intent-1",
+      "quote_digest": "fixture-quote-1",
+      "term_cid": "fixture-terms-1",
+      "owner_set_digest": "fixture-manifest-1",
+      "slice_id": "fixture-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "fixture-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "choice_id": "example-private-field"
+    }
+  }
+]

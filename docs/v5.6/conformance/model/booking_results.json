@@ -1,0 +1,369 @@
+{
+  "initial": "Original mandate held, replies unknown, requests may still arrive",
+  "modes": {
+    "duplicate_release": {
+      "labelled_transitions": 3552,
+      "positive_traces": {},
+      "reachable_states": 568,
+      "replacement_states": 32,
+      "self_loops": 1958,
+      "shortest_witnesses": {
+        "duplicate_release": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "apply closure to original mandate"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 0,
+        "duplicate_release": 32,
+        "live_effect_despite_evidence_counted_as_terminal": 0,
+        "old_payment_exposure_after_replacement": 0,
+        "premature_release": 0,
+        "replacement_without_full_closure": 0
+      }
+    },
+    "expiry_only": {
+      "labelled_transitions": 6804,
+      "positive_traces": {},
+      "reachable_states": 1008,
+      "replacement_states": 252,
+      "self_loops": 3630,
+      "shortest_witnesses": {
+        "duplicate_booking": [
+          "confirm original booking (reply lost)",
+          "quote deadline passes",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "old_payment_exposure_after_replacement": [
+          "quote deadline passes",
+          "authorize original payment (reply lost)",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "premature_release": [
+          "quote deadline passes",
+          "apply closure to original mandate"
+        ],
+        "replacement_without_full_closure": [
+          "quote deadline passes",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 42,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 0,
+        "old_payment_exposure_after_replacement": 72,
+        "premature_release": 376,
+        "replacement_without_full_closure": 188
+      }
+    },
+    "fenced": {
+      "labelled_transitions": 3296,
+      "positive_traces": {
+        "all_unused": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "confirmed_then_finally_undone": [
+          "confirm original booking (reply lost)",
+          "confirm contracted cancellation",
+          "deliver host terminal receipt",
+          "reserve original inventory (reply lost)",
+          "confirm capacity release",
+          "deliver inventory terminal receipt",
+          "authorize original payment (reply lost)",
+          "confirm final void",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "reachable_states": 536,
+      "replacement_states": 16,
+      "self_loops": 1766,
+      "shortest_witnesses": {},
+      "violating_states_by_property": {
+        "duplicate_booking": 0,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 0,
+        "old_payment_exposure_after_replacement": 0,
+        "premature_release": 0,
+        "replacement_without_full_closure": 0
+      }
+    },
+    "ignore_inventory": {
+      "labelled_transitions": 3840,
+      "positive_traces": {},
+      "reachable_states": 600,
+      "replacement_states": 48,
+      "self_loops": 2134,
+      "shortest_witnesses": {
+        "premature_release": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate"
+        ],
+        "replacement_without_full_closure": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 0,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 0,
+        "old_payment_exposure_after_replacement": 0,
+        "premature_release": 32,
+        "replacement_without_full_closure": 16
+      }
+    },
+    "ignore_payment": {
+      "labelled_transitions": 3976,
+      "positive_traces": {},
+      "reachable_states": 616,
+      "replacement_states": 56,
+      "self_loops": 2230,
+      "shortest_witnesses": {
+        "old_payment_exposure_after_replacement": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "authorize original payment (reply lost)",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "premature_release": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "apply closure to original mandate"
+        ],
+        "replacement_without_full_closure": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 0,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 0,
+        "old_payment_exposure_after_replacement": 16,
+        "premature_release": 48,
+        "replacement_without_full_closure": 24
+      }
+    },
+    "signed_absence": {
+      "labelled_transitions": 11520,
+      "positive_traces": {},
+      "reachable_states": 1600,
+      "replacement_states": 160,
+      "self_loops": 5576,
+      "shortest_witnesses": {
+        "duplicate_booking": [
+          "deliver host signed NOT_FOUND",
+          "confirm original booking (reply lost)",
+          "deliver inventory signed NOT_FOUND",
+          "deliver payment signed NOT_FOUND",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "live_effect_despite_evidence_counted_as_terminal": [
+          "deliver host signed NOT_FOUND",
+          "confirm original booking (reply lost)"
+        ],
+        "old_payment_exposure_after_replacement": [
+          "deliver host signed NOT_FOUND",
+          "deliver inventory signed NOT_FOUND",
+          "deliver payment signed NOT_FOUND",
+          "authorize original payment (reply lost)",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "premature_release": [
+          "deliver host signed NOT_FOUND",
+          "deliver inventory signed NOT_FOUND",
+          "deliver payment signed NOT_FOUND",
+          "apply closure to original mandate"
+        ],
+        "replacement_without_full_closure": [
+          "deliver host signed NOT_FOUND",
+          "deliver inventory signed NOT_FOUND",
+          "deliver payment signed NOT_FOUND",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 40,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 708,
+        "old_payment_exposure_after_replacement": 64,
+        "premature_release": 288,
+        "replacement_without_full_closure": 144
+      }
+    },
+    "stale_writer": {
+      "labelled_transitions": 3936,
+      "positive_traces": {},
+      "reachable_states": 636,
+      "replacement_states": 24,
+      "self_loops": 1914,
+      "shortest_witnesses": {
+        "duplicate_booking": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "confirm original booking (reply lost)",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ],
+        "live_effect_despite_evidence_counted_as_terminal": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "confirm original booking (reply lost)"
+        ],
+        "premature_release": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "confirm original booking (reply lost)",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate"
+        ],
+        "replacement_without_full_closure": [
+          "persist unused closure at host",
+          "deliver host terminal receipt",
+          "confirm original booking (reply lost)",
+          "persist unused closure at inventory",
+          "deliver inventory terminal receipt",
+          "persist unused closure at payment",
+          "deliver payment terminal receipt",
+          "apply closure to original mandate",
+          "accept replacement for the same stay"
+        ]
+      },
+      "violating_states_by_property": {
+        "duplicate_booking": 8,
+        "duplicate_release": 0,
+        "live_effect_despite_evidence_counted_as_terminal": 100,
+        "old_payment_exposure_after_replacement": 0,
+        "premature_release": 16,
+        "replacement_without_full_closure": 8
+      }
+    }
+  },
+  "owner_order": [
+    "host",
+    "inventory",
+    "payment"
+  ],
+  "scenarios": {
+    "delayed_original_after_replacement": {
+      "events": [
+        "deliver host signed NOT_FOUND",
+        "deliver inventory signed NOT_FOUND",
+        "deliver payment signed NOT_FOUND",
+        "apply closure to original mandate",
+        "accept replacement for the same stay",
+        "confirm original booking (reply lost)"
+      ],
+      "evidence_mask": 7,
+      "failures": [
+        "duplicate_booking",
+        "live_effect_despite_evidence_counted_as_terminal",
+        "premature_release",
+        "replacement_without_full_closure"
+      ],
+      "mode": "signed_absence",
+      "owners": [
+        "live",
+        "open",
+        "open"
+      ],
+      "releases": 1,
+      "replacement": true
+    },
+    "late_payment_then_capture": {
+      "events": [
+        "persist unused closure at host",
+        "deliver host terminal receipt",
+        "persist unused closure at inventory",
+        "deliver inventory terminal receipt",
+        "quote deadline passes",
+        "authorize original payment (reply lost)",
+        "capture original payment (reply lost)"
+      ],
+      "evidence_mask": 3,
+      "failures": [],
+      "mode": "fenced",
+      "owners": [
+        "sealed_unused",
+        "sealed_unused",
+        "captured"
+      ],
+      "releases": 0,
+      "replacement": false
+    },
+    "late_payment_then_final_void": {
+      "events": [
+        "persist unused closure at host",
+        "deliver host terminal receipt",
+        "persist unused closure at inventory",
+        "deliver inventory terminal receipt",
+        "authorize original payment (reply lost)",
+        "confirm final void",
+        "deliver payment terminal receipt",
+        "apply closure to original mandate",
+        "deliver payment terminal receipt",
+        "apply closure to original mandate",
+        "accept replacement for the same stay",
+        "duplicate or delayed request at host",
+        "duplicate or delayed request at payment"
+      ],
+      "evidence_mask": 7,
+      "failures": [],
+      "mode": "fenced",
+      "owners": [
+        "sealed_unused",
+        "sealed_unused",
+        "undone"
+      ],
+      "releases": 1,
+      "replacement": true
+    }
+  },
+  "scope": "Finite isolated model of one original booking and one replacement",
+  "version": 1
+}

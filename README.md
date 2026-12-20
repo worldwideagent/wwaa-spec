@@ -8,9 +8,16 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 | Version | Date | Authoritative text | Readable on GitHub |
 |---|---|---|---|
+| v5.6, Engineering Draft 0.1, public edition | 20 December 2026 | [PDF, 748 pages](docs/v5.6/wwaa-master-specification-v5.6.pdf) | [Chapters](docs/v5.6/README.md) · [Single-file Markdown](docs/v5.6/wwaa-master-specification-v5.6.md) |
 | v5.3, Engineering Draft 0.1, public edition | 26 November 2026 | [PDF, 647 pages](docs/v5.3/wwaa-master-specification-v5.3.pdf) | [Markdown, one file per part](docs/v5.3/README.md) |
 
-About this copy of v5.3:
+### v5.6 release notes
+
+The [commerce recovery chapter](docs/v5.6/40-commerce-closure-and-replacement.md#page-723) asks when a guest can book again after losing the original reply. It separates an empty lookup from a durable cancellation and requires independent evidence for inventory, payment and any delegated work. See the [historical page crosswalk](docs/v5.6/40-commerce-closure-and-replacement.md#page-726), [receipt example](docs/v5.6/40-commerce-closure-and-replacement.md#page-741) and [reproducible checks](docs/v5.6/conformance/README.md).
+
+The public v5.6 PDF and Markdown come from the same edited manuscript. The PDF is authoritative. Use the [chapter index](docs/v5.6/README.md) to browse, or download the [complete Markdown file](https://raw.githubusercontent.com/worldwideagent/wwaa-spec/main/docs/v5.6/wwaa-master-specification-v5.6.md) for offline use. [SHA256SUMS](docs/v5.6/SHA256SUMS) covers both formats and the accompanying examples. Earlier versions keep their original wording and pagination.
+
+### v5.3 publication notes
 
 - **Source.** The PDF is byte-identical to the copy published at <https://thehigherintelligenceagency.com/protocol/wwaa-master-specification-v5.3.pdf>, retrieved on 17 December 2026. Its SHA-256 is in [`docs/v5.3/SHA256SUMS`](docs/v5.3/SHA256SUMS).
 - **Public edition.** As its title page says, a few names and contact details, and the source files embedded in the original, were removed; page numbers are unchanged.

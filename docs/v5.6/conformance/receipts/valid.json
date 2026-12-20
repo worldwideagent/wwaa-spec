@@ -1,0 +1,242 @@
+[
+  {
+    "case": "autonomous-rejection-no-booking-no-close-request",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-1-owner-1",
+      "provider_id": "example-1-host-1",
+      "principal_scope": "example-1-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-1-order-op-1",
+      "owner_operation_id": "example-1-owner-op-1",
+      "action_intent_digest": "example-1-intent-1",
+      "quote_digest": "example-1-quote-1",
+      "term_cid": "example-1-terms-1",
+      "owner_set_digest": "example-1-manifest-1",
+      "slice_id": "example-1-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "REJECTED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "example-1-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "expiry-with-owner-fence-no-close-request",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-2-owner-1",
+      "provider_id": "example-2-host-1",
+      "principal_scope": "example-2-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-2-order-op-1",
+      "owner_operation_id": "example-2-owner-op-1",
+      "action_intent_digest": "example-2-intent-1",
+      "quote_digest": "example-2-quote-1",
+      "term_cid": "example-2-terms-1",
+      "owner_set_digest": "example-2-manifest-1",
+      "slice_id": "example-2-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "EXPIRED_WITHOUT_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "9007199254740993",
+      "effective_at": "2026-12-20T12:05:03.451-06:00",
+      "effect_refs": [],
+      "evidence_digests": [
+        "example-2-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "ordered-close-before-arrival",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-3-owner-1",
+      "provider_id": "example-3-host-1",
+      "principal_scope": "example-3-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-3-order-op-1",
+      "owner_operation_id": "example-3-owner-op-1",
+      "action_intent_digest": "example-3-intent-1",
+      "quote_digest": "example-3-quote-1",
+      "term_cid": "example-3-terms-1",
+      "owner_set_digest": "example-3-manifest-1",
+      "slice_id": "example-3-line-1",
+      "disposition": "FENCED_UNUSED",
+      "reason": "CLOSED_BEFORE_ACCEPTANCE",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [
+        "example-3-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "close_request_id": "example-3-close-1"
+    }
+  },
+  {
+    "case": "rail-void",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-4-owner-1",
+      "provider_id": "example-4-host-1",
+      "principal_scope": "example-4-tenant-9/buyer-3",
+      "role": "PAYMENT",
+      "original_operation_id": "example-4-order-op-1",
+      "owner_operation_id": "example-4-owner-op-1",
+      "action_intent_digest": "example-4-intent-1",
+      "quote_digest": "example-4-quote-1",
+      "term_cid": "example-4-terms-1",
+      "owner_set_digest": "example-4-manifest-1",
+      "slice_id": "example-4-line-1",
+      "disposition": "EFFECT_REVERSED",
+      "reason": "FINAL_VOID",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-4-auth-1",
+        "example-4-void-1"
+      ],
+      "evidence_digests": [
+        "example-4-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "payment_operation_id": "example-4-pay-1",
+      "close_request_id": "example-4-close-1"
+    }
+  },
+  {
+    "case": "accepted-order-with-payment-child",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-5-owner-1",
+      "provider_id": "example-5-host-1",
+      "principal_scope": "example-5-tenant-9/buyer-3",
+      "role": "ORDER",
+      "original_operation_id": "example-5-order-op-1",
+      "owner_operation_id": "example-5-owner-op-1",
+      "action_intent_digest": "example-5-intent-1",
+      "quote_digest": "example-5-quote-1",
+      "term_cid": "example-5-terms-1",
+      "owner_set_digest": "example-5-manifest-1",
+      "slice_id": "example-5-line-1",
+      "disposition": "EFFECT_FINAL",
+      "reason": "ORDER_ACCEPTED",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-5-booking-1"
+      ],
+      "evidence_digests": [
+        "example-5-commit-1"
+      ],
+      "child_refs": [
+        "example-5-payment-op-1"
+      ],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "reservation_id": "example-5-reserve-1"
+    }
+  },
+  {
+    "case": "inventory-release",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-6-owner-1",
+      "provider_id": "example-6-host-1",
+      "principal_scope": "example-6-tenant-9/buyer-3",
+      "role": "INVENTORY",
+      "original_operation_id": "example-6-order-op-1",
+      "owner_operation_id": "example-6-owner-op-1",
+      "action_intent_digest": "example-6-intent-1",
+      "quote_digest": "example-6-quote-1",
+      "term_cid": "example-6-terms-1",
+      "owner_set_digest": "example-6-manifest-1",
+      "slice_id": "example-6-line-1",
+      "disposition": "EFFECT_REVERSED",
+      "reason": "CAPACITY_RELEASED",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-6-hold-1",
+        "example-6-release-1"
+      ],
+      "evidence_digests": [
+        "example-6-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "reservation_id": "example-6-reserve-1"
+    }
+  },
+  {
+    "case": "unknown-remote-dispatch",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-7-owner-1",
+      "provider_id": "example-7-host-1",
+      "principal_scope": "example-7-tenant-9/buyer-3",
+      "role": "OTHER",
+      "original_operation_id": "example-7-order-op-1",
+      "owner_operation_id": "example-7-owner-op-1",
+      "action_intent_digest": "example-7-intent-1",
+      "quote_digest": "example-7-quote-1",
+      "term_cid": "example-7-terms-1",
+      "owner_set_digest": "example-7-manifest-1",
+      "slice_id": "example-7-line-1",
+      "disposition": "PENDING",
+      "reason": "NO_CONFIRMED_OUTCOME",
+      "owner_epoch": "0",
+      "fence_version": "0",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [],
+      "evidence_digests": [],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE"
+    }
+  },
+  {
+    "case": "pending-rail-confirmation",
+    "receipt": {
+      "schema": "WWAP-COMMERCE-CLOSE/1.0",
+      "issuer_id": "example-8-owner-1",
+      "provider_id": "example-8-host-1",
+      "principal_scope": "example-8-tenant-9/buyer-3",
+      "role": "PAYMENT",
+      "original_operation_id": "example-8-order-op-1",
+      "owner_operation_id": "example-8-owner-op-1",
+      "action_intent_digest": "example-8-intent-1",
+      "quote_digest": "example-8-quote-1",
+      "term_cid": "example-8-terms-1",
+      "owner_set_digest": "example-8-manifest-1",
+      "slice_id": "example-8-line-1",
+      "disposition": "PENDING",
+      "reason": "VOID_REQUESTED",
+      "owner_epoch": "0",
+      "fence_version": "1",
+      "effective_at": "2026-12-20T18:05:03Z",
+      "effect_refs": [
+        "example-8-auth-1"
+      ],
+      "evidence_digests": [
+        "example-8-commit-1"
+      ],
+      "child_refs": [],
+      "signature": "SYNTHETIC-PLACEHOLDER-NO-SIGNATURE",
+      "payment_operation_id": "example-8-pay-1"
+    }
+  }
+]
