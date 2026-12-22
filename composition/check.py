@@ -32,7 +32,7 @@ from register import (
 
 SPEC = ROOT.parent
 TIP = SPEC / "docs/v5.6.1"
-MANDATORY = {"COMMERCE", "SPINE", "GATEWAY", "OPENSTAY", "RECONCILE", "RACE", "TENANT"}
+MANDATORY = {"COMMERCE", "SPINE", "GATEWAY", "OPENSTAY", "RECONCILE", "RACE", "TENANT", "LOCAL"}
 
 
 def require(value, message):
@@ -186,6 +186,16 @@ def check_order(event):
     require(not first or event["winner"] == first, "wrong admitted winner")
     claims = {op: "RESERVED" if op == first else "REFUSED" for op in ("B", "C")}
     require(event.get("claims") == claims, "claims disagree with admission order")
+    winner = event["winner"]
+    retry = {op: "RESERVED" if op == winner else "REFUSED" for op in "BC"} if not first else {}
+    require(event.get("retry_claims") == retry, "missing or contradictory retry outcomes")
+    journal = {
+        "operations": [["A", 1, 0, "RELEASED"], [winner, 2, event["price"], "UNKNOWN"]],
+        "adjustments": [["A", 8, 0]],
+        "outbox": [["A", 1], [winner, 1]],
+        "signed": ["A", winner],
+    }
+    require(encode(event.get("journal")) == encode(journal), "winner lacks matching durable dispatch")
     observations = []
     for index, op in enumerate(order):
         observations.append(
@@ -305,7 +315,7 @@ def artifacts():
     schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "array",
-        "minItems": 27,
+        "minItems": 28,
         "items": {
             "type": "object",
             "required": COLUMNS,
@@ -344,7 +354,9 @@ def run_products(roots, mode):
         cwd=SPEC,
         env=dict(os.environ, PYTHONPATH=str(sdk)),
     )
-    require(encode(json.loads(actual)) == encode(read("product-results.json")), "product observations drifted")
+    require(
+        encode(json.loads(actual)) == encode(read("product-results.json")), "product observations drifted"
+    )
     if mode == "inputs":
         return
     env = dict(os.environ, WWAA_SDK_DIR=str(sdk))
@@ -390,6 +402,7 @@ def main():
         else:
             require((ROOT / name).read_text() == body, f"stale or altered {name}")
     if args.mode != "render":
+        run(SPEC, sys.executable, "-B", "composition/test_checker.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
     if args.previous:

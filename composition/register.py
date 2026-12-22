@@ -8,35 +8,63 @@ from collections import Counter, defaultdict
 
 from inventory import ROOT
 
-PROGRAMS = {"COMMERCE", "GATEWAY", "SPINE", "OPENSTAY", "RECONCILE", "RACE", "TENANT"}
+PROGRAMS = {"COMMERCE", "GATEWAY", "SPINE", "OPENSTAY", "RECONCILE", "RACE", "TENANT", "LOCAL"}
 MODELED = {"COMMERCE", "SPINE"}
 REPOS = {"sdk": "wwaa", "poc": "wwaa-poc"}
 # Historical commands are data, never shell input. Check them against reviewed
 # entry points independently of the generated register and its hyperlinks.
 COMMANDS = {
+    "LOCAL": "python -B -m pytest tests/test_protocol_invariants.py",
     "COMMERCE": "python -B -m pytest -p no:cacheprovider -q",
     "SPINE": "python -B -m pytest tests/test_spine_composition.py",
-    "GATEWAY": "python -B -m pytest tests/test_compute_scope.py",
-    "OPENSTAY": "make close-test checkout-check WWAA_SPEC_DIR=../wwaa-spec/docs/v5.6",
+    "GATEWAY": "python -B -m pytest tests/test_receipt_durability.py tests/test_compute_scope.py",
+    "OPENSTAY": "make docs-check close-test checkout-check t17-check WPFLAGS=--no-ownership",
     "RECONCILE": "python3 -B tools/wp_check.py NODE --no-ownership --no-lint",
     "RACE": "make t17-check",
-    "TENANT": "python3 -B tools/wp_check.py SPINE --no-ownership",
+    "TENANT": "python3 -B tools/wp_check.py SPINE --no-ownership --no-lint",
 }
 # Selected obligations must remain visible even if a source row and all
 # generated graph artifacts are narrowed together.
 REQUIRED_WRITES = {
+    "LOCAL": {"budget", "liability"},
     "SPINE": {"revision", "watermark"},
     "COMMERCE": {"budget", "choice", "liability", "receipt"},
     "RACE": {"choice", "capacity", "receipt"},
     "RECONCILE": {"liability", "receipt"},
     "TENANT": {"revision", "watermark"},
 }
-COLUMNS = (
-    "interaction_id profiles resources authorities assumption enforcement forbidden_trace "
-    "safe_fallback requirement_refs test_refs applicability verification evidence_strength "
-    "version bundle slice tenant precondition guarantee event_id temporal_boundary commit "
-    "valid_end recovery negative_control code evidence owner severity risk"
-).split()
+COLUMNS = [
+    "interaction_id",
+    "profiles",
+    "resources",
+    "authorities",
+    "assumption",
+    "enforcement",
+    "forbidden_trace",
+    "safe_fallback",
+    "requirement_refs",
+    "test_refs",
+    "applicability",
+    "verification",
+    "evidence_strength",
+    "version",
+    "bundle",
+    "slice",
+    "tenant",
+    "precondition",
+    "guarantee",
+    "event_id",
+    "temporal_boundary",
+    "commit",
+    "valid_end",
+    "recovery",
+    "negative_control",
+    "code",
+    "evidence",
+    "owner",
+    "severity",
+    "risk",
+]
 
 
 def read(file):
@@ -85,53 +113,53 @@ def compile_register(rows, evidence):
             links.append("journeys.json")
         families = [key for key, subject in mapping["family_routes"].items() if topic == subject]
         records.append(
-            dict(
-                interaction_id=topic_id(topic),
-                profiles=r["profiles"].split(),
-                bundle=r["bundle"],
-                version="v5.6.1 proposal on v5.6",
-                tenant="single synthetic principal" if applicable else "profile tenant",
-                slice=r["replay_id"],
-                resources=sorted(set(reads + writes)),
-                reads=reads,
-                writes=writes,
-                authorities=r["authorities"].split(),
-                owner=r["authorities"].split()[0],
-                assumption=r["assumption"],
-                enforcement=r["commit"],
-                precondition=r["assumption"],
-                guarantee=r["commit"],
-                commit=r["commit"],
-                forbidden_trace=r["hazard"],
-                safe_fallback=r["fallback"],
-                recovery=r["fallback"],
-                valid_end=[r["commit"], r["fallback"]],
-                requirement_refs=refs,
-                family_review=families,
-                test_refs=tests + vectors + ["fixture:" + topic],
-                code=implementations,
-                evidence=links,
-                event_id=r["replay_id"],
-                temporal_boundary=r["time"],
-                negative_control=r["hazard"],
-                risk=r["scope"],
-                applicability="local-subset"
+            {
+                "interaction_id": topic_id(topic),
+                "profiles": r["profiles"].split(),
+                "bundle": r["bundle"],
+                "version": "v5.6.1 proposal on v5.6",
+                "tenant": "single synthetic principal" if applicable else "profile tenant",
+                "slice": r["replay_id"],
+                "resources": sorted(set(reads + writes)),
+                "reads": reads,
+                "writes": writes,
+                "authorities": r["authorities"].split(),
+                "owner": r["authorities"].split()[0],
+                "assumption": r["assumption"],
+                "enforcement": r["commit"],
+                "precondition": r["assumption"],
+                "guarantee": r["commit"],
+                "commit": r["commit"],
+                "forbidden_trace": r["hazard"],
+                "safe_fallback": r["fallback"],
+                "recovery": r["fallback"],
+                "valid_end": [r["commit"], r["fallback"]],
+                "requirement_refs": refs,
+                "family_review": families,
+                "test_refs": tests + vectors + ["fixture:" + topic],
+                "code": implementations,
+                "evidence": links,
+                "event_id": r["replay_id"],
+                "temporal_boundary": r["time"],
+                "negative_control": r["hazard"],
+                "risk": r["scope"],
+                "applicability": "local-subset"
                 if applicable
                 else ("partial" if implementations else "no-adapter"),
-                verification="local-pass" if runs else "unverified",
-                evidence_strength=strengths,
-                last_verified=evidence["commits"] if runs else {},
-                severity="high"
+                "verification": "local-pass" if runs else "unverified",
+                "evidence_strength": strengths,
+                "last_verified": evidence["commits"] if runs else {},
+                "severity": "high"
                 if topic in {"ROUTE", "TRUST", "SPINE", "MIGRATION", "ROYALTY", "ARCHIVE"}
                 else "critical",
-                fixture={
+                "fixture": {
                     "initial": r["assumption"],
                     "adverse": r["hazard"],
                     "positive": r["commit"],
                     "recovery": r["fallback"],
                 },
-                production_qualified=False,
-            )
+                "production_qualified": False,
+            }
         )
     return records
 
@@ -201,14 +229,14 @@ def check_tests(topic, tests):
         if not re.fullmatch(r"(sdk|poc):tests/(?:[\w.-]+/)*test_[\w.-]+\.py", ref):
             raise ValueError(f"non-test path {ref}")
     if topic in COMMANDS:
-        target = COMMANDS[topic].split()[-1]
-        if target.startswith("tests/") and "sdk:" + target not in tests:
+        required = {"sdk:" + arg for arg in COMMANDS[topic].split() if arg.startswith("tests/")}
+        if not required <= set(tests):
             raise ValueError(f"missing named test for {topic}")
 
 
 def validate(rows, evidence, candidate, identifiers):
     names = [r["interaction_id"] for r in rows]
-    if len(names) != len(set(names)) or len(names) < 27:
+    if len(names) != len(set(names)) or len(names) < 28:
         raise ValueError("missing or duplicate interaction")
     for key, sha in evidence["commits"].items():
         if key not in REPOS or not re.fullmatch("[0-9a-f]{40}", sha) or candidate[key]["revision"] != sha:
@@ -227,11 +255,7 @@ def validate(rows, evidence, candidate, identifiers):
             raise ValueError("incorrect profile")
         if any(not r.get(k) for k in COLUMNS if k not in ("evidence", "code")):
             raise ValueError("empty interaction field")
-        if (
-            r["owner"] not in r["authorities"]
-            or not r["resources"]
-            or r["production_qualified"] is not False
-        ):
+        if r["owner"] not in r["authorities"] or not r["resources"] or r["production_qualified"] is not False:
             raise ValueError("invalid owner, resources or remote claim")
         if not REQUIRED_WRITES.get(topic, set()) <= set(r["writes"]):
             raise ValueError(f"missing required output for {topic}")
@@ -277,14 +301,18 @@ def report(rows, edges, changes, snapshot):
     lines = [
         "# Composition coverage",
         "",
-        f"All 748 baseline pages, 40 chapters, 58 appendices and {len(inv['owners'])} charter owners are indexed. "
-        f"Of {len(ids)} numbered requirement candidates, {len(ids & refs)} have direct challenge links. "
-        f"The other {len(ids - refs)} have family routing only. The [trace index](REQUIREMENTS.md) distinguishes 7 fixture-only keys and all 226 prior decisions.",
+        (
+            f"All 748 baseline pages, 40 chapters, 58 appendices and {len(inv['owners'])} charter owners are indexed. "
+            f"Of {len(ids)} numbered requirement candidates, {len(ids & refs)} have direct challenge links. "
+            f"The other {len(ids - refs)} have family routing only. The [trace index](REQUIREMENTS.md) distinguishes 7 fixture-only keys and all 226 prior decisions."
+        ),
         "",
-        f"Public static analysis flagged {functions} function locations. "
-        f"The reviewed register lists {len(rows)} interactions and {len(edges)} directed resource links. "
-        f"{coverage} narrow subsets have a local result. {len(rows) - coverage} remain unverified. "
-        "Zero production combinations are qualified. No completeness claim follows from source scanning.",
+        (
+            f"Public static analysis flagged {functions} function locations. "
+            f"The reviewed register lists {len(rows)} interactions and {len(edges)} directed resource links. "
+            f"{coverage} narrow subsets have a local result. {len(rows) - coverage} remain unverified. "
+            "Zero production combinations are qualified. No completeness claim follows from source scanning."
+        ),
         "",
         "| Earliest bundle or scope | Local subset | Unverified | Total |",
         "|---|---:|---:|---:|",
@@ -312,8 +340,10 @@ def report(rows, edges, changes, snapshot):
         "",
         "## Candidate change review",
         "",
-        "The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes "
-        "trigger review of the whole supported set. Grouped entries are review assignments, not endorsements.",
+        (
+            "The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes "
+            "trigger review of the whole supported set. Grouped entries are review assignments, not endorsements."
+        ),
         "",
     ]
     for repo in REPOS:

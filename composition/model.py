@@ -1,8 +1,8 @@
 """Explicit-state extension to the published three-role model. No product code imports."""
 
+import json
 from collections import defaultdict, deque
 from typing import NamedTuple
-import json
 
 
 class State(NamedTuple):
@@ -54,9 +54,21 @@ def edges(s, mutant):
 
 
 def oracle(before, action, s):
-    if action.startswith(("claim", "send")):
-        if int(action.split()[1][0]) != before.lease or before.conflict:
-            return "lost writer or disputed"
+    # The payment owner commits independently of the broker's message stream.
+    # Detect inconsistent history even if neither decision has been delivered.
+    allowed = {
+        "pending": {"capture", "void"},
+        "capture": {"refunding"},
+        "refunding": {"refund6", "refund8"},
+    }
+    if s.payment != before.payment and s.payment not in allowed.get(before.payment, set()):
+        return "payment history rewritten"
+    if before.admitted & ~s.admitted or before.dispatched & ~s.dispatched:
+        return "lost history"
+    if action.startswith(("claim", "send")) and (
+        int(action.split()[1][0]) != before.lease or before.conflict
+    ):
+        return "lost writer or disputed"
     if s.admitted not in (0, 1, 2) or s.dispatched & ~s.admitted:
         return "multiple or unauthorized successors"
     if s.admitted and (s.closed != 7 or s.observed not in ("void", "refund6", "refund8")):
@@ -66,8 +78,6 @@ def oracle(before, action, s):
         return "duplicate economic adjustment"
     if s.observed == "void" and s.payment != "void":
         return "resurrection"
-    if before.dispatched and not s.dispatched:
-        return "lost history"
     if before.observed.startswith("refund") and before.observed != s.observed:
         return "stale evidence"
     return None

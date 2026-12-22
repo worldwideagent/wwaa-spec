@@ -3,11 +3,30 @@
 import copy
 import unittest
 
+import model
 from check import SPEC, check_order, check_products, check_schedules, check_workflow
 from register import compile_register, load_rows, read, validate
 
 
 class ScheduleChecks(unittest.TestCase):
+    def test_hidden_owner_conflicts_and_admission_loss(self):
+        for prior, later in (("void", "capture"), ("capture", "void"), ("refund6", "capture")):
+            before = model.State(payment=prior)
+            self.assertEqual(
+                model.oracle(before, later, before._replace(payment=later)), "payment history rewritten"
+            )
+        before = model.State(payment="void", observed="void", adjustment=8, admitted=1, closed=7)
+        self.assertEqual(model.oracle(before, "restore", before._replace(admitted=0)), "lost history")
+
+    def test_retry_must_match_signed_dispatch(self):
+        row = self.examples["CBR"]
+        other = "B" if row["winner"] == "C" else "C"
+        fake = dict(row, winner=other, retry_claims={other: "RESERVED", row["winner"]: "REFUSED"})
+        with self.assertRaises(ValueError):
+            check_order(fake)
+        with self.assertRaises(ValueError):
+            check_order(dict(row, retry_claims={}))
+
     def setUp(self):
         self.stress = read("schedules.json")
         self.examples = {row["transactions"]: row for row in self.stress["schedules"]}
