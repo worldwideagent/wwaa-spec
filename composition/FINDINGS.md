@@ -102,3 +102,16 @@ The first four failures reproduced on earlier code. The last two appeared while 
 helpers. The implementation checks found no further failure in the other tested subsets. The lack of
 an enforcing product for ATTEST, BRANCH, CUSTODY, PHYSICAL, CARE, STEWARDSHIP and ARCHIVE remains
 an open deployment gap. Their negative controls are deliberately weakened transition models.
+
+## Follow-up on authority and recovery
+
+The [peer changes](https://github.com/worldwideagent/wwaa-poc/compare/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55...b155b8ad8b4bded14e061f93d46c220e2ddca59f) and the [SDK changes](https://github.com/worldwideagent/wwaa/compare/803db3d96d3f7892215afe912216e153d83d8caf...669fc239dcbfb5d0b53a6112d066dfa413589c1f) have different enforcement roles. These findings apply only to the supported paths listed here.
+
+| Severity and owner | Prior observation | Current check and residual risk |
+|---|---|---|
+| High · receiving agent service | A correctly signed discovery message was admitted despite an incompatible domain, missing or old active writer fence, or incompatible channel. | The [receiver](RECEIVERS.md) checks its own channel and the trusted snapshot before consuming the nonce. Each corrected request succeeded. The status service remains trusted. An initial change also refused ledger-addressed messages with the wrong reason. Restoring audience checks before channel checks preserved the original refusal code. All five targeted cases passed together. |
+| Medium · SDK worker checkpoint | A previously reserved or unknown operation could never checkpoint either verified final outcome. A seven-unit hold could remain stuck across migration. | Both signed outcomes passed across two transfers. A reduction applies once at first finality, to the matching operation, up to its amount. Preserve unbound holds. The trusted reconciler still authenticates decisions. |
+| High · SDK local VOUCH book | A statement could fail after a posting but before updating the hold. Catching it and committing unrelated work could leave the receipt without the corresponding state. | Open, settle, cancel, transfer and bounty now use the same savepoint boundary as clearing. Five injected failures rolled back the affected event. Existing inconsistent books still require review before retry. |
+| Medium · SDK receipt consumer | A signed boolean could compare equal to zero in a refund check. | Delivery and recovery share a typed job, funding and settlement check. Missing owner evidence remains unconfirmed. A signed observation alone cannot release exposure. |
+
+Two SDK improvements refine the developer interface. Each live identity is verified once at response time. Historical verification remains separate. Public export reports exactly what it verified and can require an independently supplied block hash before writing. The signed receipt format is unchanged. Neither improvement authorizes a remote action.
