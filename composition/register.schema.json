@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "properties": {
+      "bundle": {
+        "enum": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "interaction_id": {
+        "pattern": "^CMP-[A-Z]+-[0-9]{3}$",
+        "type": "string"
+      },
+      "requirement_refs": {
+        "minItems": 1,
+        "type": "array"
+      },
+      "test_refs": {
+        "minItems": 1,
+        "type": "array"
+      },
+      "verification": {
+        "enum": [
+          "local-pass",
+          "model-pass",
+          "unverified"
+        ]
+      }
+    },
+    "required": [
+      "interaction_id",
+      "profiles",
+      "resources",
+      "authorities",
+      "assumption",
+      "enforcement",
+      "forbidden_trace",
+      "safe_fallback",
+      "requirement_refs",
+      "test_refs",
+      "applicability",
+      "verification",
+      "evidence_strength",
+      "version",
+      "bundle",
+      "slice",
+      "tenant",
+      "precondition",
+      "guarantee",
+      "event_id",
+      "temporal_boundary",
+      "commit",
+      "valid_end",
+      "recovery",
+      "negative_control",
+      "code",
+      "evidence",
+      "owner",
+      "severity",
+      "risk"
+    ],
+    "type": "object"
+  },
+  "minItems": 28,
+  "type": "array"
+}

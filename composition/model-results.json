@@ -1,0 +1,79 @@
+{
+  "commerce": {
+    "no_progress_path": 0,
+    "states": 304,
+    "transitions": 1628,
+    "unsafe": 0,
+    "waiting_for_review": 72
+  },
+  "negative_controls": {
+    "child": {
+      "prefix": [
+        "void",
+        "deliver",
+        "order",
+        "inventory",
+        "claim 0/1"
+      ],
+      "violation": "premature replacement"
+    },
+    "conflict": {
+      "prefix": [
+        "void",
+        "deliver",
+        "contradiction",
+        "order",
+        "inventory",
+        "child",
+        "claim 0/1"
+      ],
+      "violation": "lost writer or disputed"
+    },
+    "credit": {
+      "prefix": [
+        "void",
+        "deliver",
+        "double-post"
+      ],
+      "violation": "duplicate economic adjustment"
+    },
+    "generation": {
+      "prefix": [
+        "void",
+        "deliver",
+        "order",
+        "inventory",
+        "child",
+        "claim 0/1",
+        "claim 0/2"
+      ],
+      "violation": "multiple or unauthorized successors"
+    },
+    "lease": {
+      "prefix": [
+        "void",
+        "deliver",
+        "order",
+        "inventory",
+        "child",
+        "claim 1/1"
+      ],
+      "violation": "lost writer or disputed"
+    },
+    "projection": {
+      "prefix": [
+        "retract",
+        "stage",
+        "approve"
+      ],
+      "violation": "stale projection used for current approval"
+    }
+  },
+  "spine": {
+    "no_progress_path": 0,
+    "states": 31,
+    "transitions": 118,
+    "unsafe": 0,
+    "waiting_for_review": 0
+  }
+}

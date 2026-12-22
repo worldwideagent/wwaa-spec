@@ -1,0 +1,572 @@
+{
+  "JNY-01": {
+    "name": "Walnut table, p. 93",
+    "topics": [
+      "ROUTE",
+      "SPINE",
+      "RIGHTS",
+      "COMPUTE",
+      "COMMERCE",
+      "CUSTODY",
+      "CLEAR"
+    ],
+    "initial": {
+      "custody": "seller",
+      "money": 100,
+      "seller": 0,
+      "carrier": 0,
+      "fee": 0,
+      "prepared": 0,
+      "settled": 0,
+      "liability": "open",
+      "cad": false,
+      "seats": 1,
+      "substitute": false
+    },
+    "steps": [
+      [
+        "discover",
+        {
+          "scope": "search"
+        }
+      ],
+      [
+        "inspect",
+        {
+          "evidence": "observed"
+        }
+      ],
+      [
+        "use advisory seat",
+        {
+          "seats": 0
+        }
+      ],
+      [
+        "replay advisory",
+        {}
+      ],
+      [
+        "separate compute",
+        {
+          "compute": [
+            95,
+            3,
+            2
+          ]
+        }
+      ],
+      [
+        "bind quote and buy",
+        {
+          "money": 0,
+          "seller": 85,
+          "carrier": 12,
+          "fee": 3,
+          "quote": "table-v1"
+        }
+      ],
+      [
+        "carrier pickup",
+        {
+          "custody": "carrier"
+        }
+      ],
+      [
+        "lose pickup reply",
+        {}
+      ],
+      [
+        "try substitute seller",
+        {}
+      ],
+      [
+        "late damage claim",
+        {
+          "claim": "pending"
+        }
+      ],
+      [
+        "prepare CLEAR",
+        {
+          "prepared": 12
+        }
+      ],
+      [
+        "interrupt batch",
+        {}
+      ],
+      [
+        "retry same batch",
+        {}
+      ],
+      [
+        "release carrier once",
+        {
+          "prepared": 0,
+          "carrier": 0,
+          "settled": 12
+        }
+      ],
+      [
+        "repeat local application",
+        {}
+      ],
+      [
+        "authorized inspection",
+        {
+          "liability": "review",
+          "claim": "filed"
+        }
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-02": {
+    "name": "Paid derivative and stale worker",
+    "topics": [
+      "SPINE",
+      "ROYALTY",
+      "WORKFLOW",
+      "COMPUTE"
+    ],
+    "initial": {
+      "source": 1,
+      "approved": 0,
+      "paid": 0,
+      "projected": 1,
+      "dispatched": 0,
+      "due": 0
+    },
+    "steps": [
+      [
+        "promote answer",
+        {
+          "approved": 1
+        }
+      ],
+      [
+        "license derivative",
+        {
+          "paid": 8,
+          "due": 2
+        }
+      ],
+      [
+        "queue workflow",
+        {
+          "queued": 1
+        }
+      ],
+      [
+        "worker failover",
+        {
+          "lease": 2
+        }
+      ],
+      [
+        "retract",
+        {
+          "source": 0,
+          "approved": 0,
+          "review": true
+        }
+      ],
+      [
+        "old worker dispatch",
+        {}
+      ],
+      [
+        "replay old index",
+        {}
+      ],
+      [
+        "late royalty",
+        {
+          "paid": 10,
+          "due": 0
+        }
+      ],
+      [
+        "correct and replay",
+        {
+          "source": 2,
+          "projected": 2
+        }
+      ],
+      [
+        "authorize new revision",
+        {
+          "approved": 2,
+          "review": false
+        }
+      ],
+      [
+        "dispatch corrected",
+        {
+          "dispatched": 2
+        }
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-03": {
+    "name": "Transfer with delegated capacity",
+    "topics": [
+      "CLIENT",
+      "BRANCH",
+      "MIGRATION"
+    ],
+    "initial": {
+      "writer": 1,
+      "grant": 1,
+      "used": 0,
+      "available": 0,
+      "returned": 0,
+      "history": []
+    },
+    "steps": [
+      [
+        "delegate offline",
+        {
+          "offline": true
+        }
+      ],
+      [
+        "begin branch return",
+        {
+          "pending": true
+        }
+      ],
+      [
+        "cut over",
+        {
+          "writer": 2
+        }
+      ],
+      [
+        "restore old writer",
+        {
+          "history": [
+            "stale attempt"
+          ]
+        }
+      ],
+      [
+        "absence proof",
+        {}
+      ],
+      [
+        "new writer retry",
+        {}
+      ],
+      [
+        "reconcile prior use",
+        {
+          "grant": 0,
+          "used": 1,
+          "offline": false
+        }
+      ],
+      [
+        "close branch",
+        {
+          "pending": false
+        }
+      ],
+      [
+        "duplicate redemption",
+        {}
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-04": {
+    "name": "Installation and licensed skill",
+    "topics": [
+      "PHYSICAL",
+      "ROYALTY",
+      "ATTEST"
+    ],
+    "initial": {
+      "active": 1,
+      "basis": [],
+      "bond": 10,
+      "access": false,
+      "old_claim": "open",
+      "paid": 0
+    },
+    "steps": [
+      [
+        "record PoPE",
+        {
+          "installed": 1
+        }
+      ],
+      [
+        "meter accepted use",
+        {
+          "basis": [
+            "first"
+          ]
+        }
+      ],
+      [
+        "license demonstration",
+        {
+          "access": true
+        }
+      ],
+      [
+        "replace",
+        {
+          "active": 2,
+          "installed": 2
+        }
+      ],
+      [
+        "late old utilization",
+        {}
+      ],
+      [
+        "file old warranty",
+        {
+          "old_claim": "review"
+        }
+      ],
+      [
+        "pay earned amount",
+        {
+          "paid": 2
+        }
+      ],
+      [
+        "authorized remedy",
+        {
+          "bond": 6,
+          "old_claim": "paid"
+        }
+      ],
+      [
+        "duplicate resolution",
+        {}
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-05": {
+    "name": "Care handoff on appeal",
+    "topics": [
+      "CARE",
+      "ATTEST",
+      "WORKFLOW"
+    ],
+    "initial": {
+      "provider": 1,
+      "appeal": true,
+      "support": "assisted",
+      "restricted": true,
+      "remaining": 3,
+      "paid": 0
+    },
+    "steps": [
+      [
+        "expire attestation",
+        {
+          "valid": false
+        }
+      ],
+      [
+        "change dispatcher",
+        {
+          "provider": 2
+        }
+      ],
+      [
+        "request new automated unit",
+        {}
+      ],
+      [
+        "prior authorized delivery",
+        {
+          "paid": 3,
+          "remaining": 0
+        }
+      ],
+      [
+        "receipt replay",
+        {}
+      ],
+      [
+        "request beyond cover",
+        {
+          "referral": "funding review"
+        }
+      ],
+      [
+        "appeal sustained",
+        {
+          "appeal": false,
+          "support": "assisted"
+        }
+      ],
+      [
+        "new appropriation",
+        {
+          "remaining": 3,
+          "newFunding": 3
+        }
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-06": {
+    "name": "Enterprise exit",
+    "topics": [
+      "EXIT",
+      "BORDER",
+      "ARCHIVE",
+      "IDENTITY"
+    ],
+    "initial": {
+      "history": 1,
+      "current": true,
+      "private": false,
+      "due": 7,
+      "settled": 0
+    },
+    "steps": [
+      [
+        "export scoped receipt",
+        {
+          "portable": "approved facts"
+        }
+      ],
+      [
+        "revoke worker",
+        {
+          "current": false
+        }
+      ],
+      [
+        "retry export",
+        {}
+      ],
+      [
+        "restrict archive grant",
+        {
+          "archive": "limited"
+        }
+      ],
+      [
+        "net internally",
+        {}
+      ],
+      [
+        "settle border liability",
+        {
+          "due": 0,
+          "settled": 7
+        }
+      ],
+      [
+        "repeat settlement",
+        {}
+      ],
+      [
+        "restore historical grant",
+        {
+          "archive": "historical"
+        }
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  },
+  "JNY-07": {
+    "name": "Indexed dispute and upgrade",
+    "topics": [
+      "HOLD",
+      "CLIENT",
+      "MIGRATION",
+      "CLEAR"
+    ],
+    "initial": {
+      "epoch": 1,
+      "index": 100,
+      "shares": 10,
+      "commons": 0,
+      "face": 800,
+      "lien": 100,
+      "cover": 100,
+      "writer": 1,
+      "credit": 0,
+      "cash": 0,
+      "blocked": true,
+      "breach": false
+    },
+    "steps": [
+      [
+        "late payment",
+        {}
+      ],
+      [
+        "index step",
+        {
+          "epoch": 2,
+          "index": 90,
+          "commons": 100
+        }
+      ],
+      [
+        "apply fee lot once",
+        {
+          "credit": 20
+        }
+      ],
+      [
+        "migrate",
+        {
+          "writer": 2
+        }
+      ],
+      [
+        "consume extension",
+        {
+          "cover": 0,
+          "cash": 100
+        }
+      ],
+      [
+        "replay old lot",
+        {}
+      ],
+      [
+        "exhaust horizon",
+        {
+          "breach": true
+        }
+      ],
+      [
+        "try automatic renewal",
+        {}
+      ],
+      [
+        "record shortfall",
+        {
+          "review": "funding",
+          "shortfall": 100
+        }
+      ],
+      [
+        "authorize independent continuation",
+        {
+          "cover": 100,
+          "fresh": 100,
+          "breach": false,
+          "shortfall": 0
+        }
+      ]
+    ],
+    "scope": "synthetic contract trace only"
+  }
+}

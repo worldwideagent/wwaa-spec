@@ -1,0 +1,266 @@
+{
+  "poc": {
+    "Makefile": [
+      "ff7b41b4307f1de03b1b441b93f1078675d11abe",
+      "20e663869789f7b2a0487ba32ea34b393b6f587a"
+    ],
+    "OWNERS.json": [
+      "3afdf584627e3f916213875a34f24dacaa04215e",
+      "ee045292aba6a9ea7e23f4bb38bbe6d7b19117d4"
+    ],
+    "mk/CLOSE.mk": [
+      "9997836add63a1380bdaf89c0b4e73294227f8e5",
+      "29ae2c0d10a119ead7329faa0682c11022806243"
+    ],
+    "protocol/wwaa_core/broker/gate.py": [
+      "a48163d1e8293c4103219302cdde3ef6854db0a7",
+      "9d4c51543c4ac0eb6ff20dd836aba935e42e76b8"
+    ],
+    "protocol/wwaa_core/spine/store.py": [
+      "8240b513e0b168f6c321756ed5ff9277e475520e",
+      "b06095cedfc594ad9999762ad150dbeacc7c3613"
+    ],
+    "protocol/wwaa_core/wwap/envelope.py": [
+      "2cba3c1be7b541fd3e323997f77888955b38d49b",
+      "8fe5ead170da8760d97b5a27ca0679131e56ad7d"
+    ],
+    "protocol/wwaa_services/agent_node/commerce_close.py": [
+      "cdf3ae07856aaef69c3e3d0dbfc1aa0f8ccc3fa5",
+      "14c6063208f175a75a4f9c136d332286bf489e94"
+    ],
+    "protocol/wwaa_services/agent_node/runtime/border_intake.py": [
+      "72f2ada44b2ecc4cb8ec8ef0a4a7d2607e69e185",
+      "6a76fcf2b5d1d2e9190aa0832d47dfab9a3f0851"
+    ],
+    "protocol/wwaa_services/agent_node/runtime/gate_runner.py": [
+      "fedff4b7b5f14f7a2429f6b0ede6339cbb1afdd3",
+      "a47547fe4bb227c4f1010fae07f27c2aa12a726d"
+    ],
+    "protocol/wwaa_services/agent_node/runtime/status.py": [
+      "5aa4b2f7541051a38c15a9e552b968075e056239",
+      "918e67ff2b9158db6d8fe70748155a26ff062589"
+    ],
+    "sdk/wwaa_app_sdk/closure.py": [
+      "9775c99fe6a05c86dcb3ee9023368f0d4ee71f16",
+      "c985294be0632398f028632f29f290411da349ca"
+    ],
+    "tests/apps/openstay_host/test_closure_ui.py": [
+      "da938e621424d3c489b1542d02f54a19a115afb6",
+      "8bde7c68ba6eb36ed2f0ddc2f73cbc193207ef5b"
+    ],
+    "tests/protocol/commerce_close/test_closure.py": [
+      "690e39c352ad96ef724417ee713502bdbd325c1f",
+      "5b8193e1a212c405380ab1600e1fcf2455bf75bb"
+    ],
+    "tests/protocol/gate/test_gate_matrix.py": [
+      "2bf3fa43a5d5fa3488f2bb07794d96054742db3c",
+      "fe40e955a2f2c533b47fb20b447b794c47acd62d"
+    ],
+    "tests/protocol/ledger_service/test_act2_royalty.py": [
+      "caae676a5b91ad93a13d9b61fe0c7f2ee55c2094",
+      "34fd206d6a2274c64220fe8504849c39ef0afa18"
+    ],
+    "tests/protocol/ledger_service/test_recheck2_money_repro.py": [
+      "3b41cd745b08ef36ba25fc68f223418c053d446d",
+      "fac8b5a4707cb1df2b93ac666f9cc7372fd8f22e"
+    ],
+    "tests/protocol/node/test_r10_operation_status_scope.py": [
+      "806ee5445d8bbd3ec144f85f40f3a7a65a1383b6",
+      "8f2cf9d600e3159d7260a68551f9582ad646da78"
+    ],
+    "tests/protocol/node/test_r2_memory_border_owner_housekeeping.py": [
+      "6402e0ebf386dcbf62172b52127756b4ea7d9e58",
+      "affc811a31e165b34018f3500e81516b7f963db0"
+    ],
+    "tests/protocol/node/test_stage2_mandate_gate_counters.py": [
+      "a5a482ed91f8053cd0f7767b5fcbfe808f5e02a0",
+      "58d33a9b0b1b848949a06bca6e9e3ae13afc4cbc"
+    ],
+    "tests/protocol/spine/test_chain.py": [
+      "42696d2ee1bda073bfabb0390e5aaf741a5b0f63",
+      "81367c998122aaa1d29be00ff46266d213a6bf24"
+    ],
+    "tests/protocol/spine/test_tenant_binding.py": [
+      null,
+      "52f7dfe084863376ef3748b0385ab7464225812e"
+    ],
+    "tests/tiers.json": [
+      "30678b070664da369ee36cfffe6ba4e509d66840",
+      "52f453707f95de7c750596c1191642c8c5d33302"
+    ],
+    "tools/ci/composition.yml": [
+      null,
+      "252c4a44e0613d266aff12509545d037edc24984"
+    ],
+    "tools/plane_map.py": [
+      "13f0af01605bcd94f4d4d2de9689a4787b4fdf59",
+      "d44c99e8efc62d49413757bb9ed1aae8bc8ea8d2"
+    ],
+    "tools/t17_adapter.py": [
+      null,
+      "6f48e8ecd2968bb4e46cfdbcc4395a5ebb47cf71"
+    ],
+    "tools/t17_demo.py": [
+      null,
+      "32bd2e117701dc43cc44d37fd83ca5fbed2018ea"
+    ]
+  },
+  "sdk": {
+    "ci/commerce.yml": [
+      null,
+      "76b98024ad9c2423a34fc8376c1f3ce600669278"
+    ],
+    "evidence/commerce-t17.json": [
+      null,
+      "21c027983540c8ed857d372ad5cfcb53c71b53a0"
+    ],
+    "evidence/liquidity-v5.6.2.json": [
+      null,
+      "472a29a275404e4eee0820c99d0633379c87ee82"
+    ],
+    "pyproject.toml": [
+      "d7b56f3a57ccbb540660a52160dad340f3c2fc0d",
+      "e100568c1ee6dfc146578ac081ba6b3a65f7e065"
+    ],
+    "register_0_client/eigenvouch_local.py": [
+      "f621819106b9057eebb5b452040e34b921b1bfef",
+      "104c855ffc6ad9a5baa1e34500bdf2468dff48de"
+    ],
+    "scripts/build_oqs.py": [
+      "70c7a99d8d7405d66be5e168b8d2fb2e37770011",
+      "4b7c0d73f6bbae9ede7372500cd172a0d8f56154"
+    ],
+    "tests/commerce_schedule.py": [
+      null,
+      "4bd3dce5362ea26f4e76f6b24b135c3d1b52bd6c"
+    ],
+    "tests/test_commerce.py": [
+      "bbe697c0d38943f34a77e9b873ce256f00d54315",
+      "b0e90ccba7ae55509bf4d67c4f68e429e07688f6"
+    ],
+    "tests/test_commerce_composition.py": [
+      null,
+      "8b5ee18c15a0d2090801600199da2d1b853e7cfc"
+    ],
+    "tests/test_commerce_t17.py": [
+      null,
+      "220ac63e7a89e61b7e90977981725595ccc37707"
+    ],
+    "tests/test_compute_scope.py": [
+      null,
+      "908d661872c6aa2f72f827b7091ce3eda506bfae"
+    ],
+    "tests/test_cross_authority.py": [
+      null,
+      "03a433132cc52aa89328bd5446b57571b8a47b38"
+    ],
+    "tests/test_economic_composition.py": [
+      null,
+      "7e231d7824493f1cb78205f7b086e36c5a92f53a"
+    ],
+    "tests/test_liquidity_book.py": [
+      null,
+      "46a18324e3862ccd29395ef38da75b031c49afc8"
+    ],
+    "tests/test_liquidity_observer.py": [
+      null,
+      "d14c7b4e21e431a8e4cb3c0b2289be84a384eda9"
+    ],
+    "tests/test_liquidity_sales.py": [
+      null,
+      "adc6928c27216262134fedc0d38b915777c480e9"
+    ],
+    "tests/test_protocol_invariants.py": [
+      "49c5b15c754b32150d1a9400a5f0e13cb02b3463",
+      "450978b3c46b5447bc80c450b5b06c0539c92177"
+    ],
+    "tests/test_receipt_durability.py": [
+      null,
+      "2853a6d6c59e83fe99b75b2126a7e7af73bb3ca2"
+    ],
+    "tests/test_sdk_scope.py": [
+      null,
+      "3e8dad1a631e020cd98ef6e7ec226611e674a920"
+    ],
+    "tests/test_spec_edition.py": [
+      "0899afa5f1371c0e3901b66acca826ef05fe265b",
+      "efce49d69b76e22af18fdae720a23b52c34adce3"
+    ],
+    "tests/test_spine_composition.py": [
+      null,
+      "bff3b41963bd0e069a1b3adfaa51efac4c31757e"
+    ],
+    "tests/test_wwap_wire.py": [
+      "0f58f16bc2f99291e548f510882ebb00d64d8669",
+      "12246b23086b15ae0592aa4b989386d13772586a"
+    ],
+    "wwaa_client/cli.py": [
+      "471bdf3c1a719d3ec9bc8b5946d99bf12599a34d",
+      "311ed9ddd5c041fe04fe784275f25dfc47d4ef2e"
+    ],
+    "wwaa_client/observation_journal.py": [
+      null,
+      "c20a0609a537e162dd330c21d9ce90d92e5dadae"
+    ],
+    "wwaa_client/observatory.py": [
+      null,
+      "80342eda305477293bb24c032b3121d31e8c90b6"
+    ],
+    "wwaa_client/receipts.py": [
+      "ba4a7ddffd2dcc8c475ef27d1f3e2ea2225e39dd",
+      "81daef3be0a6b45b5e6d40335fd0e9f961c53a60"
+    ],
+    "wwaa_client/remote.py": [
+      "1b8455ea8d4c66b85c02f506c004ee215816564a",
+      "2ad1ad492d445434d51e23fd225cab49520e31d2"
+    ],
+    "wwaa_client/scope.py": [
+      null,
+      "8758c8a3b5234ee0d7b9b5b9aa8f3418fc6852f1"
+    ],
+    "wwaa_client/worker.py": [
+      "dcc801e6a5d1d86691d83ece5369db850c502ecc",
+      "a4ca1605115e73fe631ee3dadf7ddca935aa077a"
+    ],
+    "wwaa_core/__init__.py": [
+      "1c9d53fc3d02467c87b1fe2700a3ac6e9d4857a6",
+      "762ad97dcb400d5c2adcd601d10e4e4c1cd4d91b"
+    ],
+    "wwaa_core/active_state.py": [
+      "0b6a5f25025f3670af2724cc17cf6c546a3d160b",
+      "08f369121d858e11f607040eb22949f3678bb69e"
+    ],
+    "wwaa_core/broker.py": [
+      "73b0b182dc8e788ab1087192189ec991d6b83bda",
+      "0e770956b0236e42723342665a46c91b2c1ae90b"
+    ],
+    "wwaa_core/commerce.py": [
+      "bf81cc52c39dc1f9ea3a8e74ecce22f97bc209bd",
+      "af6bfca3adf842b741210adf731c03319347b383"
+    ],
+    "wwaa_core/liquidity.py": [
+      null,
+      "8b1f8b3f62c56bf76d5ce0d6f20a04f145818996"
+    ],
+    "wwaa_core/liquidity_book.py": [
+      null,
+      "a79187bda46e5cdd682f456247a15d774b437892"
+    ],
+    "wwaa_core/liquidity_sales.py": [
+      null,
+      "4b779eee87db84b5941597b9f0760cedc0f7a4b4"
+    ],
+    "wwaa_core/spec_network.py": [
+      "b92bf39a0c5d4b861b82154a52a3334086edefc2",
+      "ecb3a1f1fcdff88b9fcf9d2ecf5d86ad9efb0609"
+    ],
+    "wwaa_core/spine_journal.py": [
+      null,
+      "8ce6f16a5ec26a742dd637ae76aa6b860c9f6a5d"
+    ],
+    "wwaa_core/vouch.py": [
+      "e116c799bbbf7542532accab299e4c7e3216bb1a",
+      "2c4805542f7dea7b6c8abef1255f850782392af8"
+    ]
+  }
+}
