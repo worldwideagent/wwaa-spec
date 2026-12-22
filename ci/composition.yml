@@ -1,0 +1,106 @@
+name: Composition review
+on:
+  pull_request:
+  push:
+    branches: [main, "hardening/**", "tools/**"]
+    tags: ["v*"]
+  release:
+    types: [prereleased, published]
+  schedule:
+    - cron: "31 4 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      WWAA_LIBOQS_PATH: ${{ github.workspace }}/sdk/.build/pqc/native/lib/liboqs.so
+      OQS_INSTALL_PATH: ${{ github.workspace }}/sdk/.build/pqc/native
+      CHECKOUT_PYTHON: python
+      WWAA_CLS_T17_REPORT: ${{ github.workspace }}/observations.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preserve earlier editions and validate the complete graph
+        run: |
+          git diff --exit-code a6e9373dbdadba383ea21aafdfb647f85a77ea82 HEAD -- docs/v5.3 docs/v5.6 docs/v5.6.2
+          python -B composition/check.py fast
+      - name: Check the published files and replay the economic examples
+        run: |
+          python -m pip install 'PyMuPDF==1.26.6' 'jsonschema>=4.18'
+          python -B docs/v5.6.2/verify.py
+          python -B docs/v5.6/conformance/receipts/test_receipts.py
+          python -B docs/v5.6/conformance/model/booking_model.py | cmp - docs/v5.6/conformance/model/booking_results.json
+          work=$(mktemp -d)
+          cp docs/v5.6.2/research/*.py "$work/"
+          cd "$work"
+          python -B replay.py
+          python -B settlement_lab.py
+          python -B policy_lab.py
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa
+          ref: 21efdfcf00b59dc00aa3a50173e64051cf3590e8
+          persist-credentials: false
+          path: sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa-poc
+          ref: eb8b146298f9525a88e5c25ba90430d67b755183
+          persist-credentials: false
+          path: poc
+      - name: Install isolated fixture tooling
+        run: |
+          python -m pip install -e './sdk[test]' fastapi==0.168.1 uvicorn==0.58.0 httpx==0.29.0 pydantic==2.14.4 jinja2==3.1.6 python-multipart==0.0.36 rfc8785==0.1.4
+          (cd sdk && python scripts/build_oqs.py native)
+          make -C poc base
+      - name: Rerun the supported matrix without changed-file exclusions
+        run: python -B composition/check.py full --sdk sdk --poc poc
+      - name: Extended histories
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          WWAA_CLS_T17_REPORT: ${{ github.workspace }}/extended.json
+        run: python -B composition/check.py stress --sdk sdk --poc poc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ github.sha }}
+          path: |
+            observations.json
+            extended.json
+            composition/REPORT.md
+            composition/evidence.json
+            composition/model-results.json
+            composition/boundary-results.json
+            composition/BOUNDARIES.md
+            composition/LOCAL.md
+      - name: Fail closed on unsupported release claims
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+        run: python -B composition/check.py release
+  peer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa-poc
+          ref: eb8b146298f9525a88e5c25ba90430d67b755183
+          persist-credentials: false
+          path: poc
+      - name: Prepare only the protocol test environment
+        run: make -C poc base BASE_TARGETS=protocol-test
+      - name: Check inbound authority without a starter SDK
+        run: python -B composition/check.py peer --poc poc
