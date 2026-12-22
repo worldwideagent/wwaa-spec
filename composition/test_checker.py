@@ -1,0 +1,129 @@
+"""Offline mutation checks. Run with python -B composition/test_checker.py."""
+
+import copy
+import unittest
+
+from check import SPEC, check_order, check_products, check_schedules, check_workflow
+from register import compile_register, load_rows, read, validate
+
+
+class ScheduleChecks(unittest.TestCase):
+    def setUp(self):
+        self.stress = read("schedules.json")
+        self.examples = {row["transactions"]: row for row in self.stress["schedules"]}
+
+    def test_all_orders_and_aggregate_counters(self):
+        check_schedules(self.stress)
+        self.assertEqual(set(self.examples), {"RBC", "RCB", "BRC", "CRB", "BCR", "CBR"})
+        with self.assertRaises(ValueError):
+            check_schedules(dict(self.stress, seed=self.stress["seed"] + 1))
+        self.stress["distribution"]["retry"]["True"] += 1
+        with self.assertRaises(ValueError):
+            check_schedules(self.stress)
+
+    def test_each_order_requires_observed_results_and_consistent_claims(self):
+        for order, row in self.examples.items():
+            for claims in ({"B": "RESERVED", "C": "RESERVED"}, {}):
+                with self.subTest(order=order, claims=claims), self.assertRaises(ValueError):
+                    check_order(dict(row, claims=claims))
+            with self.subTest(order=order, field="retry"), self.assertRaises(ValueError):
+                check_order(dict(row, retry=not row["retry"]))
+            for index in range(3):
+                for field, value in (("result", "PENDING"), ("generation", True), ("purchase", "SETTLED")):
+                    wrong = copy.deepcopy(row)
+                    wrong["observed"][index][field] = value
+                    with self.subTest(order=order, index=index, field=field), self.assertRaises(ValueError):
+                        check_order(wrong)
+
+    def test_one_refusal_can_never_become_a_retry_winner_before_release(self):
+        row = self.examples["BRC"]
+        with self.assertRaises(ValueError):
+            check_order(dict(row, winner="B"))
+        claims = {"B": "RESERVED", "C": "REFUSED"}
+        with self.assertRaises(ValueError):
+            check_order(dict(row, claims=claims))
+
+
+class ObservationChecks(unittest.TestCase):
+    def test_check_values_order_and_explicit_omissions(self):
+        good = read("product-results.json")
+        vectors = read("journeys.json")
+        check_products(good, vectors)
+        for name in good:
+            wrong = copy.deepcopy(good)
+            wrong[name]["observations"].clear()
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                check_products(wrong, vectors)
+        for mutation in (
+            lambda report: report["observations"].reverse(),
+            lambda report: report["observations"][0].update(evidence=" "),
+            lambda report: report["observations"][0].update(checked={}),
+            lambda report: report["observations"][2]["checked"].update(cad=0),
+            lambda report: report["observations"][2]["checked"].update(seats=1),
+            lambda report: report.update(scope="production-qualified"),
+            lambda report: report.update(unobserved_events=[]),
+        ):
+            wrong = copy.deepcopy(good)
+            mutation(wrong["JNY-01"])
+            with self.assertRaises(ValueError):
+                check_products(wrong, vectors)
+
+
+class RegisterChecks(unittest.TestCase):
+    def setUp(self):
+        self.evidence = read("evidence.json")
+        self.candidate = read("candidate.json")
+        self.requirements = read("inventory.json")["identifiers"]
+
+    def validate(self, raw, evidence):
+        validate(compile_register(raw, evidence), evidence, self.candidate, self.requirements)
+
+    def test_recompilation_cannot_hide_a_weakened_contract(self):
+        self.validate(load_rows(), self.evidence)
+        for key, change in (
+            ("tests", "sdk:wwaa_core/spine_journal.py"),
+            ("tests", "sdk:tests/test_compute_scope.py"),
+            ("writes", "watermark"),
+        ):
+            raw = load_rows()
+            next(r for r in raw if r["topic"] == "SPINE")[key] = change
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.validate(raw, self.evidence)
+
+    def test_evidence_is_specific_to_the_command(self):
+        for change in (
+            {"command": "false", "observed": "never executed"},
+            {"command": self.evidence["runs"]["GATEWAY"]["command"]},
+            {"command": "python -B -m pytest tests/test_spine_composition.py || true"},
+            {"observed": " "},
+        ):
+            bad = copy.deepcopy(self.evidence)
+            bad["runs"]["SPINE"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.validate(load_rows(), bad)
+
+    def test_commented_pins_and_disabled_steps_do_not_count(self):
+        path = SPEC / "ci/composition.yml"
+        if not path.exists():
+            path = SPEC / ".github/workflows/composition.yml"
+        workflow = path.read_text()
+        commits = self.evidence["commits"]
+        check_workflow(workflow, commits)
+        for bad in (
+            "\n".join("# " + line for line in workflow.splitlines()),
+            workflow.replace("ref: " + commits["sdk"], "# ref: " + commits["sdk"]),
+            workflow.replace(
+                "run: python -B composition/check.py full", "# run: python -B composition/check.py full"
+            ),
+            workflow.replace(
+                "run: python -B composition/check.py release",
+                "# run: python -B composition/check.py release",
+            ),
+            workflow.replace("    steps:", "    if: false\n    steps:"),
+        ):
+            with self.assertRaises(ValueError):
+                check_workflow(bad, commits)
+
+
+if __name__ == "__main__":
+    unittest.main()

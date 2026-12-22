@@ -1,15 +1,36 @@
 """Contract ledger, directed handoffs, reciprocal impact and human-readable report."""
 
 import csv
-from collections import Counter, defaultdict
 import json
 import re
+import shlex
+from collections import Counter, defaultdict
 
 from inventory import ROOT
 
 PROGRAMS = {"COMMERCE", "GATEWAY", "SPINE", "OPENSTAY", "RECONCILE", "RACE", "TENANT"}
 MODELED = {"COMMERCE", "SPINE"}
 REPOS = {"sdk": "wwaa", "poc": "wwaa-poc"}
+# Historical commands are data, never shell input. Check them against reviewed
+# entry points independently of the generated register and its hyperlinks.
+COMMANDS = {
+    "COMMERCE": "python -B -m pytest -p no:cacheprovider -q",
+    "SPINE": "python -B -m pytest tests/test_spine_composition.py",
+    "GATEWAY": "python -B -m pytest tests/test_compute_scope.py",
+    "OPENSTAY": "make close-test checkout-check WWAA_SPEC_DIR=../wwaa-spec/docs/v5.6",
+    "RECONCILE": "python3 -B tools/wp_check.py NODE --no-ownership --no-lint",
+    "RACE": "make t17-check",
+    "TENANT": "python3 -B tools/wp_check.py SPINE --no-ownership",
+}
+# Selected obligations must remain visible even if a source row and all
+# generated graph artifacts are narrowed together.
+REQUIRED_WRITES = {
+    "SPINE": {"revision", "watermark"},
+    "COMMERCE": {"budget", "choice", "liability", "receipt"},
+    "RACE": {"choice", "capacity", "receipt"},
+    "RECONCILE": {"liability", "receipt"},
+    "TENANT": {"revision", "watermark"},
+}
 COLUMNS = (
     "interaction_id profiles resources authorities assumption enforcement forbidden_trace "
     "safe_fallback requirement_refs test_refs applicability verification evidence_strength "
@@ -157,6 +178,34 @@ def review(old, new):
     return changes
 
 
+def check_run(topic, result):
+    command = result.get("command")
+    observed = result.get("observed")
+    if (
+        result.get("result") != "passed"
+        or not isinstance(command, str)
+        or shlex.split(command) != COMMANDS[topic].split()
+        or not isinstance(observed, str)
+        or not observed.strip()
+    ):
+        raise ValueError(f"unqualified claim {topic}")
+
+
+def check_tests(topic, tests):
+    # The OpenStay race is an executable check selected by its Makefile.
+    if topic == "RACE":
+        if tests != ["poc:tools/t17_demo.py"]:
+            raise ValueError("wrong race harness")
+        return
+    for ref in tests:
+        if not re.fullmatch(r"(sdk|poc):tests/(?:[\w.-]+/)*test_[\w.-]+\.py", ref):
+            raise ValueError(f"non-test path {ref}")
+    if topic in COMMANDS:
+        target = COMMANDS[topic].split()[-1]
+        if target.startswith("tests/") and "sdk:" + target not in tests:
+            raise ValueError(f"missing named test for {topic}")
+
+
 def validate(rows, evidence, candidate, identifiers):
     names = [r["interaction_id"] for r in rows]
     if len(names) != len(set(names)) or len(names) < 27:
@@ -166,8 +215,10 @@ def validate(rows, evidence, candidate, identifiers):
             raise ValueError("stale candidate")
     if evidence["commits"].keys() != REPOS.keys():
         raise ValueError("missing candidate")
-    if set(evidence["runs"]) != PROGRAMS:
+    if set(evidence["runs"]) != PROGRAMS or not {topic_id(p) for p in PROGRAMS} <= set(names):
         raise ValueError("unregistered or missing tested combination")
+    for topic, result in evidence["runs"].items():
+        check_run(topic, result)
     for r in rows:
         topic = r["interaction_id"][4:-4]
         if r["interaction_id"] != topic_id(topic):
@@ -176,28 +227,34 @@ def validate(rows, evidence, candidate, identifiers):
             raise ValueError("incorrect profile")
         if any(not r.get(k) for k in COLUMNS if k not in ("evidence", "code")):
             raise ValueError("empty interaction field")
-        if r["owner"] not in r["authorities"] or not r["resources"] or r["production_qualified"]:
+        if (
+            r["owner"] not in r["authorities"]
+            or not r["resources"]
+            or r["production_qualified"] is not False
+        ):
             raise ValueError("invalid owner, resources or remote claim")
+        if not REQUIRED_WRITES.get(topic, set()) <= set(r["writes"]):
+            raise ValueError(f"missing required output for {topic}")
+        if r["resources"] != sorted(set(r["reads"]) | set(r["writes"])):
+            raise ValueError(f"inconsistent resource list for {topic}")
         unknown = set(r["requirement_refs"]) - set(identifiers) - {"CORE-101"}
         if unknown:
             raise ValueError(f"unresolved requirements {unknown}")
         tests = [t for t in r["test_refs"] if ":" in t and not t.startswith("fixture:")]
+        check_tests(topic, tests)
         for ref in r["code"] + tests:
             repo, file = ref.split(":")
-            if file not in candidate[repo]["paths"]:
+            if repo not in REPOS or file not in candidate[repo]["paths"]:
                 raise ValueError(f"missing path {ref}")
-        if r["verification"] == "local-pass" or r["applicability"] == "local-subset":
-            result = evidence["runs"].get(topic, {})
+        if topic in PROGRAMS or r["verification"] == "local-pass" or r["applicability"] == "local-subset":
             if (
                 topic not in PROGRAMS
                 or r["verification"] != "local-pass"
+                or r["applicability"] != "local-subset"
                 or not tests
                 or not r["code"]
                 or not r["evidence"]
                 or r["last_verified"] != evidence["commits"]
-                or result.get("result") != "passed"
-                or not result.get("command")
-                or not result.get("observed")
                 or not all(reference(t, evidence["commits"]) in r["evidence"] for t in tests)
             ):
                 raise ValueError(f"unqualified claim {topic}")

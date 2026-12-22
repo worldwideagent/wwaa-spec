@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -18,6 +19,7 @@ from inventory import BASE, ROOT, corpus, encode, git, snapshot
 from register import (
     COLUMNS,
     PROGRAMS,
+    REPOS,
     compile_register,
     graph,
     impact,
@@ -88,10 +90,69 @@ def manifests():
 def fixtures():
     journeys.check()
     require(model.results() == read("model-results.json"), "bounded model results changed")
-    stress = read("schedules.json")
+    check_products(read("product-results.json"), read("journeys.json"))
+    check_schedules(read("schedules.json"))
+
+
+def check_products(results, vectors):
+    """Check measured fields against the independent contract at each prefix.
+
+    These floors describe the subset documented in PRODUCTS.md. A structural
+    check cannot establish that a product ran. The exact rerun remains below.
+    """
+    minimum = {
+        "JNY-01": (11, 18),
+        "JNY-02": (11, 14),
+        "JNY-03": (7, 13),
+        "JNY-04": (8, 9),
+        "JNY-05": (6, 10),
+        "JNY-06": (6, 9),
+        "JNY-07": (7, 9),
+    }
+    require(results.keys() == vectors.keys() == minimum.keys(), "missing product case")
+    for name, result in results.items():
+        expected = vectors[name]
+        records = result.get("observations")
+        steps, checks = minimum[name]
+        require(isinstance(records, list) and len(records) >= steps, f"{name}: missing observations")
+        require(
+            result.get("scope")
+            == "selected SDK component observations and local analogues only, see PRODUCTS.md",
+            f"{name}: unsupported scope",
+        )
+        state = expected["initial"].copy()
+        cursor, fields, skipped = 0, 0, []
+        for event, changes in expected["steps"]:
+            state.update(changes)
+            if cursor == len(records) or records[cursor].get("event") != event:
+                skipped.append(event)
+                continue
+            row = records[cursor]
+            values, method = row.get("checked"), row.get("evidence")
+            require(isinstance(method, str) and method.strip(), f"{name}: missing method at {event}")
+            require(isinstance(values, dict) and values, f"{name}: no checked field at {event}")
+            for field, value in values.items():
+                # JSON distinguishes boolean flags from integer balances.
+                require(
+                    field in state and encode(value) == encode(state[field]),
+                    f"{name}: wrong {field} at {event}",
+                )
+            require(
+                row.get("unmeasured_changes") == sorted(set(changes) - set(values)),
+                f"{name}: concealed changes at {event}",
+            )
+            fields += len(values)
+            cursor += 1
+        require(
+            cursor == len(records) and fields >= checks and result.get("unobserved_events") == skipped,
+            f"{name}: missing checks, duplicate event or incorrect observation order",
+        )
+
+
+def check_schedules(stress):
     runs = stress["schedules"]
+    require(type(stress.get("seed")) is int and type(stress.get("runs")) is int, "invalid seed or count")
     require(len(runs) == stress["runs"] >= 100, "insufficient combined schedules")
-    require(read("product-results.json").keys() == read("journeys.json").keys(), "missing product case")
     counts = {}
     for column in ("transactions", "payment", "winner", "single", "retry", "price"):
         counts[column] = dict(Counter(str(r[column]) for r in runs))
@@ -100,28 +161,45 @@ def fixtures():
         len(counts["transactions"]) == 6 and len(counts["payment"]) == 2,
         "missing decisive receipt ordering or payment outcome",
     )
-    require({e["index"] for e in runs} == set(range(len(runs))), "lost schedule")
-    for event in runs:
-        require(event["winner"] in ("B", "C") and event["payment"] in ("XV", "VX"), "invalid winner")
-        require(sorted(event["transactions"]) == ["B", "C", "R"], "missing contender")
-        observed = event["observed"]
-        require(
-            "".join(item["worker"] for item in observed) == event["transactions"],
-            "unrecorded broker serialization",
+    rng = random.Random(stress["seed"])
+    for index, event in enumerate(runs):
+        require(type(event["index"]) is int and event["index"] == index, "lost or reordered schedule")
+        # Reproduce requested parameters only. SQLite determines both observed orders.
+        requested = ("".join(rng.sample("BCXV", 4)), rng.choice([True, False]), rng.choice([0, 7]))
+        require(requested == (event["launch"], event["single"], event["price"]), "seed/launch mismatch")
+        check_order(event)
+
+
+def check_order(event):
+    """Infer both first claims from writer order, never from their declared outcomes."""
+    order = event["transactions"]
+    require(sorted(order) == list("BCR") and sorted(event["launch"]) == list("BCVX"), "missing worker")
+    require(event["winner"] in ("B", "C") and event["payment"] in ("XV", "VX"), "invalid winner")
+    require(
+        type(event["single"]) is bool and type(event["price"]) is int and event["price"] in (0, 7),
+        "invalid operator count or price",
+    )
+    first = order.partition("R")[2][:1]
+    # R is the first decisive receipt. Only the first claimant after R can
+    # reserve in this round. When R is last neither first attempt can win.
+    require(event["retry"] is (not first), "retry disagrees with first receipt order")
+    require(not first or event["winner"] == first, "wrong admitted winner")
+    claims = {op: "RESERVED" if op == first else "REFUSED" for op in ("B", "C")}
+    require(event.get("claims") == claims, "claims disagree with admission order")
+    observations = []
+    for index, op in enumerate(order):
+        observations.append(
+            {
+                "worker": op,
+                "purchase": "RELEASED" if "R" in order[:index] else "CLOSING",
+                "generation": 2 if first and first in order[:index] else 1,
+                "result": "COMMIT" if op in ("R", first) else "REFUSED",
+            }
         )
-        winners = []
-        released = False
-        for item in observed:
-            if item["worker"] == "R":
-                require(item["result"] == "COMMIT", "missing decisive admission")
-                released = True
-            elif item["result"] == "COMMIT":
-                require(
-                    released and item["generation"] == 1 and item["purchase"] == "RELEASED",
-                    "premature admission or stale generation",
-                )
-                winners.append(item["worker"])
-        require(winners == ([] if event["retry"] else [event["winner"]]), "winner mismatch")
+    require(
+        encode(event.get("observed")) == encode(observations),
+        f"incorrect authorization or writer snapshot for {order}",
+    )
 
 
 def controls(rows, evidence, candidate, reqs):
@@ -154,28 +232,76 @@ def assert_inputs(expected, observed):
     require(expected == observed, "unreviewed handoff, revision, source, dependency or test change")
 
 
+def check_workflow(text, commits):
+    """Recognize the reviewed workflow shape without a YAML dependency.
+
+    A template is not evidence of a hosted run. Keep this a static consistency
+    check, with explicit review required for a change to the job structure.
+    """
+    lines = [
+        line.rstrip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")
+    ]
+    require("on:" in lines and "jobs:" in lines and "    steps:" in lines, "missing workflow structure")
+    triggers = lines[lines.index("on:") + 1 : lines.index("jobs:")]
+    require("  pull_request:" in triggers and "  release:" in triggers, "missing workflow trigger")
+    header = lines[lines.index("jobs:") + 1 : lines.index("    steps:")]
+    require(
+        "  review:" in header and not any(line.startswith("    if:") for line in header),
+        "disabled review job",
+    )
+    steps = []
+    for line in lines[lines.index("    steps:") + 1 :]:
+        if line.startswith("      - "):
+            steps.append([line[8:]])
+        elif steps and line.startswith("        "):
+            steps[-1].append(line[8:])
+    active = [step for step in steps if "continue-on-error: true" not in step]
+    always = [step for step in active if not any(line.startswith("if:") for line in step)]
+    for key, revision in commits.items():
+        required = {
+            "with:",
+            "  repository: worldwideagent/" + REPOS[key],
+            "  ref: " + revision,
+            "  path: " + key,
+        }
+        require(
+            any(step[0].startswith("uses: actions/checkout@") and required <= set(step) for step in always),
+            f"workflow pin differs from evidence for {key}",
+        )
+    require(
+        any("run: python -B composition/check.py full --sdk sdk --poc poc" in step for step in always),
+        "missing unconditional product checks",
+    )
+    require(
+        any(
+            "run: python -B composition/check.py release" in step
+            and "if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'" in step
+            for step in active
+        ),
+        "missing release check",
+    )
+
+
 def artifacts():
     candidate, baseline, evidence = read("candidate.json"), read("baseline.json"), read("evidence.json")
     data = corpus()
     require(data == read("inventory.json"), "broken requirement index")
     require(
-        baseline["sdk"]["revision"] == "eb05b1bf97fe6c431b3b8aed33f111bb1fcc11f8", "comparison source changed"
+        baseline["sdk"]["revision"] == "eb05b1bf97fe6c431b3b8aed33f111bb1fcc11f8",
+        "comparison source changed",
     )
     rows = compile_register(load_rows(), evidence)
     require(MANDATORY == PROGRAMS, "narrowed regression selection")
-    workflow = SPEC / "ci/composition.yml"
-    if not workflow.exists():
-        workflow = SPEC / ".github/workflows/composition.yml"
-    workflow_text = workflow.read_text()
-    for revision in evidence["commits"].values():
-        require("ref: " + revision in workflow_text, "workflow pin differs from evidence")
-    for required in ("pull_request:", "composition/check.py full", "composition/check.py release"):
-        require(required in workflow_text, f"required workflow check removed: {required}")
+    workflows = [SPEC / "ci/composition.yml", SPEC / ".github/workflows/composition.yml"]
+    require(any(path.is_file() for path in workflows), "missing composition workflow")
+    for path in workflows:
+        if path.is_file():
+            check_workflow(path.read_text(), evidence["commits"])
     validate(rows, evidence, candidate, data["identifiers"])
     controls(rows, evidence, candidate, data["identifiers"])
     changes = review(baseline, candidate)
     edges = graph(rows)
-    require(len(set(r["interaction_id"] for r in rows)) == len(rows), "ID collision")
+    require(len({r["interaction_id"] for r in rows}) == len(rows), "ID collision")
     schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "array",
@@ -218,7 +344,7 @@ def run_products(roots, mode):
         cwd=SPEC,
         env=dict(os.environ, PYTHONPATH=str(sdk)),
     )
-    require(json.loads(actual) == read("product-results.json"), "product observations drifted")
+    require(encode(json.loads(actual)) == encode(read("product-results.json")), "product observations drifted")
     if mode == "inputs":
         return
     env = dict(os.environ, WWAA_SDK_DIR=str(sdk))
