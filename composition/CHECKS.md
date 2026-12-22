@@ -1,0 +1,150 @@
+# Reproduce the review
+
+## Offline gate
+
+From the root of the proposed specification run the following on Python 3.12.
+
+```sh
+python3 -B composition/check.py fast
+```
+
+This verifies published and proposed file manifests, reconstructs the clause
+index, checks journey fixtures, compares bounded results and stress observations,
+validates pinned references, re-renders the coverage matrix and tests gate
+failures. No network or product checkout is necessary. Offline success never
+substitutes for checking a release build. The detailed [reading copy build](../docs/v5.6.1/BUILD.md)
+also verifies publication layout and preservation.
+
+Use clean sibling source trees for the product commands. Install the SDK test
+extras and its pinned native library per its instructions. Make the SDK Python
+environment active. Set up OpenStay's Python dependencies and offline images
+per its README. Specify the actual library path for the operating system.
+The [exact SDK tree](https://github.com/worldwideagent/wwaa/tree/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7)
+and [OpenStay tree](https://github.com/worldwideagent/wwaa-poc/tree/eb2a0a2feac3477e954eea3c9feeea0a310559f8)
+are pinned independently of package labels.
+
+```sh
+export SDK=/absolute/path/to/wwaa
+export POC=/absolute/path/to/wwaa-poc
+export OQS_INSTALL_PATH="$SDK/.build/pqc/native"
+export WWAA_LIBOQS_PATH="$OQS_INSTALL_PATH/lib/liboqs.dylib"  # .so on Linux
+python3 -B composition/check.py inputs --sdk "$SDK" --poc "$POC"
+python3 -B composition/check.py affected --sdk "$SDK" --poc "$POC"
+python3 -B composition/check.py full --sdk "$SDK" --poc "$POC"
+python3 -B composition/model.py
+WWAA_CLS_T17_REPORT=/tmp/wwaa-extended.json python3 -B composition/check.py stress --sdk "$SDK" --poc "$POC"
+python3 -B composition/check.py release
+```
+
+* **inputs** compares clean source revisions and the public path/call index,
+  then runs the [seven SDK exercises](PRODUCTS.md) and compares their output
+  with [observed product values](product-results.json).
+* **affected** expands to all locally represented SDK cases and relevant PoC
+  packages. No change filter can discard a recovery or compensation case.
+  **full** uses the entire SDK and PoC suites. Either requires Docker and
+  checked images. Operator-only evidence must be assessed separately.
+* **stress** requests at least 10,000 schedules. The tested sample was 100.
+  Long jobs must retain the report, schedule and revisions. **release**
+  must exit nonzero on this proposal. No enabled production combination has
+  the required field evidence. Changing a pass label is insufficient.
+* Supply `--previous /path/to/previous/graph.json` to include both ends of
+  removed and added edges, all connected readers, co-writers and recovery paths.
+  There was no published interaction register at v5.6. The [baseline](baseline.json)
+  instead indexes the historical SDK and PoC inputs. No prior edge was
+  retroactively certified. The first review considers the whole graph.
+
+## Results for the candidate
+
+All subjects, accounts, funds and authorizations are disposable. On 21 December
+2026, macOS x86-64, Python 3.12.16 and liboqs 0.16.0 were used for the SDK.
+The Mac also hosted other jobs. Timings do not predict production capacity.
+
+| Check | Result | Limitation |
+|---|---|---|
+| Baseline v5.6 receipts, broker and model | 8 accepted, 45 rejected. Seven original outcomes and three controls. 536 states, 3,296 transitions and six negative controls. | Broker runtime differed only by the cryptography dependency recorded in the output. See [baseline](BASELINE.md). |
+| Reviewed SDK | 203 passed in 72.70 seconds with the final source tree. 126 were commerce cases, including the original 30, seven defect witnesses and 89 T17 cases. | The SDK version was already 5.6.1. No independent providers or live credentials. |
+| Public SDK journey observations | Seven examples, 56 observed steps with 82 checked values and 96 additional broker-order prefixes. All reproduced. | Compare [actual calls and omissions](PRODUCTS.md) to the 71-step normative vectors. The latter include human determinations and simulated outcomes. |
+| Local operator build | 362 passed, three build-dependent skips. Browser checks at 390 and 1280 CSS pixels, JS syntax, wheel build, eight-module type check and 83-file public export comparison passed. | The two native development vectors and optional Rust case did not run. Private evidence remains with the operator. No production validation. |
+| OpenStay offline matrix | The first full run executed 2,860 tests in 1,471 seconds, with four failures. The unmapped temporary rendering path and three earlier wrong-payer fixtures failed. The second LEDGER check was skipped after failure. | The old run was not green. Later reruns below cover failed and skipped cases separately. No second uninterrupted full run. |
+| OpenStay recovery checks | 106 boundary cases, 52 SPINE cases, six selected ledger-service cases, all 25 journal cases and nine targeted agent cases passed on rerun. The initial full run also passed all 123 node checks. | New memory tests add four cases. Existing Docker demos were left in place. The live four-act story was not re-executed. |
+| OpenStay fast tier | 1,996 passed, 893 deselected, no stale package. 251.758 seconds. | The 60-second time gate failed. No threshold or test selection was relaxed. |
+| Interactive examples | 23 original local checkout and 7 UI tests passed. Pinned receipt schema and both T17 payment orders plus concurrent replay passed. A 375-pixel browser trace completed 14 actions without recorded layout or off-origin issues. | One operator, fixtures only. The T17 UI separates the two races. Only the SDK schedules exercise the four-worker overlap. |
+| Source, model and graph checks | Both manifests, the 1,246 entry trace, 27 rows, 357 links, seven fixture families, negative controls and exact candidate input gate passed. | 20 combinations remain unverified. Release preflight refused the production claim. |
+
+To reproduce the selected node cases in the PoC checkout, use
+
+```sh
+K='test_lookup_of_missing_quote or r10_u1 or r13_every_ledger_request or r11_act1_app_shapes_end_to_end or stage4_act1_end_to_end or r2_f14_crash_after_sign or r12_reconcile_peer_confirm or r2_f14_f16_crash_after_send or r13_slow_final_vs_drop_ack' python3 -B tools/wp_check.py NODE --no-ownership --no-lint
+K='test_recheck2_money_repro or test_act2_royalty or journal' python3 -B tools/wp_check.py LEDGER --no-ownership --no-lint
+```
+
+## Deterministic cases and stress
+
+The [original commerce suite](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/tests/test_commerce.py)
+retains CLS-T01–16. [CLS-T17](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/tests/test_commerce_t17.py)
+uses independent clients, file-backed stores, synthetic signers and a shared
+authority. Separate owners and shared operators are fixture variations.
+
+| Cases | Verified observation |
+|---|---|
+| T01–04 | Delay, lost reply, opposite commit orders and explicit action kept the original identity. |
+| T05–08 | Binding, children, restored writer and signer interruption checks refused unsafe transitions. |
+| T09–12 | Capture versus void, partial remedy, successor exclusivity and evidence binding passed. |
+| T13–16 | Export and resume, contradictory evidence, pending exposure and coverage recovery stayed distinct. |
+| T17-A/B | Withheld void prevents premature success. A winning charge remains spent through a pending remedy. Even a free claim waits. |
+| T17-C | All six orders of R (first decisive receipt), B and C under both payment outcomes, zero and seven-unit prices, and one or several operators. 48 forced combinations. Repeated authorization after stale eligibility reads. |
+| T17-D/E | Alias replay and old evidence preserve history. Contradictions are retained before claim, after reservation, at outbox, after dispatch and after later replacement. |
+| T17-F | Charge 8, return 6, retain 2. With 100 net leaves 98 then 91, gross leaves 92 then 85. At 10 only net fits a paid 7-unit successor. |
+| T17-G/H | Old writer and outstanding delegated slot block action. Rollback, loss at handoff, reopening and replay exercise durable boundaries. |
+| T17-I | Silent payment past deadlines leaves exposure intact. Reconciliation can progress after sufficient evidence. |
+
+The pinned [schedules](schedules.json) record 100 four-worker file-backed
+runs in 25.926 seconds, seed 561017. Capture won 49, void 51. B won 37 and
+C won 63. In 39 runs both initial claims were refused before retry. Each
+broker ordering occurred. No failure or timeout was observed. The earlier
+[development sample](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/evidence/commerce-t17.json)
+had a different distribution. Use the recorded order for replay, not the
+seed alone. One Python process runs the threads. No cross-host crash,
+storage power cut or multi-process lease proof is implied. The [SDK guide](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/COMMERCE.md#reproducing-a-concurrent-result)
+lists replay and longer-run arguments.
+
+## Bounded exploration
+
+[model.py](model.py) complements the earlier published model. The commerce
+state has one payment identity, a pending refund and two final refund amounts,
+three closure bits, one observed outcome, one adjustment, two writer epochs,
+two successor bits, dispatch bits and a dispute flag. Replays include loops.
+It explored 304 states and 1,628 transitions. Safety checks found no forbidden
+prefix. The 72 conflict states require review. Knowledge has one source and
+correction, stale and restored projections, a candidate, current claim and
+earned bit. It reached 31 states and 118 transitions without a stale approval
+or lost earned claim. Mutants for generation, child coverage, double posting,
+lease, conflict and projection all produced [counterexample prefixes](model-results.json).
+
+The reverse reachability search finds a path to dispatch or corrected approval
+from every non-review state. This is existential recovery under cooperative
+delivery, funding, valid authority and an eventually scheduled enabled action.
+It is not a guarantee that every scheduler is fair. Silence, a permanently
+lost authority or unresolved contradictory evidence can prevent completion.
+These finite bounds exclude unbounded histories, arbitrary additional children,
+independent effects, conflicting physical decisions or independent rollback.
+
+## Refresh and protection
+
+A maintainer must review additions and deletions, causality, scope and
+counterexamples before changing evidence. Record actual results and source
+revisions first. With clean trees, run `python3 -B composition/inventory.py "$SDK" "$POC"`,
+review the source delta and set the independent evidence pins. Run
+`python3 -B composition/check.py render`, then
+`python3 -B composition/trace_requirements.py` and rerun fast and product checks.
+Gate controls exercise missing evidence, test path, requirement, invalid
+owner, changed source, missing revision, failed result, duplicate ID,
+unauthorized qualification and deleted edges.
+
+The [review workflow](../ci/composition.yml) is inactive while GitHub
+workflow permission is pending. Activation requires an authorized maintainer
+to place each reviewed template in its repository's workflows directory,
+update any public-export allow-list and evidence pins, and protect the gates
+against unreviewed changes. Enforce required checks on protected branches
+and release approvals outside the change under test. Nothing in this draft
+can configure those repository settings or guarantee a hosted run.

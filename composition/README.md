@@ -1,0 +1,51 @@
+# Composition review for the proposed v5.6.1 edition
+
+Start with [the universal requirement](../docs/v5.6.1/00-shared-contracts.md#core-composition),
+[baseline](BASELINE.md), [findings](FINDINGS.md), [clause index](REQUIREMENTS.md), [coverage](REPORT.md), [capability limits](CAPABILITIES.md)
+and [reproduction](CHECKS.md). No public deployment or bundle has been certified.
+The release command intentionally rejects a protocol-wide claim.
+
+## How to read the register
+
+The reviewed inputs are [interactions.psv](interactions.psv), the numbered
+[manuscript index](inventory.json) and [test results](evidence.json).
+The [compiled register](register.json) gives scope, decision, invariant,
+adverse example, recovery, code and trace links for each combination.
+A local pass applies only to the specified fixture and file revisions.
+A test listed for a partial adapter is adjacent evidence. An empty product
+test list means the fixture remains a requirement on future implementations.
+A bundle label is an earliest review context, never a requirement to enable
+that combination. Actual enabled profiles determine applicability.
+
+[Dependency edges](graph.json) connect writers to readers and competing writers
+of each scoped resource. For example a revision can invalidate a grant, which
+can stop compute or delivery. A receipt feeds review, which can retain liability
+and require more evidence. The absence of a graph edge does not prove independent
+operation. Bidirectional impact includes recovery and compensation, including
+removed edges. No process imports this register to authorize work.
+
+[Seven multi-party fixtures](journeys.json) specify initial values and an
+ordered sequence of expected changes. Empty changes require no effect at
+that prefix. They describe a contract, not an observed deployed journey.
+[Bounded results](model-results.json) have their own assumptions.
+See [SDK product paths](PRODUCTS.md) for executable checks and explicit gaps.
+The [public reply](PUBLIC-DRAFT.md) is a draft for review only.
+
+## Required review
+
+Reviewers must reconcile implementation manifests, discovery surfaces and
+indirect calls against [candidate paths](candidate.json), [baseline](baseline.json)
+and [changes](changed.json). A consumed guarantee must last through the final
+effect and every alias. Ask what stays payable, private, disputed or executable
+if a dependency disappears. Include outstanding operations under earlier terms.
+An omitted or unsupported path cannot be inferred safe from a related one.
+Record any new path or justified exclusion, add a prefix oracle and review
+both ends of the edge. Keep automation disabled where an effect can still race.
+
+The public scanner reads the tracked Python syntax tree and indexes selected
+build, schema, migration, test and frontend inputs. Function names and call
+categories are leads. They cannot determine real capability grants, dynamic
+routing, SQL semantics, message reachability, external terms, storage topology,
+live configuration or the contents of a private service. A changed file anywhere
+in the candidate trees requires renewed review. The private operator maintains
+a separate record and cannot inherit the public result.

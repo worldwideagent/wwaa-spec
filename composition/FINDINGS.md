@@ -1,0 +1,66 @@
+# Findings and decisions
+
+The first question concerned an in-flight capture racing a void. The
+[published discussion](https://www.linkedin.com/feed/update/urn:li:activity:7539846599859089408/)
+identifies Scott Benson's concern about recovery after a lost acknowledgement.
+The exact permalink for the follow-up was not independently established.
+Credit is for the question and the coverage it prompted.
+
+## Three decisions and one reassessment rule
+
+1. The authority controlling the final payment effect decides capture versus
+   void. Record it before issuing terminal evidence. A signed pending request,
+   silence or a later local timestamp is insufficient.
+2. Each owner must establish closure of its own binding, including aliases,
+   outstanding workers and children. Aggregate authenticated evidence and
+   check the meaning of the resulting state. Active capacity or an unpaid
+   liability can still preclude substitution.
+3. A current authoritative choice writer admits at most one replacement. It
+   checks current need, terms, generation, finality and gross or net funding
+   in the committing transaction. It persists dispatch intent and checks the
+   guards again before sending. A downstream executor needs its own fence.
+4. Proposed DEC-227 through DEC-230 and CORE-101 require this analysis for
+   every enabled combination. [The manuscript](../docs/v5.6.1/README.md)
+   retains all earlier decisions and independently negotiated wire identifiers.
+
+## Defects, gaps and limits
+
+The [SDK witnesses at 4e7b931](https://github.com/worldwideagent/wwaa/blob/4e7b931359b708547977b2dfcef8481941cbad3a/tests/test_commerce_composition.py)
+failed before the [owner and broker repair](https://github.com/worldwideagent/wwaa/commit/0df1fc4582f0f170f4fe1382cdfa594012cbc1fc).
+The checks below concern isolated, cooperative authorities. Severity reflects
+the consequence if the unsupported behavior were used to admit an effect.
+
+| Owner · severity | Minimal input and previous observation | Decision and result | Remaining boundary |
+|---|---|---|---|
+| Payment · critical | Capture, return six, observe three money-bearing callbacks. | Only the payment effect receives six. Regression passes. | External posting and rail settlement need independent idempotency. |
+| Final owner · critical | Withdraw lease inside an effect hook. An old decision committed. | Recheck authority before commit and roll back the local effect. Regression passes. | Remote effects cannot be rolled back by SQLite. |
+| Choice writer · critical | Transfer the writer during the need check. The stale claimant acquired a generation. | Writer rechecked before commit. Another current claimant can proceed. | The lease source must fence all writers. |
+| Dispatch · critical | Reserve, restart and omit current need. A successor was executable. | Require current consent at successor handoff. Regression passes. | The integration must supply fresh facts. |
+| Funding · critical | Withdraw cover between outbox and signing. A usable command escaped. | Revalidate funding and keep the reservation. Regression passes. | External cover still requires an enforceable guarantee. |
+| Broker · critical | Reference an unsigned close entry while the signer is offline. The choice released. | Retain exposure and require an issued binding. Regression passes. | A malicious independent issuer still requires adjudication. |
+| Review · critical | After closure, supply a signed reversal for an unknown remedy. Evidence was discarded. | Preserve and suspend the affected choice, account for newly discovered exposure. Regression passes. | No automatic dispute judgment. Preserve existing successors. |
+| SPINE · high | Original SDK has no durable parent binding. Old evidence could not be qualified as current. | Added opt-in StateJournal. Both commit orders, cascade, gap and restored projection tested. Missing capability addressed locally. | Authoritative rollback, remote branches and offline merge remain open. |
+| OpenStay memory · critical | Capture under synthetic tenant A and reopen the same file under B. A prior revision was returned. | Pin the first owner under writer serialization. Require a prior tenant and chain checkpoint for populated legacy files. Reopen, assignment race and signed-context checks pass. | No defense against someone replacing all storage or supplying a false external checkpoint. |
+| Compute · critical | Move a cached authority to another local domain or lose the reply after submission. | Verify live scope, reject unpinned work, retain a bound lookup handle and verify settlement evidence. Synthetic client and operator checks pass. | Existing scoped execution requires matching peers and reissued authorization. |
+| Site and operator · high | A local request could fall through to chargeable processing. A service error implied a refund. | Local requests stay local. An ambiguous reply is reported as unresolved. Verify restored budget references against receipts. | Deployed service remains unchanged. No public test transactions. |
+| PoC test owner · high | Signed fee terms named the recipient as payer. The ledger refused before fee, freeze and conservation checks. | Corrected fixtures use the signer. Wrong-payer refusal remains tested independently. No ledger guard relaxed. | Synthetic ledger observations only. |
+| Docs and integration · moderate | Clean checkout lacked a generated directory. A rendering directory and undocumented workflow path later failed the plane check. | Document generated files without a required path, isolate rendering and record the workflow plane. Docs and 106 boundary tests pass. | CI templates require activation. |
+
+## Invariant crosswalk
+
+| Review key | Contract owner and clauses | Enforcing operation | Adverse evidence |
+|---|---|---|---|
+| INV-PAY-FINALITY-01 | PAYMENT, CORE-97 and CLS-007–015 | OwnerJournal.process | T09, T17-A/B |
+| INV-RECEIPT-EVIDENCE-01 | Broker, CORE-05/97/98 | validate, receive and authenticated history | T12, T17-D/E |
+| INV-CLOSURE-COMPLETE-01 | Sealed manifest, CORE-98 | _latest, _closed and child coverage | T06, T17-G and missing-child mutant |
+| INV-EXPOSURE-01 | Budget writer, CORE-90/95 | reserve, status and check_horizon | T15/16, T17-I |
+| INV-SUCCESSOR-01 | Choice writer, CORE-100 and CLS-018 | reserve and unique generation | T11, T17-C including free stays |
+| INV-ACCOUNTING-ONCE-01 | Payment posting, CORE-07/99 | receive and adjustments | T10, T17-D/F |
+| INV-NO-RESURRECTION-01 | Effect authority, CORE-97 | slot, command identity and writer fence | T07, T17-A/D/G |
+| INV-CLOSURE-STABILITY-01 | Broker, CORE-98 and CLS-018 | _predecessor and _dispatchable | T17-C/G and funding withdrawal |
+| INV-CONFLICT-FREEZE-01 | Review owner, CLS-021/022 | receive and dispatch guards | T14, T17-E |
+| INV-DISPATCH-01 | Broker and final owner, CORE-04/09 | execute, _command and process | T17-G/H and no-need witness |
+
+These keys index the review. They do not introduce additional normative owners.
+See [candidate testing](CHECKS.md), [the coverage report](REPORT.md) and
+[the adapter matrix](CAPABILITIES.md) before interpreting any pass.
