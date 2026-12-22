@@ -1,0 +1,167 @@
+{
+  "commits": {
+    "poc": "eb8b146298f9525a88e5c25ba90430d67b755183",
+    "sdk": "21efdfcf00b59dc00aa3a50173e64051cf3590e8"
+  },
+  "reviewed": "2026-12-22",
+  "manuscript": "a6e9373dbdadba383ea21aafdfb647f85a77ea82",
+  "test_env": "Docker Linux amd64, Python 3.12.13, SDK liboqs 0.16.0, isolated PoC protocol and application test images",
+  "runs": {
+    "COMMERCE": {
+      "result": "passed",
+      "command": "python -B -m pytest -p no:cacheprovider -q",
+      "observed": "302 SDK checks in 174.20 s. 138 commerce cases including 48 forced orders and 100 four-worker schedules with stored retry and final journal evidence."
+    },
+    "SPINE": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_spine_composition.py",
+      "observed": "8 checks. Both orders, dependency cascades, restored index, empty cache, create/withdraw cycle and upgrade history."
+    },
+    "GATEWAY": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_receipt_durability.py tests/test_compute_scope.py",
+      "observed": "13 checks. Fixed compute origin, current founder pin at verification, held grant and durable lookup before sending. No live proxy."
+    },
+    "LOCAL": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_protocol_invariants.py",
+      "observed": "22 invariant tests. Both signed decisions checkpoint across migration. Independent carry cannot cover a second operation. Legacy shortfalls allow nonincreasing reconciliation only. The single-provider broker retains contradictory observations for review."
+    },
+    "OPENSTAY": {
+      "result": "passed",
+      "command": "make docs-check close-test checkout-check t17-check WPFLAGS=--no-ownership",
+      "observed": "25 protocol checkout cases and nine separate application SDK and UI cases passed. Interactive checks validated the receipt schema, both payment orders and replay."
+    },
+    "RECONCILE": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py NODE --no-ownership",
+      "observed": "129 isolated node tests, including receiver-side domain, channel and writer checks, lost quote application after nonce admission and unresolved payment lookup."
+    },
+    "RACE": {
+      "result": "passed",
+      "command": "make t17-check",
+      "observed": "Forced void, forced capture and one concurrent unused fence. Balances 93, 91 and 93. Delayed replacement payment and replay after reversal preserved."
+    },
+    "TENANT": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py SPINE --no-ownership --no-lint",
+      "observed": "56 SPINE tests including missing, stale and independently anchored adoption, atomic replay, and owner assignment."
+    },
+    "ROYALTY": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py LEDGER --no-ownership",
+      "cases": [
+        "poc:tests/protocol/ledger_service/test_act2_royalty.py::test_act2_registered_use_and_one_block_split"
+      ],
+      "observed": "A registered use retains its tariff, event and terms through rotation. Five distinct payees receive the exact split."
+    },
+    "RIGHTS": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py GATE --no-ownership",
+      "cases": [
+        "poc:tests/protocol/gate/test_gate_matrix.py::test_rights_quote_withdrawal_and_reauthorization"
+      ],
+      "observed": "Withdrawn consent, unrelated BOM and licence digests, expiry and absent grants stop signing. Exact renewed consent permits consultation."
+    },
+    "ROUTE": {
+      "result": "passed",
+      "command": "python -B composition/check.py verify20 --sdk SDK --poc POC",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[domain-ReasonCode.EVIDENCE_SIGNATURE_INVALID]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[writer-ReasonCode.WRITER_FENCED]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[missing-writer-ReasonCode.WRITER_FENCED]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[channel-ReasonCode.GRANT_RESTRICTED]"
+      ],
+      "observed": "A signer or endpoint change requires a fresh matching grant. Independently, the peer refused the wrong domain, stale or missing writer fence and incompatible channel. Each corrected request passed once and replay was refused."
+    },
+    "WORKFLOW": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py NODE --no-ownership",
+      "cases": [
+        "poc:tests/protocol/node/test_stage2_mandate_gate_counters.py::test_workflow_approval_fallback_and_scoped_retry"
+      ],
+      "observed": "Operator approval leaves disclosure and payment escalation denied. Retry produces one signature and one scoped peer request."
+    },
+    "COMPUTE": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_compute_001_reassigned_unit_requires_own_commitment_and_payout"
+      ],
+      "observed": "One partial committee and reassignment. The worker requires its own commitment, correct genesis, consultation receipt and amount."
+    },
+    "CLEAR": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_economic_composition.py",
+      "cases": [
+        "sdk:tests/test_economic_composition.py::test_CLEAR_prepared_exclusion_dispute_and_restart",
+        "sdk:tests/test_economic_composition.py::test_CLEAR_maturity_consent_rollback_and_abort",
+        "sdk:tests/test_economic_composition.py::test_CLEAR_two_operators_cannot_prepare_same_source",
+        "sdk:tests/test_economic_composition.py::test_CLEAR_statement_failure_does_not_orphan_shares_inside_a_larger_transaction"
+      ],
+      "observed": "One share slice stays exclusive across two connections, dispute, restart, rollback after a posting failure and authorized release."
+    },
+    "HOLD": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_economic_composition.py",
+      "cases": [
+        "sdk:tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox[lien]",
+        "sdk:tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox[horizon]",
+        "sdk:tests/test_economic_composition.py::test_HOLD_funded_execution_and_exact_d183_return",
+        "sdk:tests/test_economic_composition.py::test_HOLD_tariff_after_decay_preserves_integer_residue_and_replay"
+      ],
+      "observed": "Lost cover, expiry, successful delivery, exact share return and tariff residue with independent posting totals."
+    },
+    "TRUST": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_economic_composition.py",
+      "cases": [
+        "sdk:tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay",
+        "sdk:tests/test_economic_composition.py::test_TRUST_excludes_cycles_subsidy_and_pending_labels",
+        "sdk:tests/test_economic_composition.py::test_TRUST_sponsored_return_link_does_not_hide_a_cycle"
+      ],
+      "observed": "Shared origins, collateral, linked cycles including a sponsored return, pending evidence, scopes and duplicate observations."
+    },
+    "BORDER": {
+      "result": "passed",
+      "command": "python3 -B tools/wp_check.py LEDGER --no-ownership",
+      "cases": [
+        "poc:tests/protocol/ledger_service/test_act2_royalty.py::test_act2_registered_use_and_one_block_split"
+      ],
+      "observed": "A policy change while payment is held preserves the rights record, amount, allocation and final settlement across replicas."
+    },
+    "EXIT": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_exit_001_public_export_preserves_only_the_authorized_view"
+      ],
+      "observed": "Only the redacted checkpoint survived export. An independently pinned block mismatch left the prior file untouched. No proof of a complete remote history."
+    },
+    "CLIENT": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_client_001_resolve_offline_use_before_transfer"
+      ],
+      "observed": "Outstanding offline use blocks replacement, stale copy stops and the importer progresses after recorded remedy."
+    },
+    "IDENTITY": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_identity_001_rotation_keeps_history_separate_from_authority"
+      ],
+      "observed": "Old evidence verifies after rotation. The former grant cannot authorize new work and a reissued one succeeds."
+    },
+    "MIGRATION": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "cases": [
+        "sdk:tests/test_cross_authority.py::test_cmp_migration_001_reconcile_new_obligations_and_pin_old_terms"
+      ],
+      "observed": "Stale snapshots, changed source epoch and unsupported terms fail. After two cutovers, a provider decision persists and only its linked hold may decrease once."
+    }
+  }
+}

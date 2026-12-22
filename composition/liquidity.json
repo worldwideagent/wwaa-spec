@@ -1,0 +1,226 @@
+{
+  "edition": "v5.6.2 review",
+  "posting_authority": false,
+  "production_qualified": false,
+  "profile": "VOUCH-LIQUIDITY/0.1",
+  "rules": {
+    "LIQ-001": {
+      "folio": "37b",
+      "related_local_exercises": [
+        "LIQ-T01"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-002": {
+      "folio": "37b",
+      "related_local_exercises": [
+        "LIQ-T04",
+        "LIQ-T06",
+        "LIQ-T12"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-003": {
+      "folio": "153a",
+      "related_local_exercises": [
+        "LIQ-T05"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-004": {
+      "folio": "153b",
+      "related_local_exercises": [
+        "LIQ-T09"
+      ],
+      "scope": "Sensitivity to assumed turnover only. No calibration from live data."
+    },
+    "LIQ-005": {
+      "folio": "153b",
+      "related_local_exercises": [
+        "LIQ-T01",
+        "LIQ-T09"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-006": {
+      "folio": "154c",
+      "related_local_exercises": [],
+      "scope": "Paired field scenarios and risk evidence are absent."
+    },
+    "LIQ-007": {
+      "folio": "156a",
+      "related_local_exercises": [],
+      "scope": "No benefit, margin or availability estimates for a live population."
+    },
+    "LIQ-008": {
+      "folio": "156b",
+      "related_local_exercises": [],
+      "scope": "No tracing of actual appropriations and subsequent use."
+    },
+    "LIQ-009": {
+      "folio": "156c",
+      "related_local_exercises": [
+        "LIQ-T09",
+        "LIQ-T10"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-010": {
+      "folio": "156d",
+      "related_local_exercises": [],
+      "scope": "No replacement issuer or retirement store."
+    },
+    "LIQ-011": {
+      "folio": "162a",
+      "related_local_exercises": [
+        "LIQ-T06",
+        "LIQ-T07"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-012": {
+      "folio": "178b",
+      "related_local_exercises": [
+        "LIQ-T04"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-013": {
+      "folio": "233b",
+      "related_local_exercises": [
+        "LIQ-T03"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-014": {
+      "folio": "233b",
+      "related_local_exercises": [
+        "LIQ-T04",
+        "LIQ-T11"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-015": {
+      "folio": "279b",
+      "related_local_exercises": [
+        "LIQ-T03",
+        "LIQ-T11"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-016": {
+      "folio": "279b",
+      "related_local_exercises": [
+        "LIQ-T11"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-017": {
+      "folio": "283a",
+      "related_local_exercises": [
+        "LIQ-T02",
+        "LIQ-T03",
+        "LIQ-T04"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-018": {
+      "folio": "495a",
+      "related_local_exercises": [
+        "LIQ-T07"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-019": {
+      "folio": "496a",
+      "related_local_exercises": [
+        "LIQ-T07"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-020": {
+      "folio": "496b",
+      "related_local_exercises": [],
+      "scope": "Local VOUCH writer race only. No experimental asset posting or issuance."
+    },
+    "LIQ-021": {
+      "folio": "505b",
+      "related_local_exercises": [
+        "LIQ-T06",
+        "LIQ-T11"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-022": {
+      "folio": "531a",
+      "related_local_exercises": [
+        "LIQ-T01",
+        "LIQ-T12"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-023": {
+      "folio": "531b",
+      "related_local_exercises": [
+        "LIQ-T05",
+        "LIQ-T12"
+      ],
+      "scope": "partial offline example"
+    },
+    "LIQ-024": {
+      "folio": "553b",
+      "related_local_exercises": [],
+      "scope": "No empirical pilot, preregistration or holdout."
+    },
+    "LIQ-025": {
+      "folio": "747b",
+      "related_local_exercises": [
+        "LIQ-T12"
+      ],
+      "scope": "partial offline example"
+    }
+  },
+  "scope": "Private offline fixtures on prevalidated source material. No profile certification.",
+  "sdk": "21efdfcf00b59dc00aa3a50173e64051cf3590e8",
+  "tests": {
+    "LIQ-T01": [
+      "tests/test_liquidity_book.py::test_liq_t01_cold_start"
+    ],
+    "LIQ-T02": [
+      "tests/test_liquidity_sales.py::test_LIQ_T02_same_activity"
+    ],
+    "LIQ-T03": [
+      "tests/test_liquidity_sales.py::test_LIQ_T03_subsidy_lineage"
+    ],
+    "LIQ-T04": [
+      "tests/test_liquidity_sales.py::test_LIQ_T04_reversal_and_late_correction"
+    ],
+    "LIQ-T05": [
+      "tests/test_liquidity_book.py::test_liq_t05_offline_bond_lien_is_one_slice"
+    ],
+    "LIQ-T06": [
+      "tests/test_liquidity_book.py::test_liq_t06_unresolved_beyond_funded_horizon",
+      "tests/test_economic_composition.py::test_LIQ_T06_dispute_beyond_horizon_preserves_backing_and_endowment"
+    ],
+    "LIQ-T07": [
+      "tests/test_liquidity_book.py::test_liq_t07_fixed_arithmetic_and_clock"
+    ],
+    "LIQ-T08": [
+      "tests/test_liquidity_book.py::test_liq_t08_competing_writers_and_crash_recovery",
+      "tests/test_economic_composition.py::test_LIQ_T08_competing_writers_lost_reply_and_restart[before]",
+      "tests/test_economic_composition.py::test_LIQ_T08_competing_writers_lost_reply_and_restart[after]"
+    ],
+    "LIQ-T09": [
+      "tests/test_liquidity_observer.py::test_LIQ_T09_conflicting_price_and_controls"
+    ],
+    "LIQ-T10": [
+      "tests/test_liquidity_observer.py::test_LIQ_T10_market_shocks"
+    ],
+    "LIQ-T11": [
+      "tests/test_liquidity_sales.py::test_LIQ_T11_incentive_stress"
+    ],
+    "LIQ-T12": [
+      "tests/test_liquidity_observer.py::test_LIQ_T12_checkpoint_missing_owner_and_replay"
+    ]
+  }
+}
