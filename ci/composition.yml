@@ -1,0 +1,77 @@
+name: Composition review
+on:
+  pull_request:
+  push:
+    branches: [main, "hardening/**"]
+    tags: ["v*"]
+  release:
+    types: [prereleased]
+  schedule:
+    - cron: "31 4 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      WWAA_LIBOQS_PATH: ${{ github.workspace }}/sdk/.build/pqc/native/lib/liboqs.so
+      OQS_INSTALL_PATH: ${{ github.workspace }}/sdk/.build/pqc/native
+      CHECKOUT_PYTHON: python
+      WWAA_CLS_T17_REPORT: ${{ github.workspace }}/observations.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preserve earlier editions and validate the complete graph
+        run: |
+          git diff --exit-code af4baeabf8513842edb4bbfb9ea3acb21a863a7b HEAD -- docs/v5.3 docs/v5.6
+          python -B composition/check.py fast
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa
+          ref: 5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7
+          persist-credentials: false
+          path: sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa-poc
+          ref: eb2a0a2feac3477e954eea3c9feeea0a310559f8
+          persist-credentials: false
+          path: poc
+      - name: Install isolated fixture tooling
+        run: |
+          python -m pip install 'reportlab==4.4.9' 'pypdf==6.21.4' 'pillow==13.0.0' 'charset-normalizer==3.5.3'
+          python -m pip install -e './sdk[test]' fastapi==0.168.1 uvicorn==0.58.0 httpx==0.29.0 pydantic==2.14.4 jinja2==3.1.6 python-multipart==0.0.36 rfc8785==0.1.4 'jsonschema>=4.18'
+          (cd sdk && python scripts/build_oqs.py native)
+          make -C poc base
+      - name: Test published and proposed fixtures
+        run: |
+          python -B tools/publish_561.py --check
+          python -B docs/v5.6/conformance/receipts/test_receipts.py
+          python -B docs/v5.6/conformance/model/booking_model.py | cmp - docs/v5.6/conformance/model/booking_results.json
+      - name: Rerun the supported matrix without changed-file exclusions
+        run: python -B composition/check.py full --sdk sdk --poc poc
+      - name: Extended histories
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          WWAA_CLS_T17_REPORT: ${{ github.workspace }}/extended.json
+        run: python -B composition/check.py stress --sdk sdk --poc poc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ github.sha }}
+          path: |
+            observations.json
+            extended.json
+            composition/REPORT.md
+            composition/evidence.json
+            composition/model-results.json
+      - name: Fail closed on unsupported release claims
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+        run: python -B composition/check.py release

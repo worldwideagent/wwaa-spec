@@ -1,4 +1,5 @@
 """Explicit-state extension to the published three-role model. No product code imports."""
+
 from collections import defaultdict, deque
 from typing import NamedTuple
 import json
@@ -95,9 +96,13 @@ def explore(start, transitions, check, goal, excluded, mutant=""):
         for pre in reverse[todo.popleft()] - reachable:
             reachable.add(pre)
             todo.append(pre)
-    return {"states": len(seen), "transitions": count, "unsafe": 0,
-            "waiting_for_review": sum(map(excluded, seen)),
-            "no_progress_path": sum(1 for s in seen if not excluded(s) and s not in reachable)}
+    return {
+        "states": len(seen),
+        "transitions": count,
+        "unsafe": 0,
+        "waiting_for_review": sum(map(excluded, seen)),
+        "no_progress_path": sum(1 for s in seen if not excluded(s) and s not in reachable),
+    }
 
 
 class Knowledge(NamedTuple):

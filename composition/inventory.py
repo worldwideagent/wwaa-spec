@@ -1,4 +1,5 @@
 """Generate locator and dependency indexes from the published corpus and two public trees."""
+
 import ast
 import json
 import re
@@ -9,18 +10,48 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT.parent / "docs/v5.6"
-PINS = {"sdk": "eb05b1bf97fe6c431b3b8aed33f111bb1fcc11f8",
-        "poc": "510f200c4dcc5b734e33f57992f695a241525e72"}
+PINS = {"sdk": "eb05b1bf97fe6c431b3b8aed33f111bb1fcc11f8", "poc": "510f200c4dcc5b734e33f57992f695a241525e72"}
 DOMAINS = {
-    "CORE": "ALL", "DEC": "ALL", "CLR": "CLEAR", "TRU": "TRUST", "COM": "COMMERCE",
-    "LOG": "CUSTODY", "RGT": "RIGHTS", "SCA": "RIGHTS", "FEV": "TRUST", "LAB": "PHYSICAL",
-    "ECO": "STEWARDSHIP", "SYS": "ROYALTY", "MIG": "MIGRATION", "CARE": "CARE",
-    "ELG": "CARE", "HCE": "CARE", "ENCL": "BORDER", "BDR": "BORDER", "EXP": "EXIT",
-    "PER": "EXIT", "NET": "ROUTE", "CLI": "CLIENT", "RES": "ARCHIVE", "DSP": "ARCHIVE",
-    "ATT": "ATTEST", "PRV": "ATTEST", "BND": "ATTEST", "FRK": "BRANCH", "IBC": "BRANCH",
-    "RLK": "CUSTODY", "FLW": "WORKFLOW", "CRY": "IDENTITY", "MOD": "MIGRATION",
-    "RCH": "IDENTITY", "SIG": "IDENTITY", "CHN": "IDENTITY", "IDX": "HOLD", "HLD": "HOLD",
-    "CMS": "HOLD", "CLS": "COMMERCE",
+    "CORE": "ALL",
+    "DEC": "ALL",
+    "CLR": "CLEAR",
+    "TRU": "TRUST",
+    "COM": "COMMERCE",
+    "LOG": "CUSTODY",
+    "RGT": "RIGHTS",
+    "SCA": "RIGHTS",
+    "FEV": "TRUST",
+    "LAB": "PHYSICAL",
+    "ECO": "STEWARDSHIP",
+    "SYS": "ROYALTY",
+    "MIG": "MIGRATION",
+    "CARE": "CARE",
+    "ELG": "CARE",
+    "HCE": "CARE",
+    "ENCL": "BORDER",
+    "BDR": "BORDER",
+    "EXP": "EXIT",
+    "PER": "EXIT",
+    "NET": "ROUTE",
+    "CLI": "CLIENT",
+    "RES": "ARCHIVE",
+    "DSP": "ARCHIVE",
+    "ATT": "ATTEST",
+    "PRV": "ATTEST",
+    "BND": "ATTEST",
+    "FRK": "BRANCH",
+    "IBC": "BRANCH",
+    "RLK": "CUSTODY",
+    "FLW": "WORKFLOW",
+    "CRY": "IDENTITY",
+    "MOD": "MIGRATION",
+    "RCH": "IDENTITY",
+    "SIG": "IDENTITY",
+    "CHN": "IDENTITY",
+    "IDX": "HOLD",
+    "HLD": "HOLD",
+    "CMS": "HOLD",
+    "CLS": "COMMERCE",
 }
 # Unnumbered explanatory material still owns assumptions. This is a review routing table.
 CHAPTERS = """MIGRATION SPINE ROYALTY IDENTITY RIGHTS RIGHTS ROYALTY CLEAR CARE CARE
@@ -42,6 +73,8 @@ ACTIONS = {
     "disclosure": r"export|disclos|reveal|inspect|render|print|log|trace|audit|project|cache|read|search|query",
     "identity": r"epoch|key|credential|sign|principal|rotate|lease|device|identit|tenant",
 }
+
+
 def encode(obj):
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
 
@@ -91,24 +124,39 @@ def corpus():
                 families.add(family)
                 req[ident].append(n)
                 # Prefer row headings and inline identifiers followed by a definition.
-                tail = line[match.end():]
+                tail = line[match.end() :]
                 score = 3 if tail.startswith((":", " / ", " — ", " |", "**")) else 1
                 if match.start() <= 4:
                     score += 1
                 if score > definitions.get(ident, (0,))[0]:
                     definitions[ident] = score, n
-        sources[path.name] = dict(pages=[min(pages), max(pages)], topics=route, families=sorted(families),
-                                  role="explanatory or unnumbered boundary" if not families else "contract references")
+        sources[path.name] = dict(
+            pages=[min(pages), max(pages)],
+            topics=route,
+            families=sorted(families),
+            role="explanatory or unnumbered boundary" if not families else "contract references",
+        )
     if set(p) != set(range(1, 749)) or len(CHAPTERS) != 40 or len(APPENDICES) != 58:
         raise ValueError("incomplete published corpus")
     index = {}
     for ident, pages in sorted(req.items()):
         family = ident.split("-")[0]
         score, n = definitions[ident]
-        index[ident] = {"page": n, "topic": DOMAINS[family], "occurrences": sorted(set(pages)),
-                        "locator": "definition candidate" if score >= 3 else "review reference"}
-    return dict(sources=sources, owners=owners, identifiers=index, family_routes=DOMAINS,
-                test_pages={k: sorted(v) for k, v in test_ids.items()}, chapters=CHAPTERS, appendices=APPENDICES)
+        index[ident] = {
+            "page": n,
+            "topic": DOMAINS[family],
+            "occurrences": sorted(set(pages)),
+            "locator": "definition candidate" if score >= 3 else "review reference",
+        }
+    return dict(
+        sources=sources,
+        owners=owners,
+        identifiers=index,
+        family_routes=DOMAINS,
+        test_pages={k: sorted(v) for k, v in test_ids.items()},
+        chapters=CHAPTERS,
+        appendices=APPENDICES,
+    )
 
 
 def git(path, *args):
@@ -117,11 +165,30 @@ def git(path, *args):
 
 def paths(path, revision):
     """Track every public implementation, adapter, build and test file, including deletions."""
-    return {row.split("\t", 1)[1]: row.split()[2] for row in
-            git(path, "ls-tree", "-r", revision).decode().splitlines()
-            if row.split("\t", 1)[1].endswith((".py", ".js", ".cjs", ".html", ".sql", ".rs", ".toml",
-                                                ".lock", ".yaml", ".yml", ".json", ".sh", ".env", ".mk", ".swift"))
-            or row.endswith(("Makefile", "Dockerfile"))}
+    return {
+        row.split("\t", 1)[1]: row.split()[2]
+        for row in git(path, "ls-tree", "-r", revision).decode().splitlines()
+        if row.split("\t", 1)[1].endswith(
+            (
+                ".py",
+                ".js",
+                ".cjs",
+                ".html",
+                ".sql",
+                ".rs",
+                ".toml",
+                ".lock",
+                ".yaml",
+                ".yml",
+                ".json",
+                ".sh",
+                ".env",
+                ".mk",
+                ".swift",
+            )
+        )
+        or row.endswith(("Makefile", "Dockerfile"))
+    }
 
 
 def scan(tree, files):
@@ -134,8 +201,14 @@ def scan(tree, files):
         for fn in ast.walk(mod):
             if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
-            calls = [ast.unparse(node.func).rsplit(".", 1)[-1] for node in ast.walk(fn) if isinstance(node, ast.Call)]
-            tags = [kind for kind, pat in ACTIONS.items() if re.search(pat, " ".join([fn.name, *calls]).lower())]
+            calls = [
+                ast.unparse(node.func).rsplit(".", 1)[-1]
+                for node in ast.walk(fn)
+                if isinstance(node, ast.Call)
+            ]
+            tags = [
+                kind for kind, pat in ACTIONS.items() if re.search(pat, " ".join([fn.name, *calls]).lower())
+            ]
             if tags:
                 targets["+".join(tags)].append(f"{fn.name}@{fn.lineno}")
         if targets:

@@ -1,4 +1,5 @@
 """Contract ledger, directed handoffs, reciprocal impact and human-readable report."""
+
 import csv
 from collections import Counter, defaultdict
 import json
@@ -9,10 +10,12 @@ from inventory import ROOT
 PROGRAMS = {"COMMERCE", "GATEWAY", "SPINE", "OPENSTAY", "RECONCILE", "RACE", "TENANT"}
 MODELED = {"COMMERCE", "SPINE"}
 REPOS = {"sdk": "wwaa", "poc": "wwaa-poc"}
-COLUMNS = ("interaction_id profiles resources authorities assumption enforcement forbidden_trace "
-           "safe_fallback requirement_refs test_refs applicability verification evidence_strength "
-           "version bundle slice tenant precondition guarantee event_id temporal_boundary commit "
-           "valid_end recovery negative_control code evidence owner severity risk").split()
+COLUMNS = (
+    "interaction_id profiles resources authorities assumption enforcement forbidden_trace "
+    "safe_fallback requirement_refs test_refs applicability verification evidence_strength "
+    "version bundle slice tenant precondition guarantee event_id temporal_boundary commit "
+    "valid_end recovery negative_control code evidence owner severity risk"
+).split()
 
 
 def read(file):
@@ -60,23 +63,55 @@ def compile_register(rows, evidence):
         if vectors:
             links.append("journeys.json")
         families = [key for key, subject in mapping["family_routes"].items() if topic == subject]
-        records.append(dict(
-            interaction_id=topic_id(topic), profiles=r["profiles"].split(), bundle=r["bundle"],
-            version="v5.6.1 proposal on v5.6", tenant="single synthetic principal" if applicable else "profile tenant",
-            slice=r["replay_id"], resources=sorted(set(reads + writes)), reads=reads, writes=writes,
-            authorities=r["authorities"].split(), owner=r["authorities"].split()[0],
-            assumption=r["assumption"], enforcement=r["commit"], precondition=r["assumption"],
-            guarantee=r["commit"], commit=r["commit"], forbidden_trace=r["hazard"],
-            safe_fallback=r["fallback"], recovery=r["fallback"], valid_end=[r["commit"], r["fallback"]],
-            requirement_refs=refs, family_review=families, test_refs=tests + vectors + ["fixture:" + topic],
-            code=implementations, evidence=links, event_id=r["replay_id"], temporal_boundary=r["time"],
-            negative_control=r["hazard"], risk=r["scope"],
-            applicability="local-subset" if applicable else ("partial" if implementations else "no-adapter"),
-            verification="local-pass" if runs else "unverified", evidence_strength=strengths,
-            last_verified=evidence["commits"] if runs else {}, severity="high" if topic in
-                {"ROUTE", "TRUST", "SPINE", "MIGRATION", "ROYALTY", "ARCHIVE"} else "critical",
-            fixture={"initial": r["assumption"], "adverse": r["hazard"], "positive": r["commit"],
-                     "recovery": r["fallback"]}, production_qualified=False))
+        records.append(
+            dict(
+                interaction_id=topic_id(topic),
+                profiles=r["profiles"].split(),
+                bundle=r["bundle"],
+                version="v5.6.1 proposal on v5.6",
+                tenant="single synthetic principal" if applicable else "profile tenant",
+                slice=r["replay_id"],
+                resources=sorted(set(reads + writes)),
+                reads=reads,
+                writes=writes,
+                authorities=r["authorities"].split(),
+                owner=r["authorities"].split()[0],
+                assumption=r["assumption"],
+                enforcement=r["commit"],
+                precondition=r["assumption"],
+                guarantee=r["commit"],
+                commit=r["commit"],
+                forbidden_trace=r["hazard"],
+                safe_fallback=r["fallback"],
+                recovery=r["fallback"],
+                valid_end=[r["commit"], r["fallback"]],
+                requirement_refs=refs,
+                family_review=families,
+                test_refs=tests + vectors + ["fixture:" + topic],
+                code=implementations,
+                evidence=links,
+                event_id=r["replay_id"],
+                temporal_boundary=r["time"],
+                negative_control=r["hazard"],
+                risk=r["scope"],
+                applicability="local-subset"
+                if applicable
+                else ("partial" if implementations else "no-adapter"),
+                verification="local-pass" if runs else "unverified",
+                evidence_strength=strengths,
+                last_verified=evidence["commits"] if runs else {},
+                severity="high"
+                if topic in {"ROUTE", "TRUST", "SPINE", "MIGRATION", "ROYALTY", "ARCHIVE"}
+                else "critical",
+                fixture={
+                    "initial": r["assumption"],
+                    "adverse": r["hazard"],
+                    "positive": r["commit"],
+                    "recovery": r["fallback"],
+                },
+                production_qualified=False,
+            )
+        )
     return records
 
 
@@ -87,8 +122,14 @@ def graph(rows):
             if left is right:
                 continue
             for resource in sorted(set(left["writes"]) & set(right["reads"] + right["writes"])):
-                edges.append([left["interaction_id"], right["interaction_id"], resource,
-                              "consume" if resource in right["reads"] else "shared write"])
+                edges.append(
+                    [
+                        left["interaction_id"],
+                        right["interaction_id"],
+                        resource,
+                        "consume" if resource in right["reads"] else "shared write",
+                    ]
+                )
     return edges
 
 
@@ -147,10 +188,18 @@ def validate(rows, evidence, candidate, identifiers):
                 raise ValueError(f"missing path {ref}")
         if r["verification"] == "local-pass" or r["applicability"] == "local-subset":
             result = evidence["runs"].get(topic, {})
-            if (topic not in PROGRAMS or r["verification"] != "local-pass" or not tests
-                    or not r["code"] or not r["evidence"] or r["last_verified"] != evidence["commits"]
-                    or result.get("result") != "passed" or not result.get("command") or not result.get("observed")
-                    or not all(reference(t, evidence["commits"]) in r["evidence"] for t in tests)):
+            if (
+                topic not in PROGRAMS
+                or r["verification"] != "local-pass"
+                or not tests
+                or not r["code"]
+                or not r["evidence"]
+                or r["last_verified"] != evidence["commits"]
+                or result.get("result") != "passed"
+                or not result.get("command")
+                or not result.get("observed")
+                or not all(reference(t, evidence["commits"]) in r["evidence"] for t in tests)
+            ):
                 raise ValueError(f"unqualified claim {topic}")
         elif r["verification"] != "unverified" or not r["risk"]:
             raise ValueError(f"invalid exclusion {topic}")
@@ -160,7 +209,7 @@ def report(rows, edges, changes, snapshot):
     inv = read("inventory.json")
     refs = {ref for row in rows for ref in row["requirement_refs"]} - {"CORE-101"}
     ids = {k for k in inv["identifiers"] if not k.startswith("DEC-")}
-    fixture_ids = {i for i in ids if re.fullmatch(r"(COM|LOG)-[0-9]{2}",i)}
+    fixture_ids = {i for i in ids if re.fullmatch(r"(COM|LOG)-[0-9]{2}", i)}
     ids -= fixture_ids
     topics = {row["interaction_id"][4:-4] for row in rows}
     orphans = set(inv["family_routes"].values()) - topics - {"ALL"}
@@ -168,42 +217,77 @@ def report(rows, edges, changes, snapshot):
         raise ValueError(f"unowned topics {orphans}")
     coverage = sum(r["verification"] == "local-pass" for r in rows)
     functions = sum(len(v) for tree in snapshot.values() for d in tree["calls"].values() for v in d.values())
-    lines = ["# Composition coverage", "",
+    lines = [
+        "# Composition coverage",
+        "",
         f"All 748 baseline pages, 40 chapters, 58 appendices and {len(inv['owners'])} charter owners are indexed. "
         f"Of {len(ids)} numbered requirement candidates, {len(ids & refs)} have direct challenge links. "
         f"The other {len(ids - refs)} have family routing only. The [trace index](REQUIREMENTS.md) distinguishes 7 fixture-only keys and all 226 prior decisions.",
-        "", f"Public static analysis flagged {functions} function locations. "
+        "",
+        f"Public static analysis flagged {functions} function locations. "
         f"The reviewed register lists {len(rows)} interactions and {len(edges)} directed resource links. "
-        f"{coverage} narrow subsets have a local result. {len(rows)-coverage} remain unverified. "
+        f"{coverage} narrow subsets have a local result. {len(rows) - coverage} remain unverified. "
         "Zero production combinations are qualified. No completeness claim follows from source scanning.",
-        "", "| Earliest bundle or scope | Local subset | Unverified | Total |",
-        "|---|---:|---:|---:|"]
+        "",
+        "| Earliest bundle or scope | Local subset | Unverified | Total |",
+        "|---|---:|---:|---:|",
+    ]
     for key in ["bundle", "severity", "version", "applicability"]:
         for k, n in sorted(Counter(r[key] for r in rows).items()):
             passed = sum(r["verification"] == "local-pass" and r[key] == k for r in rows)
-            lines.append(f"| {k} | {passed} | {n-passed} | {n} |")
-    lines.extend(["", "## Challenges and limits", "",
-        "| Interaction | Direct clauses | Authority and commit | Adverse result to prevent | Recovery | Evidence and residual limits |",
-        "|---|---|---|---|---|---|"])
+            lines.append(f"| {k} | {passed} | {n - passed} | {n} |")
+    lines.extend(
+        [
+            "",
+            "## Challenges and limits",
+            "",
+            "| Interaction | Direct clauses | Authority and commit | Adverse result to prevent | Recovery | Evidence and residual limits |",
+            "|---|---|---|---|---|---|",
+        ]
+    )
     for r in rows:
-        lines.append(f"| {r['interaction_id']} | {', '.join(r['requirement_refs'])} | "
-                     f"{', '.join(r['authorities'])} · {r['commit']} | {r['forbidden_trace']} | "
-                     f"{r['safe_fallback']} | {r['verification']} · {r['risk']} |")
-    lines += ["", "## Candidate change review", "",
-              "The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes "
-              "trigger review of the whole supported set. Grouped entries are review assignments, not endorsements.", ""]
+        lines.append(
+            f"| {r['interaction_id']} | {', '.join(r['requirement_refs'])} | "
+            f"{', '.join(r['authorities'])} · {r['commit']} | {r['forbidden_trace']} | "
+            f"{r['safe_fallback']} | {r['verification']} · {r['risk']} |"
+        )
+    lines += [
+        "",
+        "## Candidate change review",
+        "",
+        "The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes "
+        "trigger review of the whole supported set. Grouped entries are review assignments, not endorsements.",
+        "",
+    ]
     for repo in REPOS:
         touched = changes[repo]
-        lines.append(f"* {repo} has {len(touched)} changed paths among {len(snapshot[repo]['paths'])} tracked candidate inputs.")
+        lines.append(
+            f"* {repo} has {len(touched)} changed paths among {len(snapshot[repo]['paths'])} tracked candidate inputs."
+        )
     named = {ref for row in rows for ref in row["code"]}
-    lines.extend(["", "## Source leads without a direct code link", "",
-                  "These candidates require human classification. Even linked files can contain unreviewed handoffs.", ""])
+    lines.extend(
+        [
+            "",
+            "## Source leads without a direct code link",
+            "",
+            "These candidates require human classification. Even linked files can contain unreviewed handoffs.",
+            "",
+        ]
+    )
     for repo, meta in snapshot.items():
         for file, actions in sorted(meta["calls"].items()):
             if repo + ":" + file not in named:
                 tags = sorted({tag for group in actions for tag in group.split("+")})
                 lines.append(f"* `{repo}:{file}` · {', '.join(tags)}")
-    lines.extend(["", "## Unresolved direct links", "", "These baseline identifiers have no explicit challenge in the register.", ""])
+    lines.extend(
+        [
+            "",
+            "## Unresolved direct links",
+            "",
+            "These baseline identifiers have no explicit challenge in the register.",
+            "",
+        ]
+    )
     for family in sorted({i.split("-")[0] for i in ids - refs}):
-        lines.append("* " + ", ".join(sorted(i for i in ids - refs if i.startswith(family+"-"))))
+        lines.append("* " + ", ".join(sorted(i for i in ids - refs if i.startswith(family + "-"))))
     return "\n".join(lines) + "\n"
