@@ -9,7 +9,7 @@ It does not certify a deployment, a bundle, or an entire journey.
 
 Use Python 3.12 with the SDK dependencies and the pinned liboqs 0.16.0
 native build. The tested public SDK revision was
-`5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7`. Use the reviewed SDK working
+`06d9999ae4d927457acc303bc0ecc9956850026f`. Use the reviewed SDK working
 directory as the only Python path. From the specification repository run
 
 ```sh

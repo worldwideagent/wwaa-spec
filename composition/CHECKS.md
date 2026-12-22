@@ -19,8 +19,8 @@ Use clean sibling source trees for the product commands. Install the SDK test
 extras and its pinned native library per its instructions. Make the SDK Python
 environment active. Set up OpenStay's Python dependencies and offline images
 per its README. Specify the actual library path for the operating system.
-The [exact SDK tree](https://github.com/worldwideagent/wwaa/tree/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7)
-and [OpenStay tree](https://github.com/worldwideagent/wwaa-poc/tree/eb2a0a2feac3477e954eea3c9feeea0a310559f8)
+The [exact SDK tree](https://github.com/worldwideagent/wwaa/tree/06d9999ae4d927457acc303bc0ecc9956850026f)
+and [OpenStay tree](https://github.com/worldwideagent/wwaa-poc/tree/be69dee040c4e5e0ef5c0731e17d12ca92abdead)
 are pinned independently of package labels.
 
 ```sh
@@ -62,16 +62,24 @@ The Mac also hosted other jobs. Timings do not predict production capacity.
 | Check | Result | Limitation |
 |---|---|---|
 | Baseline v5.6 receipts, broker and model | 8 accepted, 45 rejected. Seven original outcomes and three controls. 536 states, 3,296 transitions and six negative controls. | Broker runtime differed only by the cryptography dependency recorded in the output. See [baseline](BASELINE.md). |
-| Reviewed SDK | 203 passed in 72.70 seconds with the final source tree. 126 were commerce cases, including the original 30, seven defect witnesses and 89 T17 cases. | The SDK version was already 5.6.1. No independent providers or live credentials. |
+| Reviewed SDK | 231 passed in 39.85 seconds. The 138 commerce cases comprise the original 30, 19 targeted composition checks and 89 T17 cases. | The SDK version was already 5.6.1. No independent providers or live credentials. |
 | Public SDK journey observations | Seven examples, 56 observed steps with 82 checked values and 96 additional broker-order prefixes. All reproduced. | Compare [actual calls and omissions](PRODUCTS.md) to the 71-step normative vectors. The latter include human determinations and simulated outcomes. |
-| Local operator build | 362 passed, three build-dependent skips. Browser checks at 390 and 1280 CSS pixels, JS syntax, wheel build, eight-module type check and 83-file public export comparison passed. | The two native development vectors and optional Rust case did not run. Private evidence remains with the operator. No production validation. |
-| OpenStay offline matrix | The first full run executed 2,860 tests in 1,471 seconds, with four failures. The unmapped temporary rendering path and three earlier wrong-payer fixtures failed. The second LEDGER check was skipped after failure. | The old run was not green. Later reruns below cover failed and skipped cases separately. No second uninterrupted full run. |
-| OpenStay recovery checks | 106 boundary cases, 52 SPINE cases, six selected ledger-service cases, all 25 journal cases and nine targeted agent cases passed on rerun. The initial full run also passed all 123 node checks. | New memory tests add four cases. Existing Docker demos were left in place. The live four-act story was not re-executed. |
-| OpenStay fast tier | 1,996 passed, 893 deselected, no stale package. 251.758 seconds. | The 60-second time gate failed. No threshold or test selection was relaxed. |
-| Interactive examples | 23 original local checkout and 7 UI tests passed. Pinned receipt schema and both T17 payment orders plus concurrent replay passed. A 375-pixel browser trace completed 14 actions without recorded layout or off-origin issues. | One operator, fixtures only. The T17 UI separates the two races. Only the SDK schedules exercise the four-worker overlap. |
-| Source, model and graph checks | Both manifests, the 1,246 entry trace, 27 rows, 357 links, seven fixture families, negative controls and exact candidate input gate passed. | 20 combinations remain unverified. Release preflight refused the production claim. |
+| Local operator build | 401 passed, three build-dependent skips, one TestClient deprecation warning. Chromium ran at 390 and 1280 CSS pixels. The 87-file export matched the public SDK. | The two native development vectors and optional Rust case did not run. Private evidence remains with the operator. No production validation. |
+| OpenStay offline matrix | The earlier full run executed 2,860 tests in 1,471 seconds, with four failures. The unmapped temporary rendering path and three earlier wrong-payer fixtures failed. The second LEDGER check was skipped after failure. | The old run was not green. Later reruns below cover failed and skipped cases separately. No second uninterrupted full run. |
+| OpenStay recovery checks | 124 node tests and 56 SPINE tests passed in the latest isolated reruns. The earlier checks included 106 boundary cases, six ledger-service cases and 25 journal cases. | No broad green result is inferred. Existing Docker demos were left in place. The live four-act story was not re-executed. |
+| OpenStay fast tier at the prior revision | 1,996 passed, 893 deselected, no stale package. 251.758 seconds. | The 60-second time gate failed. No threshold or test selection was relaxed. |
+| Interactive examples | 25 local checkout and 9 application SDK and host cases passed. Pinned receipt schema and both T17 payment orders plus concurrent replay passed. A 375-pixel browser trace completed 20 actions without recorded layout or off-origin issues. | One operator, fixtures only. The T17 UI separates the two races. Only the SDK schedules exercise the four-worker overlap. |
+| Source, model and graph checks | Both manifests, the 1,246 entry trace, 28 rows, 401 links, seven fixture families, negative controls and exact candidate input gate passed. | 20 combinations remain unverified. Release preflight refused the production claim. |
 
-To reproduce the selected node cases in the PoC checkout, use
+The integrated branch spans several owners. The standalone CLOSE-only ownership filter rejected unrelated paths on this branch. A separate inventory found one owner for every changed path. Run the package tests in integration mode with the pinned SDK and specification locations exported as above. Retain individual ownership checks for single-package work.
+
+```sh
+make docs-check close-test checkout-check t17-check WPFLAGS=--no-ownership
+python3 -B tools/wp_check.py NODE --no-ownership --no-lint
+python3 -B tools/wp_check.py SPINE --no-ownership --no-lint
+```
+
+To reproduce the earlier selected node cases in the PoC checkout, use
 
 ```sh
 K='test_lookup_of_missing_quote or r10_u1 or r13_every_ledger_request or r11_act1_app_shapes_end_to_end or stage4_act1_end_to_end or r2_f14_crash_after_sign or r12_reconcile_peer_confirm or r2_f14_f16_crash_after_send or r13_slow_final_vs_drop_ack' python3 -B tools/wp_check.py NODE --no-ownership --no-lint
@@ -80,8 +88,8 @@ K='test_recheck2_money_repro or test_act2_royalty or journal' python3 -B tools/w
 
 ## Deterministic cases and stress
 
-The [original commerce suite](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/tests/test_commerce.py)
-retains CLS-T01–16. [CLS-T17](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/tests/test_commerce_t17.py)
+The [original commerce suite](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_commerce.py)
+retains CLS-T01–16. [CLS-T17](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_commerce_t17.py)
 uses independent clients, file-backed stores, synthetic signers and a shared
 authority. Separate owners and shared operators are fixture variations.
 
@@ -99,13 +107,14 @@ authority. Separate owners and shared operators are fixture variations.
 | T17-I | Silent payment past deadlines leaves exposure intact. Reconciliation can progress after sufficient evidence. |
 
 The pinned [schedules](schedules.json) record 100 four-worker file-backed
-runs in 25.926 seconds, seed 561017. Capture won 49, void 51. B won 37 and
-C won 63. In 39 runs both initial claims were refused before retry. Each
-broker ordering occurred. No failure or timeout was observed. The earlier
-[development sample](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/evidence/commerce-t17.json)
+runs in 12.855 seconds, seed 561017. Capture won 53, void 47. B won 47 and
+C won 53. In 12 runs both initial claims were refused before retry. Each
+broker ordering occurred. The checker compares both rounds of claims with
+the final journal, budget adjustment, signed instruction and outbox. No failure or timeout was observed. The earlier
+[development sample](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/evidence/commerce-t17.json)
 had a different distribution. Use the recorded order for replay, not the
 seed alone. One Python process runs the threads. No cross-host crash,
-storage power cut or multi-process lease proof is implied. The [SDK guide](https://github.com/worldwideagent/wwaa/blob/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7/COMMERCE.md#reproducing-a-concurrent-result)
+storage power cut or multi-process lease proof is implied. The [SDK guide](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/COMMERCE.md#reproducing-a-concurrent-result)
 lists replay and longer-run arguments.
 
 ## Bounded exploration

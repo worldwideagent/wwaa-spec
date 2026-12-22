@@ -64,3 +64,21 @@ the consequence if the unsupported behavior were used to admit an effect.
 These keys index the review. They do not introduce additional normative owners.
 See [candidate testing](CHECKS.md), [the coverage report](REPORT.md) and
 [the adapter matrix](CAPABILITIES.md) before interpreting any pass.
+## Second review of the proposed SDK and OpenStay integration
+
+[Public SDK change set](https://github.com/worldwideagent/wwaa/compare/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7...06d9999ae4d927457acc303bc0ecc9956850026f) · [OpenStay change set](https://github.com/worldwideagent/wwaa-poc/compare/eb2a0a2feac3477e954eea3c9feeea0a310559f8...be69dee040c4e5e0ef5c0731e17d12ca92abdead)
+
+| Severity and owner | Minimal adverse history | Disposition and residual condition |
+| --- | --- | --- |
+| High · Budget writer | Old close intent remains unsigned. Imported release permits spending all 10 elsewhere despite 8 in question. | Recheck old credits and preserve the disputed ceiling. Versioned local writes prevent older clients updating those tables. An external lease and final-owner fencing remain essential. |
+| High · Choice writer | Inventory verifier goes offline as a contradictory payment arrives. On recovery B signs before redelivery. | Keep authenticated evidence and suspend the choice. A descriptive reason cannot hide a contradictory typed decision. |
+| High · Mandate and funding authorities | Signer returns after mandate expiry. A funding failure vanishes after a good reading. | Sample live clocks after signing and retain a stop on funded dispatch or horizon failure. Fixed timestamps assume continuing validity. Guard independently executable external actions separately. |
+| High · Original local broker | The sole provider both rejects and confirms an operation. Arrival order decides spend. | Keep both outcomes and count the disputed amount. CMP-LOCAL-001 covers this in-process helper only. |
+| High · Adjudicator and restore operator | An absent target appears then disappears before approval. A missing file is opened against a populated checkpoint. | Fence the prior promotion on vacancy. Treat an absent index as uncertain. Validate the checkpoint inside the adoption or import transaction. |
+| High · Compute peers | An endpoint changes transport without changing node identity. A caller sends before the lookup path is durable. | Match independently observed origin. Persist directory entries before transmission. A terminating proxy requires its own trusted integration. |
+| High · PoC reconciliation | The receiver records a nonce and stops before applying an offer. Redispatch reports a replay. | Require an application-level result. Leave the operation uncertain when status cannot be established. |
+| Medium · Application SDK | Mixed owner histories or stale available funds offer replacement. The wrong remedy version is acknowledged. | Validate the whole snapshot and requested remedy. In the separate T17 demo preserve original and reversed outcomes and withhold successor payment evidence during an outage. |
+| Medium · OpenStay operator | A clock moves backward after a read-only expiry observation. | Open limitation. Require nondecreasing time across restarts. Disable automatic execution where that condition is unavailable. |
+| High · Conformance maintainer | Both agents are recorded as winners, observations are empty, or a workflow exists only in comments. | Match each claim to ordering and durable dispatch. Check the recorded product fields, approved commands, test paths and workflow structure. Rerun the pinned products. This cannot prove execution from a file alone. |
+
+The current graph includes live cover, lease and policy inputs to the broker. Additional shared resources still require human review. A successful observation on a simulated fixture does not qualify a live adapter.

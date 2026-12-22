@@ -10,9 +10,9 @@ for exact public revisions and [the coverage table](REPORT.md) for exclusions.
 |---|---|---|
 | Issued v5.3 and v5.6 | Retain their own terms, signatures, decisions, historical receipts and independent profile negotiation. The old edition numbers still identify those editions. | A prior success, package name or version string cannot assert CORE-101. |
 | Proposed publication v5.6.1 | Explicitly assess CORE-COMPOSITION in addition to each selected profile. Reading the proposal is optional. Passing the duty for enabled combinations is mandatory for any claim under it. | No new identifier on the wire, optional profile inferred from another one, forced economic rail or new global signer. |
-| Public SDK 5.6.1 at eb05b1b vs the [review candidate](https://github.com/worldwideagent/wwaa/tree/5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7) | WWAP/5.3 framing and WWAP-COMMERCE-CLOSE/1.0 are retained. The old package already used 5.6.1. Pin the source revision. | Reject stale owner authority, inconsistent evidence and a successor dispatch without the current need callback. Upgrade callers before switching writers. |
+| Public SDK 5.6.1 at eb05b1b vs the [review candidate](https://github.com/worldwideagent/wwaa/tree/06d9999ae4d927457acc303bc0ecc9956850026f) | WWAP/5.3 framing and WWAP-COMMERCE-CLOSE/1.0 are retained. The old package already used 5.6.1. Pin the source revision. | Reject stale owner authority, inconsistent evidence and a successor dispatch without the current need callback. Upgrade callers before switching writers. |
 | Scoped compute client and matching operator | Require explicit origin, domain, genesis, epoch, signing authority and terms. Retain the lookup handle before a potentially chargeable request. | An earlier unscoped grant cannot authorize fresh work. Reissue for matching peers. Preserve already accepted work, status and historical receipts. A lost reply or HTTP error does not establish a refund. |
-| [OpenStay](https://github.com/worldwideagent/wwaa-poc/tree/eb2a0a2feac3477e954eea3c9feeea0a310559f8) | The local application SDK and the public SDK have separate module trees. T17 starts a fresh external adapter. Compose uses its original ledger. | Do not import either journal into the other, backdate a UI confirmation, infer closure from a missing quote, or use the new demo to authorize a Compose payment. |
+| [OpenStay](https://github.com/worldwideagent/wwaa-poc/tree/be69dee040c4e5e0ef5c0731e17d12ca92abdead) | The local application SDK and the public SDK have separate module trees. T17 starts a fresh external adapter. Compose uses its original ledger. | Do not import either journal into the other, backdate a UI confirmation, infer closure from a missing quote, or use the new demo to authorize a Compose payment. |
 
 Before migration, inventory outstanding reservations, delegations, signing and
 review rights, evidence retention, liens, grant IDs and outbox routes. Stop
@@ -74,3 +74,9 @@ wait indefinitely. That must not suspend unrelated local work or assisted review
 No bundle receives a production verdict. A narrower approval must name only the
 tested scope and versions, demonstrate disablement of every other claimed effect,
 preserve pending work and survive independent review.
+
+## SDK boundaries after the second review
+
+The [chapter map](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/SCOPE.md) separates 12 chapters with local reference code, five with selected client calls and 23 outside the package. The counts identify starting points for review. No bundle is certified. Use `wwaa-client scope --chapter 40` offline.
+
+The fixed-origin verifier requires a verified genesis and independently established ingress. A plain internal HTTP hop cannot prove public TLS termination. Keep scoped funding and worker submission disabled on that path. A missing payment reply, failed lookup sync or unresolved old writer requires the original identity and assisted recovery. An indexed funding stop survives a fresh verifier result. A deployment with a clock that can move backwards cannot rely on expiry for automatic execution.
