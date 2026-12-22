@@ -6,6 +6,18 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 ## Versions
 
+### Proposed v5.6.2 economic review
+
+The [815-page master PDF](docs/v5.6.2/wwaa-master-specification-v5.6.2.pdf)
+and [complete Markdown](docs/v5.6.2/wwaa-master-specification-v5.6.2.md)
+carry forward the v5.6.1 review and add 34 pages on KNC liquidity.
+The proposed observatory has read-only access. Epoch-0 retains its fixed supply.
+See the [economic profile](docs/v5.6.2/WWAA-KNC-economics.md),
+[12 acceptance cases](docs/v5.6.2/WWAA-KNC-economics.md#page-745c)
+and [verification instructions](docs/v5.6.2/README.md).
+
+### Published editions
+
 | Version | Date | Authoritative text | Readable on GitHub |
 |---|---|---|---|
 | v5.6, Engineering Draft 0.1, public edition | 20 December 2026 | [PDF, 748 pages](docs/v5.6/wwaa-master-specification-v5.6.pdf) | [Chapters](docs/v5.6/README.md) · [Single-file Markdown](docs/v5.6/wwaa-master-specification-v5.6.md) |
