@@ -1,0 +1,110 @@
+{
+  "poc": {
+    "Makefile": [
+      "ff7b41b4307f1de03b1b441b93f1078675d11abe",
+      "20e663869789f7b2a0487ba32ea34b393b6f587a"
+    ],
+    "OWNERS.json": [
+      "3afdf584627e3f916213875a34f24dacaa04215e",
+      "ee045292aba6a9ea7e23f4bb38bbe6d7b19117d4"
+    ],
+    "mk/CLOSE.mk": [
+      "9997836add63a1380bdaf89c0b4e73294227f8e5",
+      "29ae2c0d10a119ead7329faa0682c11022806243"
+    ],
+    "protocol/wwaa_core/spine/store.py": [
+      "8240b513e0b168f6c321756ed5ff9277e475520e",
+      "7622fb51c034a43e8b53c2567f893cfdb7ec77cc"
+    ],
+    "tests/protocol/ledger_service/test_recheck2_money_repro.py": [
+      "3b41cd745b08ef36ba25fc68f223418c053d446d",
+      "fac8b5a4707cb1df2b93ac666f9cc7372fd8f22e"
+    ],
+    "tests/protocol/spine/test_chain.py": [
+      "42696d2ee1bda073bfabb0390e5aaf741a5b0f63",
+      "81367c998122aaa1d29be00ff46266d213a6bf24"
+    ],
+    "tests/protocol/spine/test_tenant_binding.py": [
+      null,
+      "b39caca79399a082d88082c4a830660d4733633c"
+    ],
+    "tests/tiers.json": [
+      "30678b070664da369ee36cfffe6ba4e509d66840",
+      "52f453707f95de7c750596c1191642c8c5d33302"
+    ],
+    "tools/ci/composition.yml": [
+      null,
+      "ec580c61bcf293f2a698d6450b1f7177d927c35a"
+    ],
+    "tools/plane_map.py": [
+      "13f0af01605bcd94f4d4d2de9689a4787b4fdf59",
+      "d44c99e8efc62d49413757bb9ed1aae8bc8ea8d2"
+    ],
+    "tools/t17_adapter.py": [
+      null,
+      "8c26b0aa9476fa0b440c09f50626551c6130a432"
+    ],
+    "tools/t17_demo.py": [
+      null,
+      "d6b48da53327c9c461de3c98cad3c65d7e866f70"
+    ]
+  },
+  "sdk": {
+    "ci/commerce.yml": [
+      null,
+      "76b98024ad9c2423a34fc8376c1f3ce600669278"
+    ],
+    "evidence/commerce-t17.json": [
+      null,
+      "21c027983540c8ed857d372ad5cfcb53c71b53a0"
+    ],
+    "tests/commerce_schedule.py": [
+      null,
+      "cefc9d6fbeb9f1d700c678c9ca304d60e85b2af2"
+    ],
+    "tests/test_commerce.py": [
+      "bbe697c0d38943f34a77e9b873ce256f00d54315",
+      "b0e90ccba7ae55509bf4d67c4f68e429e07688f6"
+    ],
+    "tests/test_commerce_composition.py": [
+      null,
+      "d5c5cfd7d81faa296d15a65456867727461efa6d"
+    ],
+    "tests/test_commerce_t17.py": [
+      null,
+      "220ac63e7a89e61b7e90977981725595ccc37707"
+    ],
+    "tests/test_compute_scope.py": [
+      null,
+      "e9247ecd2186881407f721fd70f53227d4e98149"
+    ],
+    "tests/test_spine_composition.py": [
+      null,
+      "9519d0552edaef00599fcfeb51db92b67ba5ae7e"
+    ],
+    "wwaa_client/cli.py": [
+      "471bdf3c1a719d3ec9bc8b5946d99bf12599a34d",
+      "1ebe3b3a69de6e2f09b821b4322a5118fdfc91d8"
+    ],
+    "wwaa_client/receipts.py": [
+      "ba4a7ddffd2dcc8c475ef27d1f3e2ea2225e39dd",
+      "93e78c3b79dcade23a42645e48c47e9ef1ad6e67"
+    ],
+    "wwaa_client/worker.py": [
+      "dcc801e6a5d1d86691d83ece5369db850c502ecc",
+      "04956df2ed503becf92bcac57597e6ee5cbf0d22"
+    ],
+    "wwaa_core/commerce.py": [
+      "bf81cc52c39dc1f9ea3a8e74ecce22f97bc209bd",
+      "2ff99461bd30dac8ceae0b153e71001c6b800249"
+    ],
+    "wwaa_core/spec_network.py": [
+      "b92bf39a0c5d4b861b82154a52a3334086edefc2",
+      "1cab910e01e43e74fe8bbda50e6f30763022fc6e"
+    ],
+    "wwaa_core/spine_journal.py": [
+      null,
+      "ea6343c7c7053e4fd46a43247a55cba32ccaa85e"
+    ]
+  }
+}

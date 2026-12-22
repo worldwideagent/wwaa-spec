@@ -1,6 +1,5 @@
 """Generate locator and dependency indexes from the published corpus and two public trees."""
 import ast
-import hashlib
 import json
 import re
 import subprocess
@@ -11,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT.parent / "docs/v5.6"
 PINS = {"sdk": "eb05b1bf97fe6c431b3b8aed33f111bb1fcc11f8",
-        "poc": "043b872cc9c2f96431a1b7080476138c89815b9d"}
+        "poc": "510f200c4dcc5b734e33f57992f695a241525e72"}
 DOMAINS = {
     "CORE": "ALL", "DEC": "ALL", "CLR": "CLEAR", "TRU": "TRUST", "COM": "COMMERCE",
     "LOG": "CUSTODY", "RGT": "RIGHTS", "SCA": "RIGHTS", "FEV": "TRUST", "LAB": "PHYSICAL",

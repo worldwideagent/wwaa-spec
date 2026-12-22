@@ -5667,7 +5667,7 @@
       "tools/vocab_lint.py": "625b7dd3cbcdd0e2de030ab668b7b20b43d05cac",
       "tools/wp_check.py": "60c9c4e54d5b4c3158ea7581bba6bef0f213ba84"
     },
-    "revision": "043b872cc9c2f96431a1b7080476138c89815b9d"
+    "revision": "510f200c4dcc5b734e33f57992f695a241525e72"
   },
   "sdk": {
     "calls": {

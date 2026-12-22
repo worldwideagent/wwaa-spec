@@ -1,0 +1,575 @@
+{
+  "JNY-01": {
+    "observations": [
+      {
+        "checked": {
+          "scope": "search"
+        },
+        "event": "discover",
+        "evidence": "local search scope check",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "evidence": "observed"
+        },
+        "event": "inspect",
+        "evidence": "quarantined SPINE episode",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "cad": false,
+          "seats": 0
+        },
+        "event": "use advisory seat",
+        "evidence": "rights-scoped one-unit Broker reservation",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "seats": 0
+        },
+        "event": "replay advisory",
+        "evidence": "same operation, one debit",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "compute": [
+            95,
+            3,
+            2
+          ]
+        },
+        "event": "separate compute",
+        "evidence": "commitment opening and VOUCH compute tariff",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "carrier": 12,
+          "fee": 3,
+          "money": 0,
+          "quote": "table-v1",
+          "seller": 85
+        },
+        "event": "bind quote and buy",
+        "evidence": "signed payment slot and atomic VOUCH allocation",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "substitute": false
+        },
+        "event": "try substitute seller",
+        "evidence": "unresolved original blocks a zero-price rival",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "prepared": 12
+        },
+        "event": "prepare CLEAR",
+        "evidence": "local VOUCH hold analogue",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "prepared": 12,
+          "settled": 0
+        },
+        "event": "interrupt batch",
+        "evidence": "rolled back local posting",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "prepared": 0,
+          "settled": 12
+        },
+        "event": "release carrier once",
+        "evidence": "same local lot",
+        "unmeasured_changes": [
+          "carrier"
+        ]
+      },
+      {
+        "checked": {
+          "settled": 12
+        },
+        "event": "repeat local application",
+        "evidence": "idempotent local close",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "carrier pickup",
+      "lose pickup reply",
+      "late damage claim",
+      "retry same batch",
+      "authorized inspection"
+    ]
+  },
+  "JNY-02": {
+    "observations": [
+      {
+        "checked": {
+          "approved": 1
+        },
+        "event": "promote answer",
+        "evidence": "durable dependent head",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 2,
+          "paid": 8
+        },
+        "event": "license derivative",
+        "evidence": "signed use, posted advance and withheld royalty",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "queued": 1
+        },
+        "event": "queue workflow",
+        "evidence": "staged delivery depends on the actual queued revision",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "lease": 2
+        },
+        "event": "worker failover",
+        "evidence": "signed handoff retained earned obligation",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "approved": 0,
+          "source": 0
+        },
+        "event": "retract",
+        "evidence": "both heads absent, zero encodes absence",
+        "unmeasured_changes": [
+          "review"
+        ]
+      },
+      {
+        "checked": {
+          "dispatched": 0
+        },
+        "event": "old worker dispatch",
+        "evidence": "worker lease and durable promotion each refuse stale work",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "dispatched": 0
+        },
+        "event": "replay old index",
+        "evidence": "cached approval cannot establish current support",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 0,
+          "paid": 10
+        },
+        "event": "late royalty",
+        "evidence": "verified historical receipt, single settlement",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "source": 2
+        },
+        "event": "correct and replay",
+        "evidence": "current contiguous projection",
+        "unmeasured_changes": [
+          "projected"
+        ]
+      },
+      {
+        "checked": {
+          "approved": 2
+        },
+        "event": "authorize new revision",
+        "evidence": "new dependency",
+        "unmeasured_changes": [
+          "review"
+        ]
+      },
+      {
+        "checked": {
+          "dispatched": 2
+        },
+        "event": "dispatch corrected",
+        "evidence": "local verified compute and durable dispatch marker",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": []
+  },
+  "JNY-03": {
+    "observations": [
+      {
+        "checked": {
+          "available": 0,
+          "grant": 1
+        },
+        "event": "delegate offline",
+        "evidence": "unknown use and locked local VOUCH unit",
+        "unmeasured_changes": [
+          "offline"
+        ]
+      },
+      {
+        "checked": {
+          "grant": 1,
+          "writer": 2
+        },
+        "event": "cut over",
+        "evidence": "verified signed snapshot with unresolved use",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "available": 0
+        },
+        "event": "restore old writer",
+        "evidence": "old fence refused",
+        "unmeasured_changes": [
+          "history"
+        ]
+      },
+      {
+        "checked": {
+          "available": 0,
+          "grant": 1
+        },
+        "event": "absence proof",
+        "evidence": "provider absence cannot free the original",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "available": 0
+        },
+        "event": "new writer retry",
+        "evidence": "signed snapshot cannot drop pending duties",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "available": 0,
+          "grant": 0,
+          "used": 1
+        },
+        "event": "reconcile prior use",
+        "evidence": "signed provider outcome and held-unit close",
+        "unmeasured_changes": [
+          "offline"
+        ]
+      },
+      {
+        "checked": {
+          "available": 0,
+          "used": 1
+        },
+        "event": "duplicate redemption",
+        "evidence": "same receipt and posting, 96 additional Broker prefixes",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "begin branch return",
+      "close branch"
+    ]
+  },
+  "JNY-04": {
+    "observations": [
+      {
+        "checked": {
+          "installed": 1
+        },
+        "event": "record PoPE",
+        "evidence": "local signed fixture fact and SPINE head",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "basis": [
+            "first"
+          ]
+        },
+        "event": "meter accepted use",
+        "evidence": "licensed operation and verified use receipt",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "access": true
+        },
+        "event": "license demonstration",
+        "evidence": "pinned grant check",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "active": 2
+        },
+        "event": "replace",
+        "evidence": "corrected revision with linked prior head",
+        "unmeasured_changes": [
+          "installed"
+        ]
+      },
+      {
+        "checked": {
+          "basis": [
+            "first"
+          ]
+        },
+        "event": "late old utilization",
+        "evidence": "revoked grant cannot add a second use basis",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "paid": 2
+        },
+        "event": "pay earned amount",
+        "evidence": "prior signed use survives replacement",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "bond": 6
+        },
+        "event": "authorized remedy",
+        "evidence": "local posting from separately funded balance",
+        "unmeasured_changes": [
+          "old_claim"
+        ]
+      },
+      {
+        "checked": {
+          "bond": 6,
+          "paid": 2
+        },
+        "event": "duplicate resolution",
+        "evidence": "reused local posting ID",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "file old warranty"
+    ]
+  },
+  "JNY-05": {
+    "observations": [
+      {
+        "checked": {
+          "valid": false
+        },
+        "event": "expire attestation",
+        "evidence": "explicit stale grant",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "paid": 0,
+          "remaining": 3
+        },
+        "event": "request new automated unit",
+        "evidence": "stale assertion and expired mandate independently refuse free work",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "paid": 3,
+          "remaining": 0
+        },
+        "event": "prior authorized delivery",
+        "evidence": "signed historic outcome and posted units",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "paid": 3,
+          "remaining": 0
+        },
+        "event": "receipt replay",
+        "evidence": "prior op ID retained",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "remaining": 0
+        },
+        "event": "request beyond cover",
+        "evidence": "independent budget denial",
+        "unmeasured_changes": [
+          "referral"
+        ]
+      },
+      {
+        "checked": {
+          "newFunding": 3,
+          "paid": 3
+        },
+        "event": "new appropriation",
+        "evidence": "separate new lot, prior authority stays exhausted",
+        "unmeasured_changes": [
+          "remaining"
+        ]
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "change dispatcher",
+      "appeal sustained"
+    ]
+  },
+  "JNY-06": {
+    "observations": [
+      {
+        "checked": {
+          "portable": "approved facts",
+          "private": false
+        },
+        "event": "export scoped receipt",
+        "evidence": "two real ledger receipt views",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "current": false,
+          "due": 7
+        },
+        "event": "revoke worker",
+        "evidence": "exclusive writer handoff",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 7
+        },
+        "event": "retry export",
+        "evidence": "old owner rejected by fence",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 0,
+          "settled": 7
+        },
+        "event": "settle border liability",
+        "evidence": "local pending lot only",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "settled": 7
+        },
+        "event": "repeat settlement",
+        "evidence": "duplicate close is replay",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "history": 1
+        },
+        "event": "restore historical grant",
+        "evidence": "portable receipt verifies as history only",
+        "unmeasured_changes": [
+          "archive"
+        ]
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "restrict archive grant",
+      "net internally"
+    ]
+  },
+  "JNY-07": {
+    "observations": [
+      {
+        "checked": {
+          "blocked": true
+        },
+        "event": "late payment",
+        "evidence": "receipt withheld, exposure consumes budget",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "commons": 100,
+          "index": 90
+        },
+        "event": "index step",
+        "evidence": "D183 arithmetic on a reference lot",
+        "unmeasured_changes": [
+          "epoch"
+        ]
+      },
+      {
+        "checked": {
+          "credit": 20
+        },
+        "event": "apply fee lot once",
+        "evidence": "one separate local settlement",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "blocked": true
+        },
+        "event": "migrate",
+        "evidence": "current handoff, old writer denied",
+        "unmeasured_changes": [
+          "writer"
+        ]
+      },
+      {
+        "checked": {
+          "credit": 20
+        },
+        "event": "replay old lot",
+        "evidence": "single durable credit posting",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "breach": true,
+          "face": 800
+        },
+        "event": "exhaust horizon",
+        "evidence": "late receipt itself checks the coverage horizon",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "blocked": true
+        },
+        "event": "try automatic renewal",
+        "evidence": "execution retry refused, prior exposure retained",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": [
+      "consume extension",
+      "record shortfall",
+      "authorize independent continuation"
+    ]
+  }
+}
