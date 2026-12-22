@@ -5,11 +5,15 @@ SDK checkout. The seven [journeys](journeys.json) remain contract examples.
 A pass here means the SDK produced the checked observations for this fixture.
 It does not certify a deployment, a bundle, or an entire journey.
 
+The [additional 20-interaction review](LOCAL.md) reruns these journeys before checking
+the named product cases. Combining results from separate tests does not demonstrate
+a single end-to-end deployment.
+
 ## Reproduce
 
 Use Python 3.12 with the SDK dependencies and the pinned liboqs 0.16.0
 native build. The tested public SDK revision was
-`06d9999ae4d927457acc303bc0ecc9956850026f`. Use the reviewed SDK working
+`803db3d96d3f7892215afe912216e153d83d8caf`. Use the reviewed SDK working
 directory as the only Python path. From the specification repository run
 
 ```sh

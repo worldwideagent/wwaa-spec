@@ -5,6 +5,14 @@ Start with [the universal requirement](../docs/v5.6.1/00-shared-contracts.md#cor
 and [reproduction](CHECKS.md). No public deployment or bundle has been certified.
 The release command intentionally rejects a protocol-wide claim.
 
+## Verification update
+
+The [20 outstanding interactions](LOCAL.md) now have [finite prefix and recovery checks](BOUNDARIES.md).
+Thirteen include additional executable product cases. Seven still lack an adapter.
+Across the full register, 21 of 28 have a local product result. Use
+`python -B composition/check.py verify20 --sdk "$SDK" --poc "$POC"` on the two
+pinned checkouts. A model pass counts only toward the specification review.
+
 ## How to read the register
 
 The reviewed inputs are [interactions.psv](interactions.psv), the numbered

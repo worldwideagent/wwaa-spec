@@ -10,9 +10,9 @@ for exact public revisions and [the coverage table](REPORT.md) for exclusions.
 |---|---|---|
 | Issued v5.3 and v5.6 | Retain their own terms, signatures, decisions, historical receipts and independent profile negotiation. The old edition numbers still identify those editions. | A prior success, package name or version string cannot assert CORE-101. |
 | Proposed publication v5.6.1 | Explicitly assess CORE-COMPOSITION in addition to each selected profile. Reading the proposal is optional. Passing the duty for enabled combinations is mandatory for any claim under it. | No new identifier on the wire, optional profile inferred from another one, forced economic rail or new global signer. |
-| Public SDK 5.6.1 at eb05b1b vs the [review candidate](https://github.com/worldwideagent/wwaa/tree/06d9999ae4d927457acc303bc0ecc9956850026f) | WWAP/5.3 framing and WWAP-COMMERCE-CLOSE/1.0 are retained. The old package already used 5.6.1. Pin the source revision. | Reject stale owner authority, inconsistent evidence and a successor dispatch without the current need callback. Upgrade callers before switching writers. |
+| Public SDK 5.6.1 at eb05b1b vs the [review candidate](https://github.com/worldwideagent/wwaa/tree/803db3d96d3f7892215afe912216e153d83d8caf) | WWAP/5.3 framing and WWAP-COMMERCE-CLOSE/1.0 are retained. The old package already used 5.6.1. Pin the source revision. | Reject stale owner authority, inconsistent evidence and a successor dispatch without the current need callback. Upgrade callers before switching writers. |
 | Scoped compute client and matching operator | Require explicit origin, domain, genesis, epoch, signing authority and terms. Retain the lookup handle before a potentially chargeable request. | An earlier unscoped grant cannot authorize fresh work. Reissue for matching peers. Preserve already accepted work, status and historical receipts. A lost reply or HTTP error does not establish a refund. |
-| [OpenStay](https://github.com/worldwideagent/wwaa-poc/tree/be69dee040c4e5e0ef5c0731e17d12ca92abdead) | The local application SDK and the public SDK have separate module trees. T17 starts a fresh external adapter. Compose uses its original ledger. | Do not import either journal into the other, backdate a UI confirmation, infer closure from a missing quote, or use the new demo to authorize a Compose payment. |
+| [OpenStay](https://github.com/worldwideagent/wwaa-poc/tree/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55) | The local application SDK and the public SDK have separate module trees. T17 starts a fresh external adapter. Compose uses its original ledger. | Do not import either journal into the other, backdate a UI confirmation, infer closure from a missing quote, or use the new demo to authorize a Compose payment. |
 
 Before migration, inventory outstanding reservations, delegations, signing and
 review rights, evidence retention, liens, grant IDs and outbox routes. Stop
@@ -40,6 +40,8 @@ authority or exact enforcing path.
 | OpenStay T17 | I O S C R | Three SDK owner journals, two independently opened broker clients and one local choice authority. | All keys remain under one simulation operator. Restart reopens the completed step. Display logs are observations. No durable distributed UI outbox, independent rail or irreversible provider handoff. |
 | PoC Compose KNC test balances and holds | I O S | Sequencer, validators, signed account, operation digest, policy and original ledger status. | Local journals govern replay. An expired quote or missing submission is unresolved. No full Chapter 39 backing, external reversal guarantee or automatic cross-owner replacement. |
 | SDK VOUCH fixed-supply allocation and funding callbacks | I O S | Local postings, exact asset and authenticated funding snapshot, integer arithmetic and horizon tests. | No independently enforceable seller lien, public disposition, spendable fee-cover exchange or external warranty continuation. Retain the claim, report a breach and obtain funded review. |
+| SDK local CLEAR helper | I O S | One SQLite book identifies each whole source slice and its batch. The host supplies canonical identities and the authorization decision. Prepared and disputed principal stays reserved. | Retain postings and batch history for the life of the obligation. Retry returns the original result. Query current phase separately. No independent participant, external decision or multilateral netting. |
+| SDK observer ranking | O | The caller supplies one observer, one scope, outcome identities, funding origins and collateral. Linked records remain available for review. | Rebuild from a complete snapshot. The helper has no durable evidence store and grants no financial or adjudication authority. |
 | KNC-Internal, KNC-External and external VOUCH-HOLD | — | No distinct deployable payment adapter with independently verified refusal and capture serialization in the reviewed products. | Do not infer a production rail from the PoC name or internal hold. No authenticated finality, alias, adjustment or retention qualification. |
 | Card, bank transfer, ACH and optional blockchain | — | No concrete provider integration, provider agreement, authorized sandbox or downstream expiry guarantee identified. | No provider-specific promise was used. Disable dependent automation. Preserve references and obtain authoritative evidence. A sandbox alone could not qualify production. |
 | SDK local SPINE State and projected reads | I O S | Local adjudicator locks exact parents, retains decisions by operation, orders outbox positions. Cache must match the authority. | Index restore is replayable. A restored authority requires an external continuity mechanism. Uncertainty blocks new dependent truth. Prior payments survive. |
@@ -75,8 +77,19 @@ No bundle receives a production verdict. A narrower approval must name only the
 tested scope and versions, demonstrate disablement of every other claimed effect,
 preserve pending work and survive independent review.
 
-## SDK boundaries after the second review
+## SDK boundaries after the product checks
 
-The [chapter map](https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/SCOPE.md) separates 12 chapters with local reference code, five with selected client calls and 23 outside the package. The counts identify starting points for review. No bundle is certified. Use `wwaa-client scope --chapter 40` offline.
+The [chapter map](https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/SCOPE.md) separates 13 chapters with local reference code, five with selected client calls and 22 outside the package. The counts identify starting points for review. No bundle is certified. Use `wwaa-client scope --chapter 40` offline.
 
 The fixed-origin verifier requires a verified genesis and independently established ingress. A plain internal HTTP hop cannot prove public TLS termination. Keep scoped funding and worker submission disabled on that path. A missing payment reply, failed lookup sync or unresolved old writer requires the original identity and assisted recovery. An indexed funding stop survives a fresh verifier result. A deployment with a clock that can move backwards cannot rely on expiry for automatic execution.
+
+The single-book clearing helper can preserve a prepared share slice through a dispute and restart.
+The host remains responsible for identifying the source debt, obtaining consent and authorizing the
+outcome. Retain the prepared balance until a decision is durable. Before downgrading a book with open
+batches, stop all writers and preserve clearing records, posting IDs, account balances and earlier holds
+together. Continue with a compatible writer or assisted recovery. The older writer cannot interpret
+those reservations. A local rank, funding observation or signed receipt cannot settle another book.
+
+The [20-interaction review](LOCAL.md) distinguishes product observations from model-only decisions.
+P0 has four local subsets, P1 eleven, P2 two and P3 four. P4 remains model-only.
+The [bundle decisions](#bundle-decisions) still apply to all five bundles.

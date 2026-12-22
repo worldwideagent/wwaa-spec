@@ -82,3 +82,23 @@ See [candidate testing](CHECKS.md), [the coverage report](REPORT.md) and
 | High · Conformance maintainer | Both agents are recorded as winners, observations are empty, or a workflow exists only in comments. | Match each claim to ordering and durable dispatch. Check the recorded product fields, approved commands, test paths and workflow structure. Rerun the pinned products. This cannot prove execution from a file alone. |
 
 The current graph includes live cover, lease and policy inputs to the broker. Additional shared resources still require human review. A successful observation on a simulated fixture does not qualify a live adapter.
+## Review of the 20 remaining interactions
+
+The [SDK comparison](https://github.com/worldwideagent/wwaa/compare/06d9999ae4d927457acc303bc0ecc9956850026f...803db3d96d3f7892215afe912216e153d83d8caf)
+and [OpenStay comparison](https://github.com/worldwideagent/wwaa-poc/compare/be69dee040c4e5e0ef5c0731e17d12ca92abdead...0e74b8cca2d37754e7ce3e751f6f4e7887c11e55)
+contain the reproductions and repairs. The [local test map](LOCAL.md) narrows each observation to
+its actual enforcing component. Runtime changes are distinct from the [reference models](BOUNDARIES.md).
+
+| Severity and owner | Failing trace | Repair and measured recovery |
+|---|---|---|
+| High · SDK public exporter | Request a public historical receipt. A transport returns a full restricted opening. Valid inclusion allowed unsolicited private material into the export. | Withhold the opening and preserve prior bytes. The original redacted checkpoint exports after recovery. Recipient-specific private delivery remains unsupported. |
+| High · SDK compute worker | Look up a consultation payout. A signed notice with matching details passed the earlier check. | Bind the expected genesis on the worker path and require the consultation receipt type. A correct payout for this worker and commitment succeeds. Scheduler and payout replies are simulated. |
+| High · SDK checkpoint writer | Copy the old operation with its numeric epoch changed from 1 to a boolean. Host equality accepted the modified history. | Compare canonical representations of the copied operations. Reject changed history and allow migration with the original operation intact. |
+| High · OpenStay rights gate | Accept a consultation, withdraw consent and retain the BOM and licence digests. The former gate still returned ALLOW. | Require the grant's consenting quote in the pinned consent set. Withhold signing for absent or expired evidence and resume with renewed authority. |
+| High · New SDK clearing helper | Catch a failed statement between reserving 103 shares and recording the batch. A caller could commit the outer transaction with orphaned shares. | Roll back the entire clearing event to its savepoint. The caller can retain unrelated work and retry the same claim. Single-book only. |
+| High · New SDK observer helper | Rank a funding path after excluding a sponsored return edge. The remaining edge inherited a positive score through a cycle. | Check reachability against the full scoped observation graph before scoring. The linked edge goes to review. A score provides no spending power. |
+
+The first four failures reproduced on earlier code. The last two appeared while developing new local
+helpers. The implementation checks found no further failure in the other tested subsets. The lack of
+an enforcing product for ATTEST, BRANCH, CUSTODY, PHYSICAL, CARE, STEWARDSHIP and ARCHIVE remains
+an open deployment gap. Their negative controls are deliberately weakened transition models.

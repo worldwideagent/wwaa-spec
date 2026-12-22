@@ -17,6 +17,10 @@ concurrent schedules. We also tested a knowledge correction arriving
 between evaluation and promotion. The bounded models found the expected
 violations when we deliberately removed individual checks.
 
+We also reviewed 20 other interactions. We ran product checks for 13
+local subsets, including what happens when consent changes before use.
+Seven still have only finite models, including care, custody and appeals.
+
 These results cover local implementations and finite models. They do
 not establish that a bank, booking platform, carrier or independent
 payment processor provides the required guarantees. When a processor
