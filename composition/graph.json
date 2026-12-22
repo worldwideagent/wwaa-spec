@@ -216,6 +216,24 @@
     "shared write"
   ],
   [
+    "CMP-COMMERCE-001",
+    "CMP-LOCAL-001",
+    "budget",
+    "consume"
+  ],
+  [
+    "CMP-COMMERCE-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-COMMERCE-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
+  ],
+  [
     "CMP-SPINE-001",
     "CMP-ROYALTY-001",
     "revision",
@@ -362,6 +380,12 @@
   [
     "CMP-ROYALTY-001",
     "CMP-RECONCILE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-ROYALTY-001",
+    "CMP-LOCAL-001",
     "liability",
     "shared write"
   ],
@@ -518,6 +542,12 @@
   [
     "CMP-COMPUTE-001",
     "CMP-COMMERCE-001",
+    "lease",
+    "consume"
+  ],
+  [
+    "CMP-COMPUTE-001",
+    "CMP-COMMERCE-001",
     "liability",
     "shared write"
   ],
@@ -672,6 +702,18 @@
     "shared write"
   ],
   [
+    "CMP-COMPUTE-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-COMPUTE-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
+  ],
+  [
     "CMP-CLEAR-001",
     "CMP-COMMERCE-001",
     "budget",
@@ -711,6 +753,18 @@
     "CMP-CLEAR-001",
     "CMP-RACE-001",
     "budget",
+    "consume"
+  ],
+  [
+    "CMP-CLEAR-001",
+    "CMP-LOCAL-001",
+    "budget",
+    "consume"
+  ],
+  [
+    "CMP-HOLD-001",
+    "CMP-COMMERCE-001",
+    "cover",
     "consume"
   ],
   [
@@ -800,6 +854,12 @@
   [
     "CMP-ATTEST-001",
     "CMP-COMMERCE-001",
+    "cover",
+    "consume"
+  ],
+  [
+    "CMP-ATTEST-001",
+    "CMP-COMMERCE-001",
     "grant",
     "consume"
   ],
@@ -966,9 +1026,21 @@
     "shared write"
   ],
   [
+    "CMP-ATTEST-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
     "CMP-CLIENT-001",
     "CMP-COMMERCE-001",
     "choice",
+    "consume"
+  ],
+  [
+    "CMP-CLIENT-001",
+    "CMP-COMMERCE-001",
+    "lease",
     "consume"
   ],
   [
@@ -1110,6 +1182,12 @@
     "shared write"
   ],
   [
+    "CMP-BRANCH-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
     "CMP-CUSTODY-001",
     "CMP-COMMERCE-001",
     "liability",
@@ -1202,6 +1280,12 @@
   [
     "CMP-CUSTODY-001",
     "CMP-RECONCILE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-CUSTODY-001",
+    "CMP-LOCAL-001",
     "liability",
     "shared write"
   ],
@@ -1320,6 +1404,12 @@
     "consume"
   ],
   [
+    "CMP-PHYSICAL-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
     "CMP-CARE-001",
     "CMP-COMMERCE-001",
     "liability",
@@ -1418,6 +1508,12 @@
   [
     "CMP-CARE-001",
     "CMP-RECONCILE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-CARE-001",
+    "CMP-LOCAL-001",
     "liability",
     "shared write"
   ],
@@ -1530,6 +1626,12 @@
     "shared write"
   ],
   [
+    "CMP-STEWARDSHIP-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
     "CMP-ARCHIVE-001",
     "CMP-COMMERCE-001",
     "liability",
@@ -1628,6 +1730,12 @@
   [
     "CMP-ARCHIVE-001",
     "CMP-RECONCILE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-ARCHIVE-001",
+    "CMP-LOCAL-001",
     "liability",
     "shared write"
   ],
@@ -1663,6 +1771,12 @@
   ],
   [
     "CMP-MIGRATION-001",
+    "CMP-COMMERCE-001",
+    "lease",
+    "consume"
+  ],
+  [
+    "CMP-MIGRATION-001",
     "CMP-SPINE-001",
     "watermark",
     "shared write"
@@ -1764,6 +1878,12 @@
     "shared write"
   ],
   [
+    "CMP-GATEWAY-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
+  ],
+  [
     "CMP-OPENSTAY-001",
     "CMP-COMMERCE-001",
     "capacity",
@@ -1852,6 +1972,12 @@
     "CMP-RACE-001",
     "receipt",
     "shared write"
+  ],
+  [
+    "CMP-OPENSTAY-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
   ],
   [
     "CMP-RECONCILE-001",
@@ -1992,6 +2118,18 @@
     "shared write"
   ],
   [
+    "CMP-RECONCILE-001",
+    "CMP-LOCAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-RECONCILE-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
+  ],
+  [
     "CMP-RACE-001",
     "CMP-COMMERCE-001",
     "capacity",
@@ -2100,6 +2238,12 @@
     "shared write"
   ],
   [
+    "CMP-RACE-001",
+    "CMP-LOCAL-001",
+    "receipt",
+    "consume"
+  ],
+  [
     "CMP-TENANT-001",
     "CMP-SPINE-001",
     "revision",
@@ -2139,6 +2283,126 @@
     "CMP-TENANT-001",
     "CMP-MIGRATION-001",
     "watermark",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-COMMERCE-001",
+    "budget",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-COMMERCE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-ROYALTY-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-COMPUTE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-CLEAR-001",
+    "budget",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-CLEAR-001",
+    "liability",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-HOLD-001",
+    "budget",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-HOLD-001",
+    "liability",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-BORDER-001",
+    "liability",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-ATTEST-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-BRANCH-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-CUSTODY-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-PHYSICAL-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-CARE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-STEWARDSHIP-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-ARCHIVE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-MIGRATION-001",
+    "liability",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-OPENSTAY-001",
+    "budget",
+    "consume"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-RECONCILE-001",
+    "liability",
+    "shared write"
+  ],
+  [
+    "CMP-LOCAL-001",
+    "CMP-RACE-001",
+    "budget",
     "consume"
   ]
 ]

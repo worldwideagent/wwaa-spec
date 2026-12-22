@@ -1,7 +1,7 @@
 {
   "commits": {
-    "sdk": "5a9dc548b05eac40ff0e64f3c6cae784aba9ddd7",
-    "poc": "eb2a0a2feac3477e954eea3c9feeea0a310559f8"
+    "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f",
+    "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead"
   },
   "reviewed": "2026-12-21",
   "manuscript": "13ea5a97c66a722a88a8601e56053e6377a5aade",
@@ -10,37 +10,42 @@
     "COMMERCE": {
       "result": "passed",
       "command": "python -B -m pytest -p no:cacheprovider -q",
-      "observed": "203 SDK checks in 72.70 s. 126 commerce cases including 48 forced combinations and 100 four-worker combined schedules, see schedules.json."
+      "observed": "231 SDK checks in 39.85 s. 138 commerce cases including 48 forced orders and 100 four-worker schedules with stored retry and final journal evidence."
     },
     "SPINE": {
       "result": "passed",
       "command": "python -B -m pytest tests/test_spine_composition.py",
-      "observed": "3 tests including both commit orders, cascade, stale cache, gap and restore. Included in SDK 203."
+      "observed": "8 checks. Both orders, dependency cascades, restored index, empty cache, create/withdraw cycle and upgrade history."
     },
     "GATEWAY": {
       "result": "passed",
-      "command": "python -B -m pytest tests/test_compute_scope.py",
-      "observed": "Pinned endpoint, genesis and scope checked before contact. Timeout lookup handle preserved. Included in SDK 203."
+      "command": "python -B -m pytest tests/test_receipt_durability.py tests/test_compute_scope.py",
+      "observed": "11 checks. Fixed compute origin, held grant, lookup durability including directory synchronization and refusal before send. No live proxy."
+    },
+    "LOCAL": {
+      "result": "passed",
+      "command": "python -B -m pytest tests/test_protocol_invariants.py",
+      "observed": "12 protocol invariant tests including both final-result orders and subsequent refusal against the disputed balance."
     },
     "OPENSTAY": {
       "result": "passed",
-      "command": "make close-test checkout-check WWAA_SPEC_DIR=../wwaa-spec/docs/v5.6",
-      "observed": "23 local owner cases, 7 host UI checks. Live receipt schema and A refusal, B booking and net 8 confirmed."
+      "command": "make docs-check close-test checkout-check t17-check WPFLAGS=--no-ownership",
+      "observed": "25 owner and 9 application SDK and UI tests. Separate host tests use the application environment. Demo checks verify reversal and receipt schema."
     },
     "RECONCILE": {
       "result": "passed",
       "command": "python3 -B tools/wp_check.py NODE --no-ownership --no-lint",
-      "observed": "All 123 node tests and 9 targeted cases on the unchanged agent path. See CHECKS.md for K selection and test revision."
+      "observed": "124 isolated node tests, including lost quote application after nonce admission and unresolved payment lookup."
     },
     "RACE": {
       "result": "passed",
       "command": "make t17-check",
-      "observed": "Void 93, capture and 6-unit refund 91, concurrent race with full restoration 93. Missing evidence and free contenders blocked."
+      "observed": "Forced void and capture and one concurrent outcome. Balances 93, 91 and 93. Delayed replacement payment and replay after reversal preserved."
     },
     "TENANT": {
-      "command": "python3 -B tools/wp_check.py SPINE --no-ownership",
       "result": "passed",
-      "observed": "52 tests including competing owner assignment, reopening and both legacy adoption paths."
+      "command": "python3 -B tools/wp_check.py SPINE --no-ownership --no-lint",
+      "observed": "56 SPINE tests including missing, stale and independently anchored adoption, atomic replay, and owner assignment."
     }
   }
 }

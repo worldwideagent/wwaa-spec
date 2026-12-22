@@ -7,11 +7,49 @@
       "launch": "CVBX",
       "single": true,
       "price": 7,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -35,7 +73,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.5053
+      "seconds": 0.2318
     },
     {
       "index": 1,
@@ -43,20 +81,52 @@
       "single": true,
       "price": 0,
       "payment": "VX",
-      "transactions": "BRC",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -68,9 +138,15 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2461
+      "seconds": 0.212
     },
     {
       "index": 2,
@@ -78,34 +154,72 @@
       "single": true,
       "price": 7,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.3972
+      "seconds": 0.1589
     },
     {
       "index": 3,
@@ -113,10 +227,273 @@
       "single": false,
       "price": 0,
       "payment": "VX",
+      "transactions": "CRB",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.121
+    },
+    {
+      "index": 4,
+      "launch": "VXCB",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "BCR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1099
+    },
+    {
+      "index": 5,
+      "launch": "BCVX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "CRB",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1606
+    },
+    {
+      "index": 6,
+      "launch": "VCXB",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
       "transactions": "CBR",
       "claims": {
         "B": "REFUSED",
         "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": true,
@@ -140,112 +517,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.3592
-    },
-    {
-      "index": 4,
-      "launch": "VXCB",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "CRB",
-      "claims": {
-        "B": "RESERVED",
-        "C": "REFUSED"
-      },
-      "winner": "B",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.233
-    },
-    {
-      "index": 5,
-      "launch": "BCVX",
-      "single": false,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.3547
-    },
-    {
-      "index": 6,
-      "launch": "VCXB",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "CRB",
-      "claims": {
-        "B": "RESERVED",
-        "C": "REFUSED"
-      },
-      "winner": "B",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.206
+      "seconds": 0.1205
     },
     {
       "index": 7,
@@ -258,6 +530,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -280,116 +590,11 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2437
+      "seconds": 0.1154
     },
     {
       "index": 8,
       "launch": "XBCV",
-      "single": false,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "B",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.221
-    },
-    {
-      "index": 9,
-      "launch": "VCXB",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2491
-    },
-    {
-      "index": 10,
-      "launch": "CXBV",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.3134
-    },
-    {
-      "index": 11,
-      "launch": "XVBC",
       "single": false,
       "price": 0,
       "payment": "VX",
@@ -398,6 +603,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -420,18 +663,205 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.7511
+      "seconds": 0.1084
     },
     {
-      "index": 12,
-      "launch": "BCXV",
+      "index": 9,
+      "launch": "VCXB",
+      "single": false,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1055
+    },
+    {
+      "index": 10,
+      "launch": "CXBV",
+      "single": false,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "BCR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1155
+    },
+    {
+      "index": 11,
+      "launch": "XVBC",
       "single": false,
       "price": 0,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "BRC",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -455,7 +885,80 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2452
+      "seconds": 0.1563
+    },
+    {
+      "index": 12,
+      "launch": "BCXV",
+      "single": false,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.2327
     },
     {
       "index": 13,
@@ -463,10 +966,194 @@
       "single": true,
       "price": 0,
       "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.126
+    },
+    {
+      "index": 14,
+      "launch": "BCVX",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1093
+    },
+    {
+      "index": 15,
+      "launch": "VCBX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -490,77 +1177,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2628
-    },
-    {
-      "index": 14,
-      "launch": "BCVX",
-      "single": true,
-      "price": 0,
-      "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2886
-    },
-    {
-      "index": 15,
-      "launch": "VCBX",
-      "single": false,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2618
+      "seconds": 0.1479
     },
     {
       "index": 16,
@@ -573,6 +1190,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -595,7 +1250,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2705
+      "seconds": 0.1511
     },
     {
       "index": 17,
@@ -603,16 +1258,63 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "CRB",
+      "transactions": "CBR",
       "claims": {
-        "B": "RESERVED",
+        "B": "REFUSED",
         "C": "REFUSED"
       },
-      "winner": "B",
-      "retry": false,
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
       "observed": [
         {
           "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "B",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "REFUSED"
@@ -622,61 +1324,61 @@
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
         }
       ],
-      "seconds": 0.2201
+      "seconds": 0.1503
     },
     {
       "index": 18,
       "launch": "BCVX",
       "single": true,
       "price": 7,
-      "payment": "XV",
+      "payment": "VX",
       "transactions": "BCR",
       "claims": {
         "B": "REFUSED",
         "C": "REFUSED"
       },
-      "winner": "B",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2364
-    },
-    {
-      "index": 19,
-      "launch": "CBVX",
-      "single": false,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "BCR",
-      "claims": {
+      "retry_claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": true,
@@ -700,18 +1402,56 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2524
+      "seconds": 0.1302
     },
     {
-      "index": 20,
-      "launch": "XBCV",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
+      "index": 19,
+      "launch": "CBVX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -735,7 +1475,80 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2157
+      "seconds": 0.1309
+    },
+    {
+      "index": 20,
+      "launch": "XBCV",
+      "single": true,
+      "price": 0,
+      "payment": "XV",
+      "transactions": "CRB",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1394
     },
     {
       "index": 21,
@@ -748,6 +1561,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -770,7 +1621,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.1982
+      "seconds": 0.1046
     },
     {
       "index": 22,
@@ -778,20 +1629,52 @@
       "single": false,
       "price": 0,
       "payment": "VX",
-      "transactions": "CRB",
+      "transactions": "RCB",
       "claims": {
-        "B": "RESERVED",
-        "C": "REFUSED"
+        "B": "REFUSED",
+        "C": "RESERVED"
       },
-      "winner": "B",
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
       "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -799,13 +1682,19 @@
           "result": "COMMIT"
         },
         {
-          "worker": "B",
+          "worker": "C",
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.1727
+      "seconds": 0.1006
     },
     {
       "index": 23,
@@ -818,6 +1707,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -840,7 +1767,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.1962
+      "seconds": 0.1069
     },
     {
       "index": 24,
@@ -848,10 +1775,121 @@
       "single": false,
       "price": 0,
       "payment": "XV",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1493
+    },
+    {
+      "index": 25,
+      "launch": "XBVC",
+      "single": true,
+      "price": 7,
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -875,42 +1913,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2441
-    },
-    {
-      "index": 25,
-      "launch": "XBVC",
-      "single": true,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2474
+      "seconds": 0.1243
     },
     {
       "index": 26,
@@ -923,6 +1926,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -945,18 +1986,56 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.3184
+      "seconds": 0.1026
     },
     {
       "index": 27,
       "launch": "XVCB",
       "single": true,
       "price": 0,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -980,7 +2059,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2061
+      "seconds": 0.1443
     },
     {
       "index": 28,
@@ -993,6 +2072,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1015,7 +2132,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.1881
+      "seconds": 0.0963
     },
     {
       "index": 29,
@@ -1023,10 +2140,194 @@
       "single": false,
       "price": 0,
       "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1012
+    },
+    {
+      "index": 30,
+      "launch": "CVXB",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1001
+    },
+    {
+      "index": 31,
+      "launch": "XBVC",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
       "transactions": "CRB",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -1050,77 +2351,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.1782
-    },
-    {
-      "index": 30,
-      "launch": "CVXB",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "RCB",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 2,
-          "result": "REFUSED"
-        }
-      ],
-      "seconds": 0.207
-    },
-    {
-      "index": 31,
-      "launch": "XBVC",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "RCB",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 2,
-          "result": "REFUSED"
-        }
-      ],
-      "seconds": 0.2161
+      "seconds": 0.0938
     },
     {
       "index": 32,
@@ -1133,6 +2364,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1155,28 +2424,60 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2529
+      "seconds": 0.1444
     },
     {
       "index": 33,
       "launch": "VCBX",
       "single": false,
       "price": 7,
-      "payment": "VX",
-      "transactions": "CRB",
+      "payment": "XV",
+      "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -1188,9 +2489,15 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.1905
+      "seconds": 0.1648
     },
     {
       "index": 34,
@@ -1198,55 +2505,52 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.4571
-    },
-    {
-      "index": 35,
-      "launch": "XVBC",
-      "single": true,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BRC",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -1258,20 +2562,64 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2208
+      "seconds": 0.129
     },
     {
-      "index": 36,
-      "launch": "VBXC",
+      "index": 35,
+      "launch": "XVBC",
       "single": true,
-      "price": 0,
+      "price": 7,
       "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -1295,7 +2643,80 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2612
+      "seconds": 0.1277
+    },
+    {
+      "index": 36,
+      "launch": "VBXC",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.0979
     },
     {
       "index": 37,
@@ -1303,22 +2724,54 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "CRB",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
         {
           "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "REFUSED"
@@ -1328,9 +2781,15 @@
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
         }
       ],
-      "seconds": 0.2727
+      "seconds": 0.1316
     },
     {
       "index": 38,
@@ -1343,6 +2802,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -1365,7 +2862,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2168
+      "seconds": 0.1002
     },
     {
       "index": 39,
@@ -1373,45 +2870,48 @@
       "single": true,
       "price": 0,
       "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "B",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2514
-    },
-    {
-      "index": 40,
-      "launch": "CXBV",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -1435,7 +2935,83 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.224
+      "seconds": 0.1441
+    },
+    {
+      "index": 40,
+      "launch": "CXBV",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "CBR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1246
     },
     {
       "index": 41,
@@ -1448,6 +3024,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1470,18 +3084,56 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.3567
+      "seconds": 0.096
     },
     {
       "index": 42,
       "launch": "BXVC",
       "single": true,
       "price": 7,
-      "payment": "XV",
+      "payment": "VX",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -1505,7 +3157,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2768
+      "seconds": 0.0951
     },
     {
       "index": 43,
@@ -1513,20 +3165,52 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "CRB",
+      "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -1538,57 +3222,142 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.274
+      "seconds": 0.1257
     },
     {
       "index": 44,
       "launch": "BVCX",
       "single": false,
       "price": 7,
-      "payment": "XV",
-      "transactions": "CBR",
+      "payment": "VX",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2812
+      "seconds": 0.099
     },
     {
       "index": 45,
       "launch": "XBCV",
       "single": true,
       "price": 0,
-      "payment": "XV",
+      "payment": "VX",
       "transactions": "BCR",
       "claims": {
         "B": "REFUSED",
         "C": "REFUSED"
       },
-      "winner": "B",
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
       "retry": true,
       "observed": [
         {
@@ -1610,7 +3379,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2488
+      "seconds": 0.1002
     },
     {
       "index": 46,
@@ -1623,6 +3392,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1645,11 +3452,87 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.211
+      "seconds": 0.1002
     },
     {
       "index": 47,
       "launch": "CBXV",
+      "single": true,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "BCR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1033
+    },
+    {
+      "index": 48,
+      "launch": "VBXC",
       "single": true,
       "price": 7,
       "payment": "VX",
@@ -1658,6 +3541,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1680,53 +3601,56 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2303
-    },
-    {
-      "index": 48,
-      "launch": "VBXC",
-      "single": true,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2332
+      "seconds": 0.1031
     },
     {
       "index": 49,
       "launch": "CBXV",
       "single": true,
       "price": 0,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -1750,7 +3674,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.1997
+      "seconds": 0.2671
     },
     {
       "index": 50,
@@ -1758,34 +3682,72 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2603
+      "seconds": 0.1432
     },
     {
       "index": 51,
@@ -1793,45 +3755,121 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2535
+      "seconds": 0.1389
     },
     {
       "index": 52,
       "launch": "CXBV",
       "single": false,
       "price": 0,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -1855,7 +3893,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2175
+      "seconds": 0.1178
     },
     {
       "index": 53,
@@ -1863,10 +3901,121 @@
       "single": false,
       "price": 7,
       "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1002
+    },
+    {
+      "index": 54,
+      "launch": "XBVC",
+      "single": true,
+      "price": 7,
+      "payment": "XV",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -1890,81 +4039,11 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.218
-    },
-    {
-      "index": 54,
-      "launch": "XBVC",
-      "single": true,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.261
+      "seconds": 0.1213
     },
     {
       "index": 55,
       "launch": "BVXC",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2066
-    },
-    {
-      "index": 56,
-      "launch": "VBCX",
       "single": false,
       "price": 7,
       "payment": "XV",
@@ -1973,6 +4052,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -1995,7 +4112,80 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2894
+      "seconds": 0.1183
+    },
+    {
+      "index": 56,
+      "launch": "VBCX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1369
     },
     {
       "index": 57,
@@ -2003,34 +4193,72 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.26
+      "seconds": 0.1395
     },
     {
       "index": 58,
@@ -2038,55 +4266,125 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "BCR",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2927
+      "seconds": 0.1249
     },
     {
       "index": 59,
       "launch": "VXCB",
       "single": false,
       "price": 7,
-      "payment": "XV",
-      "transactions": "BRC",
+      "payment": "VX",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
+        "B": "RESERVED",
+        "C": "REFUSED"
       },
-      "winner": "C",
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
       "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -2094,34 +4392,72 @@
           "result": "COMMIT"
         },
         {
-          "worker": "C",
+          "worker": "B",
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2658
+      "seconds": 0.1022
     },
     {
       "index": 60,
       "launch": "VCXB",
       "single": false,
       "price": 0,
-      "payment": "XV",
-      "transactions": "BRC",
+      "payment": "VX",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
+        "B": "RESERVED",
+        "C": "REFUSED"
       },
-      "winner": "C",
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
       "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -2129,13 +4465,19 @@
           "result": "COMMIT"
         },
         {
-          "worker": "C",
+          "worker": "B",
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2955
+      "seconds": 0.1001
     },
     {
       "index": 61,
@@ -2143,20 +4485,52 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "BCR",
+      "transactions": "CRB",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "C",
           "purchase": "CLOSING",
@@ -2168,9 +4542,15 @@
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
         }
       ],
-      "seconds": 0.2897
+      "seconds": 0.1287
     },
     {
       "index": 62,
@@ -2183,7 +4563,48 @@
         "B": "REFUSED",
         "C": "REFUSED"
       },
-      "winner": "B",
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
       "retry": true,
       "observed": [
         {
@@ -2205,63 +4626,133 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2137
+      "seconds": 0.1207
     },
     {
       "index": 63,
       "launch": "VCXB",
       "single": true,
       "price": 7,
-      "payment": "XV",
-      "transactions": "BCR",
+      "payment": "VX",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2717
+      "seconds": 0.177
     },
     {
       "index": 64,
       "launch": "VBCX",
       "single": false,
       "price": 7,
-      "payment": "VX",
-      "transactions": "BCR",
+      "payment": "XV",
+      "transactions": "CRB",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "C",
           "purchase": "CLOSING",
@@ -2273,20 +4764,64 @@
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
         }
       ],
-      "seconds": 0.2072
+      "seconds": 0.1165
     },
     {
       "index": 65,
       "launch": "XBCV",
       "single": true,
       "price": 7,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "BRC",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -2310,7 +4845,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.2183
+      "seconds": 0.1402
     },
     {
       "index": 66,
@@ -2318,290 +4853,48 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.4679
-    },
-    {
-      "index": 67,
-      "launch": "BXVC",
-      "single": false,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2807
-    },
-    {
-      "index": 68,
-      "launch": "BCXV",
-      "single": true,
-      "price": 0,
-      "payment": "XV",
-      "transactions": "RCB",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 2,
-          "result": "REFUSED"
-        }
-      ],
-      "seconds": 0.2558
-    },
-    {
-      "index": 69,
-      "launch": "BCXV",
-      "single": true,
-      "price": 0,
-      "payment": "XV",
-      "transactions": "RCB",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 2,
-          "result": "REFUSED"
-        }
-      ],
-      "seconds": 0.2983
-    },
-    {
-      "index": 70,
-      "launch": "CVXB",
-      "single": true,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.1971
-    },
-    {
-      "index": 71,
-      "launch": "BVXC",
-      "single": false,
-      "price": 0,
-      "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2433
-    },
-    {
-      "index": 72,
-      "launch": "XCBV",
-      "single": true,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2306
-    },
-    {
-      "index": 73,
-      "launch": "BCVX",
-      "single": false,
-      "price": 7,
-      "payment": "XV",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.3895
-    },
-    {
-      "index": 74,
-      "launch": "VBXC",
-      "single": true,
-      "price": 0,
-      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -2625,18 +4918,129 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2574
+      "seconds": 0.1212
     },
     {
-      "index": 75,
-      "launch": "BCVX",
+      "index": 67,
+      "launch": "BXVC",
       "single": false,
       "price": 7,
-      "payment": "XV",
+      "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.0947
+    },
+    {
+      "index": 68,
+      "launch": "BCXV",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -2660,7 +5064,518 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2572
+      "seconds": 0.0922
+    },
+    {
+      "index": 69,
+      "launch": "BCXV",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "BRC",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.0922
+    },
+    {
+      "index": 70,
+      "launch": "CVXB",
+      "single": true,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1375
+    },
+    {
+      "index": 71,
+      "launch": "BVXC",
+      "single": false,
+      "price": 0,
+      "payment": "XV",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.128
+    },
+    {
+      "index": 72,
+      "launch": "XCBV",
+      "single": true,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.097
+    },
+    {
+      "index": 73,
+      "launch": "BCVX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1596
+    },
+    {
+      "index": 74,
+      "launch": "VBXC",
+      "single": true,
+      "price": 0,
+      "payment": "XV",
+      "transactions": "CRB",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1473
+    },
+    {
+      "index": 75,
+      "launch": "BCVX",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "BRC",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1497
     },
     {
       "index": 76,
@@ -2673,6 +5588,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -2695,30 +5648,71 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2592
+      "seconds": 0.1491
     },
     {
       "index": 77,
       "launch": "VBCX",
       "single": false,
       "price": 0,
-      "payment": "VX",
-      "transactions": "BCR",
+      "payment": "XV",
+      "transactions": "CBR",
       "claims": {
         "B": "REFUSED",
         "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": true,
       "observed": [
         {
-          "worker": "B",
+          "worker": "C",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "REFUSED"
         },
         {
-          "worker": "C",
+          "worker": "B",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "REFUSED"
@@ -2730,7 +5724,7 @@
           "result": "COMMIT"
         }
       ],
-      "seconds": 0.1915
+      "seconds": 0.1478
     },
     {
       "index": 78,
@@ -2738,22 +5732,54 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "BCR",
+      "transactions": "BRC",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
         {
           "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "REFUSED"
@@ -2763,9 +5789,15 @@
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
         }
       ],
-      "seconds": 0.2567
+      "seconds": 0.2409
     },
     {
       "index": 79,
@@ -2773,69 +5805,145 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "BCR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
       },
-      "winner": "B",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2641
+      "seconds": 0.1231
     },
     {
       "index": 80,
       "launch": "VBXC",
       "single": false,
       "price": 0,
-      "payment": "XV",
-      "transactions": "BCR",
+      "payment": "VX",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.4009
+      "seconds": 0.1032
     },
     {
       "index": 81,
@@ -2843,45 +5951,48 @@
       "single": false,
       "price": 7,
       "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.1913
-    },
-    {
-      "index": 82,
-      "launch": "BVXC",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
       "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
       "retry": false,
@@ -2905,7 +6016,80 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.178
+      "seconds": 0.0984
+    },
+    {
+      "index": 82,
+      "launch": "BVXC",
+      "single": false,
+      "price": 7,
+      "payment": "XV",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1381
     },
     {
       "index": 83,
@@ -2913,34 +6097,72 @@
       "single": false,
       "price": 7,
       "payment": "VX",
-      "transactions": "CBR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.218
+      "seconds": 0.0947
     },
     {
       "index": 84,
@@ -2948,12 +6170,50 @@
       "single": false,
       "price": 7,
       "payment": "VX",
-      "transactions": "RCB",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
+        "B": "RESERVED",
+        "C": "REFUSED"
       },
-      "winner": "C",
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
       "retry": false,
       "observed": [
         {
@@ -2963,19 +6223,19 @@
           "result": "COMMIT"
         },
         {
-          "worker": "C",
+          "worker": "B",
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
         },
         {
-          "worker": "B",
+          "worker": "C",
           "purchase": "RELEASED",
           "generation": 2,
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2013
+      "seconds": 0.097
     },
     {
       "index": 85,
@@ -2983,91 +6243,53 @@
       "single": true,
       "price": 0,
       "payment": "XV",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2297
-    },
-    {
-      "index": 86,
-      "launch": "VCBX",
-      "single": false,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "CBR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.1953
-    },
-    {
-      "index": 87,
-      "launch": "XCBV",
-      "single": true,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BRC",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
         {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
@@ -3078,118 +6300,19 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2367
-    },
-    {
-      "index": 88,
-      "launch": "VXCB",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "RBC",
-      "claims": {
-        "B": "RESERVED",
-        "C": "REFUSED"
-      },
-      "winner": "B",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
         },
         {
           "worker": "B",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
           "purchase": "RELEASED",
           "generation": 2,
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2987
+      "seconds": 0.1444
     },
     {
-      "index": 89,
-      "launch": "BXCV",
-      "single": false,
-      "price": 7,
-      "payment": "VX",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.176
-    },
-    {
-      "index": 90,
-      "launch": "XCBV",
-      "single": true,
-      "price": 0,
-      "payment": "XV",
-      "transactions": "BRC",
-      "claims": {
-        "B": "REFUSED",
-        "C": "RESERVED"
-      },
-      "winner": "C",
-      "retry": false,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2058
-    },
-    {
-      "index": 91,
-      "launch": "VXBC",
+      "index": 86,
+      "launch": "VCBX",
       "single": false,
       "price": 0,
       "payment": "XV",
@@ -3198,6 +6321,44 @@
         "B": "REFUSED",
         "C": "RESERVED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
       "winner": "C",
       "retry": false,
       "observed": [
@@ -3220,7 +6381,378 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2284
+      "seconds": 0.1455
+    },
+    {
+      "index": 87,
+      "launch": "XCBV",
+      "single": true,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.0973
+    },
+    {
+      "index": 88,
+      "launch": "VXCB",
+      "single": false,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "CBR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.0986
+    },
+    {
+      "index": 89,
+      "launch": "BXCV",
+      "single": false,
+      "price": 7,
+      "payment": "VX",
+      "transactions": "CBR",
+      "claims": {
+        "B": "REFUSED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": true,
+      "observed": [
+        {
+          "worker": "C",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        }
+      ],
+      "seconds": 0.1074
+    },
+    {
+      "index": 90,
+      "launch": "XCBV",
+      "single": true,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1061
+    },
+    {
+      "index": 91,
+      "launch": "VXBC",
+      "single": false,
+      "price": 0,
+      "payment": "VX",
+      "transactions": "RBC",
+      "claims": {
+        "B": "RESERVED",
+        "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.107
     },
     {
       "index": 92,
@@ -3228,14 +6760,58 @@
       "single": true,
       "price": 0,
       "payment": "XV",
-      "transactions": "RBC",
+      "transactions": "BRC",
       "claims": {
-        "B": "RESERVED",
-        "C": "REFUSED"
+        "B": "REFUSED",
+        "C": "RESERVED"
       },
-      "winner": "B",
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
       "retry": false,
       "observed": [
+        {
+          "worker": "B",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "REFUSED"
+        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -3243,19 +6819,13 @@
           "result": "COMMIT"
         },
         {
-          "worker": "B",
+          "worker": "C",
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
-        },
-        {
-          "worker": "C",
-          "purchase": "RELEASED",
-          "generation": 2,
-          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2473
+      "seconds": 0.129
     },
     {
       "index": 93,
@@ -3263,34 +6833,72 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "CBR",
+      "transactions": "RCB",
       "claims": {
         "B": "REFUSED",
-        "C": "REFUSED"
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
       },
       "winner": "C",
-      "retry": true,
+      "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2268
+      "seconds": 0.1194
     },
     {
       "index": 94,
@@ -3298,20 +6906,52 @@
       "single": false,
       "price": 0,
       "payment": "XV",
-      "transactions": "CRB",
+      "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
@@ -3323,20 +6963,64 @@
           "purchase": "RELEASED",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.2213
+      "seconds": 0.1385
     },
     {
       "index": 95,
       "launch": "XBVC",
       "single": true,
       "price": 0,
-      "payment": "VX",
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -3360,18 +7044,129 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.1531
+      "seconds": 0.1328
     },
     {
       "index": 96,
       "launch": "VXBC",
       "single": true,
       "price": 7,
-      "payment": "VX",
+      "payment": "XV",
+      "transactions": "RCB",
+      "claims": {
+        "B": "REFUSED",
+        "C": "RESERVED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "C",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "C",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "C"
+        ]
+      },
+      "winner": "C",
+      "retry": false,
+      "observed": [
+        {
+          "worker": "R",
+          "purchase": "CLOSING",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
+        }
+      ],
+      "seconds": 0.1518
+    },
+    {
+      "index": 97,
+      "launch": "CVBX",
+      "single": true,
+      "price": 0,
+      "payment": "XV",
       "transactions": "RBC",
       "claims": {
         "B": "RESERVED",
         "C": "REFUSED"
+      },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
       },
       "winner": "B",
       "retry": false,
@@ -3395,42 +7190,7 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.1803
-    },
-    {
-      "index": 97,
-      "launch": "CVBX",
-      "single": true,
-      "price": 0,
-      "payment": "VX",
-      "transactions": "BCR",
-      "claims": {
-        "B": "REFUSED",
-        "C": "REFUSED"
-      },
-      "winner": "C",
-      "retry": true,
-      "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "R",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "COMMIT"
-        }
-      ],
-      "seconds": 0.2126
+      "seconds": 0.1647
     },
     {
       "index": 98,
@@ -3438,34 +7198,72 @@
       "single": false,
       "price": 7,
       "payment": "XV",
-      "transactions": "BCR",
+      "transactions": "RBC",
       "claims": {
-        "B": "REFUSED",
+        "B": "RESERVED",
         "C": "REFUSED"
       },
-      "winner": "C",
-      "retry": true,
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            7,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
+      "winner": "B",
+      "retry": false,
       "observed": [
-        {
-          "worker": "B",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
-        {
-          "worker": "C",
-          "purchase": "CLOSING",
-          "generation": 1,
-          "result": "REFUSED"
-        },
         {
           "worker": "R",
           "purchase": "CLOSING",
           "generation": 1,
           "result": "COMMIT"
+        },
+        {
+          "worker": "B",
+          "purchase": "RELEASED",
+          "generation": 1,
+          "result": "COMMIT"
+        },
+        {
+          "worker": "C",
+          "purchase": "RELEASED",
+          "generation": 2,
+          "result": "REFUSED"
         }
       ],
-      "seconds": 0.4147
+      "seconds": 0.1364
     },
     {
       "index": 99,
@@ -3478,6 +7276,44 @@
         "B": "RESERVED",
         "C": "REFUSED"
       },
+      "retry_claims": {},
+      "journal": {
+        "operations": [
+          [
+            "A",
+            1,
+            0,
+            "RELEASED"
+          ],
+          [
+            "B",
+            2,
+            0,
+            "UNKNOWN"
+          ]
+        ],
+        "adjustments": [
+          [
+            "A",
+            8,
+            0
+          ]
+        ],
+        "outbox": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "signed": [
+          "A",
+          "B"
+        ]
+      },
       "winner": "B",
       "retry": false,
       "observed": [
@@ -3500,30 +7336,30 @@
           "result": "REFUSED"
         }
       ],
-      "seconds": 0.2688
+      "seconds": 0.1226
     }
   ],
-  "seconds": 25.926,
+  "seconds": 12.855,
   "distribution": {
     "payment": {
-      "VX": 51,
-      "XV": 49
+      "XV": 53,
+      "VX": 47
     },
     "transactions": {
-      "RCB": 18,
-      "BRC": 14,
-      "CBR": 18,
+      "RCB": 35,
       "CRB": 10,
-      "RBC": 19,
-      "BCR": 21
+      "BCR": 5,
+      "CBR": 7,
+      "RBC": 37,
+      "BRC": 6
     },
     "winner": {
-      "C": 63,
-      "B": 37
+      "C": 53,
+      "B": 47
     },
     "retry": {
-      "False": 61,
-      "True": 39
+      "False": 88,
+      "True": 12
     },
     "price": {
       "7": 51,

@@ -2,19 +2,19 @@
 
 All 748 baseline pages, 40 chapters, 58 appendices and 10 charter owners are indexed. Of 1013 numbered requirement candidates, 89 have direct challenge links. The other 924 have family routing only. The [trace index](REQUIREMENTS.md) distinguishes 7 fixture-only keys and all 226 prior decisions.
 
-Public static analysis flagged 2352 function locations. The reviewed register lists 27 interactions and 357 directed resource links. 7 narrow subsets have a local result. 20 remain unverified. Zero production combinations are qualified. No completeness claim follows from source scanning.
+Public static analysis flagged 2363 function locations. The reviewed register lists 28 interactions and 401 directed resource links. 8 narrow subsets have a local result. 20 remain unverified. Zero production combinations are qualified. No completeness claim follows from source scanning.
 
 | Earliest bundle or scope | Local subset | Unverified | Total |
 |---|---:|---:|---:|
 | P0 | 2 | 2 | 4 |
-| P1 | 4 | 9 | 13 |
+| P1 | 5 | 9 | 14 |
 | P2 | 0 | 3 | 3 |
 | P3 | 1 | 4 | 5 |
 | P4 | 0 | 2 | 2 |
-| critical | 6 | 15 | 21 |
+| critical | 7 | 15 | 22 |
 | high | 1 | 5 | 6 |
-| v5.6.1 proposal on v5.6 | 7 | 20 | 27 |
-| local-subset | 7 | 0 | 7 |
+| v5.6.1 proposal on v5.6 | 8 | 20 | 28 |
+| local-subset | 8 | 0 | 8 |
 | no-adapter | 0 | 8 | 8 |
 | partial | 0 | 12 | 12 |
 
@@ -22,7 +22,7 @@ Public static analysis flagged 2352 function locations. The reviewed register li
 
 | Interaction | Direct clauses | Authority and commit | Adverse result to prevent | Recovery | Evidence and residual limits |
 |---|---|---|---|---|---|
-| CMP-COMMERCE-001 | CORE-09, CORE-95, CORE-96, CORE-97, CORE-98, CORE-99, CORE-100, CLS-018, CORE-101 | order, inventory, payment, choice_writer · Serialize capture or fence at payment slot, commit adjustments, successor and outbox under generation check, recheck before sending | Two paid or free successors or a later capture after a definitive void | Keep original exposure, retain conflicting reports and reconcile the missing owner | local-pass · Three SQLite owners, one authoritative budget, fixed credits. No independent downstream. |
+| CMP-COMMERCE-001 | CORE-09, CORE-95, CORE-96, CORE-97, CORE-98, CORE-99, CORE-100, CLS-018, CORE-101 | order, inventory, payment, choice_writer · Serialize capture or fence at payment slot, commit adjustments, successor and outbox under generation check, recheck before sending | Two paid or free successors or a later capture after a definitive void | Keep original exposure, retain conflicting reports and reconcile the missing owner | local-pass · Three local owners, one authoritative budget, no independently executable downstream. Historical credits rechecked at cutover. Live decision time requires a trusted clock. |
 | CMP-SPINE-001 | CORE-02, CORE-03, CORE-101 | adjudicator, indexer · Lock writer, compare head and parents, append decision with cascading invalidation | Withdrawing A1 before promotion leaves B1 current after stale projection restore | Retain history, mark stale projection uncertain, replay contiguous events and promote corrected source | local-pass · One tenant and trusted writer file, restoration of index only. No authority rollback or cross-owner merge. |
 | CMP-ROYALTY-001 | CORE-19, CORE-20, CORE-25, SYS-001, CORE-101 | rights_owner, utilization_meter · Pin the use graph and issue a unique allocation for earned shares | Shared parent counted twice or revocation erases an earned payable | Quarantine cyclic use, deduplicate ancestors and settle accepted use only | unverified · PoC fixed allocation only. Shared DAG and supersession during use unqualified. |
 | CMP-RIGHTS-001 | CORE-12, CORE-47, RGT-001, SCA-001, CORE-101 | publisher, grant_issuer · Consume seat with grant and exact accepted quote | Cached answer or quote replay obtains another seat after revocation | Preserve prior issued right, deny new delivery until terms and supply revalidated | unverified · Adjacent publisher evidence only. No racing scarce seat adapter. |
@@ -44,18 +44,19 @@ Public static analysis flagged 2352 function locations. The reviewed register li
 | CMP-ARCHIVE-001 | CORE-46, CORE-49, RES-001, DSP-001, CORE-101 | archive_operator, appeal_panel · Reserve evidence and adjustment identity across replica loss | Missing evidence becomes affirmation or repeated appeal pays twice | Record unavailable evidence, recover a permitted replica and resume authorized remedy | unverified · No independent appeal panel or archival continuity service. |
 | CMP-IDENTITY-001 | CORE-66, CORE-71, CORE-83, SIG-001, CHN-001, CRY-001, CORE-101 | policy_owner, signing_service · Check negotiated suite, device and recipient at handoff | Offline return downgrades an unavailable signer or revives revoked authority | Preserve history and recovery rights, require authorized reissue for new effect | unverified · Functional verification only. No independent credential rollover or channel migration qualification. |
 | CMP-MIGRATION-001 | CORE-12, CORE-26, CORE-84, MIG-001, MOD-001, CORE-101 | writer, status_authority · Gate activation on reconciled positions and supported terms | Stale restored replica authorizes a new effect with a gap | Keep old terms, expose uncertainty, catch up authoritative history before activation | unverified · Single-writer fixture only. No hyperscale or mixed-version replication test. |
-| CMP-GATEWAY-001 | CORE-01, CORE-04, CORE-73, CORE-101 | principal, gateway · Recheck pinned origin and genesis before signing and preserve lookup handle before send | Changing endpoint inherits an old approval or losing a reply loses the only recovery handle | Reject mismatched authority, retain read handle and obtain fresh scoped approval | local-pass · Public client synthetic transport and authority checks. No deployment qualification. |
-| CMP-OPENSTAY-001 | CORE-09, CLS-018, CORE-101 | local_fixture_operator · Commit the local decision and refusal history before display | Uncertain command or lost delivery releases funds or authorizes replacement | Retain the journal, use status and close before confirming a new stay | local-pass · Local one-transaction test-credit example only. No Compose settlement adapter. |
+| CMP-GATEWAY-001 | CORE-01, CORE-04, CORE-73, CORE-101 | principal, gateway · Recheck pinned origin and genesis before signing and preserve lookup handle before send | Changing endpoint inherits an old approval or losing a reply loses the only recovery handle | Reject mismatched authority, retain read handle and obtain fresh scoped approval | local-pass · Synthetic direct origin and local persistence checks only. Proxied funding requires independently trusted external listener metadata. |
+| CMP-OPENSTAY-001 | CORE-09, CLS-018, CORE-101 | local_fixture_operator · Commit the local decision and refusal history before display | Uncertain command or lost delivery releases funds or authorizes replacement | Retain the journal, use status and close before confirming a new stay | local-pass · Local test credits under a nondecreasing clock. A restored wall clock can reopen expiry. No Compose settlement adapter. |
 | CMP-RECONCILE-001 | CORE-04, CORE-09, CORE-101 | agent_node, original_order_owner · Poll only the original account and operation at recovery | A missing submission silently reissues payment or quote acceptance | Keep exposure pending and resolve original delivery or seek assistance | local-pass · Existing PoC agent tests only. No cross-provider replacement. |
 | CMP-RACE-001 | CORE-09, CLS-018, CORE-101 | payment_owner, order_owner, inventory_owner, broker · Deliver owner decision separately from the generation claim and require a new dispatch decision | A free substitute uses missing evidence or a replay posts twice | Restore the channel, replay the same evidence and inspect the committed generation | local-pass · Fresh adapter processes and separate SQLite files under one operator. No independent services. |
 | CMP-TENANT-001 | CORE-01, CORE-02, CORE-03, CORE-101 | memory_authority, account_operator · Bind an empty file once under the writer lock and require an independent account checkpoint for legacy adoption | A restored journal presents another account's revisions as current | Keep the original journal intact, recover the owner and trusted digest and recheck the signed decision context | local-pass · Local trusted storage and operator checkpoint only. No defense against an administrator replacing the complete file. |
+| CMP-LOCAL-001 | CORE-07, CORE-09, CORE-101 | principal, provider · Serialize the first verified final results with the budget and retain contradictory outcomes under review | A second authentic decision contradicts rejection but the budget stays free | Count the original exposure and preserve both records for supervised review | local-pass · In-memory accounting only. No durable inbox, restart guarantee, independent owner closure or automatic replacement. |
 
 ## Candidate change review
 
 The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes trigger review of the whole supported set. Grouped entries are review assignments, not endorsements.
 
-* sdk has 14 changed paths among 47 tracked candidate inputs.
-* poc has 12 changed paths among 966 tracked candidate inputs.
+* sdk has 20 changed paths among 50 tracked candidate inputs.
+* poc has 18 changed paths among 966 tracked candidate inputs.
 
 ## Source leads without a direct code link
 
@@ -305,10 +306,8 @@ These candidates require human classification. Even linked files can contain unr
 * `sdk:register_0_client/tui_salon.py` · disclosure, persistence
 * `sdk:wwaa_client/remote.py` · authority, recovery
 * `sdk:wwaa_client/spec_help.py` · disclosure
-* `sdk:wwaa_core/broker.py` · accounting, authority, recovery
 * `sdk:wwaa_core/canonical.py` · disclosure
 * `sdk:wwaa_core/ledger.py` · authority, identity, persistence
-* `sdk:wwaa_core/mandate.py` · external, persistence
 * `sdk:wwaa_core/signer_client.py` · authority, disclosure, external, identity, persistence
 * `sdk:wwaa_core/signer_daemon.py` · authority, disclosure, external, identity, persistence, recovery
 * `sdk:wwaa_core/spec_guide.py` · disclosure
