@@ -17,9 +17,9 @@
     "event_id": "choice/slice/generation and original owner operation",
     "evidence": [
       "model-results.json",
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_commerce.py",
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_commerce_composition.py",
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_commerce_t17.py",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_commerce.py",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_commerce_composition.py",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_commerce_t17.py",
       "journeys.json"
     ],
     "evidence_strength": [
@@ -41,12 +41,13 @@
     "guarantee": "Serialize capture or fence at payment slot, commit adjustments, successor and outbox under generation check, recheck before sending",
     "interaction_id": "CMP-COMMERCE-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "Two paid or free successors or a later capture after a definitive void",
     "owner": "order",
     "precondition": "All owners and sealed descendants closed, no active service, current need and terms funded",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "ORDER",
@@ -131,7 +132,7 @@
     "event_id": "tenant/decision/request digest",
     "evidence": [
       "model-results.json",
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_spine_composition.py",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_spine_composition.py",
       "journeys.json"
     ],
     "evidence_strength": [
@@ -150,12 +151,13 @@
     "guarantee": "Lock writer, compare head and parents, append decision with cascading invalidation",
     "interaction_id": "CMP-SPINE-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "Withdrawing A1 before promotion leaves B1 current after stale projection restore",
     "owner": "adjudicator",
     "precondition": "Each exact parent revision is still current",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "SPINE",
@@ -200,7 +202,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "A distinct eligible use references an authorized acyclic ancestor set",
     "authorities": [
       "rights_owner",
@@ -208,16 +210,21 @@
     ],
     "bundle": "P1",
     "code": [
-      "poc:protocol/wwaa_services/ledger_node/rights.py"
+      "poc:protocol/wwaa_services/ledger_node/rights.py",
+      "poc:protocol/wwaa_services/ledger_node/sequencer/translation.py"
     ],
     "commit": "Pin the use graph and issue a unique allocation for earned shares",
     "enforcement": "Pin the use graph and issue a unique allocation for earned shares",
     "event_id": "use/basis/ancestor/asset",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/ledger_service/test_act2_royalty.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "SYS"
@@ -231,10 +238,16 @@
     "forbidden_trace": "Shared parent counted twice or revocation erases an earned payable",
     "guarantee": "Pin the use graph and issue a unique allocation for earned shares",
     "interaction_id": "CMP-ROYALTY-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Shared parent counted twice or revocation erases an earned payable",
     "owner": "rights_owner",
     "precondition": "A distinct eligible use references an authorized acyclic ancestor set",
+    "product_cases": [
+      "poc:tests/protocol/ledger_service/test_act2_royalty.py::test_act2_registered_use_and_one_block_split"
+    ],
     "production_qualified": false,
     "profiles": [
       "SPINE-BOM",
@@ -261,12 +274,12 @@
       "liability",
       "revision"
     ],
-    "risk": "PoC fixed allocation only. Shared DAG and supersession during use unqualified.",
+    "risk": "Fixed tariff. Shared DAG and supersession during use have model evidence only.",
     "safe_fallback": "Quarantine cyclic use, deduplicate ancestors and settle accepted use only",
     "severity": "high",
     "slice": "use/basis/ancestor/asset",
     "temporal_boundary": "at use versus later settlement",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
       "poc:tests/protocol/ledger_service/test_act2_royalty.py",
       "JNY-02",
@@ -277,7 +290,7 @@
       "Pin the use graph and issue a unique allocation for earned shares",
       "Quarantine cyclic use, deduplicate ancestors and settle accepted use only"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "allocation",
@@ -285,7 +298,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Last seat and price belong to the accepted terms under the correct embargo",
     "authorities": [
       "publisher",
@@ -293,16 +306,20 @@
     ],
     "bundle": "P1",
     "code": [
-      "poc:protocol/wwaa_services/agent_node/runtime/rights.py"
+      "poc:protocol/wwaa_core/broker/gate.py"
     ],
     "commit": "Consume seat with grant and exact accepted quote",
     "enforcement": "Consume seat with grant and exact accepted quote",
     "event_id": "grant/seat/quote",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/gate/test_gate_matrix.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "RGT",
@@ -317,10 +334,16 @@
     "forbidden_trace": "Cached answer or quote replay obtains another seat after revocation",
     "guarantee": "Consume seat with grant and exact accepted quote",
     "interaction_id": "CMP-RIGHTS-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Cached answer or quote replay obtains another seat after revocation",
     "owner": "publisher",
     "precondition": "Last seat and price belong to the accepted terms under the correct embargo",
+    "product_cases": [
+      "poc:tests/protocol/gate/test_gate_matrix.py::test_rights_quote_withdrawal_and_reauthorization"
+    ],
     "production_qualified": false,
     "profiles": [
       "WWAP",
@@ -347,14 +370,14 @@
       "quote",
       "revision"
     ],
-    "risk": "Adjacent publisher evidence only. No racing scarce seat adapter.",
+    "risk": "Local consent only. No racing last-seat adapter or remote publisher.",
     "safe_fallback": "Preserve prior issued right, deny new delivery until terms and supply revalidated",
     "severity": "critical",
     "slice": "grant/seat/quote",
     "temporal_boundary": "at issue and cached delivery",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "poc:tests/protocol/node/test_m2_promotion.py",
+      "poc:tests/protocol/gate/test_gate_matrix.py",
       "JNY-01",
       "fixture:RIGHTS"
     ],
@@ -362,7 +385,7 @@
       "Consume seat with grant and exact accepted quote",
       "Preserve prior issued right, deny new delivery until terms and supply revalidated"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "capacity",
@@ -370,7 +393,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Discovery and sponsor selection cannot authorize spend or reuse another audience",
     "authorities": [
       "route_observer",
@@ -378,16 +401,22 @@
     ],
     "bundle": "P2",
     "code": [
+      "sdk:wwaa_client/worker.py",
+      "sdk:wwaa_client/remote.py",
       "sdk:wwaa_core/spec_network.py"
     ],
     "commit": "Rebind current endpoint and audience at gateway before disclosure",
     "enforcement": "Rebind current endpoint and audience at gateway before disclosure",
     "event_id": "tenant/request/provider",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "NET"
@@ -401,10 +430,16 @@
     "forbidden_trace": "New endpoint inherits cross-tenant sponsored request or disclosure",
     "guarantee": "Rebind current endpoint and audience at gateway before disclosure",
     "interaction_id": "CMP-ROUTE-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "New endpoint inherits cross-tenant sponsored request or disclosure",
     "owner": "route_observer",
     "precondition": "Discovery and sponsor selection cannot authorize spend or reuse another audience",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant"
+    ],
     "production_qualified": false,
     "profiles": [
       "ROUTE",
@@ -430,14 +465,14 @@
       "manifest",
       "policy"
     ],
-    "risk": "Compute origin and endpoint binding tested separately. No certification for sponsored discovery, NANDA, MCP or A2A.",
+    "risk": "Synthetic endpoint. No sponsorship, cache federation, NANDA, MCP or A2A.",
     "safe_fallback": "Keep local results, isolate cache by tenant and request fresh consent",
     "severity": "high",
     "slice": "tenant/request/provider",
     "temporal_boundary": "after manifest change and before send",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_compute_scope.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-01",
       "fixture:ROUTE"
     ],
@@ -445,14 +480,14 @@
       "Rebind current endpoint and audience at gateway before disclosure",
       "Keep local results, isolate cache by tenant and request fresh consent"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "endpoint"
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Notes, drafts and learned scores are proposals only",
     "authorities": [
       "principal",
@@ -460,16 +495,22 @@
     ],
     "bundle": "P1",
     "code": [
+      "poc:protocol/wwaa_services/agent_node/runtime/gate_runner.py",
+      "poc:protocol/wwaa_services/agent_node/runtime/border_intake.py",
       "poc:protocol/wwaa_core/broker/gate.py"
     ],
     "commit": "Check authorized spend, rights and disclosure at each tool launch and fallback",
     "enforcement": "Check authorized spend, rights and disclosure at each tool launch and fallback",
     "event_id": "tenant/tool/intent",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/node/test_stage2_mandate_gate_counters.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "FLW"
@@ -483,10 +524,16 @@
     "forbidden_trace": "Model output or verifier silently upgrades a rejected intent",
     "guarantee": "Check authorized spend, rights and disclosure at each tool launch and fallback",
     "interaction_id": "CMP-WORKFLOW-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Model output or verifier silently upgrades a rejected intent",
     "owner": "principal",
     "precondition": "Notes, drafts and learned scores are proposals only",
+    "product_cases": [
+      "poc:tests/protocol/node/test_stage2_mandate_gate_counters.py::test_workflow_approval_fallback_and_scoped_retry"
+    ],
     "production_qualified": false,
     "profiles": [
       "WWAAA",
@@ -514,14 +561,14 @@
       "policy",
       "revision"
     ],
-    "risk": "PoC budget gate only. No qualified live model or workflow gateway.",
+    "risk": "Local drafted proposals and synthetic peer. No live workflow or model gateway.",
     "safe_fallback": "Retain draft, refuse side effect, ask operator for scoped approval",
     "severity": "critical",
     "slice": "tenant/tool/intent",
     "temporal_boundary": "on launch, retry and operator handoff",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "poc:tests/protocol/gate/test_budget.py",
+      "poc:tests/protocol/node/test_stage2_mandate_gate_counters.py",
       "JNY-02",
       "JNY-05",
       "fixture:WORKFLOW"
@@ -530,7 +577,7 @@
       "Check authorized spend, rights and disclosure at each tool launch and fallback",
       "Retain draft, refuse side effect, ask operator for scoped approval"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "intent",
@@ -538,7 +585,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "One authorized lease earns each accepted unit with input and egress restrictions",
     "authorities": [
       "scheduler",
@@ -547,17 +594,21 @@
     ],
     "bundle": "P3",
     "code": [
-      "sdk:wwaa_core/active_state.py",
-      "sdk:wwaa_client/worker.py"
+      "sdk:wwaa_client/worker.py",
+      "sdk:wwaa_client/receipts.py"
     ],
     "commit": "Fence old worker and meter only verified units at acceptance",
     "enforcement": "Fence old worker and meter only verified units at acceptance",
     "event_id": "job/lease/unit",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [],
     "fixture": {
@@ -569,10 +620,16 @@
     "forbidden_trace": "Cancelled job or partial stream pays a late reassigned worker twice",
     "guarantee": "Fence old worker and meter only verified units at acceptance",
     "interaction_id": "CMP-COMPUTE-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Cancelled job or partial stream pays a late reassigned worker twice",
     "owner": "scheduler",
     "precondition": "One authorized lease earns each accepted unit with input and egress restrictions",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_compute_001_reassigned_unit_requires_own_commitment_and_payout"
+    ],
     "production_qualified": false,
     "profiles": [
       "COMPUTE",
@@ -598,14 +655,14 @@
       "liability",
       "receipt"
     ],
-    "risk": "Cutover and compute components exist. Streaming and egress across independent workers unqualified.",
+    "risk": "Synthetic scheduler and payout. No live cancellation, metering or egress authority.",
     "safe_fallback": "Freeze disputed units, preserve prior work and reconcile job ID",
     "severity": "critical",
     "slice": "job/lease/unit",
     "temporal_boundary": "at cancellation, lease transfer and output",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_protocol_invariants.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-01",
       "JNY-02",
       "fixture:COMPUTE"
@@ -614,7 +671,7 @@
       "Fence old worker and meter only verified units at acceptance",
       "Freeze disputed units, preserve prior work and reconcile job ID"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "lease",
@@ -623,7 +680,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "One mature and consented debt is available in its exact asset",
     "authorities": [
       "obligation_owner",
@@ -637,10 +694,14 @@
     "enforcement": "Reserve obligation before external prepare and settle each event once",
     "event_id": "asset/batch/obligation",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_economic_composition.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "CLR"
@@ -654,10 +715,19 @@
     "forbidden_trace": "Retry spends a prepared debt or rounds away residual funding",
     "guarantee": "Reserve obligation before external prepare and settle each event once",
     "interaction_id": "CMP-CLEAR-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Retry spends a prepared debt or rounds away residual funding",
     "owner": "obligation_owner",
     "precondition": "One mature and consented debt is available in its exact asset",
+    "product_cases": [
+      "sdk:tests/test_economic_composition.py::test_CLEAR_prepared_exclusion_dispute_and_restart",
+      "sdk:tests/test_economic_composition.py::test_CLEAR_maturity_consent_rollback_and_abort",
+      "sdk:tests/test_economic_composition.py::test_CLEAR_two_operators_cannot_prepare_same_source",
+      "sdk:tests/test_economic_composition.py::test_CLEAR_statement_failure_does_not_orphan_shares_inside_a_larger_transaction"
+    ],
     "production_qualified": false,
     "profiles": [
       "VOUCH",
@@ -684,14 +754,14 @@
       "prepared",
       "settlement"
     ],
-    "risk": "Local balances only. No production multilateral clearing adapter.",
+    "risk": "Caller binds obligations and authorizes actions. No external prepare, multi-asset netting or cross-book commit.",
     "safe_fallback": "Keep prepared principal locked, reconcile per-asset postings and adjudicate disputed residue",
     "severity": "critical",
     "slice": "asset/batch/obligation",
     "temporal_boundary": "prepare through durable settlement or abort",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_vouch_d183.py",
+      "sdk:tests/test_economic_composition.py",
       "JNY-01",
       "JNY-07",
       "fixture:CLEAR"
@@ -700,7 +770,7 @@
       "Reserve obligation before external prepare and settle each event once",
       "Keep prepared principal locked, reconcile per-asset postings and adjudicate disputed residue"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "prepared",
@@ -709,7 +779,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Protected face, carry, fees and dispute cover have non-overlapping backing",
     "authorities": [
       "asset_issuer",
@@ -724,10 +794,14 @@
     "enforcement": "Bind integer lots and fee intervals at accrual and continuation",
     "event_id": "asset/lot/epoch interval",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_economic_composition.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "CMS",
@@ -743,10 +817,19 @@
     "forbidden_trace": "Index migration privately shelters shares or reuses a fee lot",
     "guarantee": "Bind integer lots and fee intervals at accrual and continuation",
     "interaction_id": "CMP-HOLD-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Index migration privately shelters shares or reuses a fee lot",
     "owner": "asset_issuer",
     "precondition": "Protected face, carry, fees and dispute cover have non-overlapping backing",
+    "product_cases": [
+      "sdk:tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox[lien]",
+      "sdk:tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox[horizon]",
+      "sdk:tests/test_economic_composition.py::test_HOLD_funded_execution_and_exact_d183_return",
+      "sdk:tests/test_economic_composition.py::test_HOLD_tariff_after_decay_preserves_integer_residue_and_replay"
+    ],
     "production_qualified": false,
     "profiles": [
       "IDX",
@@ -779,15 +862,14 @@
       "index",
       "liability"
     ],
-    "risk": "Fixed supply journal and local funding checks. Full Chapter 39 rollover and share-time allocation unverified.",
+    "risk": "Local funding observer. No independent liens, extension market or complete share-time and fee allocation.",
     "safe_fallback": "Record coverage breach, retain senior claim and seek independently funded continuation",
     "severity": "critical",
     "slice": "asset/lot/epoch interval",
     "temporal_boundary": "across rollover, lien and warranty horizon",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_vouch_d183.py",
-      "sdk:tests/test_commerce.py",
+      "sdk:tests/test_economic_composition.py",
       "JNY-07",
       "fixture:HOLD"
     ],
@@ -795,7 +877,7 @@
       "Bind integer lots and fee intervals at accrual and continuation",
       "Record coverage breach, retain senior claim and seek independently funded continuation"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "asset",
@@ -804,20 +886,27 @@
     ]
   },
   {
-    "applicability": "no-adapter",
+    "applicability": "local-subset",
     "assumption": "Each observer budgets only distinct outcomes and preserves subsidy provenance",
     "authorities": [
       "observer",
       "evaluator"
     ],
     "bundle": "P2",
-    "code": [],
+    "code": [
+      "sdk:register_0_client/eigenvouch_local.py"
+    ],
     "commit": "Deduplicate aliases, collateral and cycles before applying scoped ranking",
     "enforcement": "Deduplicate aliases, collateral and cycles before applying scoped ranking",
     "event_id": "observer/outcome/origin",
-    "evidence": [],
+    "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_economic_composition.py"
+    ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "FEV",
@@ -832,10 +921,18 @@
     "forbidden_trace": "Sponsored loop becomes adjudication, payout or additional collateral",
     "guarantee": "Deduplicate aliases, collateral and cycles before applying scoped ranking",
     "interaction_id": "CMP-TRUST-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Sponsored loop becomes adjudication, payout or additional collateral",
     "owner": "observer",
     "precondition": "Each observer budgets only distinct outcomes and preserves subsidy provenance",
+    "product_cases": [
+      "sdk:tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay",
+      "sdk:tests/test_economic_composition.py::test_TRUST_excludes_cycles_subsidy_and_pending_labels",
+      "sdk:tests/test_economic_composition.py::test_TRUST_sponsored_return_link_does_not_hide_a_cycle"
+    ],
     "production_qualified": false,
     "profiles": [
       "EIGENVOUCH",
@@ -861,27 +958,28 @@
       "ranking",
       "receipt"
     ],
-    "risk": "Research evaluation only. No deployed finance or reputation authority attested.",
+    "risk": "Observer supplies canonical identity and policy. No calibrated forecasts, adjudication or trading authority.",
     "safe_fallback": "Exclude linked outcomes, retain origin and escalate to independent authority",
     "severity": "high",
     "slice": "observer/outcome/origin",
     "temporal_boundary": "on each model and sponsorship revision",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
+      "sdk:tests/test_economic_composition.py",
       "fixture:TRUST"
     ],
     "valid_end": [
       "Deduplicate aliases, collateral and cycles before applying scoped ranking",
       "Exclude linked outcomes, retain origin and escalate to independent authority"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "ranking"
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Internal policy changes preserve funded external obligations",
     "authorities": [
       "enterprise",
@@ -889,16 +987,21 @@
     ],
     "bundle": "P3",
     "code": [
-      "poc:protocol/wwaa_services/agent_node/border_contract.py"
+      "poc:protocol/wwaa_services/ledger_node/sequencer/translation.py",
+      "poc:protocol/wwaa_services/ledger_node/rights.py"
     ],
     "commit": "Carry public payable through export, netting and insolvency",
     "enforcement": "Carry public payable through export, netting and insolvency",
     "event_id": "border/obligation/asset",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/ledger_service/test_act2_royalty.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "BDR",
@@ -913,10 +1016,16 @@
     "forbidden_trace": "Changing employer erases upstream liability or discloses private graph",
     "guarantee": "Carry public payable through export, netting and insolvency",
     "interaction_id": "CMP-BORDER-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Changing employer erases upstream liability or discloses private graph",
     "owner": "enterprise",
     "precondition": "Internal policy changes preserve funded external obligations",
+    "product_cases": [
+      "poc:tests/protocol/ledger_service/test_act2_royalty.py::test_act2_registered_use_and_one_block_split"
+    ],
     "production_qualified": false,
     "profiles": [
       "ENCL",
@@ -940,13 +1049,14 @@
       "policy",
       "settlement"
     ],
-    "risk": "Interface exists. No qualified insolvency administrator or independent settlement.",
+    "risk": "Local policy rotation and signed settlement only. No enterprise exit, insolvency operator or independent settlement.",
     "safe_fallback": "Keep external reserve intact and disclose only authorized settlement proof",
     "severity": "critical",
     "slice": "border/obligation/asset",
     "temporal_boundary": "before transfer and after recovery",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
+      "poc:tests/protocol/ledger_service/test_act2_royalty.py",
       "JNY-06",
       "fixture:BORDER"
     ],
@@ -954,7 +1064,7 @@
       "Carry public payable through export, netting and insolvency",
       "Keep external reserve intact and disclose only authorized settlement proof"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "settlement",
@@ -962,7 +1072,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Evidence is retrievable, historically valid and authorized for this recipient now",
     "authorities": [
       "issuer",
@@ -971,16 +1081,20 @@
     "bundle": "P1",
     "code": [
       "sdk:wwaa_client/receipts.py",
-      "poc:protocol/wwaa_services/agent_node/runtime/transfer.py"
+      "sdk:wwaa_core/ledger.py"
     ],
     "commit": "Pin export scope and verify bytes before granting reliance",
     "enforcement": "Pin export scope and verify bytes before granting reliance",
     "event_id": "evidence/purpose/recipient",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "EXP",
@@ -995,10 +1109,16 @@
     "forbidden_trace": "Expired grant or missing replica is reported as a valid current right",
     "guarantee": "Pin export scope and verify bytes before granting reliance",
     "interaction_id": "CMP-EXIT-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Expired grant or missing replica is reported as a valid current right",
     "owner": "issuer",
     "precondition": "Evidence is retrievable, historically valid and authorized for this recipient now",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_exit_001_public_export_preserves_only_the_authorized_view"
+    ],
     "production_qualified": false,
     "profiles": [
       "EXP",
@@ -1025,14 +1145,14 @@
       "policy",
       "receipt"
     ],
-    "risk": "Portable receipt and transfer components only. Retrieval during issuer outage unqualified.",
+    "risk": "Synthetic archive and public export only. No private disclosure adapter or continuous custody.",
     "safe_fallback": "Preserve receipt, stop disclosure and obtain another authorized copy",
     "severity": "critical",
     "slice": "evidence/purpose/recipient",
     "temporal_boundary": "at export, exit, retrieval and current use",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "poc:tests/protocol/node/test_transfer_status.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-06",
       "fixture:EXIT"
     ],
@@ -1040,7 +1160,7 @@
       "Pin export scope and verify bytes before granting reliance",
       "Preserve receipt, stop disclosure and obtain another authorized copy"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "archive",
@@ -1060,10 +1180,12 @@
     "enforcement": "Separate grant admission from event, fault and claim determinations",
     "event_id": "domain/predicate/grant/claim",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "ATT",
@@ -1083,6 +1205,7 @@
     "negative_control": "Renewal erases accrued liability or extends expired signer cover",
     "owner": "credential_issuer",
     "precondition": "An event within scope can survive revocation without extending warranty",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "SPINE-ATTEST",
@@ -1126,7 +1249,7 @@
       "Separate grant admission from event, fault and claim determinations",
       "Withhold fresh reliance, preserve timely claim and limit disclosure"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "grant",
@@ -1135,7 +1258,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Outstanding offline rights are disjoint or fenced by every final owner",
     "authorities": [
       "client_writer",
@@ -1143,17 +1266,21 @@
     ],
     "bundle": "P0",
     "code": [
-      "sdk:wwaa_core/active_state.py",
-      "sdk:wwaa_core/commerce.py"
+      "sdk:wwaa_core/commerce.py",
+      "sdk:wwaa_core/active_state.py"
     ],
     "commit": "Resolve delegate use and fence the prior writer before new spend",
     "enforcement": "Resolve delegate use and fence the prior writer before new spend",
     "event_id": "right/lease/slot",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "CLI"
@@ -1167,10 +1294,16 @@
     "forbidden_trace": "Copied journal restores a previously used right",
     "guarantee": "Resolve delegate use and fence the prior writer before new spend",
     "interaction_id": "CMP-CLIENT-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Copied journal restores a previously used right",
     "owner": "client_writer",
     "precondition": "Outstanding offline rights are disjoint or fenced by every final owner",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_client_001_resolve_offline_use_before_transfer"
+    ],
     "production_qualified": false,
     "profiles": [
       "CLI",
@@ -1195,15 +1328,14 @@
       "lease",
       "mandate"
     ],
-    "risk": "Local lease callbacks only. No independent offline authority or durable lease provider.",
+    "risk": "Caller supplies final writer lease checks. No distributed lease authority.",
     "safe_fallback": "Keep conflicting branches, reconcile offline slots and activate only provably free authority",
     "severity": "critical",
     "slice": "right/lease/slot",
     "temporal_boundary": "before and after restore or authority transfer",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_commerce.py",
-      "sdk:tests/test_protocol_invariants.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-03",
       "JNY-07",
       "fixture:CLIENT"
@@ -1212,7 +1344,7 @@
       "Resolve delegate use and fence the prior writer before new spend",
       "Keep conflicting branches, reconcile offline slots and activate only provably free authority"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "choice",
@@ -1232,10 +1364,12 @@
     "enforcement": "Consume the exact transfer identity once under both branch contexts",
     "event_id": "ancestor/asset/branch/certificate",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "FRK",
@@ -1254,6 +1388,7 @@
     "negative_control": "A proof of absence frees a claim that another branch can still spend",
     "owner": "source_branch",
     "precondition": "Only an exclusive certificate or disjoint allocation can cross branches",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "FRK",
@@ -1295,7 +1430,7 @@
       "Consume the exact transfer identity once under both branch contexts",
       "Retain source lock, preserve branches and await definitive destination evidence"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "allocation",
@@ -1315,10 +1450,12 @@
     "enforcement": "Record authorized handoff independently of adjudication and refund",
     "event_id": "item/leg/handoff",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "LOG",
@@ -1337,6 +1474,7 @@
     "negative_control": "Offline duplicate handoff settles late damage claim",
     "owner": "carrier",
     "precondition": "Possession does not imply acceptance, condition or final liability",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "LOG",
@@ -1374,7 +1512,7 @@
       "Record authorized handoff independently of adjudication and refund",
       "Preserve both claims, stop dependent release, request authorized inspection"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "custody",
@@ -1394,10 +1532,12 @@
     "enforcement": "Advance installation epoch while retaining the prior warranty and accrued use",
     "event_id": "installation/use/epoch",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "LAB"
@@ -1415,6 +1555,7 @@
     "negative_control": "Superseded installation accrues usage or loses its valid claim",
     "owner": "installer",
     "precondition": "Only the active installation earns future work and skill data needs a separate license",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "LAB",
@@ -1452,7 +1593,7 @@
       "Advance installation epoch while retaining the prior warranty and accrued use",
       "Pin old meter evidence, stop old accrual, adjudicate survives replacement"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "revision",
@@ -1473,10 +1614,12 @@
     "enforcement": "Pay one authorized unit while preserving assisted continuity",
     "event_id": "case/program/delivery",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "CARE",
@@ -1496,6 +1639,7 @@
     "negative_control": "Appeal, substitution or duplicate receipt creates a second payment or abandons support",
     "owner": "eligibility_officer",
     "precondition": "Continuity, authorization and delivery are separate decisions",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "HCE",
@@ -1539,7 +1683,7 @@
       "Pay one authorized unit while preserving assisted continuity",
       "Protect case data and open assisted funding review for new units"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "liability",
@@ -1558,9 +1702,12 @@
     "commit": "Consume split inputs once and retain lien lineage through recovery",
     "enforcement": "Consume split inputs once and retain lien lineage through recovery",
     "event_id": "lot/input/claim",
-    "evidence": [],
+    "evidence": [
+      "boundary-results.json"
+    ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "ECO"
@@ -1578,6 +1725,7 @@
     "negative_control": "Sensor anomaly transfers liability or duplicates recovered mass",
     "owner": "lot_custodian",
     "precondition": "Mass, units, liens and prior releases survive recombination",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "ECO",
@@ -1614,7 +1762,7 @@
       "Consume split inputs once and retain lien lineage through recovery",
       "Preserve lots and claims, quarantine discrepancy, require authorized review"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "allocation",
@@ -1634,10 +1782,12 @@
     "enforcement": "Reserve evidence and adjustment identity across replica loss",
     "event_id": "case/appeal/remedy",
     "evidence": [
+      "boundary-results.json",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked"
     ],
     "family_review": [
       "DSP",
@@ -1656,6 +1806,7 @@
     "negative_control": "Missing evidence becomes affirmation or repeated appeal pays twice",
     "owner": "archive_operator",
     "precondition": "Review requires readable bytes and authorized disclosure before deadlines",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "RES",
@@ -1696,7 +1847,7 @@
       "Reserve evidence and adjustment identity across replica loss",
       "Record unavailable evidence, recover a permitted replica and resume authorized remedy"
     ],
-    "verification": "unverified",
+    "verification": "model-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "liability",
@@ -1704,7 +1855,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Historical signature and current authorization have different epochs",
     "authorities": [
       "policy_owner",
@@ -1713,16 +1864,20 @@
     "bundle": "P1",
     "code": [
       "sdk:wwaa_core/identity.py",
-      "sdk:wwaa_core/crypto.py"
+      "sdk:wwaa_client/receipts.py"
     ],
     "commit": "Check negotiated suite, device and recipient at handoff",
     "enforcement": "Check negotiated suite, device and recipient at handoff",
     "event_id": "key/epoch/device/purpose",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "CHN",
@@ -1739,10 +1894,16 @@
     "forbidden_trace": "Offline return downgrades an unavailable signer or revives revoked authority",
     "guarantee": "Check negotiated suite, device and recipient at handoff",
     "interaction_id": "CMP-IDENTITY-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Offline return downgrades an unavailable signer or revives revoked authority",
     "owner": "policy_owner",
     "precondition": "Historical signature and current authorization have different epochs",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_identity_001_rotation_keeps_history_separate_from_authority"
+    ],
     "production_qualified": false,
     "profiles": [
       "SIG",
@@ -1769,15 +1930,14 @@
       "endpoint",
       "policy"
     ],
-    "risk": "Functional verification only. No independent credential rollover or channel migration qualification.",
+    "risk": "Two disposable issuance epochs. No independent rollover service or channel migration.",
     "safe_fallback": "Preserve history and recovery rights, require authorized reissue for new effect",
     "severity": "critical",
     "slice": "key/epoch/device/purpose",
     "temporal_boundary": "authorization, rotation, return and dispatch",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_crypto_signer.py",
-      "sdk:tests/test_wwap_wire.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-06",
       "fixture:IDENTITY"
     ],
@@ -1785,7 +1945,7 @@
       "Check negotiated suite, device and recipient at handoff",
       "Preserve history and recovery rights, require authorized reissue for new effect"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "credential",
@@ -1793,7 +1953,7 @@
     ]
   },
   {
-    "applicability": "partial",
+    "applicability": "local-subset",
     "assumption": "Changing scale or peer version cannot weaken a prior obligation",
     "authorities": [
       "writer",
@@ -1807,10 +1967,14 @@
     "enforcement": "Gate activation on reconciled positions and supported terms",
     "event_id": "tenant/profile/stream position",
     "evidence": [
+      "boundary-results.json",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_cross_authority.py",
       "journeys.json"
     ],
     "evidence_strength": [
-      "specification-only"
+      "specification-only",
+      "bounded-model-checked",
+      "locally-tested"
     ],
     "family_review": [
       "MIG",
@@ -1825,10 +1989,16 @@
     "forbidden_trace": "Stale restored replica authorizes a new effect with a gap",
     "guarantee": "Gate activation on reconciled positions and supported terms",
     "interaction_id": "CMP-MIGRATION-001",
-    "last_verified": {},
+    "last_verified": {
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
+    },
     "negative_control": "Stale restored replica authorizes a new effect with a gap",
     "owner": "writer",
     "precondition": "Changing scale or peer version cannot weaken a prior obligation",
+    "product_cases": [
+      "sdk:tests/test_cross_authority.py::test_cmp_migration_001_reconcile_new_obligations_and_pin_old_terms"
+    ],
     "production_qualified": false,
     "profiles": [
       "MIG",
@@ -1855,14 +2025,14 @@
       "policy",
       "watermark"
     ],
-    "risk": "Single-writer fixture only. No hyperscale or mixed-version replication test.",
+    "risk": "Single active writer and one checkpoint. No multi-region replication or fleet cutover.",
     "safe_fallback": "Keep old terms, expose uncertainty, catch up authoritative history before activation",
     "severity": "high",
     "slice": "tenant/profile/stream position",
     "temporal_boundary": "cutover, failover and replay",
-    "tenant": "profile tenant",
+    "tenant": "single synthetic principal",
     "test_refs": [
-      "sdk:tests/test_protocol_invariants.py",
+      "sdk:tests/test_cross_authority.py",
       "JNY-03",
       "JNY-07",
       "fixture:MIGRATION"
@@ -1871,7 +2041,7 @@
       "Gate activation on reconciled positions and supported terms",
       "Keep old terms, expose uncertainty, catch up authoritative history before activation"
     ],
-    "verification": "unverified",
+    "verification": "local-pass",
     "version": "v5.6.1 proposal on v5.6",
     "writes": [
       "lease",
@@ -1895,8 +2065,8 @@
     "enforcement": "Recheck pinned origin and genesis before signing and preserve lookup handle before send",
     "event_id": "origin/domain/genesis/epoch/request",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_compute_scope.py",
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_receipt_durability.py"
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_compute_scope.py",
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_receipt_durability.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -1913,12 +2083,13 @@
     "guarantee": "Recheck pinned origin and genesis before signing and preserve lookup handle before send",
     "interaction_id": "CMP-GATEWAY-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "Changing endpoint inherits an old approval or losing a reply loses the only recovery handle",
     "owner": "principal",
     "precondition": "Compute spend is explicitly bound to the selected live authority",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "COMPUTE",
@@ -1981,8 +2152,8 @@
     "enforcement": "Commit the local decision and refusal history before display",
     "event_id": "operation/digest/action",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/protocol/commerce_close/test_closure.py",
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/apps/openstay_host/test_closure_ui.py"
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/commerce_close/test_closure.py",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/apps/openstay_host/test_closure_ui.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -1999,12 +2170,13 @@
     "guarantee": "Commit the local decision and refusal history before display",
     "interaction_id": "CMP-OPENSTAY-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "Uncertain command or lost delivery releases funds or authorizes replacement",
     "owner": "local_fixture_operator",
     "precondition": "One actor demonstrates three roles without proving independence",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "ORDER",
@@ -2065,8 +2237,8 @@
     "enforcement": "Poll only the original account and operation at recovery",
     "event_id": "account/operation",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/protocol/node/test_r10_operation_status_scope.py",
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/protocol/node/test_r2_durability_and_idempotency.py"
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/node/test_r10_operation_status_scope.py",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/node/test_r2_durability_and_idempotency.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -2083,12 +2255,13 @@
     "guarantee": "Poll only the original account and operation at recovery",
     "interaction_id": "CMP-RECONCILE-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "A missing submission silently reissues payment or quote acceptance",
     "owner": "agent_node",
     "precondition": "A lookup cannot repeat an effect",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "WWAP",
@@ -2151,7 +2324,7 @@
     "enforcement": "Deliver owner decision separately from the generation claim and require a new dispatch decision",
     "event_id": "booking role/operation/decision",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tools/t17_demo.py"
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tools/t17_demo.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -2168,12 +2341,13 @@
     "guarantee": "Deliver owner decision separately from the generation claim and require a new dispatch decision",
     "interaction_id": "CMP-RACE-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "A free substitute uses missing evidence or a replay posts twice",
     "owner": "payment_owner",
     "precondition": "The delayed payment remains reserved until enough authoritative evidence arrives",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "ORDER",
@@ -2236,8 +2410,8 @@
     "enforcement": "Bind an empty file once under the writer lock and require an independent account checkpoint for legacy adoption",
     "event_id": "tenant/stream position/event digest",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/protocol/spine/test_tenant_binding.py",
-      "https://github.com/worldwideagent/wwaa-poc/blob/be69dee040c4e5e0ef5c0731e17d12ca92abdead/tests/protocol/spine/test_chain.py"
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/spine/test_tenant_binding.py",
+      "https://github.com/worldwideagent/wwaa-poc/blob/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55/tests/protocol/spine/test_chain.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -2254,12 +2428,13 @@
     "guarantee": "Bind an empty file once under the writer lock and require an independent account checkpoint for legacy adoption",
     "interaction_id": "CMP-TENANT-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "A restored journal presents another account's revisions as current",
     "owner": "memory_authority",
     "precondition": "A memory journal belongs to the same tenant across reopening and recovery",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "SPINE",
@@ -2319,7 +2494,7 @@
     "enforcement": "Serialize the first verified final results with the budget and retain contradictory outcomes under review",
     "event_id": "provider/operation/intent digest",
     "evidence": [
-      "https://github.com/worldwideagent/wwaa/blob/06d9999ae4d927457acc303bc0ecc9956850026f/tests/test_protocol_invariants.py"
+      "https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_protocol_invariants.py"
     ],
     "evidence_strength": [
       "specification-only",
@@ -2336,12 +2511,13 @@
     "guarantee": "Serialize the first verified final results with the budget and retain contradictory outcomes under review",
     "interaction_id": "CMP-LOCAL-001",
     "last_verified": {
-      "poc": "be69dee040c4e5e0ef5c0731e17d12ca92abdead",
-      "sdk": "06d9999ae4d927457acc303bc0ecc9956850026f"
+      "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
+      "sdk": "803db3d96d3f7892215afe912216e153d83d8caf"
     },
     "negative_control": "A second authentic decision contradicts rejection but the budget stays free",
     "owner": "principal",
     "precondition": "One trusted final provider owns the whole local outcome and retains refusal through retry",
+    "product_cases": [],
     "production_qualified": false,
     "profiles": [
       "BROKER",

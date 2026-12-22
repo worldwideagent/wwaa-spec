@@ -2,21 +2,20 @@
 
 All 748 baseline pages, 40 chapters, 58 appendices and 10 charter owners are indexed. Of 1013 numbered requirement candidates, 89 have direct challenge links. The other 924 have family routing only. The [trace index](REQUIREMENTS.md) distinguishes 7 fixture-only keys and all 226 prior decisions.
 
-Public static analysis flagged 2363 function locations. The reviewed register lists 28 interactions and 401 directed resource links. 8 narrow subsets have a local result. 20 remain unverified. Zero production combinations are qualified. No completeness claim follows from source scanning.
+Public static analysis flagged 2366 function locations. The reviewed register lists 28 interactions and 401 directed resource links. 21 narrow subsets have a local result. 7 have finite models only and lack adapters. 0 have neither result. See [the 20 new model checks](BOUNDARIES.md) for prefix counts and omitted checks. Zero production combinations are qualified. No completeness claim follows from source scanning.
 
-| Earliest bundle or scope | Local subset | Unverified | Total |
-|---|---:|---:|---:|
-| P0 | 2 | 2 | 4 |
-| P1 | 5 | 9 | 14 |
-| P2 | 0 | 3 | 3 |
-| P3 | 1 | 4 | 5 |
-| P4 | 0 | 2 | 2 |
-| critical | 7 | 15 | 22 |
-| high | 1 | 5 | 6 |
-| v5.6.1 proposal on v5.6 | 8 | 20 | 28 |
-| local-subset | 8 | 0 | 8 |
-| no-adapter | 0 | 8 | 8 |
-| partial | 0 | 12 | 12 |
+| Earliest bundle or scope | Local subset | Model only | Neither | Total |
+|---|---:|---:|---:|---:|
+| P0 | 4 | 0 | 0 | 4 |
+| P1 | 11 | 3 | 0 | 14 |
+| P2 | 2 | 1 | 0 | 3 |
+| P3 | 4 | 1 | 0 | 5 |
+| P4 | 0 | 2 | 0 | 2 |
+| critical | 16 | 6 | 0 | 22 |
+| high | 5 | 1 | 0 | 6 |
+| v5.6.1 proposal on v5.6 | 21 | 7 | 0 | 28 |
+| local-subset | 21 | 0 | 0 | 21 |
+| no-adapter | 0 | 7 | 0 | 7 |
 
 ## Challenges and limits
 
@@ -24,26 +23,26 @@ Public static analysis flagged 2363 function locations. The reviewed register li
 |---|---|---|---|---|---|
 | CMP-COMMERCE-001 | CORE-09, CORE-95, CORE-96, CORE-97, CORE-98, CORE-99, CORE-100, CLS-018, CORE-101 | order, inventory, payment, choice_writer · Serialize capture or fence at payment slot, commit adjustments, successor and outbox under generation check, recheck before sending | Two paid or free successors or a later capture after a definitive void | Keep original exposure, retain conflicting reports and reconcile the missing owner | local-pass · Three local owners, one authoritative budget, no independently executable downstream. Historical credits rechecked at cutover. Live decision time requires a trusted clock. |
 | CMP-SPINE-001 | CORE-02, CORE-03, CORE-101 | adjudicator, indexer · Lock writer, compare head and parents, append decision with cascading invalidation | Withdrawing A1 before promotion leaves B1 current after stale projection restore | Retain history, mark stale projection uncertain, replay contiguous events and promote corrected source | local-pass · One tenant and trusted writer file, restoration of index only. No authority rollback or cross-owner merge. |
-| CMP-ROYALTY-001 | CORE-19, CORE-20, CORE-25, SYS-001, CORE-101 | rights_owner, utilization_meter · Pin the use graph and issue a unique allocation for earned shares | Shared parent counted twice or revocation erases an earned payable | Quarantine cyclic use, deduplicate ancestors and settle accepted use only | unverified · PoC fixed allocation only. Shared DAG and supersession during use unqualified. |
-| CMP-RIGHTS-001 | CORE-12, CORE-47, RGT-001, SCA-001, CORE-101 | publisher, grant_issuer · Consume seat with grant and exact accepted quote | Cached answer or quote replay obtains another seat after revocation | Preserve prior issued right, deny new delivery until terms and supply revalidated | unverified · Adjacent publisher evidence only. No racing scarce seat adapter. |
-| CMP-ROUTE-001 | CORE-01, CORE-50, CORE-73, NET-001, CORE-101 | route_observer, destination · Rebind current endpoint and audience at gateway before disclosure | New endpoint inherits cross-tenant sponsored request or disclosure | Keep local results, isolate cache by tenant and request fresh consent | unverified · Compute origin and endpoint binding tested separately. No certification for sponsored discovery, NANDA, MCP or A2A. |
-| CMP-WORKFLOW-001 | CORE-45, CORE-72, FLW-001, CORE-101 | principal, privileged_broker · Check authorized spend, rights and disclosure at each tool launch and fallback | Model output or verifier silently upgrades a rejected intent | Retain draft, refuse side effect, ask operator for scoped approval | unverified · PoC budget gate only. No qualified live model or workflow gateway. |
-| CMP-COMPUTE-001 | CORE-04, CORE-09, CORE-101 | scheduler, worker, verifier · Fence old worker and meter only verified units at acceptance | Cancelled job or partial stream pays a late reassigned worker twice | Freeze disputed units, preserve prior work and reconcile job ID | unverified · Cutover and compute components exist. Streaming and egress across independent workers unqualified. |
-| CMP-CLEAR-001 | CORE-07, CLR-001, DSP-001, CORE-101 | obligation_owner, clearing_operator · Reserve obligation before external prepare and settle each event once | Retry spends a prepared debt or rounds away residual funding | Keep prepared principal locked, reconcile per-asset postings and adjudicate disputed residue | unverified · Local balances only. No production multilateral clearing adapter. |
-| CMP-HOLD-001 | CORE-85, CORE-86, CORE-88, CORE-89, CORE-92, CORE-94, IDX-001, HLD-001, CMS-001, CORE-101 | asset_issuer, lien_holder · Bind integer lots and fee intervals at accrual and continuation | Index migration privately shelters shares or reuses a fee lot | Record coverage breach, retain senior claim and seek independently funded continuation | unverified · Fixed supply journal and local funding checks. Full Chapter 39 rollover and share-time allocation unverified. |
-| CMP-TRUST-001 | CORE-11, CORE-19, TRU-001, FEV-001, CORE-101 | observer, evaluator · Deduplicate aliases, collateral and cycles before applying scoped ranking | Sponsored loop becomes adjudication, payout or additional collateral | Exclude linked outcomes, retain origin and escalate to independent authority | unverified · Research evaluation only. No deployed finance or reputation authority attested. |
-| CMP-BORDER-001 | CORE-34, ENCL-001, BDR-001, CORE-101 | enterprise, external_creditor · Carry public payable through export, netting and insolvency | Changing employer erases upstream liability or discloses private graph | Keep external reserve intact and disclose only authorized settlement proof | unverified · Interface exists. No qualified insolvency administrator or independent settlement. |
-| CMP-EXIT-001 | CORE-46, CORE-74, EXP-001, PER-001, CORE-101 | issuer, archive_custodian · Pin export scope and verify bytes before granting reliance | Expired grant or missing replica is reported as a valid current right | Preserve receipt, stop disclosure and obtain another authorized copy | unverified · Portable receipt and transfer components only. Retrieval during issuer outage unqualified. |
-| CMP-ATTEST-001 | CORE-53, CORE-54, CORE-55, CORE-57, ATT-001, PRV-001, BND-001, CORE-101 | credential_issuer, warranty_reviewer · Separate grant admission from event, fault and claim determinations | Renewal erases accrued liability or extends expired signer cover | Withhold fresh reliance, preserve timely claim and limit disclosure | unverified · No independent credential or warranty operator. Unlinkability not evaluated. |
-| CMP-CLIENT-001 | CORE-48, CORE-51, CLI-001, CORE-101 | client_writer, delegate · Resolve delegate use and fence the prior writer before new spend | Copied journal restores a previously used right | Keep conflicting branches, reconcile offline slots and activate only provably free authority | unverified · Local lease callbacks only. No independent offline authority or durable lease provider. |
-| CMP-BRANCH-001 | CORE-60, CORE-61, CORE-62, FRK-001, IBC-001, CORE-101 | source_branch, destination_branch · Consume the exact transfer identity once under both branch contexts | A proof of absence frees a claim that another branch can still spend | Retain source lock, preserve branches and await definitive destination evidence | unverified · No cross-branch redemption or compartment provider. |
-| CMP-CUSTODY-001 | CORE-24, LOG-001, RLK-001, CORE-101 | carrier, condition_reviewer · Record authorized handoff independently of adjudication and refund | Offline duplicate handoff settles late damage claim | Preserve both claims, stop dependent release, request authorized inspection | unverified · No physical carrier or condition authority. |
-| CMP-PHYSICAL-001 | CORE-23, CORE-64, LAB-001, CORE-101 | installer, usage_meter · Advance installation epoch while retaining the prior warranty and accrued use | Superseded installation accrues usage or loses its valid claim | Pin old meter evidence, stop old accrual, adjudicate survives replacement | unverified · No physical worker or PoPE verifier. |
-| CMP-CARE-001 | CORE-27, CORE-28, CORE-29, CORE-30, CARE-001, ELG-001, HCE-001, CORE-101 | eligibility_officer, dispatcher, disburser · Pay one authorized unit while preserving assisted continuity | Appeal, substitution or duplicate receipt creates a second payment or abandons support | Protect case data and open assisted funding review for new units | unverified · Synthetic cases only. No care provider, eligibility authority or endowment adapter. |
-| CMP-STEWARDSHIP-001 | CORE-23, CORE-24, ECO-001, CORE-101 | lot_custodian, independent_reviewer · Consume split inputs once and retain lien lineage through recovery | Sensor anomaly transfers liability or duplicates recovered mass | Preserve lots and claims, quarantine discrepancy, require authorized review | unverified · No material custody, sensor or recovery-bond operator. |
-| CMP-ARCHIVE-001 | CORE-46, CORE-49, RES-001, DSP-001, CORE-101 | archive_operator, appeal_panel · Reserve evidence and adjustment identity across replica loss | Missing evidence becomes affirmation or repeated appeal pays twice | Record unavailable evidence, recover a permitted replica and resume authorized remedy | unverified · No independent appeal panel or archival continuity service. |
-| CMP-IDENTITY-001 | CORE-66, CORE-71, CORE-83, SIG-001, CHN-001, CRY-001, CORE-101 | policy_owner, signing_service · Check negotiated suite, device and recipient at handoff | Offline return downgrades an unavailable signer or revives revoked authority | Preserve history and recovery rights, require authorized reissue for new effect | unverified · Functional verification only. No independent credential rollover or channel migration qualification. |
-| CMP-MIGRATION-001 | CORE-12, CORE-26, CORE-84, MIG-001, MOD-001, CORE-101 | writer, status_authority · Gate activation on reconciled positions and supported terms | Stale restored replica authorizes a new effect with a gap | Keep old terms, expose uncertainty, catch up authoritative history before activation | unverified · Single-writer fixture only. No hyperscale or mixed-version replication test. |
+| CMP-ROYALTY-001 | CORE-19, CORE-20, CORE-25, SYS-001, CORE-101 | rights_owner, utilization_meter · Pin the use graph and issue a unique allocation for earned shares | Shared parent counted twice or revocation erases an earned payable | Quarantine cyclic use, deduplicate ancestors and settle accepted use only | local-pass · Fixed tariff. Shared DAG and supersession during use have model evidence only. |
+| CMP-RIGHTS-001 | CORE-12, CORE-47, RGT-001, SCA-001, CORE-101 | publisher, grant_issuer · Consume seat with grant and exact accepted quote | Cached answer or quote replay obtains another seat after revocation | Preserve prior issued right, deny new delivery until terms and supply revalidated | local-pass · Local consent only. No racing last-seat adapter or remote publisher. |
+| CMP-ROUTE-001 | CORE-01, CORE-50, CORE-73, NET-001, CORE-101 | route_observer, destination · Rebind current endpoint and audience at gateway before disclosure | New endpoint inherits cross-tenant sponsored request or disclosure | Keep local results, isolate cache by tenant and request fresh consent | local-pass · Synthetic endpoint. No sponsorship, cache federation, NANDA, MCP or A2A. |
+| CMP-WORKFLOW-001 | CORE-45, CORE-72, FLW-001, CORE-101 | principal, privileged_broker · Check authorized spend, rights and disclosure at each tool launch and fallback | Model output or verifier silently upgrades a rejected intent | Retain draft, refuse side effect, ask operator for scoped approval | local-pass · Local drafted proposals and synthetic peer. No live workflow or model gateway. |
+| CMP-COMPUTE-001 | CORE-04, CORE-09, CORE-101 | scheduler, worker, verifier · Fence old worker and meter only verified units at acceptance | Cancelled job or partial stream pays a late reassigned worker twice | Freeze disputed units, preserve prior work and reconcile job ID | local-pass · Synthetic scheduler and payout. No live cancellation, metering or egress authority. |
+| CMP-CLEAR-001 | CORE-07, CLR-001, DSP-001, CORE-101 | obligation_owner, clearing_operator · Reserve obligation before external prepare and settle each event once | Retry spends a prepared debt or rounds away residual funding | Keep prepared principal locked, reconcile per-asset postings and adjudicate disputed residue | local-pass · Caller binds obligations and authorizes actions. No external prepare, multi-asset netting or cross-book commit. |
+| CMP-HOLD-001 | CORE-85, CORE-86, CORE-88, CORE-89, CORE-92, CORE-94, IDX-001, HLD-001, CMS-001, CORE-101 | asset_issuer, lien_holder · Bind integer lots and fee intervals at accrual and continuation | Index migration privately shelters shares or reuses a fee lot | Record coverage breach, retain senior claim and seek independently funded continuation | local-pass · Local funding observer. No independent liens, extension market or complete share-time and fee allocation. |
+| CMP-TRUST-001 | CORE-11, CORE-19, TRU-001, FEV-001, CORE-101 | observer, evaluator · Deduplicate aliases, collateral and cycles before applying scoped ranking | Sponsored loop becomes adjudication, payout or additional collateral | Exclude linked outcomes, retain origin and escalate to independent authority | local-pass · Observer supplies canonical identity and policy. No calibrated forecasts, adjudication or trading authority. |
+| CMP-BORDER-001 | CORE-34, ENCL-001, BDR-001, CORE-101 | enterprise, external_creditor · Carry public payable through export, netting and insolvency | Changing employer erases upstream liability or discloses private graph | Keep external reserve intact and disclose only authorized settlement proof | local-pass · Local policy rotation and signed settlement only. No enterprise exit, insolvency operator or independent settlement. |
+| CMP-EXIT-001 | CORE-46, CORE-74, EXP-001, PER-001, CORE-101 | issuer, archive_custodian · Pin export scope and verify bytes before granting reliance | Expired grant or missing replica is reported as a valid current right | Preserve receipt, stop disclosure and obtain another authorized copy | local-pass · Synthetic archive and public export only. No private disclosure adapter or continuous custody. |
+| CMP-ATTEST-001 | CORE-53, CORE-54, CORE-55, CORE-57, ATT-001, PRV-001, BND-001, CORE-101 | credential_issuer, warranty_reviewer · Separate grant admission from event, fault and claim determinations | Renewal erases accrued liability or extends expired signer cover | Withhold fresh reliance, preserve timely claim and limit disclosure | model-pass · No independent credential or warranty operator. Unlinkability not evaluated. |
+| CMP-CLIENT-001 | CORE-48, CORE-51, CLI-001, CORE-101 | client_writer, delegate · Resolve delegate use and fence the prior writer before new spend | Copied journal restores a previously used right | Keep conflicting branches, reconcile offline slots and activate only provably free authority | local-pass · Caller supplies final writer lease checks. No distributed lease authority. |
+| CMP-BRANCH-001 | CORE-60, CORE-61, CORE-62, FRK-001, IBC-001, CORE-101 | source_branch, destination_branch · Consume the exact transfer identity once under both branch contexts | A proof of absence frees a claim that another branch can still spend | Retain source lock, preserve branches and await definitive destination evidence | model-pass · No cross-branch redemption or compartment provider. |
+| CMP-CUSTODY-001 | CORE-24, LOG-001, RLK-001, CORE-101 | carrier, condition_reviewer · Record authorized handoff independently of adjudication and refund | Offline duplicate handoff settles late damage claim | Preserve both claims, stop dependent release, request authorized inspection | model-pass · No physical carrier or condition authority. |
+| CMP-PHYSICAL-001 | CORE-23, CORE-64, LAB-001, CORE-101 | installer, usage_meter · Advance installation epoch while retaining the prior warranty and accrued use | Superseded installation accrues usage or loses its valid claim | Pin old meter evidence, stop old accrual, adjudicate survives replacement | model-pass · No physical worker or PoPE verifier. |
+| CMP-CARE-001 | CORE-27, CORE-28, CORE-29, CORE-30, CARE-001, ELG-001, HCE-001, CORE-101 | eligibility_officer, dispatcher, disburser · Pay one authorized unit while preserving assisted continuity | Appeal, substitution or duplicate receipt creates a second payment or abandons support | Protect case data and open assisted funding review for new units | model-pass · Synthetic cases only. No care provider, eligibility authority or endowment adapter. |
+| CMP-STEWARDSHIP-001 | CORE-23, CORE-24, ECO-001, CORE-101 | lot_custodian, independent_reviewer · Consume split inputs once and retain lien lineage through recovery | Sensor anomaly transfers liability or duplicates recovered mass | Preserve lots and claims, quarantine discrepancy, require authorized review | model-pass · No material custody, sensor or recovery-bond operator. |
+| CMP-ARCHIVE-001 | CORE-46, CORE-49, RES-001, DSP-001, CORE-101 | archive_operator, appeal_panel · Reserve evidence and adjustment identity across replica loss | Missing evidence becomes affirmation or repeated appeal pays twice | Record unavailable evidence, recover a permitted replica and resume authorized remedy | model-pass · No independent appeal panel or archival continuity service. |
+| CMP-IDENTITY-001 | CORE-66, CORE-71, CORE-83, SIG-001, CHN-001, CRY-001, CORE-101 | policy_owner, signing_service · Check negotiated suite, device and recipient at handoff | Offline return downgrades an unavailable signer or revives revoked authority | Preserve history and recovery rights, require authorized reissue for new effect | local-pass · Two disposable issuance epochs. No independent rollover service or channel migration. |
+| CMP-MIGRATION-001 | CORE-12, CORE-26, CORE-84, MIG-001, MOD-001, CORE-101 | writer, status_authority · Gate activation on reconciled positions and supported terms | Stale restored replica authorizes a new effect with a gap | Keep old terms, expose uncertainty, catch up authoritative history before activation | local-pass · Single active writer and one checkpoint. No multi-region replication or fleet cutover. |
 | CMP-GATEWAY-001 | CORE-01, CORE-04, CORE-73, CORE-101 | principal, gateway · Recheck pinned origin and genesis before signing and preserve lookup handle before send | Changing endpoint inherits an old approval or losing a reply loses the only recovery handle | Reject mismatched authority, retain read handle and obtain fresh scoped approval | local-pass · Synthetic direct origin and local persistence checks only. Proxied funding requires independently trusted external listener metadata. |
 | CMP-OPENSTAY-001 | CORE-09, CLS-018, CORE-101 | local_fixture_operator · Commit the local decision and refusal history before display | Uncertain command or lost delivery releases funds or authorizes replacement | Retain the journal, use status and close before confirming a new stay | local-pass · Local test credits under a nondecreasing clock. A restored wall clock can reopen expiry. No Compose settlement adapter. |
 | CMP-RECONCILE-001 | CORE-04, CORE-09, CORE-101 | agent_node, original_order_owner · Poll only the original account and operation at recovery | A missing submission silently reissues payment or quote acceptance | Keep exposure pending and resolve original delivery or seek assistance | local-pass · Existing PoC agent tests only. No cross-provider replacement. |
@@ -55,8 +54,8 @@ Public static analysis flagged 2363 function locations. The reviewed register li
 
 The [change ledger](changed.json) includes additions, edits and deletions. All candidate changes trigger review of the whole supported set. Grouped entries are review assignments, not endorsements.
 
-* sdk has 20 changed paths among 50 tracked candidate inputs.
-* poc has 18 changed paths among 966 tracked candidate inputs.
+* sdk has 26 changed paths among 52 tracked candidate inputs.
+* poc has 22 changed paths among 966 tracked candidate inputs.
 
 ## Source leads without a direct code link
 
@@ -172,19 +171,21 @@ These candidates require human classification. Even linked files can contain unr
 * `poc:protocol/wwaa_services/agent_node/backends/border_backend.py` · external
 * `poc:protocol/wwaa_services/agent_node/backends/hooks_backend.py` · authority, disclosure
 * `poc:protocol/wwaa_services/agent_node/backends/mesh_backend.py` · authority, disclosure, external
+* `poc:protocol/wwaa_services/agent_node/border_contract.py` · disclosure, external, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/close_service.py` · external
 * `poc:protocol/wwaa_services/agent_node/config.py` · disclosure, external, persistence
 * `poc:protocol/wwaa_services/agent_node/hooks_contract.py` · authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/mesh_contract.py` · authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/runtime/approvals.py` · authority, external, identity, persistence
-* `poc:protocol/wwaa_services/agent_node/runtime/border_intake.py` · accounting, authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/runtime/bundle_checks.py` · authority, external, identity, persistence
 * `poc:protocol/wwaa_services/agent_node/runtime/display.py` · disclosure
 * `poc:protocol/wwaa_services/agent_node/runtime/disputes.py` · accounting
 * `poc:protocol/wwaa_services/agent_node/runtime/engine.py` · accounting, authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/runtime/memory.py` · authority, disclosure, external, identity, persistence
+* `poc:protocol/wwaa_services/agent_node/runtime/rights.py` · authority, disclosure, persistence
 * `poc:protocol/wwaa_services/agent_node/runtime/sealed.py` · accounting, authority, disclosure, external, identity, persistence
 * `poc:protocol/wwaa_services/agent_node/runtime/status.py` · accounting, authority, disclosure, external, identity, persistence
+* `poc:protocol/wwaa_services/agent_node/runtime/transfer.py` · accounting, authority, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/agent_node/store/db.py` · accounting, authority, disclosure, identity, persistence, recovery
 * `poc:protocol/wwaa_services/bootstrap/__main__.py` · disclosure, external, persistence, recovery
 * `poc:protocol/wwaa_services/bootstrap/genesis.py` · accounting, authority, disclosure, external, identity, persistence
@@ -220,7 +221,6 @@ These candidates require human classification. Even linked files can contain unr
 * `poc:protocol/wwaa_services/ledger_node/core.py` · accounting, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/ledger_node/sequencer/service.py` · accounting, authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/ledger_node/sequencer/store.py` · accounting, authority, disclosure, identity, persistence, recovery
-* `poc:protocol/wwaa_services/ledger_node/sequencer/translation.py` · accounting, authority, disclosure, external, identity, persistence
 * `poc:protocol/wwaa_services/ledger_node/validator/keystore.py` · authority, disclosure, identity, persistence, recovery
 * `poc:protocol/wwaa_services/ledger_node/validator/service.py` · authority, disclosure, external, identity, persistence, recovery
 * `poc:protocol/wwaa_services/ledger_node/validator/store.py` · identity, persistence, recovery
@@ -301,13 +301,11 @@ These candidates require human classification. Even linked files can contain unr
 * `poc:tools/wp_check.py` · disclosure, persistence
 * `sdk:audit_targets/flawed_ack_broker.py` · external
 * `sdk:register_0_client/crypto_envelope.py` · authority, identity, persistence
-* `sdk:register_0_client/eigenvouch_local.py` · identity
 * `sdk:register_0_client/salon_client.py` · accounting, authority, disclosure, external, identity, persistence
 * `sdk:register_0_client/tui_salon.py` · disclosure, persistence
-* `sdk:wwaa_client/remote.py` · authority, recovery
 * `sdk:wwaa_client/spec_help.py` · disclosure
 * `sdk:wwaa_core/canonical.py` · disclosure
-* `sdk:wwaa_core/ledger.py` · authority, identity, persistence
+* `sdk:wwaa_core/crypto.py` · authority, disclosure, identity
 * `sdk:wwaa_core/signer_client.py` · authority, disclosure, external, identity, persistence
 * `sdk:wwaa_core/signer_daemon.py` · authority, disclosure, external, identity, persistence, recovery
 * `sdk:wwaa_core/spec_guide.py` · disclosure

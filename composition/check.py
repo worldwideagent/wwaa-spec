@@ -16,6 +16,7 @@ from pathlib import Path
 import boundaries
 import journeys
 import model
+import product_checks
 from inventory import BASE, ROOT, corpus, encode, git, snapshot
 from register import (
     COLUMNS,
@@ -25,6 +26,7 @@ from register import (
     graph,
     impact,
     load_rows,
+    local_review,
     read,
     report,
     review,
@@ -34,6 +36,24 @@ from register import (
 SPEC = ROOT.parent
 TIP = SPEC / "docs/v5.6.1"
 MANDATORY = {"COMMERCE", "SPINE", "GATEWAY", "OPENSTAY", "RECONCILE", "RACE", "TENANT", "LOCAL"}
+
+
+MANDATORY |= {
+    "ROYALTY",
+    "RIGHTS",
+    "ROUTE",
+    "WORKFLOW",
+    "COMPUTE",
+    "CLEAR",
+    "HOLD",
+    "TRUST",
+    "BORDER",
+    "EXIT",
+    "CLIENT",
+    "IDENTITY",
+    "MIGRATION",
+}
+MODEL_ONLY = {"ATTEST", "BRANCH", "CUSTODY", "PHYSICAL", "CARE", "STEWARDSHIP", "ARCHIVE"}
 
 
 def require(value, message):
@@ -293,8 +313,25 @@ def check_workflow(text, commits):
     )
 
 
+def check_packages(summary, revision):
+    require(summary.get("revision") == revision, "stale OpenStay results")
+    packages = summary["packages"]
+    require(
+        len(packages) == 33 and {"NODE", "GATE", "LEDGER", "CLOSE", "RUNNER", "SPINE"} <= packages.keys(),
+        "missing package results",
+    )
+    for name, counts in packages.items():
+        require(
+            counts.keys() <= {"passed", "xfailed"} and type(counts["passed"]) is int and counts["passed"] > 0,
+            "incomplete package " + name,
+        )
+        require(counts.get("xfailed", 0) == (2 if name == "RUNNER" else 0), "unexpected failure in " + name)
+    require(len(set(summary["expected_failures"])) == 2, "unidentified RUNNER exclusions")
+
+
 def artifacts():
     candidate, baseline, evidence = read("candidate.json"), read("baseline.json"), read("evidence.json")
+    check_packages(read("openstay-results.json"), evidence["commits"]["poc"])
     data = corpus()
     require(data == read("inventory.json"), "broken requirement index")
     require(
@@ -303,6 +340,12 @@ def artifacts():
     )
     rows = compile_register(load_rows(), evidence)
     require(MANDATORY == PROGRAMS, "narrowed regression selection")
+    require(
+        boundaries.TOPICS == MODEL_ONLY | product_checks.SDK.keys() | product_checks.POC.keys(),
+        "missing boundary coverage",
+    )
+    require(not MODEL_ONLY & PROGRAMS, "model promoted without adapter review")
+    require(MODEL_ONLY <= {r["interaction_id"][4:-4] for r in rows}, "missing model-only interaction")
     workflows = [SPEC / "ci/composition.yml", SPEC / ".github/workflows/composition.yml"]
     require(any(path.is_file() for path in workflows), "missing composition workflow")
     for path in workflows:
@@ -323,7 +366,7 @@ def artifacts():
             "properties": {
                 "interaction_id": {"pattern": "^CMP-[A-Z]+-[0-9]{3}$", "type": "string"},
                 "bundle": {"enum": ["P0", "P1", "P2", "P3", "P4"]},
-                "verification": {"enum": ["local-pass", "unverified"]},
+                "verification": {"enum": ["local-pass", "model-pass", "unverified"]},
                 "requirement_refs": {"type": "array", "minItems": 1},
                 "test_refs": {"type": "array", "minItems": 1},
             },
@@ -336,6 +379,7 @@ def artifacts():
         "graph.json": encode(edges),
         "changed.json": encode(changes),
         "REPORT.md": report(rows, edges, changes, candidate),
+        "LOCAL.md": local_review(rows, evidence),
     }
 
 
@@ -361,10 +405,15 @@ def run_products(roots, mode):
     )
     if mode == "inputs":
         return
+    if mode != "stress":
+        product_checks.verify(sdk, poc)
+        if mode == "verify20":
+            return
     env = dict(os.environ, WWAA_SDK_DIR=str(sdk))
     env.pop("PYTHONPATH", None)
     env.pop("PYTEST_ADDOPTS", None)
     env.pop("K", None)
+    env.pop("WP_PYTEST_ARGS", None)
     if mode == "stress":
         env["WWAA_CLS_T17_RUNS"] = str(max(10000, int(env.get("WWAA_CLS_T17_RUNS", 10000))))
         run(
@@ -384,18 +433,21 @@ def run_products(roots, mode):
     if mode == "full":
         run(poc, "make", "contracts-check", "boundaries-static", "test-all", env=env)
     else:
-        for wp in ["CLOSE", "A1", "NODE", "SPINE", "LEDGER", "0C"]:
+        for wp in ["CLOSE", "A1", "GATE", "NODE", "SPINE", "LEDGER", "0C"]:
             run(poc, "python3", "-B", "tools/wp_check.py", wp, "--no-ownership", env=env)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["fast", "render", "inputs", "affected", "full", "release", "stress"])
+    parser.add_argument(
+        "mode", choices=["fast", "render", "inputs", "verify20", "affected", "full", "release", "stress"]
+    )
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--poc", type=Path)
     parser.add_argument("--previous", type=Path, help="review against a prior graph including deleted edges")
     args = parser.parse_args()
-    manifests()
+    if args.mode != "render":
+        manifests()
     fixtures()
     files = artifacts()
     for name, body in files.items():
@@ -403,7 +455,9 @@ def main():
             (ROOT / name).write_text(body)
         else:
             require((ROOT / name).read_text() == body, f"stale or altered {name}")
-    if args.mode != "render":
+    if args.mode == "render":
+        manifests()
+    else:
         run(SPEC, sys.executable, "-B", "composition/test_checker.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
@@ -417,7 +471,7 @@ def main():
     if args.mode == "release":
         blocked = [r["interaction_id"] for r in rows if not r["production_qualified"]]
         require(not blocked, "No production evidence for " + ", ".join(blocked))
-    if args.mode in {"inputs", "affected", "full", "stress"}:
+    if args.mode in {"inputs", "verify20", "affected", "full", "stress"}:
         if not args.sdk or not args.poc:
             parser.error("Supply --sdk and --poc for product verification")
         run_products({"sdk": args.sdk.resolve(), "poc": args.poc.resolve()}, args.mode)

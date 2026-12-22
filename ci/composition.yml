@@ -35,13 +35,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: worldwideagent/wwaa
-          ref: 06d9999ae4d927457acc303bc0ecc9956850026f
+          ref: 803db3d96d3f7892215afe912216e153d83d8caf
           persist-credentials: false
           path: sdk
       - uses: actions/checkout@v4
         with:
           repository: worldwideagent/wwaa-poc
-          ref: be69dee040c4e5e0ef5c0731e17d12ca92abdead
+          ref: 0e74b8cca2d37754e7ce3e751f6f4e7887c11e55
           persist-credentials: false
           path: poc
       - name: Install isolated fixture tooling
@@ -72,6 +72,9 @@ jobs:
             composition/REPORT.md
             composition/evidence.json
             composition/model-results.json
+            composition/boundary-results.json
+            composition/BOUNDARIES.md
+            composition/LOCAL.md
       - name: Fail closed on unsupported release claims
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         run: python -B composition/check.py release

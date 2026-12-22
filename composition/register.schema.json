@@ -26,6 +26,7 @@
       "verification": {
         "enum": [
           "local-pass",
+          "model-pass",
           "unverified"
         ]
       }

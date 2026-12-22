@@ -6,8 +6,9 @@ from dataclasses import replace
 
 import boundaries
 import model
+import product_checks
 from boundary_cases import cases
-from check import SPEC, check_order, check_products, check_schedules, check_workflow
+from check import SPEC, check_order, check_packages, check_products, check_schedules, check_workflow
 from register import compile_register, load_rows, read, validate
 
 
@@ -35,6 +36,14 @@ class BoundaryChecks(unittest.TestCase):
         case = boundaries.mutant(self.cases["HOLD"])
         with self.assertRaisesRegex(boundaries.Violation, "duplicate effect"):
             boundaries.replay(case, "credit credit")
+
+    def test_empty_skipped_or_duplicated_node_ids_do_not_qualify(self):
+        node = product_checks.required("HOLD")[0].removeprefix("sdk:")
+        line = node + " PASSED [100%]\n"
+        product_checks.check_output(line, [node])
+        for log in ("", line.replace("PASSED", "SKIPPED"), line + line, line.replace("[lien]", "[other]")):
+            with self.assertRaises(ValueError):
+                product_checks.check_output(log, [node])
 
     def test_vacuous_monitor_is_rejected(self):
         case = replace(self.cases["ROUTE"], oracle=lambda *args: True)
@@ -142,6 +151,27 @@ class RegisterChecks(unittest.TestCase):
             next(r for r in raw if r["topic"] == "SPINE")[key] = change
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.validate(raw, self.evidence)
+
+    def test_new_failures_and_stale_package_reports_are_rejected(self):
+        summary = read("openstay-results.json")
+        with self.assertRaises(ValueError):
+            check_packages(summary, "other-revision")
+        summary["packages"]["NODE"]["failed"] = 1
+        with self.assertRaises(ValueError):
+            check_packages(summary, self.evidence["commits"]["poc"])
+
+    def test_model_only_entry_cannot_inherit_product_verdict(self):
+        rows = compile_register(load_rows(), self.evidence)
+        row = next(r for r in rows if r["interaction_id"] == "CMP-CARE-001")
+        row["evidence_strength"].append("locally-tested")
+        with self.assertRaises(ValueError):
+            validate(rows, self.evidence, self.candidate, self.requirements)
+
+    def test_removed_product_observation_is_detected(self):
+        changed = copy.deepcopy(self.evidence)
+        changed["runs"]["HOLD"]["cases"].pop()
+        with self.assertRaises(ValueError):
+            self.validate(load_rows(), changed)
 
     def test_evidence_is_specific_to_the_command(self):
         for change in (
