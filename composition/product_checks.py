@@ -12,6 +12,17 @@ from pathlib import Path
 
 CROSS = "tests/test_cross_authority.py"
 ECONOMIC = "tests/test_economic_composition.py"
+PEER = "tests/protocol/node/test_r2_memory_border_owner_housekeeping.py"
+PEER_CASE = "test_peer_admission_requires_current_scope"
+PEER_REQUIRED = [
+    f"{PEER}::{PEER_CASE}[{param}]"
+    for param in (
+        "domain-ReasonCode.EVIDENCE_SIGNATURE_INVALID",
+        "writer-ReasonCode.WRITER_FENCED",
+        "missing-writer-ReasonCode.WRITER_FENCED",
+        "channel-ReasonCode.GRANT_RESTRICTED",
+    )
+]
 SDK = {
     "ROUTE": (CROSS, ["test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant"]),
     "COMPUTE": (CROSS, ["test_cmp_compute_001_reassigned_unit_requires_own_commitment_and_payout"]),
@@ -72,7 +83,10 @@ POC = {
 def required(topic):
     if topic in SDK:
         filename, tests = SDK[topic]
-        return ["sdk:" + filename + "::" + t for t in tests]
+        refs = ["sdk:" + filename + "::" + t for t in tests]
+        if topic == "ROUTE":
+            refs.extend("poc:" + node for node in PEER_REQUIRED)
+        return refs
     _, path, name = POC[topic]
     return ["poc:" + path + "::" + name]
 
@@ -93,13 +107,29 @@ def execute(root: Path, env, argv, expected):
     check_output(run.stdout, expected)
 
 
-def verify(sdk, poc):
-    env = {
+def test_env():
+    return {
         k: v
         for k, v in os.environ.items()
         if k not in {"PYTHONPATH", "PYTEST_ADDOPTS", "K", "WP_PYTEST_ARGS"}
     }
-    expected = [ref.removeprefix("sdk:") for topic in SDK for ref in required(topic)]
+
+
+def verify_peer(poc):
+    """Exercise the receiving service directly without installing the starter SDK."""
+    execute(
+        poc,
+        dict(test_env(), K=PEER_CASE, WP_PYTEST_ARGS="-vv --color=no"),
+        ["python3", "-B", "tools/wp_check.py", "NODE", "--no-ownership", "--no-lint"],
+        PEER_REQUIRED,
+    )
+
+
+def verify(sdk, poc):
+    env = test_env()
+    expected = [
+        ref.removeprefix("sdk:") for topic in SDK for ref in required(topic) if ref.startswith("sdk:")
+    ]
     execute(
         sdk,
         env,
@@ -117,6 +147,7 @@ def verify(sdk, poc):
         ],
         expected,
     )
+    verify_peer(poc)
     for wp, path, name in sorted(set(POC.values())):
         # LEDGER has a second pytest command for journal fixtures. Keep that
         # command nonempty without counting it as another composition.
@@ -128,7 +159,7 @@ def verify(sdk, poc):
             [path + "::" + name],
         )
     print(
-        f"Verified {len(expected)} SDK and {len(set(POC.values()))} OpenStay cases across "
+        f"Verified {len(expected)} SDK and {len(set(POC.values())) + len(PEER_REQUIRED)} OpenStay cases across "
         f"{len(SDK) + len(POC)} local subsets.",
         flush=True,
     )

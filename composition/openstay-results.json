@@ -1,6 +1,6 @@
 {
-  "revision": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55",
-  "selection": "full package selection, separate invocations",
+  "revision": "b155b8ad8b4bded14e061f93d46c220e2ddca59f",
+  "selection": "make test-all SLOTS=2, isolated full selection",
   "packages": {
     "0B": {
       "passed": 435
@@ -75,7 +75,7 @@
       "passed": 39
     },
     "NODE": {
-      "passed": 125
+      "passed": 129
     },
     "P1": {
       "passed": 21

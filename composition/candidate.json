@@ -1490,17 +1490,17 @@
       },
       "protocol/wwaa_core/wwap/envelope.py": {
         "authority+persistence+identity": [
-          "verify_envelope@259"
+          "verify_envelope@263"
         ],
         "identity": [
-          "key_id_for@129",
-          "unsigned_envelope@147",
-          "prepare_signed_context@164",
-          "signed_context_bytes@219",
-          "attach_signature@224"
+          "key_id_for@133",
+          "unsigned_envelope@151",
+          "prepare_signed_context@168",
+          "signed_context_bytes@223",
+          "attach_signature@228"
         ],
         "persistence+identity": [
-          "keyset_commitment_for@137"
+          "keyset_commitment_for@141"
         ]
       },
       "protocol/wwaa_core/wwap/messages.py": {
@@ -2208,41 +2208,41 @@
       },
       "protocol/wwaa_services/agent_node/runtime/border_intake.py": {
         "accounting": [
-          "_evidence_settlement_operation_id@55",
-          "_undisputed_settle_amount@80",
-          "_is_verified_counterparty_for_terms@505",
-          "_select_bound_hold_for_slot@597",
-          "_evidence_settlement_applied@924"
+          "_evidence_settlement_operation_id@65",
+          "_undisputed_settle_amount@90",
+          "_is_verified_counterparty_for_terms@522",
+          "_select_bound_hold_for_slot@614",
+          "_evidence_settlement_applied@941"
         ],
         "accounting+external+persistence+recovery": [
-          "_reconcile_evidence_settlement_conflict@952"
+          "_reconcile_evidence_settlement_conflict@969"
         ],
         "accounting+persistence": [
-          "_park_evidence_settlement_unknown@945"
+          "_park_evidence_settlement_unknown@962"
         ],
         "accounting+persistence+disclosure": [
-          "_record_provider_holds_for_terms@1020"
+          "_record_provider_holds_for_terms@1037"
         ],
         "accounting+persistence+identity": [
-          "record_observation_signature@533"
+          "record_observation_signature@550"
         ],
         "authority+accounting+external+persistence+identity": [
-          "_process_admitted@218"
+          "_process_admitted@235"
         ],
         "authority+accounting+external+persistence+recovery+disclosure+identity": [
-          "_maybe_settle_cosigned_observation@673"
+          "_maybe_settle_cosigned_observation@690"
         ],
         "authority+persistence": [
-          "handle_envelope@132"
+          "handle_envelope@142"
         ],
         "authority+persistence+identity": [
-          "_verify_cosigned_observation@637"
+          "_verify_cosigned_observation@654"
         ],
         "external": [
-          "_submitted_instruction_amount@93"
+          "_submitted_instruction_amount@103"
         ],
         "persistence": [
-          "compute_terms_previews@1125"
+          "compute_terms_previews@1142"
         ]
       },
       "protocol/wwaa_services/agent_node/runtime/bundle_checks.py": {
@@ -2491,33 +2491,33 @@
       },
       "protocol/wwaa_services/agent_node/runtime/status.py": {
         "accounting+external": [
-          "_emit_hold_open_event@535",
-          "_emit_hold_terminal_event@565"
+          "_emit_hold_open_event@537",
+          "_emit_hold_terminal_event@567"
         ],
         "accounting+external+identity": [
-          "_compute_hold_settlement_figures@478"
+          "_compute_hold_settlement_figures@480"
         ],
         "accounting+external+persistence+identity": [
-          "sync_holds_and_clock@363"
+          "sync_holds_and_clock@365"
         ],
         "accounting+identity": [
-          "_bond_lien_released_figure@513"
+          "_bond_lien_released_figure@515"
         ],
         "accounting+persistence": [
-          "format_account_balances@744"
+          "format_account_balances@746"
         ],
         "authority+accounting+external+persistence+disclosure": [
-          "_finalize_operation_after_holds@604"
+          "_finalize_operation_after_holds@606"
         ],
         "authority+disclosure": [
           "_fetch_and_cache_status@103"
         ],
         "authority+identity": [
           "get_gate_context@176",
-          "verify_latest_checkpoint@265"
+          "verify_latest_checkpoint@267"
         ],
         "authority+persistence+disclosure": [
-          "sync_pending_registrations@288"
+          "sync_pending_registrations@290"
         ],
         "disclosure": [
           "get_account_status@148"
@@ -2527,12 +2527,12 @@
           "get_peer_envelope_snapshot@217"
         ],
         "external+persistence": [
-          "_posted_figures@435"
+          "_posted_figures@437"
         ],
         "identity": [
           "current_ledger_epoch@76",
           "current_watermark@93",
-          "get_spine_key_snapshot@247"
+          "get_spine_key_snapshot@249"
         ]
       },
       "protocol/wwaa_services/agent_node/runtime/transfer.py": {
@@ -5101,7 +5101,7 @@
       "protocol/wwaa_core/wwap/__init__.py": "6ceeab6fc3aa6c7ab8104f61bd0a3d4fbb42b300",
       "protocol/wwaa_core/wwap/_codec.py": "5a99f8e3819b9d8d42e4599f5e0898b082c462fa",
       "protocol/wwaa_core/wwap/cosign.py": "ab0ba899235572ee070cbd64cf6c93531da8f90a",
-      "protocol/wwaa_core/wwap/envelope.py": "2cba3c1be7b541fd3e323997f77888955b38d49b",
+      "protocol/wwaa_core/wwap/envelope.py": "8fe5ead170da8760d97b5a27ca0679131e56ad7d",
       "protocol/wwaa_core/wwap/messages.py": "ff7556f39dd8691c7dc7673eec30da453d1f7358",
       "protocol/wwaa_core/wwap/operation.py": "ca0534a84b90815dde76ad961d86ddac8681ef8c",
       "protocol/wwaa_core/wwap/sealed_delivery.py": "495f75d3b83bf78e2c79655e65b378e386738ccc",
@@ -5147,7 +5147,7 @@
       "protocol/wwaa_services/agent_node/ports.py": "0efac69b55cc986d77c400c5375a44943ed4f788",
       "protocol/wwaa_services/agent_node/runtime/__init__.py": "433a4a6be4a7034b04f4f78c16eaac56a0a89897",
       "protocol/wwaa_services/agent_node/runtime/approvals.py": "6b05cf9ede5294d0dc8556fa54577da3dec80e40",
-      "protocol/wwaa_services/agent_node/runtime/border_intake.py": "72f2ada44b2ecc4cb8ec8ef0a4a7d2607e69e185",
+      "protocol/wwaa_services/agent_node/runtime/border_intake.py": "6a76fcf2b5d1d2e9190aa0832d47dfab9a3f0851",
       "protocol/wwaa_services/agent_node/runtime/bundle_checks.py": "4a1510c88e8967cac1fd01ca3a8bfd9d776d1271",
       "protocol/wwaa_services/agent_node/runtime/display.py": "5962ac6d3b77ed448442d362ef9c5cd4d899c88a",
       "protocol/wwaa_services/agent_node/runtime/disputes.py": "c2895ed89de7c08d89cb3dc6985b16526f07e45e",
@@ -5158,7 +5158,7 @@
       "protocol/wwaa_services/agent_node/runtime/rights.py": "dd19410365b007aa5bd4d392a3ae9212f131fb53",
       "protocol/wwaa_services/agent_node/runtime/sealed.py": "a3cd3460825eea74be467a3fd83e6037d63c6c15",
       "protocol/wwaa_services/agent_node/runtime/state_facts.py": "733804a25ad5557084c74e04f1c22eb4a31799a9",
-      "protocol/wwaa_services/agent_node/runtime/status.py": "5aa4b2f7541051a38c15a9e552b968075e056239",
+      "protocol/wwaa_services/agent_node/runtime/status.py": "918e67ff2b9158db6d8fe70748155a26ff062589",
       "protocol/wwaa_services/agent_node/runtime/transfer.py": "1aff475d53e36d2773aefb805c353e155697f88a",
       "protocol/wwaa_services/agent_node/store/__init__.py": "38ca1cffe67fb074b0f1b29094ca45dd8ee44c22",
       "protocol/wwaa_services/agent_node/store/db.py": "4ecc0039aa90584b047e1cf8187209f754b183e8",
@@ -5577,7 +5577,7 @@
       "tests/protocol/node/test_r13_ledger_wait_and_pending_sync.py": "88c3763bd9db24bb4604431ca3bc7a6693ed8a14",
       "tests/protocol/node/test_r14_nlsec.py": "2a508c0d9a4b4a0536c361871591332e2c7be823",
       "tests/protocol/node/test_r2_durability_and_idempotency.py": "e1be34d5174923f25162fbdb125061a97804c47f",
-      "tests/protocol/node/test_r2_memory_border_owner_housekeeping.py": "6402e0ebf386dcbf62172b52127756b4ea7d9e58",
+      "tests/protocol/node/test_r2_memory_border_owner_housekeeping.py": "affc811a31e165b34018f3500e81516b7f963db0",
       "tests/protocol/node/test_r2_signer_and_ledger.py": "971afb05ae3cdd379aa588710167bc157d600ca9",
       "tests/protocol/node/test_r3_adoption.py": "06575cbdf313ea60c49e8ac4612e8babfa463a38",
       "tests/protocol/node/test_r4_display_and_hooks.py": "029482ba9bb01045d158df2e81605671965027c0",
@@ -5684,7 +5684,7 @@
       "tools/boundary_stack.py": "0594ae9e8ca3f0f349c60af467ad95244a0e62d5",
       "tools/boundary_static.py": "e0b6fba0c6c19561a72590e1ce321e13297f1b02",
       "tools/checkout_demo.py": "d67024f3948951355969ad4c4eab9c3dbb1e90cc",
-      "tools/ci/composition.yml": "fec137b5e651615757f882f66939dd1a9b815c8a",
+      "tools/ci/composition.yml": "aa49a26c53d2e2178dc84fc0b0399d8df70fb7c2",
       "tools/demo_stack.py": "c46d1428a7d88e6e1451655b520072cb1bc0c508",
       "tools/docs_check.py": "bbc4988aec8ac987e1910f907f56c39d1bac3535",
       "tools/doctor.py": "e822b384edbf45920827c8adefc0729dcd03da72",
@@ -5725,7 +5725,7 @@
       "tools/vocab_lint.py": "625b7dd3cbcdd0e2de030ab668b7b20b43d05cac",
       "tools/wp_check.py": "60c9c4e54d5b4c3158ea7581bba6bef0f213ba84"
     },
-    "revision": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55"
+    "revision": "b155b8ad8b4bded14e061f93d46c220e2ddca59f"
   },
   "sdk": {
     "calls": {
@@ -5819,67 +5819,71 @@
         ]
       },
       "wwaa_client/cli.py": {
-        "authority+external+persistence+disclosure+identity": [
-          "_salon@360"
+        "authority+disclosure": [
+          "_funded_status@456"
         ],
-        "authority+persistence+disclosure": [
-          "_funded_status@453"
+        "authority+external+persistence+disclosure+identity": [
+          "_salon@363"
         ],
         "authority+persistence+disclosure+identity": [
-          "execute@495"
+          "execute@480"
         ],
         "authority+persistence+identity": [
-          "_rotate@334"
+          "_rotate@337"
         ],
         "disclosure": [
-          "_print_steps@295"
+          "_print_steps@298"
         ],
         "external": [
-          "_posting_steps@204"
+          "_posting_steps@207"
         ],
         "external+disclosure": [
-          "emit@31"
+          "emit@30"
         ],
         "external+identity": [
-          "_salon_steps@213",
-          "_salon_status@231"
+          "_salon_steps@216",
+          "_salon_status@234"
         ],
         "external+persistence+recovery+disclosure": [
-          "main@603"
+          "main@579"
         ],
         "identity": [
-          "_signer_paths@165"
+          "_signer_paths@168"
         ],
         "persistence+identity": [
-          "_salon_command@187"
+          "_salon_command@190"
         ],
         "recovery+disclosure+identity": [
-          "_salon_recovery@301"
+          "_salon_recovery@304"
         ]
       },
       "wwaa_client/receipts.py": {
         "authority": [
-          "verify_portable@68",
-          "verify_citations@114"
+          "verify_portable@69",
+          "verify_citations@159"
+        ],
+        "authority+persistence": [
+          "verify_funded@131"
         ],
         "authority+persistence+disclosure": [
-          "export@96",
-          "require_admission@151"
+          "export@97",
+          "require_admission@196"
         ],
         "disclosure": [
-          "read_json@19"
+          "read_json@20"
         ],
         "persistence": [
-          "_prepare_directory@31",
-          "write_json@46"
+          "_prepare_directory@32",
+          "write_json@47"
         ],
         "recovery": [
-          "_sync_directory@23"
+          "_sync_directory@24"
         ]
       },
       "wwaa_client/remote.py": {
         "authority": [
-          "genesis@126"
+          "genesis@136",
+          "current_genesis@141"
         ],
         "recovery": [
           "__exit__@80"
@@ -5893,31 +5897,35 @@
       },
       "wwaa_client/worker.py": {
         "authority": [
-          "_current_node@25",
-          "lookup_result@72"
+          "_current_node@24",
+          "lookup_result@69"
         ],
         "authority+disclosure+identity": [
-          "credentials@55"
+          "credentials@52"
         ],
         "authority+persistence": [
-          "authorize@37"
+          "authorize@34"
         ],
         "external+identity": [
-          "run@156"
+          "run@153"
         ]
       },
       "wwaa_core/active_state.py": {
+        "accounting": [
+          "_settlements@21",
+          "_check_holds@42"
+        ],
+        "accounting+persistence": [
+          "record@98"
+        ],
         "authority": [
-          "_check@49"
+          "_check@90"
         ],
         "authority+recovery": [
-          "migrate@121"
+          "migrate@162"
         ],
         "disclosure+identity": [
-          "export@110"
-        ],
-        "persistence": [
-          "record@57"
+          "export@151"
         ]
       },
       "wwaa_core/broker.py": {
@@ -6178,42 +6186,43 @@
       },
       "wwaa_core/vouch.py": {
         "accounting": [
-          "_balance@543",
-          "balance@557"
+          "_balance@554",
+          "balance@568"
         ],
         "accounting+external+persistence": [
-          "open_hold@393"
+          "open_hold@403"
         ],
         "accounting+persistence": [
-          "snapshot@562"
+          "snapshot@573"
         ],
         "accounting+recovery": [
-          "settle@537"
+          "settle@548"
         ],
         "authority+external+persistence": [
-          "_clear_event@278"
+          "clear@279"
         ],
         "external": [
-          "transfer@222",
-          "bounty@372"
+          "transfer@245",
+          "bounty@381"
         ],
         "external+persistence": [
-          "_post@184"
+          "_post@206"
         ],
         "external+persistence+recovery": [
-          "_close@462"
+          "_close@473"
         ],
         "persistence": [
-          "__init__@107",
-          "_check_supply@143",
-          "_clock@150",
-          "_owned@163",
-          "_existing@170",
-          "clear_status@242",
-          "clear@255"
+          "_atomic_event@105",
+          "apply@109",
+          "__init__@131",
+          "_check_supply@167",
+          "_clock@174",
+          "_owned@187",
+          "_existing@194",
+          "clear_status@265"
         ],
         "recovery": [
-          "cancel@540"
+          "cancel@551"
         ]
       },
       "wwaa_core/wwap_wire.py": {
@@ -6244,11 +6253,11 @@
       "tests/test_commerce.py": "b0e90ccba7ae55509bf4d67c4f68e429e07688f6",
       "tests/test_commerce_composition.py": "8b5ee18c15a0d2090801600199da2d1b853e7cfc",
       "tests/test_commerce_t17.py": "220ac63e7a89e61b7e90977981725595ccc37707",
-      "tests/test_compute_scope.py": "2662e778cc8440c5c0a5e70b76b95d87de838d86",
-      "tests/test_cross_authority.py": "73541de893e425bdc433ba746e0b1107607787fd",
+      "tests/test_compute_scope.py": "908d661872c6aa2f72f827b7091ce3eda506bfae",
+      "tests/test_cross_authority.py": "03a433132cc52aa89328bd5446b57571b8a47b38",
       "tests/test_crypto_signer.py": "0105472bcaddc792daeedfe74b6c067f4234e5d6",
-      "tests/test_economic_composition.py": "2230df5f0a6f11171f3ece5fbb8cbbb8f030e7bc",
-      "tests/test_protocol_invariants.py": "e5c4c059c0ece8763d18e6c3a212a08abab495c0",
+      "tests/test_economic_composition.py": "ac3c33a97987757e6221baea6aa272603d5b609b",
+      "tests/test_protocol_invariants.py": "8d95204746857c03aab4a8e98d91452b60f9dab8",
       "tests/test_receipt_durability.py": "2853a6d6c59e83fe99b75b2126a7e7af73bb3ca2",
       "tests/test_salon_guidance.py": "67b5db754398313c564ba21925d3914368dc19c0",
       "tests/test_sdk_scope.py": "3e8dad1a631e020cd98ef6e7ec226611e674a920",
@@ -6257,14 +6266,14 @@
       "tests/test_vouch_d183.py": "db3ae7496183c6fba57531a4ec7d2f2582aea170",
       "tests/test_wwap_wire.py": "12246b23086b15ae0592aa4b989386d13772586a",
       "wwaa_client/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "wwaa_client/cli.py": "7ff23fff21c6b9f978ca5144fa0b740370512a47",
-      "wwaa_client/receipts.py": "24057221c4f11455ff16e9b90ab199847c592f64",
-      "wwaa_client/remote.py": "1b8455ea8d4c66b85c02f506c004ee215816564a",
+      "wwaa_client/cli.py": "0fe6aff10f43597ee23e0e49c5809ec34c73f732",
+      "wwaa_client/receipts.py": "81daef3be0a6b45b5e6d40335fd0e9f961c53a60",
+      "wwaa_client/remote.py": "2ad1ad492d445434d51e23fd225cab49520e31d2",
       "wwaa_client/scope.py": "10e6feac17e12d1d70516195071c2bf0ae621698",
       "wwaa_client/spec_help.py": "ae02aa89efbd5df5725504a4253946f61f52e26b",
-      "wwaa_client/worker.py": "f815db49c626f4a59801ffdfdf67c350208e91b4",
+      "wwaa_client/worker.py": "a4ca1605115e73fe631ee3dadf7ddca935aa077a",
       "wwaa_core/__init__.py": "1c9d53fc3d02467c87b1fe2700a3ac6e9d4857a6",
-      "wwaa_core/active_state.py": "92a8aea8a0192e91a2d19e1f29e3243cb753eb89",
+      "wwaa_core/active_state.py": "fe72312b5241fbc3062fa2dd8a297c190e837c0b",
       "wwaa_core/broker.py": "0e770956b0236e42723342665a46c91b2c1ae90b",
       "wwaa_core/canonical.py": "8888b9446ea97ccb3c6ff6d738170792f16879fd",
       "wwaa_core/commerce.py": "af6bfca3adf842b741210adf731c03319347b383",
@@ -6278,9 +6287,9 @@
       "wwaa_core/spec_network.py": "ecb3a1f1fcdff88b9fcf9d2ecf5d86ad9efb0609",
       "wwaa_core/spine.py": "265e36a32aabd9194302f7a1ea131c2007e6db06",
       "wwaa_core/spine_journal.py": "8ce6f16a5ec26a742dd637ae76aa6b860c9f6a5d",
-      "wwaa_core/vouch.py": "741f076bbb9ff12b64583237d6ffc10bcf89697e",
+      "wwaa_core/vouch.py": "2c4805542f7dea7b6c8abef1255f850782392af8",
       "wwaa_core/wwap_wire.py": "309090f41bc49ad3c288fef39f39048f2619da9a"
     },
-    "revision": "803db3d96d3f7892215afe912216e153d83d8caf"
+    "revision": "669fc239dcbfb5d0b53a6112d066dfa413589c1f"
   }
 }

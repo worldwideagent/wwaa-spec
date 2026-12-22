@@ -15,12 +15,30 @@ failures. No network or product checkout is necessary. Offline success never
 substitutes for checking a release build. The detailed [reading copy build](../docs/v5.6.1/BUILD.md)
 also verifies publication layout and preservation.
 
+## Receiver verification without a starter SDK
+
+Use the pinned OpenStay checkout with its offline Docker test image.
+
+```sh
+python3 -B composition/check.py peer --poc "$POC"
+```
+
+The service must refuse a valid signature if the execution domain, active
+writer or receiving channel is wrong. The four cases include an omitted
+fence. Each also checks the corrected request and a replay. The status fixture
+supplies a simulated current writer. The host compares the exact peer revision
+and path inventory. No SDK checkout, SDK-generated verdict or package install
+is needed by the receiver check. Read the [authority and evidence boundaries](RECEIVERS.md)
+before interpreting the results.
+
+## Combined product checks
+
 Use clean sibling source trees for the product commands. Install the SDK test
 extras and its pinned native library per its instructions. Make the SDK Python
 environment active. Set up OpenStay's Python dependencies and offline images
 per its README. Specify the actual library path for the operating system.
-The [exact SDK tree](https://github.com/worldwideagent/wwaa/tree/803db3d96d3f7892215afe912216e153d83d8caf)
-and [OpenStay tree](https://github.com/worldwideagent/wwaa-poc/tree/0e74b8cca2d37754e7ce3e751f6f4e7887c11e55)
+The [exact SDK tree](https://github.com/worldwideagent/wwaa/tree/669fc239dcbfb5d0b53a6112d066dfa413589c1f)
+and [OpenStay tree](https://github.com/worldwideagent/wwaa-poc/tree/b155b8ad8b4bded14e061f93d46c220e2ddca59f)
 are pinned independently of package labels.
 
 ```sh
@@ -40,7 +58,7 @@ python3 -B composition/check.py release
 * **inputs** compares clean source revisions and the public path/call index,
   then runs the [seven SDK exercises](PRODUCTS.md) and compares their output
   with [observed product values](product-results.json).
-* **verify20** includes the fast gate, exact candidate input checks, [20 finite models](BOUNDARIES.md)
+* **verify20** includes the fast gate, exact candidate input checks, the receiver cases, [20 finite models](BOUNDARIES.md)
   and [13 local subsets](LOCAL.md). It requires each named SDK and OpenStay case to report a pass.
   Empty, duplicate, skipped or deselected required cases fail the check. Run just the models with
   `python3 -B composition/boundaries.py`. The other seven interactions lack adapters.
@@ -60,28 +78,34 @@ python3 -B composition/check.py release
 
 ## Results for the candidate
 
-All subjects, accounts, funds and authorizations are disposable. On 21 December
-2026, macOS x86-64, Python 3.12.16 and liboqs 0.16.0 were used for the SDK.
+All subjects, accounts, funds and authorizations are disposable. The December
+2026 follow-up used Linux amd64 containers, Python 3.12.13 and liboqs 0.16.0
+for the SDK. The receiver ran in the PoC protocol test image.
 The Mac also hosted other jobs. Timings do not predict production capacity.
 
 | Check | Result | Limitation |
 |---|---|---|
 | Baseline v5.6 receipts, broker and model | 8 accepted, 45 rejected. Seven original outcomes and three controls. 536 states, 3,296 transitions and six negative controls. | Broker runtime differed only by the cryptography dependency recorded in the output. See [baseline](BASELINE.md). |
-| Reviewed SDK | 248 passed in 110.57 seconds. The 138 commerce cases comprise the original 30, 19 targeted composition checks and 89 T17 cases. | The SDK version was already 5.6.1. No independent providers or live credentials. |
+| Reviewed SDK | 262 passed in 358.54 seconds. The 138 commerce cases comprise the original 30, 19 targeted composition checks and 89 T17 cases. | The SDK version was already 5.6.1. No independent providers or live credentials. |
+| Receiving peer | Four direct cases failed on the earlier implementation. The new service refused each out-of-scope request, admitted the correction and refused replay. | Disposable keys and simulated current status. No proof of account inclusion or remote provider behavior. |
 | Public SDK journey observations | Seven examples, 56 observed steps with 82 checked values and 96 additional broker-order prefixes. All reproduced. | Compare [actual calls and omissions](PRODUCTS.md) to the 71-step normative vectors. The latter include human determinations and simulated outcomes. |
-| Local operator build | 418 passed with one TestClient deprecation warning. All three initial skips passed separately with existing native and Rust builds. Chromium ran at 390 and 1280 CSS pixels. The 90-file export matched the public SDK. | Private evidence remains with the operator. No production validation. |
+| Local operator build | 434 passed in Docker, including the Git history check and Chromium at 390 and 1280 CSS pixels. The optional Rust interoperability case passed separately on macOS. The exported SDK passed 262 tests. All 90 exported files matched the public checkout. | One Starlette deprecation warning. Private results remain with the operator. No production validation. |
 | OpenStay earlier offline matrix | The earlier full run executed 2,860 tests in 1,471 seconds, with four failures. The unmapped temporary rendering path and three earlier wrong-payer fixtures failed. The second LEDGER check was skipped after failure. | The old run was not green. The current results below cover all packages in separate runs. |
-| OpenStay recovery checks | All 33 packages ran at full selection in separate invocations. [Package totals](openstay-results.json) give 2,898 passes and two expected failures. Includes 125 node, 120 gate, 56 SPINE, 100 ledger, 25 journal and 106 boundary cases. | Two existing RUNNER cases expect missing shared state for mandate approval and the release receipt. Existing demos were preserved. No live four-act run. |
+| OpenStay recovery checks | All 33 packages ran in Docker at full selection in 1,446 seconds. [Package totals](openstay-results.json) give 2,902 passes and two expected failures. Includes 129 node, 120 gate, 56 SPINE, 100 ledger, 25 journal and 106 boundary cases. | Two existing RUNNER cases expect missing shared state for mandate approval and the release receipt. Existing demos were preserved. No live four-act run. |
 | OpenStay fast tier at the prior revision | 1,996 passed, 893 deselected, no stale package. 251.758 seconds. | The 60-second time gate failed. No threshold or test selection was relaxed. |
 | Interactive examples | 25 local checkout and 9 application SDK and host cases passed. Pinned receipt schema and both T17 payment orders plus concurrent replay passed. An earlier 375-pixel browser trace completed 20 actions without recorded layout or off-origin issues. | One operator, fixtures only. The T17 UI separates the two races. Only the SDK schedules exercise the four-worker overlap. |
 | Source, model and graph checks | Both manifests, the 1,246 entry trace, 28 rows, 401 links, seven fixture families, negative controls and exact candidate input gate passed. | 21 of 28 have narrow product observations and seven have finite models only. Release preflight refused the production claim. |
 
-The full package results combine separate runs of GATE, NODE, LEDGER, SPINE and CLOSE
-with full selection for the other 28 packages through `tools.test_all.run_full_package`.
+The package evidence records the full Docker selection on a clean detached checkout.
+The test containers had networking disabled. The runs emitted nine Starlette
+deprecation warnings and three Pydantic field alias warnings.
 Package counts exclude the focused reruns and host demonstration. The standard
 `test-all` target below repeats the entire selection. Two existing expected failures
 in `tests/scenarios/narrative/test_act1.py` require the real node interactions.
 The contract snapshots, schemas, static boundary rules and import canaries passed.
+Local verification ran the workflow stages separately. The host launched the
+isolated Docker jobs and checked their logs against the pinned test names.
+There was no nested Docker daemon or hosted GitHub run.
 
 The integrated branch spans several owners. The standalone CLOSE-only ownership filter rejected unrelated paths on this branch. A separate inventory found one owner for every changed path. Run the package tests in integration mode with the pinned SDK and specification locations exported as above. Retain individual ownership checks for single-package work.
 
@@ -103,8 +127,8 @@ K='test_recheck2_money_repro or test_act2_royalty or journal' python3 -B tools/w
 
 ## Deterministic cases and stress
 
-The [original commerce suite](https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_commerce.py)
-retains CLS-T01–16. [CLS-T17](https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/tests/test_commerce_t17.py)
+The [original commerce suite](https://github.com/worldwideagent/wwaa/blob/669fc239dcbfb5d0b53a6112d066dfa413589c1f/tests/test_commerce.py)
+retains CLS-T01–16. [CLS-T17](https://github.com/worldwideagent/wwaa/blob/669fc239dcbfb5d0b53a6112d066dfa413589c1f/tests/test_commerce_t17.py)
 uses independent clients, file-backed stores, synthetic signers and a shared
 authority. Separate owners and shared operators are fixture variations.
 
@@ -122,14 +146,13 @@ authority. Separate owners and shared operators are fixture variations.
 | T17-I | Silent payment past deadlines leaves exposure intact. Reconciliation can progress after sufficient evidence. |
 
 The pinned [schedules](schedules.json) record 100 four-worker file-backed
-runs in 23.613 seconds, seed 561017. Capture won 50, void 50. B won 37 and
-C won 63. In 39 runs both initial claims were refused before retry. Each
+runs in 77.5 seconds, seed 561017. Capture won 53, void 47. B won 50 and
+C won 50. In 23 runs both initial claims were refused before retry. Each
 broker ordering occurred. The checker compares both rounds of claims with
 the final journal, budget adjustment, signed instruction and outbox. No failure or timeout was observed. The earlier
-[development sample](https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/evidence/commerce-t17.json)
-had a different distribution. Use the recorded order for replay, not the
-seed alone. One Python process runs the threads. No cross-host crash,
-storage power cut or multi-process lease proof is implied. The [SDK guide](https://github.com/worldwideagent/wwaa/blob/803db3d96d3f7892215afe912216e153d83d8caf/COMMERCE.md#reproducing-a-concurrent-result)
+[development sample](https://github.com/worldwideagent/wwaa/blob/669fc239dcbfb5d0b53a6112d066dfa413589c1f/evidence/commerce-t17.json)
+had a different distribution. Replay from the recorded order. A seed cannot reproduce concurrent commit timing. One Python process runs the threads. No cross-host crash,
+storage power cut or multi-process lease proof is implied. The [SDK guide](https://github.com/worldwideagent/wwaa/blob/669fc239dcbfb5d0b53a6112d066dfa413589c1f/COMMERCE.md#reproducing-a-concurrent-result)
 lists replay and longer-run arguments.
 
 ## Bounded exploration

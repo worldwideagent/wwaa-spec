@@ -30,6 +30,7 @@ for group, (filename, _) in product_checks.SDK.items():
     COMMANDS[group] = f"python -B -m pytest {filename}"
 for group, (package, _, _) in product_checks.POC.items():
     COMMANDS[group] = f"python3 -B tools/wp_check.py {package} --no-ownership"
+COMMANDS["ROUTE"] = "python -B composition/check.py verify20 --sdk SDK --poc POC"
 
 # Selected obligations must remain visible even if a source row and all
 # generated graph artifacts are narrowed together.
@@ -437,7 +438,8 @@ def local_review(rows, evidence):
         "## Product observations",
         "",
         (
-            "The focused gate requires 17 passing SDK test cases and three passing OpenStay cases. "
+            "The focused gate requires 17 passing SDK test cases and seven passing OpenStay cases. "
+            "Four of the seven test the receiver directly without a starter SDK. "
             "One OpenStay test checks both the royalty split and the policy change before payment. "
             "The [evidence file](evidence.json) records exact test names, parameters and versions. "
             "Only the behavior in the middle column was exercised here."

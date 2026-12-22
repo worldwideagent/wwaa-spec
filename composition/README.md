@@ -7,6 +7,10 @@ The release command intentionally rejects a protocol-wide claim.
 
 ## Verification update
 
+Run `python3 -B composition/check.py peer --poc "$POC"` to test the
+[receiver's admission rules](RECEIVERS.md) with the pinned protocol service
+and its Docker test image. The standalone job has no public SDK checkout.
+
 The [20 outstanding interactions](LOCAL.md) now have [finite prefix and recovery checks](BOUNDARIES.md).
 Thirteen include additional executable product cases. Seven still lack an adapter.
 Across the full register, 21 of 28 have a local product result. Use

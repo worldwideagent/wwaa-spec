@@ -1,16 +1,16 @@
 {
   "commits": {
-    "sdk": "803db3d96d3f7892215afe912216e153d83d8caf",
-    "poc": "0e74b8cca2d37754e7ce3e751f6f4e7887c11e55"
+    "poc": "b155b8ad8b4bded14e061f93d46c220e2ddca59f",
+    "sdk": "669fc239dcbfb5d0b53a6112d066dfa413589c1f"
   },
   "reviewed": "2026-12-21",
   "manuscript": "13ea5a97c66a722a88a8601e56053e6377a5aade",
-  "test_env": "macOS x86_64, Python 3.12.16, SDK liboqs 0.16.0, isolated PoC Docker test images",
+  "test_env": "Docker Linux amd64, Python 3.12.13, SDK liboqs 0.16.0, isolated PoC protocol and application test images",
   "runs": {
     "COMMERCE": {
       "result": "passed",
       "command": "python -B -m pytest -p no:cacheprovider -q",
-      "observed": "248 SDK checks in 110.57 s. 138 commerce cases including 48 forced orders and 100 four-worker schedules with stored retry and final journal evidence."
+      "observed": "262 SDK checks in 358.54 s. 138 commerce cases including 48 forced orders and 100 four-worker schedules with stored retry and final journal evidence."
     },
     "SPINE": {
       "result": "passed",
@@ -20,27 +20,27 @@
     "GATEWAY": {
       "result": "passed",
       "command": "python -B -m pytest tests/test_receipt_durability.py tests/test_compute_scope.py",
-      "observed": "11 checks. Fixed compute origin, held grant, lookup durability including directory synchronization and refusal before send. No live proxy."
+      "observed": "13 checks. Fixed compute origin, current founder pin at verification, held grant and durable lookup before sending. No live proxy."
     },
     "LOCAL": {
       "result": "passed",
       "command": "python -B -m pytest tests/test_protocol_invariants.py",
-      "observed": "12 protocol invariant tests including both final-result orders and subsequent refusal against the disputed balance."
+      "observed": "17 invariant tests. Both signed decisions checkpoint across worker migration, with unchanged identity and independent holds. The provider broker retains contradictory observations for review."
     },
     "OPENSTAY": {
       "result": "passed",
       "command": "make docs-check close-test checkout-check t17-check WPFLAGS=--no-ownership",
-      "observed": "25 owner and 9 application SDK and UI tests. Separate host tests use the application environment. Demo checks verify reversal and receipt schema."
+      "observed": "25 protocol checkout cases and nine separate application SDK and UI cases passed. Interactive checks validated the receipt schema, both payment orders and replay."
     },
     "RECONCILE": {
       "result": "passed",
       "command": "python3 -B tools/wp_check.py NODE --no-ownership",
-      "observed": "125 isolated node tests, including lost quote application after nonce admission and unresolved payment lookup."
+      "observed": "129 isolated node tests, including receiver-side domain, channel and writer checks, lost quote application after nonce admission and unresolved payment lookup."
     },
     "RACE": {
       "result": "passed",
       "command": "make t17-check",
-      "observed": "Forced void and capture and one concurrent outcome. Balances 93, 91 and 93. Delayed replacement payment and replay after reversal preserved."
+      "observed": "Forced void, forced capture and one concurrent unused fence. Balances 93, 91 and 93. Delayed replacement payment and replay after reversal preserved."
     },
     "TENANT": {
       "result": "passed",
@@ -65,11 +65,15 @@
     },
     "ROUTE": {
       "result": "passed",
-      "command": "python -B -m pytest tests/test_cross_authority.py",
+      "command": "python -B composition/check.py verify20 --sdk SDK --poc POC",
       "cases": [
-        "sdk:tests/test_cross_authority.py::test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant"
+        "sdk:tests/test_cross_authority.py::test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[domain-ReasonCode.EVIDENCE_SIGNATURE_INVALID]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[writer-ReasonCode.WRITER_FENCED]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[missing-writer-ReasonCode.WRITER_FENCED]",
+        "poc:tests/protocol/node/test_r2_memory_border_owner_housekeeping.py::test_peer_admission_requires_current_scope[channel-ReasonCode.GRANT_RESTRICTED]"
       ],
-      "observed": "A changed endpoint and a mismatched signer prevent a request until the scoped grant matches."
+      "observed": "A signer or endpoint change requires a fresh matching grant. Independently, the peer refused the wrong domain, stale or missing writer fence and incompatible channel. Each corrected request passed once and replay was refused."
     },
     "WORKFLOW": {
       "result": "passed",
@@ -133,7 +137,7 @@
       "cases": [
         "sdk:tests/test_cross_authority.py::test_cmp_exit_001_public_export_preserves_only_the_authorized_view"
       ],
-      "observed": "Public export retains the redacted checkpoint across missing evidence or a private opening. Re-fetch restores availability."
+      "observed": "Only the redacted checkpoint survived export. An independently pinned block mismatch left the prior file untouched. No proof of a complete remote history."
     },
     "CLIENT": {
       "result": "passed",
@@ -157,7 +161,7 @@
       "cases": [
         "sdk:tests/test_cross_authority.py::test_cmp_migration_001_reconcile_new_obligations_and_pin_old_terms"
       ],
-      "observed": "Stale watermark, changed source epoch and unsupported terms fail. The recovered writer retains both obligations."
+      "observed": "Stale snapshots, changed source epoch and unsupported terms fail. After two cutovers, a provider decision persists and only its linked hold may decrease once."
     }
   }
 }

@@ -8,7 +8,14 @@ import boundaries
 import model
 import product_checks
 from boundary_cases import cases
-from check import SPEC, check_order, check_packages, check_products, check_schedules, check_workflow
+from check import (
+    SPEC,
+    check_order,
+    check_packages,
+    check_products,
+    check_schedules,
+    check_workflow,
+)
 from register import compile_register, load_rows, read, validate
 
 
@@ -36,6 +43,18 @@ class BoundaryChecks(unittest.TestCase):
         case = boundaries.mutant(self.cases["HOLD"])
         with self.assertRaisesRegex(boundaries.Violation, "duplicate effect"):
             boundaries.replay(case, "credit credit")
+
+    def test_sender_pass_cannot_cover_an_absent_receiver_check(self):
+        peer = product_checks.PEER_REQUIRED
+        self.assertEqual(len(set(peer)), 4)
+        self.assertEqual(
+            [r.removeprefix("poc:") for r in product_checks.required("ROUTE") if r.startswith("poc:")],
+            peer,
+        )
+        for missing in peer:
+            log = "".join(node + " PASSED [100%]\n" for node in peer if node != missing)
+            with self.assertRaises(ValueError):
+                product_checks.check_output(log, peer)
 
     def test_empty_skipped_or_duplicated_node_ids_do_not_qualify(self):
         node = product_checks.required("HOLD")[0].removeprefix("sdk:")
@@ -203,6 +222,10 @@ class RegisterChecks(unittest.TestCase):
                 "# run: python -B composition/check.py release",
             ),
             workflow.replace("    steps:", "    if: false\n    steps:"),
+            workflow.replace("  peer:", "  peer:\n    needs: review"),
+            workflow.replace("run: python -B composition/check.py peer", "# peer"),
+            workflow.replace("  peer:", "  peer:\n    continue-on-error: true"),
+            workflow.split("  peer:")[0],
         ):
             with self.assertRaises(ValueError):
                 check_workflow(bad, commits)

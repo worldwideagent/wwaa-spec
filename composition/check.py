@@ -275,10 +275,22 @@ def check_workflow(text, commits):
     require("on:" in lines and "jobs:" in lines and "    steps:" in lines, "missing workflow structure")
     triggers = lines[lines.index("on:") + 1 : lines.index("jobs:")]
     require("  pull_request:" in triggers and "  release:" in triggers, "missing workflow trigger")
-    header = lines[lines.index("jobs:") + 1 : lines.index("    steps:")]
+    jobs = lines[lines.index("jobs:") + 1 :]
     require(
-        "  review:" in header and not any(line.startswith("    if:") for line in header),
-        "disabled review job",
+        [line for line in jobs if not line.startswith("    ")] == ["  review:", "  peer:"],
+        "missing or unreviewed job",
+    )
+    split = jobs.index("  peer:")
+    _check_job(jobs[:split], commits, peer=False)
+    _check_job(jobs[split:], {"poc": commits["poc"]}, peer=True)
+
+
+def _check_job(lines, commits, *, peer):
+    require(lines.count("    steps:") == 1, "expected a single steps block")
+    header = lines[: lines.index("    steps:")]
+    require(
+        not any(line.startswith(("    if:", "    needs:", "    continue-on-error:")) for line in header),
+        "conditional or disabled verification job",
     )
     steps = []
     for line in lines[lines.index("    steps:") + 1 :]:
@@ -299,6 +311,13 @@ def check_workflow(text, commits):
             any(step[0].startswith("uses: actions/checkout@") and required <= set(step) for step in always),
             f"workflow pin differs from evidence for {key}",
         )
+    if peer:
+        require(
+            any("run: python -B composition/check.py peer --poc poc" in step for step in always)
+            and not any("repository: worldwideagent/wwaa" == line.strip() for line in lines),
+            "missing independent receiver check",
+        )
+        return
     require(
         any("run: python -B composition/check.py full --sdk sdk --poc poc" in step for step in always),
         "missing unconditional product checks",
@@ -387,13 +406,17 @@ def run(path, *cmd, env=None):
     subprocess.run(cmd, cwd=path, check=True, env=env)
 
 
-def run_products(roots, mode):
-    """Unknown impact expands to every supported local combination. No diff-based skip."""
+def verify_inputs(roots):
     expected = read("candidate.json")
     for key, path in roots.items():
         require(not git(path, "status", "--porcelain", "--untracked-files=normal"), "dirty candidate " + key)
         require(git(path, "rev-parse", "HEAD").decode().strip() == expected[key]["revision"], "stale " + key)
-    assert_inputs(expected, snapshot(roots, dict.fromkeys(roots, "HEAD")))
+    assert_inputs({k: expected[k] for k in roots}, snapshot(roots, dict.fromkeys(roots, "HEAD")))
+
+
+def run_products(roots, mode):
+    """Unknown impact expands to every supported local combination. No diff-based skip."""
+    verify_inputs(roots)
     sdk, poc = roots["sdk"], roots["poc"]
     actual = subprocess.check_output(
         [sys.executable, "-B", "composition/exercise_products.py"],
@@ -440,7 +463,7 @@ def run_products(roots, mode):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "mode", choices=["fast", "render", "inputs", "verify20", "affected", "full", "release", "stress"]
+        "mode", choices=["fast", "render", "peer", "inputs", "verify20", "affected", "full", "release", "stress"]
     )
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--poc", type=Path)
@@ -471,6 +494,11 @@ def main():
     if args.mode == "release":
         blocked = [r["interaction_id"] for r in rows if not r["production_qualified"]]
         require(not blocked, "No production evidence for " + ", ".join(blocked))
+    if args.mode == "peer":
+        if not args.poc:
+            parser.error("Supply --poc for receiver verification")
+        verify_inputs({"poc": args.poc.resolve()})
+        product_checks.verify_peer(args.poc.resolve())
     if args.mode in {"inputs", "verify20", "affected", "full", "stress"}:
         if not args.sdk or not args.poc:
             parser.error("Supply --sdk and --poc for product verification")
