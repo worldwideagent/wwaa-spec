@@ -13,6 +13,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
+import boundaries
 import journeys
 import model
 from inventory import BASE, ROOT, corpus, encode, git, snapshot
@@ -329,6 +330,7 @@ def artifacts():
         },
     }
     return {
+        **boundaries.artifacts(),
         "register.json": encode(rows),
         "register.schema.json": encode(schema),
         "graph.json": encode(edges),

@@ -2,10 +2,44 @@
 
 import copy
 import unittest
+from dataclasses import replace
 
+import boundaries
 import model
+from boundary_cases import cases
 from check import SPEC, check_order, check_products, check_schedules, check_workflow
 from register import compile_register, load_rows, read, validate
+
+
+class BoundaryChecks(unittest.TestCase):
+    def setUp(self):
+        self.cases = {c.topic: c for c in cases(boundaries.Case, boundaries.Step)}
+
+    def test_every_omitted_premise_has_a_replayable_counterexample(self):
+        self.assertEqual(self.cases.keys(), boundaries.TOPICS)
+        for name, case in self.cases.items():
+            with self.subTest(name=name):
+                result = boundaries.verify(case)
+                self.assertEqual(result["can_recover"], result["states"])
+                with self.assertRaises(boundaries.Violation):
+                    boundaries.replay(boundaries.mutant(case), result["counterexample"])
+
+    def test_missing_recovery_is_detected_even_when_the_happy_path_works(self):
+        case = self.cases["EXIT"]
+        broken = replace(case, rules=tuple(x for x in case.rules if x.name != "fetch"))
+        self.assertTrue(boundaries.replay(broken, broken.normal).saw("copy"))
+        with self.assertRaisesRegex(ValueError, "no path to goal"):
+            boundaries.explore(broken)
+
+    def test_repeated_effect_on_a_self_loop_is_observed(self):
+        case = boundaries.mutant(self.cases["HOLD"])
+        with self.assertRaisesRegex(boundaries.Violation, "duplicate effect"):
+            boundaries.replay(case, "credit credit")
+
+    def test_vacuous_monitor_is_rejected(self):
+        case = replace(self.cases["ROUTE"], oracle=lambda *args: True)
+        with self.assertRaisesRegex(ValueError, "insensitive"):
+            boundaries.verify(case)
 
 
 class ScheduleChecks(unittest.TestCase):
