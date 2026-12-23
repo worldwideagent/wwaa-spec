@@ -24,6 +24,8 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | TS-T11–12 | Preserve G1 when a new catalogue appears. Reject cross-tenant reuse before serving a prior result. |
 | TS-T13–14 | Keep a prior unknown effect in reconciliation even after a negative change. A separate failed budget check also prevents execution when standing is preserved. |
 | TS-T15–16, TS-T18 | Evaluate alternatives and mandatory blockers under the accepted Boolean rule. Include a successful alternative and two established denials. |
+| TS-T19 | **Reversal after commit.** An independently authorized remedy reverses the committed effect. A replay of the original request recovers the original result and creates no second effect. A status request reports the reversal, never the earlier success as current. |
+| TS-T20 | Another operation already holds the exclusive choice. Preserved standing does not override that separate gate, also after a restart. |
 
 ## Portable fixture vocabulary
 
@@ -34,15 +36,17 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | CHECK, CLOSE | Observe an affirmative precondition, or make a room closure effective respectively. CLOSE is a change in availability, never a cancellation of the original instruction. |
 | GAP, CONFLICT | Required observation unavailable, or competing versions with no provable order under G1. |
 | REMOTE_CLOSE_OFFLINE, REMOTE_UNPROTECTED | The remote owner closes while the receiver still sees an old positive, or supplies an affirmative observation without assurance through use. |
-| REFRESH | Restore authoritative, through-use evidence of the actual current state. Connectivity alone is insufficient. |
+| REFRESH | Restore authoritative, through-use evidence of the actual current state. Connectivity alone is insufficient. REFRESH concerns the room only. The room is as the preceding steps left it, so it is open unless a step closed it. |
 | PRIMARY_DENIED, BACKUP_GAP, BACKUP_DENIED, BACKUP_GRANTED | Change one eligibility input. A gap leaves the alternate path unknown. |
 | NEW_CATALOGUE, BUDGET_BLOCK | Introduce future-only G2, or independently block the budget gate. |
+| CHOICE_HELD | Another operation holds the exclusive choice. G1 assigns this to a gate of its own, like the budget. |
+| REVERSE | An independently authorized remedy reverses the committed effect. It produces no observation and does not reduce the cumulative counts. |
 | PRIOR_UNKNOWN | Earlier remote dispatch may have executed. There is no local proof either way. Counts cover only newly observable local effects. |
-| LOSE_ACK, RESTART | Suppress delivery of the committed response, or clear volatile state and recover durable state. |
+| LOSE_ACK, RESTART | Suppress delivery of the committed response, or clear volatile state and recover durable state. The accepted binding, committed effects, later reversals, unresolved prior exposure and the state of each authority are durable. An earlier check is not. |
 | RESTRICT_AUDIENCE | The original audience no longer meets the current disclosure predicate. The signed grant remains unrevoked. |
-| TRY, WRONG_TENANT, DISCLOSE | Present the booking, present its ID with tenant changed, or request the protected receipt view. Each step produces one observation. |
+| TRY, WRONG_TENANT, DISCLOSE, STATUS | Present the booking, present its ID with tenant changed, request the protected receipt view, or ask for the current disposition of a committed booking. Each step produces one observation. |
 
-Each expected row contains `[standing, action, bookings, instructions, views]`. Counts are cumulative nonnegative integers. A null standing means the path never attempts a new consequence. RECOVER is an internal lookup, RECONCILE retains an unresolved prior exposure, and REJECT_BINDING stops invalid reuse. None is a fourth standing outcome. BLOCK_OTHER records an independent barrier. RELEASE_VIEW is the test's separate disclosure action.
+Each expected row contains `[standing, action, bookings, instructions, views]`. Counts are cumulative nonnegative integers. A null standing means the path never attempts a new consequence. RECOVER is an internal lookup, RECONCILE retains an unresolved prior exposure, and REJECT_BINDING stops invalid reuse. None is a fourth standing outcome. BLOCK_OTHER records an independent barrier. REPORT_REVERSED answers a status request after a reversal. RELEASE_VIEW is the test's separate disclosure action.
 
 ## Evidence beyond a trace
 

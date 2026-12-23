@@ -276,6 +276,17 @@ def assert_inputs(expected, observed):
     require(expected == observed, "unreviewed handoff, revision, source, dependency or test change")
 
 
+def workflow_text(root):
+    """The template and, once a maintainer has activated it, its identical copy."""
+    template, active = root / "ci/composition.yml", root / ".github/workflows/composition.yml"
+    require(template.is_file(), "missing composition workflow")
+    require(
+        not active.exists() or active.read_bytes() == template.read_bytes(),
+        "the active workflow differs from its reviewed template",
+    )
+    return template.read_text()
+
+
 def check_workflow(text, commits):
     """Recognize the reviewed workflow shape without a YAML dependency.
 
@@ -337,7 +348,7 @@ def _check_job(lines, commits, *, peer):
         f"git diff --exit-code {PUBLISHED} HEAD -- docs/v5.3 docs/v5.6 docs/v5.6.2",
         "python -B composition/check.py fast",
         "python -B docs/v5.6.2/verify.py --parent docs/v5.6.1",
-        "python -B research/partition-reconciliation/verify.py --wire",
+        "python -B research/partition-reconciliation/verify.py --wire --benchmark",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
         "python -B composition/test_standing_sdk.py --sdk sdk",
@@ -393,11 +404,7 @@ def artifacts():
     )
     require(not MODEL_ONLY & PROGRAMS, "model promoted without adapter review")
     require(MODEL_ONLY <= {r["interaction_id"][4:-4] for r in rows}, "missing model-only interaction")
-    workflows = [SPEC / "ci/composition.yml", SPEC / ".github/workflows/composition.yml"]
-    require(any(path.is_file() for path in workflows), "missing composition workflow")
-    for path in workflows:
-        if path.is_file():
-            check_workflow(path.read_text(), evidence["commits"])
+    check_workflow(workflow_text(SPEC), evidence["commits"])
     validate(rows, evidence, candidate, data["identifiers"])
     controls(rows, evidence, candidate, data["identifiers"])
     changes = review(baseline, candidate)

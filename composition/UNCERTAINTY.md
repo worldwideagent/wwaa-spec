@@ -10,7 +10,9 @@ transferable permission. See the [integration audit](INTEGRATION.md) for limits.
 The last column applies [proposed CORE-102](../docs/proposals/temporal-standing/README.md).
 In each example the original grant remains unrevoked. The receiver assesses
 the exact consequence under the accepted terms when it can still prevent the
-effect. Assume all other conditions hold. The standing column describes a
+effect. In each example those terms make the named fact a condition of this
+consequence. Where terms assign it to a separate gate, standing can be PRESERVED
+and that gate withholds the effect. Assume all other conditions hold. The standing column describes a
 proposed **new** effect. An original-identity status lookup may instead stop
 at recovery without proposing that effect. Deployment evidence is still required.
 

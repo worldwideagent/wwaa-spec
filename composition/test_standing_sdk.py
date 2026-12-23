@@ -208,12 +208,19 @@ def run(sdk):
             self.assertEqual(self.checks, 1)
 
         def test_false_hook_return_does_not_veto_journal_transition(self):
-            # Negative control. A boolean return leaves a false success in the slot.
+            # Negative control. In the reviewed revisions a boolean return leaves a
+            # false success in the slot. An SDK that treats False as a veto must
+            # refuse and leave nothing behind. No third outcome is acceptable.
             def invalid_veto(*args):
                 return False
 
             self.other.execute("UPDATE room SET state='CLOSED'")
-            receipt = self.attempt(3, invalid_veto)
+            try:
+                receipt = self.attempt(3, invalid_veto)
+            except commerce.Refused:
+                self.observe(0)
+                self.assertEqual(self.checks, 0)
+                return
             self.assertEqual(receipt, self.observe(0, disposition="EFFECT_FINAL"))
             self.assertEqual(receipt, self.attempt(4))
             self.assertEqual(receipt, self.observe(0, disposition="EFFECT_FINAL"))

@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WWAP-RECONCILE/0.1-draft • non-executable sidecars",
+  "description": "Structure only. A record that passes this schema is not accepted by a receiver and authorizes nothing. The receiver separately verifies the issuer, the scope and the current state at the owner.",
   "oneOf": [
     {
       "type": "object",
@@ -1103,7 +1104,8 @@
         "expiry",
         "status",
         "transferable"
-      ]
+      ],
+      "description": "A receiver also checks what this schema cannot express: paid + reserved + free + suspense + retired_by_lawful_disposition equals face, and status SETTLED only when reserved, free and suspense are 0."
     }
   ]
 }

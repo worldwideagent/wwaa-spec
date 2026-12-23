@@ -183,6 +183,9 @@ def invariant(number, s):
     if number == 7:
         return (
             s["shares"] * s["index"] + s["commons"] == 1000
+            # HLD-002: the decayed lot alone still backs both nominal claims.
+            # The cover is a separate guarantee outside this lot.
+            and s["shares"] * s["index"] >= s["face"] + s["lien"]
             and s["face"] == 800
             and s["lien"] == 100
             and s["credit"] <= 20
@@ -217,6 +220,10 @@ def check():
             except ValueError:
                 continue
             raise AssertionError("undetected effect")
+    # Decay beyond the allowance of the lot is a coverage breach, never a smaller claim.
+    unbacked = {**VECTORS[6]["initial"], "index": 89, "commons": 110}
+    if invariant(7, unbacked):
+        raise AssertionError("undetected unbacked claim")
 
 
 def vectors():

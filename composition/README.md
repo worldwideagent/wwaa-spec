@@ -1,6 +1,6 @@
 # Composition checks for the WWAA v5.6.2 review
 
-Start with the [joint integration audit](INTEGRATION.md), the [participant choice and uncertainty proposal](../docs/proposals/uncertainty/README.md) and [per-interaction decisions](UNCERTAINTY.md). The [historical reply draft](PUBLIC-DRAFT.md) is preserved for context.
+Start with the [review of the whole candidate](REVIEW-2026-12-23.md) and the [joint integration audit](INTEGRATION.md), the [participant choice and uncertainty proposal](../docs/proposals/uncertainty/README.md) and [per-interaction decisions](UNCERTAINTY.md). The [historical reply draft](PUBLIC-DRAFT.md) is preserved for context.
 
 For [proposed CORE-102](../docs/proposals/temporal-standing/README.md), the fast check exercises [portable histories](../docs/proposals/temporal-standing/CONFORMANCE.md). The [separate receiver check](STANDING.md) uses the SDK as one implementation.
 
@@ -9,7 +9,7 @@ proposals from the v5.6.1 review. These tools trace the v5.6 baseline and check
 selected combinations against those proposals. The [economic examples](../docs/v5.6.2/README.md#reproduce-the-economic-examples)
 run separately. Printing an observation gives no authority to move funds.
 
-Start with [the universal requirement](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a),
+Start with [the proposed universal requirement CORE-101](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a),
 [baseline](BASELINE.md), [findings](FINDINGS.md), [clause index](REQUIREMENTS.md), [coverage](REPORT.md), [capability limits](CAPABILITIES.md)
 and [reproduction](CHECKS.md). No public deployment or bundle has been certified.
 The release command intentionally rejects a protocol-wide claim.
@@ -21,7 +21,7 @@ limits. Earlier observations remain tied to their original commits.
 
 Run `python3 -B composition/check.py peer --poc "$POC"` to test the
 [receiver's admission rules](RECEIVERS.md) with the pinned protocol service
-and its Docker test image. The standalone job has no public SDK checkout.
+and its Docker test image. The separate job in the [workflow template](../ci/composition.yml) has no public SDK checkout.
 
 Run `python3 -B composition/check.py observer --sdk "$SDK"` to check the
 [offline liquidity reader and worker recovery](economic_checks.py). The

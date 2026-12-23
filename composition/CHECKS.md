@@ -2,7 +2,7 @@
 
 ## Offline gate
 
-Start with [the current local checks](CANDIDATE.md). The [historical results](#historical-results-for-the-v561-review)
+Start with the [results of the integration review](REVIEW-2026-12-23.md#results-of-the-checks) and [the current local checks](CANDIDATE.md). The [historical results](#historical-results-for-the-v561-review)
 below describe the December 2026 v5.6.1 review at its original revisions.
 
 Run the following from the repository root on Python 3.12.
@@ -220,11 +220,13 @@ Gate controls exercise missing evidence, test path, requirement, invalid
 owner, changed source, missing revision, failed result, duplicate ID,
 unauthorized qualification and deleted edges.
 
-The [review workflow](../ci/composition.yml) is a template. It checks the
-v5.6 fixtures, the v5.6.2 integrated master and the optional economic examples
-without needing a local v5.6.1 directory or any publisher build tools.
+The [review workflow](../ci/composition.yml) is a template. GitHub runs nothing in
+this repository until a maintainer activates it. It checks the v5.6 fixtures, the
+v5.6.2 integrated master against the v5.6.1 review copy, and the optional economic
+examples. It needs no publisher build tools.
 Activation requires an authorized maintainer
-to place each reviewed template in its repository's workflows directory,
+to copy each reviewed template into its repository's workflows directory. The
+template stays, and the fast check refuses a copy that differs. They also
 update any public-export allow-list and evidence pins, and protect the gates
 against unreviewed changes. Enforce required checks on protected branches
 and release approvals outside the change under test. Nothing in this template

@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import unittest
 
-from uncertainty import (EXAMPLE, Evidence, Handoff, LossBook, binding, contract, gate, handoff,
+from uncertainty import (EXAMPLE, RULE, Evidence, Handoff, LossBook, binding, contract, divide, gate, handoff,
                          replacement_blockers)
 
 ROOT = Path(__file__).resolve().parent
@@ -21,7 +21,8 @@ class Decisions(unittest.TestCase):
 
     def test_invalid_profile_cannot_downgrade_owner_requirements(self):
         for patch in (dict(review_end=100), dict(loss_cap=True), dict(funded_cover=11),
-                      dict(temporary_hold_cap=11), dict(review_cost_cap=-1), dict(next_check=0),
+                      dict(temporary_hold_cap=11), dict(review_cost_cap=-1), dict(appeal_cost_cap=0), dict(appeal_end=110),
+                      dict(next_check=0),
                       dict(on_unknown="ACCEPT"), dict(override=True), dict(required={}),
                       dict(required=dict(self.p["required"], payment="NOT_FOUND"))):
             with self.assertRaises(ValueError):
@@ -74,6 +75,8 @@ class Decisions(unittest.TestCase):
         for a, b, resource, kind in edges:
             self.assertIn(resource, topics[a]["writes"])
             self.assertIn(resource, topics[b]["reads" if kind == "consume" else "writes"])
+            # Two writers of one resource compete, even when the second one also reads it.
+            self.assertEqual(kind == "shared write", resource in topics[b]["writes"])
             scope = (a, b, resource, "unit-1")
             # An author may supply a current read, or serialize a competing write.
             expected = "CURRENT" if kind == "consume" else "EXCLUSIVE"
@@ -139,6 +142,36 @@ class ParticipantChoice(unittest.TestCase):
         self.assertEqual(self.result(scope=binding(self.plan)), "AMEND_OR_DECLINE")
 
 
+class Division(unittest.TestCase):
+    def setUp(self):
+        self.p = contract(EXAMPLE.read_text())
+        self.rule = {k: self.p["choice"][k] for k in RULE}
+
+    def test_an_engine_with_another_rule_divides_nothing(self):
+        # Observed with real helpers: 3 units at 70/28/2 gave [2, 0, 1] and [2, 1, 0], and
+        # both gave [70, 28, 2] for 100 units. See compare_allocation.py.
+        for wrong in ({}, dict(self.rule, allocation="remainder-to-audit-pool/v1"),
+                      dict(self.rule, residue="audit-pool"), dict(self.rule, round_at="each-order"),
+                      dict(self.rule, residue=None), dict(self.rule, extra="x"),
+                      {k: v for k, v in self.rule.items() if k != "residue"}):
+            for units in (3, 100):
+                with self.subTest(wrong=wrong, units=units), self.assertRaises(ValueError):
+                    divide(self.p, units, wrong)
+
+    def test_the_same_rule_divides_every_unit_once(self):
+        self.assertEqual(list(divide(self.p, 3, self.rule).values()), [2, 1, 0])
+        self.assertEqual(list(divide(self.p, 100, self.rule).values()), [70, 28, 2])
+        for units in range(301):
+            self.assertEqual(sum(divide(self.p, units, self.rule).values()), units)
+        for wrong in (True, -1, 1.0, None):
+            with self.assertRaises(ValueError):
+                divide(self.p, wrong, self.rule)
+
+    def test_the_accepted_order_breaks_a_tie_and_not_the_name(self):
+        tie = dict(self.p, choice=dict(self.p["choice"], order=["B", "A"], weights=[1, 1]))
+        self.assertEqual(divide(tie, 1, self.rule), {"B": 1, "A": 0})
+
+
 class Recovery(unittest.TestCase):
     def setUp(self):
         self.p = contract(EXAMPLE.read_text())
@@ -146,13 +179,15 @@ class Recovery(unittest.TestCase):
 
     def call(self, event, action, ref, n, tick=101, **override):
         args = dict(tick=tick, epoch=4, group=self.p["loss_group"], approved=True)
+        if action in ("review", "appeal"):
+            args["party"] = "guest"
         args.update(override)
         return self.book.apply(event, action, ref, n, **args)
 
-    def test_refiling_and_appeal_share_cost_and_deadline(self):
+    def test_refiling_shares_cost_and_deadline(self):
         self.call("a", "review", "alias1", 2)
         self.assertEqual(self.call("a", "review", "alias1", 2), "REPLAY")
-        self.call("b", "review", "appeal", 1)
+        self.call("b", "review", "other-forum", 1)
         with self.assertRaises(ValueError):
             self.call("c", "review", "alias2", 1)
         self.call("h", "hold", "alias1", 4)
@@ -165,6 +200,29 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.call("i", "hold", "alias1", 1, 109)
         self.assertEqual(self.book.position()["available"], 0)
+
+    def test_no_party_can_use_up_the_appeal_of_another(self):
+        for i in range(self.p["review_cost_cap"]):
+            self.call(f"flood{i}", "review", f"alias{i}", 1, party="host")
+        with self.assertRaises(ValueError):
+            self.call("more", "review", "alias9", 1, party="host")
+        self.call("answer", "review", "defence", self.p["review_cost_cap"], party="guest")
+        # Reviews never use the appeal budget, and an appeal is possible after the review has ended.
+        self.call("appeal", "appeal", "round2", self.p["appeal_cost_cap"], 115, party="guest")
+        self.call("appeal2", "appeal", "round2-host", 1, 115, party="host")
+        # The late one is last, because even a refused call moves the clock of the owner.
+        for event, party, units, tick in (("over", "guest", 1, 116), ("stranger", "visitor", 1, 116),
+                                          ("nobody", None, 1, 116), ("late", "host", 1, 120)):
+            with self.assertRaises(ValueError):
+                self.call(event, "appeal", "again", units, tick, party=party)
+        with self.assertRaisesRegex(ValueError, "changed retry"):  # a replay for somebody else
+            self.call("appeal", "appeal", "round2", self.p["appeal_cost_cap"], 121, party="host")
+
+    def test_one_reference_is_reserved_once(self):
+        self.call("r1", "reserve", "fund", 1)
+        with self.assertRaises(ValueError):
+            self.call("r2", "reserve", "fund", 1)
+        self.assertEqual(self.book.position()["pending"], 1)
 
     def test_invalid_approval_group_writer_and_amount(self):
         for patch in [dict(approved="false"), dict(group="another"), dict(epoch=3), dict(epoch=True)]:
@@ -216,6 +274,48 @@ class Recovery(unittest.TestCase):
                         self.call(ref, "reserve", ref, amount)
                         remaining -= amount
                     self.assertEqual(self.book.position()["available"], remaining)
+
+    def test_review_deadline_and_credit_name_collision(self):
+        # No review spend at or after review_end, even while the budget is not used up.
+        self.call("a", "review", "alias1", 1, tick=101)
+        with self.assertRaises(ValueError):
+            self.call("b", "review", "alias2", 1, tick=110)
+        self.assertEqual(self.book.review_cost, 1)
+
+        # A draw cannot reuse a reference that a credit already has.
+        book2 = LossBook(self.p, 4)
+        book2.apply("c1", "credit", "shared-ref", 2, tick=101, epoch=4,
+                    group=self.p["loss_group"], approved=True)
+        with self.assertRaises(ValueError):
+            book2.apply("r1", "reserve", "shared-ref", 1, tick=101, epoch=4,
+                        group=self.p["loss_group"], approved=True)
+        self.assertEqual(book2.position()["pending"], 0)
+
+    def test_additional_unguarded_boundaries(self):
+        # gate rejects an empty required-dependency plan.
+        records = [Evidence(k, s, binding(self.p), 100, current=True)
+                   for k, s in self.p["required"].items()]
+        with self.assertRaises(ValueError):
+            gate({}, binding(self.p), records, 100)
+        # contract rejects next_check > evidence_max_age and all-zero allocation weights.
+        with self.assertRaises(ValueError):
+            contract(json.dumps(dict(self.p, next_check=self.p["evidence_max_age"] + 1)))
+        with self.assertRaises(ValueError):
+            contract(json.dumps(dict(self.p, choice=dict(self.p["choice"], weights=[0, 0, 0]))))
+        # Another profile, effect or list of protected services is another agreement.
+        for patch in (dict(profile="WWAA-UNCERTAINTY/9"), dict(effect="cancel"),
+                      dict(preserve=["lookup", "appeal"]), dict(reviewer=" ")):
+            with self.assertRaises(ValueError):
+                contract(json.dumps(dict(self.p, **patch)))
+        # handoff rejects self-handoff (destination == current), blank destination, bad generation.
+        src = self.p["choice"]["primary"]
+        t = Handoff(binding(self.p), src, src, 4, True, True, True, True, True, True,
+                    amendment_signers=tuple(self.p["choice"]["parties"]))
+        self.assertEqual(handoff(self.p, t, src, 4, unforeseen=False), "OBSERVE_ONLY")
+        self.assertEqual(handoff(self.p, replace(t, destination=""), src, 4, unforeseen=False),
+                         "OBSERVE_ONLY")
+        self.assertEqual(handoff(self.p, replace(t, destination="engine-b/3", generation=1),
+                                 src, True, unforeseen=False), "OBSERVE_ONLY")
 
 
 if __name__ == "__main__":

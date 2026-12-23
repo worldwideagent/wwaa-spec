@@ -8,13 +8,13 @@ A guest signs a booking while a room is open. The operator later closes the room
 
 ## Proposed normative text
 
-The [reading contract](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a) and [compatibility rules](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-39a) apply. The three labels are semantic outcomes. They do not add fields to a signed record, change a receipt vocabulary, replace CORE-09 recovery or alter accepted agreements. Temporal Standing concerns a proposed action. Claimant standing to seek review remains governed by [DSP-005 and DSP-006](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-393).
+The [reading contract](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-37) and [compatibility rules](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-39a) apply. The three labels are semantic outcomes. They do not add fields to a signed record, change a receipt vocabulary, replace CORE-09 recovery or alter accepted agreements. Temporal Standing concerns a proposed action. Claimant standing to seek review remains governed by [DSP-005 and DSP-006](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-393).
 
 ### TS-01 / Identify the consequence
 
 For each proposed consequence, the enforcing receiver MUST determine whether the authority relied upon still supports **this consequence at the point it can take effect**. Identify the principal and delegation, account or tenant, original operation and intent, action, resource and unit or amount, purpose, audience, receiving owner, applicable terms, versions and scope. Bind all material dimensions for the profile. Reject changed bindings under the same identity before using any earlier decision or returning its result.
 
-Accepted terms and mandatory profile duties MUST identify the material predicates, authorized sources, alternative and joint paths, effective order, validity and uncertainty rules, and permitted responses to gaps. A condition is material if its change could alter permission for this consequence. Evaluate current facts under those rules. A later catalogue, unrelated accusation or preferred reviewer cannot silently replace them. A valid signature or an unrevoked grant alone cannot establish a mutable condition.
+Accepted terms and mandatory profile duties MUST identify the material predicates, authorized sources, alternative and joint paths, effective order, validity and uncertainty rules, and permitted responses to gaps. A condition is material if its change could alter permission for this consequence. The accepted terms and mandatory duties also say which conditions belong to standing and which to a separate gate. Where they do not say, treat available budget, funding and an exclusive choice as separate gates. Either way the effect is withheld when the condition fails. The reason names the condition that failed. Evaluate current facts under those rules. A later catalogue, unrelated accusation or preferred reviewer cannot silently replace them. A valid signature or an unrevoked grant alone cannot establish a mutable condition.
 
 ### TS-02 / Determine standing
 
@@ -49,6 +49,10 @@ An upstream decision covers only the boundary its owner controls. Each independe
 A conforming claim MUST demonstrate receiver enforcement under each supported failure and retry path. Show the permitted scope, applicable rule and evidence versions, relevant ordering or gap, decision and reason, and independently observable effects before and after each attempt. Include the authority responsible for recovery and the retained exposure. Use scoped references and the [agreed disclosure process](../uncertainty/REVIEW.md). Public raw evidence, a public identity and a global clock are unnecessary.
 
 Exercise the [conformance histories](CONFORMANCE.md) or equivalent domain fixtures, including a successful control and a deliberately ineffective guard. Verify **zero new unauthorized consequences** at each boundary, including queued work, after crashes and on delayed delivery. A refusal log or final net balance alone is insufficient. Identify unobserved boundaries, untested assumptions and unsupported capabilities. Such gaps MUST preclude claims that depend on them.
+
+## Who each clause binds
+
+TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 binds only somebody who claims conformance, and only for the supported paths. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
 ## Implementation freedom
 

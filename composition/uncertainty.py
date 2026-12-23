@@ -38,7 +38,8 @@ def contract(text):
     p = json.loads(text, object_pairs_hook=pairs)
     labels = "operation terms scope loss_group asset reviewer escalation".split()
     units = ("exponent evidence_max_age next_check review_start review_end "
-             "review_cost_cap temporary_hold_cap loss_cap funded_cover").split()
+             "review_cost_cap appeal_end appeal_cost_cap temporary_hold_cap loss_cap "
+             "funded_cover").split()
     check(type(p) is dict and set(p) == set(labels + units +
           "profile effect required preserve on_unknown choice".split()), "contract keys")
     check(all(name(p[k]) for k in labels) and all(count(p[k]) for k in units), "type")
@@ -46,7 +47,8 @@ def contract(text):
           and p["required"] == REQUIRED and p["on_unknown"] == "WITHHOLD_DEPENDENT_ACTION"
           and p["preserve"] == ["lookup", "appeal", "independent-care"], "unsafe scope")
     check(0 < p["next_check"] <= p["evidence_max_age"]
-          and p["review_start"] < p["review_end"]
+          and p["review_start"] < p["review_end"] < p["appeal_end"]
+          and p["appeal_cost_cap"] > 0
           and p["temporary_hold_cap"] <= p["loss_cap"]
           and p["funded_cover"] <= p["loss_cap"], "bounds")
     choice(p["choice"])
@@ -110,7 +112,7 @@ class LossBook:
     """
     plan: dict
     epoch: int
-    review_cost: int = 0
+    spent: dict = field(default_factory=dict)  # (review or appeal, party): units
     held: int = 0
     draws: dict = field(default_factory=dict)
     credits: dict = field(default_factory=dict)
@@ -121,6 +123,10 @@ class LossBook:
         self.plan = contract(json.dumps(self.plan))
         self.clock = self.plan["review_start"]
 
+    @property
+    def review_cost(self):
+        return sum(self.spent.values())
+
     def position(self):
         pending = sum(n for n, state in self.draws.values() if state == "UNKNOWN")
         paid = sum(n for n, state in self.draws.values() if state == "PAID")
@@ -130,9 +136,11 @@ class LossBook:
                     at_risk=max(0, pending - max(0, remaining)),
                     available=max(0, min(remaining, self.plan["funded_cover"] - paid) - pending))
 
-    def apply(self, event, action, ref, units, *, tick, epoch, group, approved):
+    def apply(self, event, action, ref, units, *, tick, epoch, group, approved, party=None):
         """External calls and proofs are abstracted. Event and ref are owner IDs.
         The caller has already resolved aliases and checked the exact plan and asset.
+        Reviews and appeals name the party that asks. Each party has its own budget for
+        both, so no party can use up the appeal of another one.
         """
         p = self.plan
         check(approved is True and group == p["loss_group"], "no authority for this loss")
@@ -142,14 +150,16 @@ class LossBook:
         self.clock = tick
         if tick >= p["review_end"]:
             self.held = 0  # only the extra local restraint
-        command = (action, ref, units)
+        command = (action, ref, units, party)
         if event in self.history:
             check(self.history[event] == command, "changed retry")
             return "REPLAY"
-        if action == "review":
-            check(tick < p["review_end"] and self.review_cost + units <= p["review_cost_cap"],
+        if action in ("review", "appeal"):
+            check(party in p["choice"]["parties"], "not a party")
+            spent = self.spent.get((action, party), 0) + units
+            check(tick < p[action + "_end"] and spent <= p[action + "_cost_cap"],
                   "escalate without extending review")
-            self.review_cost += units
+            self.spent[action, party] = spent
         elif action == "hold":
             check(tick < p["review_end"] and self.held + units <= p["temporary_hold_cap"],
                   "hold cap or deadline")
@@ -186,6 +196,28 @@ def choice(c):
     check(type(w) is list and len(w) == len(c["order"]) and all(map(count, w)) and sum(w) > 0,
           "weights")
     check(c["unlisted_failure"] == "OBSERVE_ONLY", "unsafe exception default")
+
+
+RULE = ("allocation", "round_at", "residue")
+
+
+def divide(p, units, engine):
+    """Divide by ordered largest remainder, or refuse. `engine` names the rule this engine implements.
+
+    Two engines with the same weights can give the last unit to different people. So the
+    whole rule must agree, and a refusal divides nothing. The amount stays reserved.
+    """
+    c = p["choice"]
+    check(type(engine) is dict and set(engine) == set(RULE) and all(map(name, engine.values())),
+          "unnamed allocation rule")
+    check(all(engine[k] == c[k] for k in RULE), "different allocation rule")
+    check(count(units), "units")
+    total = sum(c["weights"])
+    parts = [units * w // total for w in c["weights"]]
+    order = sorted(range(len(parts)), key=lambda i: (-(units * c["weights"][i] % total), i))
+    for i in order[:units - sum(parts)]:
+        parts[i] += 1
+    return dict(zip(c["order"], parts, strict=True))
 
 
 @dataclass(frozen=True)

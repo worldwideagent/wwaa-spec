@@ -191,7 +191,8 @@ def graph(rows):
                         left["interaction_id"],
                         right["interaction_id"],
                         resource,
-                        "consume" if resource in right["reads"] else "shared write",
+                        # A target that also writes competes, even if it reads first.
+                        "shared write" if resource in right["writes"] else "consume",
                     ]
                 )
     return edges

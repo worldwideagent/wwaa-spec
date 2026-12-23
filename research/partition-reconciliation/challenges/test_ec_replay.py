@@ -44,6 +44,15 @@ class Corrections(unittest.TestCase):
             self.assertEqual(db.query(3, self.f["valid_day"]),
                              {"state": "REVIEW", "tips": ["r1", "r2"]})
 
+    def test_missing_position_is_a_gap_even_without_a_replacement(self):
+        # Only s1 at a later position, or a claim behind a missing one. No link names what is missing.
+        later = dict(self.f["events"][0], pos=3)
+        for rows in ([later], [self.f["events"][0], later | {"id": "r9"}]):
+            with closing(History(":memory:", "A")) as db:
+                for row in rows:
+                    db.receive(row)
+                self.assertEqual(db.query(3, self.f["valid_day"]), {"state": "GAP"})
+
     def test_conflicting_identity_or_position_is_rejected(self):
         with closing(History(":memory:", "A")) as db:
             r1 = self.f["events"][0]

@@ -68,6 +68,19 @@ def field(k,v):
                "status":["PARTIAL","DISPUTED","PAYABLE","SETTLED","IN_DOUBT","SUSPENSE"]}
     return {"enum":choices[k]} if k in choices else string()
 
+PARTS = ("paid","reserved","free","suspense","retired_by_lawful_disposition")
+STRUCTURAL = ("Structure only. A record that passes this schema is not accepted by a receiver and "
+              "authorizes nothing. The receiver separately verifies the issuer, the scope and the "
+              "current state at the owner.")
+SUMS = ("A receiver also checks what this schema cannot express: paid + reserved + free + suspense + "
+        "retired_by_lawful_disposition equals face, and status SETTLED only when reserved, free and "
+        "suspense are 0.")
+
+def consistent(r):
+    """The amounts of one ObligationView fit together. Still no proof that they are true."""
+    return (int(r["face"])==sum(int(r[k]) for k in PARTS)
+            and (r["status"]!="SETTLED" or all(r[k]=="0" for k in ("reserved","free","suspense"))))
+
 def data():
     records = {k:{**common,"record":k,**v} for k,v in examples.items()}
     for kind, issuer, position in (
@@ -78,8 +91,12 @@ def data():
                              predecessor=f"{issuer}:{position-1}")
     schema = {"$schema":"https://json-schema.org/draft/2020-12/schema",
               "title":"WWAP-RECONCILE/0.1-draft • non-executable sidecars",
+              "description":STRUCTURAL,
               "oneOf":[{"type":"object","properties":{k:field(k,v) for k,v in r.items()},
                         "additionalProperties":False,"required":list(r)} for r in records.values()]}
+    for shape in schema["oneOf"]:
+        if shape["properties"]["record"]["const"]=="ObligationView":
+            shape["description"]=SUMS
     return records,schema
 
 def body(obj):
@@ -98,13 +115,12 @@ def verify(records,schema):
     assert not validate(dict(view,transferable=True))
     assert not validate(dict(view,paid="-10"))
     assert not validate(dict(view,face=630))
-    def conserve(r):
-        return int(r["face"])==sum(int(r[k]) for k in
-            ("paid","reserved","free","suspense","retired_by_lawful_disposition"))
-    assert conserve(view)
-    changed=dict(view,paid="330")
-    assert validate(changed) and not conserve(changed)
-    print("6 examples, 21 structural refusals, 1 separate conservation counterexample")
+    assert consistent(view)
+    # Both have a valid shape. Only the receiver's own check of the amounts refuses them.
+    for changed in (dict(view,paid="330"),dict(view,status="SETTLED")):
+        assert validate(changed) and not consistent(changed)
+    assert consistent(dict(view,status="SETTLED",paid="630",reserved="0",free="0"))
+    print("6 examples, 21 structural refusals, 2 separate counterexamples with a valid shape")
 
 if __name__ == "__main__":
     import sys

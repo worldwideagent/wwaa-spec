@@ -2,7 +2,7 @@ name: Composition review
 on:
   pull_request:
   push:
-    branches: [main, "hardening/**", "tools/**", "integration/**"]
+    branches: [main, "hardening/**", "tools/**", "integration/**", "review/**"]
     tags: ["v*"]
   release:
     types: [prereleased, published]
@@ -37,7 +37,7 @@ jobs:
           python -m pip install 'PyMuPDF==1.26.6' 'jsonschema>=4.18'
           python -B docs/v5.6.2/verify.py --parent docs/v5.6.1
           python -B tools/challenge_examples.py
-          python -B research/partition-reconciliation/verify.py --wire
+          python -B research/partition-reconciliation/verify.py --wire --benchmark
           python -B docs/v5.6/conformance/receipts/test_receipts.py
           python -B docs/v5.6/conformance/model/booking_model.py | cmp - docs/v5.6/conformance/model/booking_results.json
           work=$(mktemp -d)
@@ -78,13 +78,18 @@ jobs:
           name: review-${{ github.sha }}
           path: |
             observations.json
-            extended.json
             composition/REPORT.md
             composition/evidence.json
             composition/model-results.json
             composition/boundary-results.json
             composition/BOUNDARIES.md
             composition/LOCAL.md
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: extended-${{ github.sha }}
+          path: extended.json
+          if-no-files-found: error
       - name: Fail closed on unsupported release claims
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         run: python -B composition/check.py release

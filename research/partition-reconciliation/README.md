@@ -7,6 +7,7 @@ When two WWAA communities reconnect, can they reconstruct what each saw, correct
 | Review task | Start here |
 | --- | --- |
 | Read the study | [27-page PDF](WWAA-Reconciliation.pdf) or [searchable Markdown](WWAA-Reconciliation.md) |
+| See what was corrected after the study was written | [Corrections](CORRECTIONS.md) |
 | Evaluate the proposed protocol changes | [REC-01 through REC-10 and six proposed record types](PROPOSAL.md) |
 | Examine the wire examples | [JSON Schema](wire/records.schema.json), [examples](wire/examples.json) and [validation cases](wire/records.py) |
 | Compare existing behavior with the experiments | [Pinned revisions and commands](baseline/README.md) and [combined replay](joined.json) |
@@ -17,7 +18,7 @@ This branch leaves the [v5.6.2 proposal](../../docs/v5.6.2/README.md), Epoch-0 p
 
 Compare the [correction](../../challenges/01-corrections.md) and [license change](../../challenges/04-license-change.md) challenges with the [composition checks](../../composition/PRODUCTS.md). Look especially at who owns the original allocation rule, which evidence survives a restore and which authority can resolve a missing payment acknowledgment.
 
-The review branch [adds four malformed-input regression tests](model/test_reconcile.py) to the original 30. Strict checks reject incorrectly typed evidence flags, clocks, generations, financial inputs and quorum claims. The study, 27-page PDF and saved model observations are unchanged.
+The review branch [adds four malformed-input regression tests](model/test_reconcile.py) to the original 30. Strict checks reject incorrectly typed evidence flags, clocks, generations, financial inputs and quorum claims. The integration review adds [two more tests and several corrections](CORRECTIONS.md). The study, 27-page PDF and saved model observations are unchanged.
 
 ## Fast offline replay
 
@@ -27,7 +28,7 @@ From the repository root, enter this directory once. Run all subsequent commands
 cd research/partition-reconciliation
 ```
 
-Use Python 3.10 or later. The standard-library run verifies all packaged file digests, runs 34 unit tests, compares the saved synthetic histories, economic simulation and joined example byte-for-byte, and checks the generated record files. It has no dependency on a WWAA signer, node or ledger.
+Use Python 3.10 or later. The standard-library run verifies all packaged file digests, runs 36 unit tests, compares the saved synthetic histories, economic simulation and joined example byte-for-byte, and checks the generated record files. It has no dependency on a WWAA signer, node or ledger.
 
 ```sh
 python3 -B verify.py

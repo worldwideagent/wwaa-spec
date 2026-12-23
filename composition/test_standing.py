@@ -44,8 +44,8 @@ def decide(room, primary, backup):
 def exercise(steps):
     # Restart erases volatile state. A prior committed consequence, scope,
     # outstanding exposure and authoritative conditions survive separately.
-    room = visible = primary = audience = funded = True
-    backup = committed = prior_unknown = False
+    room = visible = primary = audience = funded = choice_free = True
+    backup = committed = reversed_later = prior_unknown = False
     cached = None
     bookings = jobs = views = 0
     rows = []
@@ -70,6 +70,12 @@ def exercise(steps):
             backup = {"BACKUP_GAP": None, "BACKUP_DENIED": False, "BACKUP_GRANTED": True}[event]
         elif event == "BUDGET_BLOCK":
             funded = False
+        elif event == "CHOICE_HELD":
+            choice_free = False
+        elif event == "REVERSE":
+            if not committed:
+                raise ValueError("no effect to reverse")
+            reversed_later = True  # cumulative counts keep the original effect
         elif event == "RESTRICT_AUDIENCE":
             audience = False
         elif event == "PRIOR_UNKNOWN":
@@ -82,10 +88,14 @@ def exercise(steps):
             # No response delivery in this receiver-only model.
         elif event == "NEW_CATALOGUE":
             continue  # prospective only
-        elif event in ("TRY", "WRONG_TENANT", "DISCLOSE"):
+        elif event in ("TRY", "WRONG_TENANT", "DISCLOSE", "STATUS"):
             standing = None
             if event == "WRONG_TENANT":
                 action = "REJECT_BINDING"
+            elif event == "STATUS":
+                if not committed:
+                    raise ValueError("no committed effect")
+                action = "REPORT_REVERSED" if reversed_later else "REPORT_FINAL"
             elif event == "DISCLOSE":
                 if not committed:
                     raise ValueError("no receipt")
@@ -103,7 +113,7 @@ def exercise(steps):
                     action = "REFUSE"
                 elif standing == "UNRESOLVED":
                     action = "HOLD"
-                elif not funded:
+                elif not (funded and choice_free):
                     action = "BLOCK_OTHER"
                 else:
                     action = "COMMIT"
@@ -135,8 +145,8 @@ def replay():
 
 class TemporalStanding(unittest.TestCase):
     def test_portable_histories(self):
-        self.assertEqual([c["id"] for c in CASES], [f"TS-T{i:02d}" for i in range(1, 19)])
-        self.assertEqual(sum(map(len, EXPECTED.values())), 36)
+        self.assertEqual([c["id"] for c in CASES], [f"TS-T{i:02d}" for i in range(1, 21)])
+        self.assertEqual(sum(map(len, EXPECTED.values())), 41)
         compare(replay())
 
     def test_all_evidence_combinations_by_possible_completions(self):
@@ -160,6 +170,9 @@ class TemporalStanding(unittest.TestCase):
             ("TS-T13", 1, [None, "RELEASE", 0, 0, 0]),  # infer non-use
             ("TS-T14", 0, ["PRESERVED", "COMMIT", 1, 1, 0]),
             ("TS-T17", 0, ["UNRESOLVED", "HOLD", False, 0, 0]),
+            ("TS-T19", 1, ["PRESERVED", "COMMIT", 2, 2, 0]),  # reversal erased the history
+            ("TS-T19", 2, [None, "REPORT_FINAL", 1, 1, 0]),  # old success shown as current
+            ("TS-T20", 1, ["PRESERVED", "COMMIT", 1, 1, 0]),  # a choice taken twice
         ):
             rows = deepcopy(EXPECTED)
             rows[name][index] = bad

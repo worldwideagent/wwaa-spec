@@ -80,6 +80,18 @@ class Model(unittest.TestCase):
         self.assertEqual(b.free, {"A":6,"B":4})
         self.assertFalse(b.paid)
 
+    def test_unrecognized_ruling_changes_nothing_in_the_book(self):
+        b = book()
+        before = deepcopy(b)
+        seats = {str(i): i for i in range(4)}
+        ruling = panel(["0", "1"], ["2", "3"], seats, 2, notice=True, evidence=True, recognized=False)
+        self.assertEqual(ruling, "UNRECOGNIZED")
+        # The panel is complete and the ruling is well formed. This owner has not recognized it.
+        for action, args in (("remap", ["foreign-forum/ruling-1", "A", "B", 4]),
+                             (ruling, ["A", "B", 4])):
+            self.assertRaises(Refusal, act, b, "foreign", action, args)
+        self.assertEqual(b, before)
+
     def test_two_copies_counterexample_and_fence(self):
         original = book()
         copied = deepcopy(original)

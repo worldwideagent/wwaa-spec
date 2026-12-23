@@ -22,13 +22,13 @@ You do not need a WWAA deployment or permission from the people cited here.
 
 These are open questions for anyone. The links credit public discussions;
 they do not imply participation, endorsement or a defect in any named project.
-The scenarios are our own. The proposals use the [published v5.6 draft](../docs/v5.6/README.md)
+The scenarios are our own. The challenges use the [published v5.6 draft](../docs/v5.6/README.md)
 as a stable baseline. They do not amend it or establish conformance with
 the [v5.6.2 review](../docs/v5.6.2/README.md).
 
-**Related conformance challenge.** Tim Zlomke asked what a receiver should do
+**Related proposal.** Tim Zlomke asked what a receiver should do
 when a material condition changes while a grant remains unrevoked. See
-[Temporal Standing](../docs/proposals/temporal-standing/README.md) and its
+[proposed CORE-102 on Temporal Standing](../docs/proposals/temporal-standing/README.md) and its
 [separate receiver tests](../composition/STANDING.md). This connects EC-04,
 EC-05, EC-08, EC-09 and EC-10 without changing the original examples.
 
