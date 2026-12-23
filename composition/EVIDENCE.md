@@ -79,6 +79,22 @@ The last owner is the last one that can still prevent the effect. Somebody who o
 | Human Continuity Endowment | Money for care is reserved and paid. Trustees, the care service, the payer, each for its part | Custody, quality of care, final payment | Purpose of the funds, delivered unit, one payout under its original number | HCE-001 to HCE-024, CARE-001 onward | Profile / profile |
 | Commons accounting | Restricted value moves. The owner of the instrument, then the reserve | Real backing, liquidity, older claims | All assets and claims at one time, separate reserves, exact division rule | 153–155, LIQ-003, LIQ-004, LIQ-010, LIQ-011 | Profile / profile |
 
+## Seven joined scenarios that run
+
+[test_scenarios.py](test_scenarios.py) plays each scenario across several profiles and checks the books after every step. The oracle follows from the order of the events, not from the answers of the program. [scenario_controls.py](scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
+
+| Scenario | Histories | SDK code that runs | Modelled | What holds |
+| --- | --- | --- | --- | --- |
+| A. A source is withdrawn while a royalty is being cleared | All 5,040 orders of seven events | Source inbox, state journal, claims and clearing | The delay and the queued reply | No use after the withdrawal. The earlier use is paid once |
+| B. The authority for a booking changes during execution | All 5,040 orders of seven events | Broker, three owner journals, standing and effect checks | Business rows, lease and network | No room after the closure. A charge in flight keeps its amount bound. One replacement at most |
+| C. An authentic receipt is wrong | One history with a real and a false payment behind equal receipts | Broker, owner journals | Bank evidence and the panel | The deposit stays held. A signature or a vote does not release it |
+| D. Reviewers depend on each other | Shared operator, model or pipeline, with and without reserves, and seven votes from one laboratory | None | Panel rules | Votes with one origin or missing evidence stay INCONCLUSIVE |
+| E. Two communities are separated for a long time | One history with separation, contest and return | Two state journals and their projections | The reconciliation model and the common right | Each side keeps its history. A restored writer stays fenced. The right is spent once |
+| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private, and only the authorized successor writes |
+| G. Payment for care is contested | One history with a claim, an appeal and an urgent service | Holds and the state journal | Care agreement and loss limits | The delivered service and its amount stay on record. Urgent help has its own fund |
+
+All owners run in one process on one machine. The scenarios show that these rules fit together in the cases tried. They are no evidence about a deployment, and Scenario B needs the SDK's opt-in checks for standing and effects.
+
 ## Correct parts with a wrong result
 
 We looked for two parts that each keep all rules while their joined result breaks one. We found none. In each case below, the step that joins them already breaks a rule. That is what [CORE-101](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a) demands.

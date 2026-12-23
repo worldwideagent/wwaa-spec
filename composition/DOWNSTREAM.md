@@ -1,7 +1,7 @@
 # Who can attest that a queued action happened?
 
 **CORE-102 follow-up · 23 December 2026 · Review evidence**
-[Proposed TS-06 through TS-08](../docs/proposals/temporal-standing/README.md) · [17 cases](../docs/proposals/temporal-standing/CONFORMANCE.md#downstream-and-queue-cases) · [Two-operator exercise](downstream/EXCHANGE.md)
+[Proposed TS-06 through TS-08](../docs/proposals/temporal-standing/README.md) · [18 cases](../docs/proposals/temporal-standing/CONFORMANCE.md#downstream-and-queue-cases) · [Two-operator exercise](downstream/EXCHANGE.md)
 
 Tim Zlomke's follow-up asked us to test the final receiver, the work a queue can cause and the possibility that an application callback produces a misleading success. The [first review](STANDING.md) covered one local owner and an undrained queue. In this experiment a worker actually sends the instruction. A second implementation decides whether to allocate inventory. We can kill it on either side of commit and observe the stored result independently of its HTTP response.
 
@@ -52,6 +52,7 @@ The queue's handoff permission covers surrender of an already scoped instruction
 | Four concurrent posts including signed aliases, then a queued delivery | All five presentations map to one inventory slot and one allocation. The Node owner serializes requests. This does not exercise multiple concurrent database writers at that owner. |
 | Delivery reply lost before broker reconciliation | Work remains in flight. Reading the original authoritative result ends the uncertainty at this owner. |
 | Restored queue | TS-Q16 deliberately lets a stale sender transmit after closure. The receiver excludes it. TS-Q17 separately withholds sender handoff when the writer epoch is missing or superseded. |
+| Worker killed after its handoff, before anything was sent | In the queue this looks like a lost reply. TS-Q18 asks the owner under the original identity. If the room is still open, one allocation follows, also when a restored copy sends again. If it has closed, none does. |
 | Callback makes no change or an allocation lacks a journal result | The receiver refuses to sign success or an unused fence for the orphaned allocation. The discrepancy requires reconciliation. |
 
 These are controlled histories, not reliability percentages. Test names and the expected observations are in the [case catalogue](../docs/proposals/temporal-standing/CONFORMANCE.md#downstream-and-queue-cases). The [Python driver](test_downstream.py), [worker](downstream/worker.py) and [Node receiver](downstream/receiver.mjs) are disposable fixtures. They use one pre-enrolled synthetic plan, a fixed in-window clock, a bounded ASCII encoding, test keys, separate SQLite files and native commerce receipts. They implement only the cases shown. Do not deploy this listener as a service.
@@ -90,6 +91,6 @@ python -B composition/downstream/test_exchange.py --sdk ../sdk-evidence
 (cd ../sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)
 ```
 
-Each checkout ran 12 callback experiments and 17 downstream cases. The callback experiments intentionally exercise the legacy API, including on the strict candidate. The strict API is exercised in its own SDK suite. No release or production evidence flags changed.
+Each checkout ran 12 callback experiments and 19 downstream tests for the 18 cases. The callback experiments intentionally exercise the legacy API, including on the strict candidate. The strict API is exercised in its own SDK suite. No release or production evidence flags changed.
 
 **Next falsification.** Have a separate operator run the [portable exchange](downstream/EXCHANGE.md) with a fresh challenge and an independently confirmed key, and an observer whom the issuer chose. Reconcile the returned receipts with separately observed allocations and execution attempts. Then repeat against the actual queue, recipient deployment, backup path and delivery retention horizon. Record who controls each signing key, observer and restore path. Withhold any claim whose evidence depends on an unobserved or shared authority. The local round trip alone cannot establish operational independence.

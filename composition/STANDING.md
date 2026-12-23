@@ -60,7 +60,7 @@ The following results are from the Temporal Standing review. The suites overlap.
 
 | Scope | Result and limit |
 | --- | --- |
-| Proposed rule | 18 model histories and 36 observations passed. Ten local receiver checks passed separately at each SDK revision. Two are negative controls. The [integration review](REVIEW-2026-12-23.md) later added two histories. |
+| Proposed rule | 18 model histories and 36 observations passed. Ten local receiver checks passed separately at each SDK revision. Two are negative controls. The [integration review](REVIEW-2026-12-23.md) later added three histories (TS-T19 to TS-T21) for 21 histories and 43 observations. |
 | Pinned composition | Input inventory and seven recorded journey outputs matched. All 74 observer checks, including 12 liquidity scenarios, and the 27 SDK checks in verify20 passed. The Docker step was unavailable. |
 | Full SDK suites | 301 passed on the evidence pin and 319 on main. Each run had one failure in the real signer subprocess because this host denied Unix-domain socket creation. |
 | OpenStay | 145 native gate and commerce closure tests passed. The three T17 demonstrations passed. Of seven additional named interoperability cases, the rights case passed and six could not start the cold-device fixture under the same socket restriction. |

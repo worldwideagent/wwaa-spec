@@ -368,6 +368,8 @@ def _check_job(lines, commits, *, peer):
         "python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto",
         "python -B composition/test_downstream.py --sdk sdk-evidence",
         "python -B composition/downstream/test_exchange.py --sdk sdk-evidence",
+        "python -B composition/test_scenarios.py --sdk sdk-evidence --memory",
+        "python -B composition/scenario_controls.py --sdk sdk-evidence",
         "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)",
         "python -B replay.py",
         "python -B settlement_lab.py",

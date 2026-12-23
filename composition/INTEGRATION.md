@@ -10,7 +10,7 @@
 
 ## Temporal Standing follow-up
 
-[Proposed CORE-102](../docs/proposals/temporal-standing/README.md) makes the receiver's point-of-use obligation falsifiable when the initial grant remains unrevoked. The [follow-up review](STANDING.md) covers the 20 conformance histories, product observations and remaining limits. The [decision matrix](UNCERTAINTY.md) now includes a material change for each registered interaction. The earlier results below are the baseline at `1b9ea8d`. They are not certifications of the new rule.
+[Proposed CORE-102](../docs/proposals/temporal-standing/README.md) makes the receiver's point-of-use obligation falsifiable when the initial grant remains unrevoked. The [follow-up review](STANDING.md) covers the 21 conformance histories, product observations and remaining limits. The [decision matrix](UNCERTAINTY.md) now includes a material change for each registered interaction. The earlier results below are the baseline at `1b9ea8d`. They are not certifications of the new rule.
 
 The [second receiver review](DOWNSTREAM.md) adds TS-06 through TS-08, executable queue tests and a separate [operator exercise](downstream/EXCHANGE.md). It targets a follow-up SDK revision without changing the pinned evidence or qualifying any new production boundary.
 
@@ -26,7 +26,7 @@ The [second receiver review](DOWNSTREAM.md) adds TS-06 through TS-08, executable
 | [SDK main](https://github.com/worldwideagent/wwaa/tree/7dd2e9cc4989a974c050456dc452c5e6e566fde5) | Both public topic branches already integrated. The five-file delta from pinned `21efdfc` touches release negotiation, citation/scope handling and tests. Replay separately. Do not substitute this revision for the historical evidence pin. |
 | [OpenStay main](https://github.com/worldwideagent/wwaa-poc/tree/63d24e6a594568a43a12de6efb7ef8940e8f17f4) | Hardening already integrated. Source tree matches pinned `eb8b146`. |
 
-The public organization review found one open PR, the historical spec draft. This candidate leaves all source refs and PRs alone. Preserving merge ancestry means a subsequent merge into main can affect GitHub's treatment of the older draft. Confirm archival intent before promotion. The SDK and OpenStay remain independent repositories. No implementation code is vendored here.
+At the 1b9ea8d baseline, the public organization review found one open PR, the historical spec draft. [SDK PR 3](https://github.com/worldwideagent/wwaa/pull/3) opened later. This candidate leaves all source refs and PRs alone. Preserving merge ancestry means a subsequent merge into main can affect GitHub's treatment of the older draft. Confirm archival intent before promotion. The SDK and OpenStay remain independent repositories. No implementation code is vendored here.
 
 The 27 overlapping paths comprised the root README, one CI template, 22 composition files and three v5.6.2 files. The composition register, code, schedules and evidence are one internally consistent set. Mixing old schedule evidence with new input revisions would overstate coverage. Root and edition navigation now distinguish proposals from published editions. CI remains a template under `ci/`.
 
@@ -39,7 +39,7 @@ The 27 overlapping paths comprised the root README, one CI template, 22 composit
 
 ## What was actually tested
 
-These are overlapping observations from this integration review, never a single aggregate pass rate.
+These are overlapping observations from the 1b9ea8d baseline snapshot, never a single aggregate pass rate. For the later reruns and added tests, see [the candidate review](REVIEW-2026-12-23.md#results-of-the-checks).
 
 | Scope | Observation and limit |
 | --- | --- |

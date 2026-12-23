@@ -7,7 +7,7 @@ python -B -m unittest discover -s challenges -p test_ec_replay.py -v
 python -B challenges/ec_replay.py
 ```
 
-The 12 tests include an exact data comparison with [results.json](results.json).
+The 13 tests include an exact data comparison with [results.json](results.json).
 [fixtures.json](fixtures.json) contains synthetic inputs. Only temporary SQLite
 files are written. No live data, network, production authority or funds are used.
 

@@ -37,6 +37,17 @@ and path inventory. No SDK checkout, SDK-generated verdict or package install
 is needed by the receiver check. Read the [authority and evidence boundaries](RECEIVERS.md)
 before interpreting the results.
 
+## Seven joined scenarios
+
+`SDK` is a checkout of the [SDK with the opt-in checks](https://github.com/worldwideagent/wwaa/tree/review/effect-evidence-corrections).
+
+```sh
+python3 -B composition/test_scenarios.py --sdk "$SDK"
+python3 -B composition/scenario_controls.py --sdk "$SDK"
+```
+
+Two of the scenarios try all 5,040 orders. Add `--shard 1/10` to `--shard 10/10` to split them and `--memory` to keep the databases in memory. The [table of scenarios](EVIDENCE.md#seven-joined-scenarios-that-run) says which parts are models.
+
 ## Combined product checks
 
 Use clean sibling source trees for the product commands. Install the SDK test
