@@ -8,6 +8,8 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 [Start with the audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
 
+**Evidence and reliance.** [Proposed CORE-103](docs/proposals/evidence-reliance/README.md) asks what the next participant can conclude, which assumptions it accepts and what happens if the evidence runs out. See the [28 interactions](docs/proposals/evidence-reliance/MATRIX.md), [paired histories](docs/proposals/evidence-reliance/CONFORMANCE.md), [research](docs/proposals/evidence-reliance/RESEARCH.md) and [combined review copy](docs/proposals/evidence-reliance/WWAA-CORE-103-review.md).
+
 **Temporal Standing.** [Tim Zlomke’s contribution and proposed CORE-102](docs/proposals/temporal-standing/README.md) define when a receiver may act on an earlier grant. See the [conformance histories](docs/proposals/temporal-standing/CONFORMANCE.md) and [SDK observations and impact review](composition/STANDING.md).
 
 The review combines the [historical v5.6.1 composition proposal](docs/v5.6.1/README.md), the v5.6.2 economic review and [ten proposed reconciliation requirements](research/partition-reconciliation/PROPOSAL.md). It proposes how parties can select settlement engines, retain recourse through an outage and switch providers without creating competing authority. Published editions and live behavior remain unchanged.

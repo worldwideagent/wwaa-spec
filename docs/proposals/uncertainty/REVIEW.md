@@ -2,6 +2,8 @@
 
 **Candidate application of DSP-001–018 and CORE-101.** This accompanies the [choice and uncertainty clauses](README.md). The RV labels are local proposals. They add no default arbitrator, mandatory hardware vendor, universal identifier or key for opening evidence.
 
+Use [proposed CORE-103](../evidence-reliance/README.md) when transferring a review result. A scoped award, a factual finding and an authorized remedy can have different owners and different evidence.
+
 ## The decision the parties make
 
 A dispute asks three different questions. What did the parties agree to? What evidence is admissible and what does it establish? Who can actually change the affected right? A panel may interpret the second question under agreed rules. Its vote cannot change the bytes accepted for the first, or take over the independent owner responsible for the third.

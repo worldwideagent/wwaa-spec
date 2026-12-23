@@ -76,6 +76,10 @@ Test both sides of commit, competing deliveries, stale copies after cancellation
 
 See the [follow-up cases](CONFORMANCE.md#downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
 
+## Reliance by the next owner
+
+Apply [proposed CORE-103](../evidence-reliance/README.md) when consuming these results. Even when a receipt supports reporting a past action, its use for a new consequence requires a separate assessment. An authentic statement can describe unauthorized conduct. The [paired histories](../evidence-reliance/CONFORMANCE.md) test that distinction.
+
 ## Implementation freedom
 
 The protocol specifies the observable duty. It does not prescribe a transaction manager, database, journal, lock, lease, coordination service, signature suite, settlement engine, reviewer or SDK. A receiver can use any mechanism that meets its declared guarantees. If it cannot keep a condition valid through the effect, it can still support a narrower operation such as recording a draft for review.

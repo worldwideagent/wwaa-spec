@@ -82,7 +82,10 @@ def manifests():
         "published v5.6 manifest changed",
     )
     proposal = SPEC / "docs/proposals/temporal-standing"
-    for path in [*ROOT.glob("*.md"), proposal / "README.md", proposal / "CONFORMANCE.md",
+    reliance = proposal.parent / "evidence-reliance"
+    entries = [reliance / f"{name}.md" for name in
+               ("README", "INTEGRATION", "MATRIX", "RESEARCH", "CONFORMANCE")]
+    for path in [*ROOT.glob("*.md"), *entries, proposal / "README.md", proposal / "CONFORMANCE.md",
                  ROOT / "downstream" / "EXCHANGE.md"]:
         for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
             if target.startswith("https://"):
@@ -529,6 +532,9 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/test_uncertainty.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_review_policy.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_standing.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_reliance.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_reliance_withdrawal.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
     if args.previous:
