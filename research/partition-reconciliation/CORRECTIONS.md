@@ -29,6 +29,7 @@ The schema accepted an `ObligationView` whose parts do not add up, and one with 
 
 ## References and wording
 
-- RGT-016 to RGT-018 are on folio 127 of v5.6.2. RGT-014 and RGT-015 are on folio 126.
+- RGT-016 to RGT-018 are on folio 127 of v5.6.2. RGT-014, RGT-015 and RGT-019 are on folio 126.
+- The reproduction table counts eleven tests in `model/`. There are sixteen now. Four came with the publication and one with these corrections.
 - The questions for local-first implementers are addressed to everybody who works on such systems. The heading names a person. This does not mean that the person took part in the study or supports it.
 - The rights line should read: © 2026 ryade76, publishing as The Higher Intelligence Agency, under CC BY 4.0.
