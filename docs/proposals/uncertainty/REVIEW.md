@@ -1,6 +1,6 @@
 # Private evidence and independent review
 
-**Candidate application of DSP-001–018 and CORE-101.** This accompanies the [choice and uncertainty clauses](README.md). The RV labels are local proposals. They add no default arbitrator, mandatory hardware vendor, universal identifier or key for opening evidence.
+**Candidate application of DSP-001–018 and CORE-101.** This accompanies the [choice and uncertainty clauses](README.md). The RV labels are local proposals. They add no default arbitrator, mandatory hardware vendor, universal identifier or key for opening evidence. The limits on visibility, the methods for private evidence and the outcome INCONCLUSIVE also apply to evidence that is shown without a dispute, such as evidence of an effect or of conformance under [TS-07 and TS-08](../temporal-standing/README.md).
 
 ## The decision the parties make
 
