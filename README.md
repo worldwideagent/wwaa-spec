@@ -8,6 +8,8 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 Everything in this section is a proposal for review. None of it is part of a published edition.
 
+**Read it in one piece:** the [proposed integration edition v5.6.3](docs/v5.6.3/README.md) joins all of it with the master specification. Three shared rules lead it: [CORE-101](docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a) on composition, CORE-102 on standing and CORE-103 on evidence. [One page explains them together](docs/v5.6.3/sources/charter.md).
+
 [Review of the whole candidate](composition/REVIEW-2026-12-23.md) · [Integration audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
 
 **Evidence and reliance.** [Proposed CORE-103](docs/proposals/evidence-reliance/README.md) asks what the next participant can conclude, which assumptions it accepts and what happens if the evidence runs out. See the [28 interactions](docs/proposals/evidence-reliance/MATRIX.md), [paired histories](docs/proposals/evidence-reliance/CONFORMANCE.md), [research](docs/proposals/evidence-reliance/RESEARCH.md) and [combined review copy](docs/proposals/evidence-reliance/WWAA-CORE-103-review.md).
@@ -26,6 +28,15 @@ includes a small offline example, a failure case and a question for independent
 implementers. These are invitations to test the draft, not new requirements.
 
 ## Versions
+
+### Proposed v5.6.3 integration edition
+
+The [865-page master PDF](docs/v5.6.3/wwaa-master-specification-v5.6.3.pdf)
+and [complete Markdown](docs/v5.6.3/wwaa-master-specification-v5.6.3.md)
+keep every page of v5.6.2 and add 50 pages with the reviewed proposals.
+It is not ratified. See [what is new](docs/v5.6.3/CHANGES.md),
+the [requirements register](docs/v5.6.3/requirements.csv)
+and [how to rebuild it](docs/v5.6.3/BUILD.md).
 
 ### Proposed v5.6.2 economic review
 

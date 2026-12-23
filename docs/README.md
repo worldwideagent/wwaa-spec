@@ -4,7 +4,9 @@
 
 Everything in this section is a proposal for review. None of it is part of a published edition.
 
-Start with [proposed CORE-103 on evidence and reliance](proposals/evidence-reliance/README.md). Its [application guide](proposals/evidence-reliance/MATRIX.md) covers all registered interactions. See the [complete review Markdown](proposals/evidence-reliance/WWAA-CORE-103-review.md) and [integration decisions](proposals/evidence-reliance/INTEGRATION.md).
+The [proposed integration edition v5.6.3](v5.6.3/README.md) contains the master specification and all proposals below in one PDF and one Markdown file, with registers of requirements, test cases and branches.
+
+To read the parts, start with [proposed CORE-103 on evidence and reliance](proposals/evidence-reliance/README.md). Its [application guide](proposals/evidence-reliance/MATRIX.md) covers all registered interactions. See the [complete review Markdown](proposals/evidence-reliance/WWAA-CORE-103-review.md) and [integration decisions](proposals/evidence-reliance/INTEGRATION.md).
 
 Read [proposed CORE-102 on Temporal Standing](proposals/temporal-standing/README.md) with the [receiver conformance cases](proposals/temporal-standing/CONFORMANCE.md). Tim Zlomke contributed the three-way decision rule and the unrevoked-grant challenge.
 
@@ -24,6 +26,12 @@ Read the [PDF](v5.6.1/wwaa-master-specification-v5.6.1.pdf),
 | [v5.3](v5.3/README.md) | Engineering Draft 0.1, public edition, 26 November 2026 | [wwaa-master-specification-v5.3.pdf](v5.3/wwaa-master-specification-v5.3.pdf) | [Contents](v5.3/README.md) | [`v5.3/SHA256SUMS`](v5.3/SHA256SUMS) |
 
 Each version has its own folder and is not changed after publication, apart from regenerating its Markdown when the conversion scripts in [`../tools/`](../tools/) improve. The text is licensed under CC BY 4.0; see the [repository README](../README.md#licence).
+
+## Proposed v5.6.3 integration edition
+
+A proposal for review, not a published edition.
+
+[Master PDF](v5.6.3/wwaa-master-specification-v5.6.3.pdf) · [Markdown](v5.6.3/wwaa-master-specification-v5.6.3.md) · [Chapters](v5.6.3/chapters/README.md) · [What is new](v5.6.3/CHANGES.md) · [Checksums](v5.6.3/SHA256SUMS)
 
 ## Proposed v5.6.2 economic review
 
