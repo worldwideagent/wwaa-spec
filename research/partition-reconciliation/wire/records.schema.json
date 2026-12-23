@@ -1,0 +1,1109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WWAP-RECONCILE/0.1-draft • non-executable sidecars",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "DecisionCut"
+        },
+        "document": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "heads": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "write_frontier": {
+          "type": "object",
+          "maxProperties": 128,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "additionalProperties": {
+            "type": "array",
+            "maxItems": 128,
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        },
+        "renderer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "materialized": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "dependencies": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "grant_chain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "mandate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner_positions": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "time_bounds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "document",
+        "heads",
+        "write_frontier",
+        "renderer",
+        "materialized",
+        "dependencies",
+        "terms",
+        "grant_chain",
+        "mandate",
+        "owner_positions",
+        "gaps",
+        "time_bounds",
+        "notice"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "RepairNotice"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "replacement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "enum": [
+            "WITHDRAWAL",
+            "ORIGIN_CHANGE",
+            "GRANT_EVENT",
+            "CONTRADICTION"
+          ]
+        },
+        "valid_from": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "observed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "recorded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "issuer_scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "prior_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "index_cut": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "barrier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "target",
+        "replacement",
+        "kind",
+        "valid_from",
+        "observed",
+        "recorded",
+        "issuer_scope",
+        "prior_status",
+        "index_cut",
+        "barrier"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "Impact"
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "cut": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "obligation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "old_bom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "proposed_bom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "original_policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "exponent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "pool": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "old_vector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "new_vector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "comparison_scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "state": {
+          "enum": [
+            "REVIEW",
+            "EXCLUDED",
+            "UNRESOLVED"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "notice",
+        "cut",
+        "use",
+        "obligation",
+        "unit",
+        "old_bom",
+        "proposed_bom",
+        "original_policy",
+        "asset",
+        "exponent",
+        "pool",
+        "old_vector",
+        "new_vector",
+        "comparison_scope",
+        "state"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "Finding"
+        },
+        "cause": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence_view": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "panel_policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "finding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "eligibility": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "appeal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "recognition": {
+          "enum": [
+            "LOCAL_ONLY",
+            "RECOGNIZED",
+            "REFUSED",
+            "UNKNOWN"
+          ]
+        },
+        "supersedes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "cause",
+        "issue",
+        "evidence_view",
+        "panel_policy",
+        "finding",
+        "eligibility",
+        "exceptions",
+        "appeal",
+        "recognition",
+        "supersedes"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "MemberDisposition"
+        },
+        "finding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "utilization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "obligation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "slice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "beneficiary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "action": {
+          "enum": [
+            "REASSIGN",
+            "DENY",
+            "COMPENSATE",
+            "REFUND"
+          ]
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "exponent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "member": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "due_process": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "recognized_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "recovery_group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "mandate_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expiry": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "finding",
+        "utilization",
+        "obligation",
+        "slice",
+        "version",
+        "beneficiary",
+        "action",
+        "amount",
+        "asset",
+        "exponent",
+        "terms",
+        "member",
+        "notice",
+        "due_process",
+        "recognized_by",
+        "recovery_group",
+        "mandate_ref",
+        "expiry"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "WWAP-RECONCILE/0.1-draft"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "issuer_proof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "executable": {
+          "const": false
+        },
+        "record": {
+          "const": "ObligationView"
+        },
+        "utilization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "obligation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "slice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "exponent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "face": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "paid": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "reserved": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "free": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "suspense": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "retired_by_lawful_disposition": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,37})$"
+        },
+        "beneficiary_view": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "allocation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "case": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "owner_cut": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "funding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "recognition": {
+          "enum": [
+            "LOCAL_ONLY",
+            "RECOGNIZED",
+            "REFUSED",
+            "UNKNOWN"
+          ]
+        },
+        "expiry": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "enum": [
+            "PARTIAL",
+            "DISPUTED",
+            "PAYABLE",
+            "SETTLED",
+            "IN_DOUBT",
+            "SUSPENSE"
+          ]
+        },
+        "transferable": {
+          "const": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "domain",
+        "owner",
+        "epoch",
+        "sequence",
+        "predecessor",
+        "operation",
+        "purpose",
+        "retention",
+        "evidence",
+        "policy",
+        "issuer_proof",
+        "executable",
+        "record",
+        "utilization",
+        "obligation",
+        "unit",
+        "slice",
+        "version",
+        "terms",
+        "asset",
+        "exponent",
+        "face",
+        "paid",
+        "reserved",
+        "free",
+        "suspense",
+        "retired_by_lawful_disposition",
+        "beneficiary_view",
+        "allocation",
+        "case",
+        "owner_cut",
+        "funding",
+        "route",
+        "recognition",
+        "expiry",
+        "status",
+        "transferable"
+      ]
+    }
+  ]
+}

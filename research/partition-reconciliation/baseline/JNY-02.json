@@ -1,0 +1,105 @@
+{
+  "JNY-02": {
+    "observations": [
+      {
+        "checked": {
+          "approved": 1
+        },
+        "event": "promote answer",
+        "evidence": "durable dependent head",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 2,
+          "paid": 8
+        },
+        "event": "license derivative",
+        "evidence": "signed use, posted advance and withheld royalty",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "queued": 1
+        },
+        "event": "queue workflow",
+        "evidence": "staged delivery depends on the actual queued revision",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "lease": 2
+        },
+        "event": "worker failover",
+        "evidence": "signed handoff retained earned obligation",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "approved": 0,
+          "source": 0
+        },
+        "event": "retract",
+        "evidence": "both heads absent, zero encodes absence",
+        "unmeasured_changes": [
+          "review"
+        ]
+      },
+      {
+        "checked": {
+          "dispatched": 0
+        },
+        "event": "old worker dispatch",
+        "evidence": "worker lease and durable promotion each refuse stale work",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "dispatched": 0
+        },
+        "event": "replay old index",
+        "evidence": "cached approval cannot establish current support",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "due": 0,
+          "paid": 10
+        },
+        "event": "late royalty",
+        "evidence": "verified historical receipt, single settlement",
+        "unmeasured_changes": []
+      },
+      {
+        "checked": {
+          "source": 2
+        },
+        "event": "correct and replay",
+        "evidence": "current contiguous projection",
+        "unmeasured_changes": [
+          "projected"
+        ]
+      },
+      {
+        "checked": {
+          "approved": 2
+        },
+        "event": "authorize new revision",
+        "evidence": "new dependency",
+        "unmeasured_changes": [
+          "review"
+        ]
+      },
+      {
+        "checked": {
+          "dispatched": 2
+        },
+        "event": "dispatch corrected",
+        "evidence": "local verified compute and durable dispatch marker",
+        "unmeasured_changes": []
+      }
+    ],
+    "scope": "selected SDK component observations and local analogues only, see PRODUCTS.md",
+    "unobserved_events": []
+  }
+}

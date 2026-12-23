@@ -1,0 +1,35 @@
+{
+  "EC-01": {
+    "source": "history-A",
+    "object": "employment:Alice",
+    "valid_day": "2026-12-21",
+    "cuts": {"tuesday": 2, "friday": 4},
+    "events": [
+      {"pos": 1, "id": "r1", "kind": "claim", "issuer": "Alice", "employer": "Acme", "valid_from": "2026-12-21", "observed": "2026-12-22T08:30:00Z", "recorded": "2026-12-22T09:00:00Z"},
+      {"pos": 2, "id": "w1", "kind": "witness", "issuer": "Alice", "target": "r1", "observed": "2026-12-22T09:01:00Z", "recorded": "2026-12-22T09:02:00Z"},
+      {"pos": 3, "id": "r2", "kind": "claim", "issuer": "editor", "employer": "Beta", "valid_from": "2026-12-21", "observed": "2026-12-25T09:00:00Z", "recorded": "2026-12-25T09:04:00Z"},
+      {"pos": 4, "id": "s1", "kind": "supersedes", "issuer": "editor", "old": "r1", "new": "r2", "recorded": "2026-12-25T09:04:00Z"}
+    ],
+    "renewal": {"pos": 5, "id": "w2", "kind": "witness", "issuer": "Alice", "target": "r2", "observed": "2026-12-25T11:05:00Z", "recorded": "2026-12-25T11:06:00Z"}
+  },
+  "EC-04": {
+    "editorial_record": {"id": "feature:7", "source": "newsroom", "work": "dispatch", "revision": "R", "edition": "evening"},
+    "grant": {
+      "id": "G1", "issuer": "newsroom", "holder": "editor-7", "purpose": "editorial", "work": "dispatch", "revision": "R",
+      "accepted_at": "2026-12-22T11:30:00Z", "expires_at": "2026-12-22T13:00:00Z",
+      "permissions": {"retrieve": {"fee": 3}, "quote": {"fee": 7, "credit": "newsroom"}},
+      "asset": {"id": "example:USD", "exponent": 2}
+    },
+    "status": {"issuer": "newsroom", "grant": "G1", "as_of": "2026-12-22T11:58:00Z", "fresh_until": "2026-12-22T12:05:00Z", "revoked_at": null},
+    "replacement_offer": {"id": "G2", "active_from": "2026-12-22T12:00:00Z", "actions": ["retrieve"]},
+    "uses": [
+      {"id": "u1", "article": "feature:7", "holder": "editor-7", "purpose": "editorial", "work": "dispatch", "revision": "R", "grant": "G1", "action": "retrieve", "at": "2026-12-22T11:59:00Z"},
+      {"id": "u2", "article": "feature:7", "holder": "editor-7", "purpose": "editorial", "work": "dispatch", "revision": "R", "grant": "G1", "action": "quote", "at": "2026-12-22T12:01:00Z", "credit": "newsroom"}
+    ],
+    "cases": {
+      "surviving": {},
+      "retrieve_only": {"permissions": {"retrieve": {"fee": 3}}},
+      "expired": {"expires_at": "2026-12-22T12:00:00Z"}
+    }
+  }
+}
