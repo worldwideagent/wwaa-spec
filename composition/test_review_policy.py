@@ -155,6 +155,22 @@ class Policy(unittest.TestCase):
         poisoned = self.yes[:5] + [replace(self.yes[0], answer="BOGUS")]
         self.assertEqual(self.result(poisoned), "FINDING_SUPPORTED")
 
+    def test_historical_receipt_disclosure_fails_closed_on_unresolved_or_restricted_authority(self):
+        # CORE-102 TS-04.3 + RV-03: releasing a stored receipt or status view is a
+        # distinct disclosure whose authority may be DEFEATED (False) or UNRESOLVED (None).
+        scope = ("case", "r1", "seat7", "review", "payment-fenced", "cut", "predicate-v1")
+        grant = Grant(scope, 1, 10, verified=True, current=True)
+        self.assertEqual(
+            reviewer_view(grant, scope, 5, verified_result="VERIFIED",
+                          method_approved=True, budget_reserved=True),
+            {"question": "payment-fenced", "answer": "VERIFIED"},
+        )
+        for bad_current in (False, None, "true", 1):
+            with self.assertRaises(ValueError):
+                reviewer_view(replace(grant, current=bad_current), scope, 5,
+                              verified_result="VERIFIED", method_approved=True,
+                              budget_reserved=True)
+
 
 if __name__ == "__main__":
     unittest.main()

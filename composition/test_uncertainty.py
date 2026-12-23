@@ -6,7 +6,7 @@ import json
 import unittest
 
 from uncertainty import (EXAMPLE, RULE, Evidence, Handoff, LossBook, binding, contract, divide, gate, handoff,
-                         replacement_blockers)
+                         replacement_blockers, reserve)
 
 ROOT = Path(__file__).resolve().parent
 
@@ -39,6 +39,21 @@ class Decisions(unittest.TestCase):
         self.assertTrue(self.blockers([r for r in self.facts if r.owner != "payment"] + [omitted]))
         self.assertTrue(replacement_blockers(dict(self.p, evidence_max_age=10), self.facts, 100))
         self.assertTrue(self.blockers(self.facts, 106))  # fresh at evaluation, stale at use
+
+    def test_standing_defeated_or_unresolved_cannot_certify_closure_with_captured_payment(self):
+        # CORE-102 TS-04.4 + CORE-97/98/100: DEFEATED or UNRESOLVED at Order does not
+        # certify durable FENCED_UNUSED/CLOSED_UNUSED, and cannot bypass Payment finality.
+        for order_state in ("DEFEATED", "UNRESOLVED"):
+            for pay_state in ("FENCED_UNUSED", "CAPTURED", "PENDING"):
+                facts = [
+                    replace(r, status=order_state) if r.owner == "order"
+                    else (replace(r, status=pay_state) if r.owner == "payment" else r)
+                    for r in self.facts
+                ]
+                blocked = self.blockers(facts)
+                self.assertIn("order", blocked)
+                if pay_state != "FENCED_UNUSED":
+                    self.assertIn("payment", blocked)
 
     def test_delivery_order_prefix_and_conflicting_finality(self):
         for order in permutations(self.facts):
@@ -92,6 +107,29 @@ class Decisions(unittest.TestCase):
             # The decision stays local. A ready independent unit can still be used.
             self.assertFalse(gate({b: plan[b]}, scope, [dst], 101))
 
+    def test_untrusted_observation_and_withdrawn_memory_block_consequential_execution(self):
+        # CORE-45 + CORE-72 + UNC-04 + TS-03: an unverified observation or withdrawn
+        # memory dependency blocks consequential execution even when the mandate passes.
+        scope = ("tenant-A", "op-bound", "book")
+        plan = {"memory": ("CURRENT", 5), "observation": ("ADMITTED", 5), "mandate": ("ALLOW", 5)}
+        ok = [
+            Evidence("memory", "CURRENT", scope, 100, current=True),
+            Evidence("observation", "ADMITTED", scope, 100, current=True),
+            Evidence("mandate", "ALLOW", scope, 100, current=True),
+        ]
+        self.assertFalse(gate(plan, scope, ok, 100))
+        bad = [
+            Evidence("memory", "WITHDRAWN", scope, 100, current=True),
+            Evidence("observation", "ADMITTED", scope, 100, current=False),
+            Evidence("mandate", "ALLOW", scope, 100, current=True),
+        ]
+        self.assertEqual(gate(plan, scope, bad, 100),
+                         {"memory": ["UNSATISFIED"], "observation": ["UNVERIFIED"]})
+        # An untrusted/conflicting observation added alongside a valid one still blocks.
+        conflict = ok + [Evidence("observation", "POISONED", scope, 100, current=False)]
+        self.assertEqual(gate(plan, scope, conflict, 100),
+                         {"observation": ["CONFLICT", "UNSATISFIED", "UNVERIFIED"]})
+
 
 
 class ParticipantChoice(unittest.TestCase):
@@ -141,6 +179,20 @@ class ParticipantChoice(unittest.TestCase):
         self.assertEqual(self.result(), "OBSERVE_ONLY")  # old transfer no longer matches
         self.assertEqual(self.result(scope=binding(self.plan)), "AMEND_OR_DECLINE")
 
+    def test_restored_writer_after_offline_partition_cannot_use_stale_positive_or_old_epoch(self):
+        # UNC-10/11 + TS-03/TS-04.2: a writer restored after an offline partition
+        # without complete history or fenced predecessor stays OBSERVE_ONLY, cannot
+        # mutate a LossBook under a stale epoch, and cannot reuse a pre-partition positive.
+        self.assertEqual(self.result(history_complete=False), "OBSERVE_ONLY")
+        self.assertEqual(self.result(old_writer_fenced=False), "OBSERVE_ONLY")
+        book = LossBook(self.plan, epoch=5)
+        with self.assertRaises(ValueError):
+            book.apply("r1", "reserve", "fund", 1, tick=101, epoch=4,
+                       group=self.plan["loss_group"], approved=True)
+        stale_positive = Evidence("room", "OPEN", binding(self.plan), observed=90, current=False)
+        blocked = gate({"room": ("OPEN", 5)}, binding(self.plan), [stale_positive], now=100)
+        self.assertEqual(blocked, {"room": ["STALE_OR_CLOCK", "UNVERIFIED"]})
+
 
 class Division(unittest.TestCase):
     def setUp(self):
@@ -170,6 +222,39 @@ class Division(unittest.TestCase):
     def test_the_accepted_order_breaks_a_tie_and_not_the_name(self):
         tie = dict(self.p, choice=dict(self.p["choice"], order=["B", "A"], weights=[1, 1]))
         self.assertEqual(divide(tie, 1, self.rule), {"B": 1, "A": 0})
+
+
+class Delegation(unittest.TestCase):
+    GRANTS = {"root": (None, 10, True), "manager": ("root", 6, True),
+              "worker-1": ("manager", 4, True), "worker-2": ("manager", 4, True), "other": ("root", 4, True)}
+
+    def test_delegates_of_one_delegate_share_its_limit(self):
+        # Each order fits the worker (4) and the root (10). Together they exceed the manager (6).
+        for first, second in permutations(("worker-1", "worker-2")):
+            used = reserve(self.GRANTS, {}, first, 4)
+            with self.assertRaisesRegex(ValueError, "limit of manager"):
+                reserve(self.GRANTS, used, second, 4)
+            used = reserve(self.GRANTS, used, second, 2)
+            used = reserve(self.GRANTS, used, "other", 4)
+            self.assertEqual((used["root"], used["manager"], used["other"]), (10, 6, 4))
+            with self.assertRaisesRegex(ValueError, "limit of root"):
+                reserve(dict(self.GRANTS, other=("root", 9, True)), used, "other", 1)
+
+    def test_every_step_needs_its_own_authority(self):
+        for step in ("root", "manager", "worker-1"):
+            for current in (False, None, 1):
+                parent, limit, _ = self.GRANTS[step]
+                with self.assertRaisesRegex(ValueError, "authority of " + step):
+                    reserve(dict(self.GRANTS, **{step: (parent, limit, current)}), {}, "worker-1", 1)
+
+    def test_a_missing_or_circular_step_is_refused(self):
+        partial = {k: v for k, v in self.GRANTS.items() if k != "manager"}
+        for grants in (partial, dict(self.GRANTS, root=("manager", 10, True))):
+            with self.assertRaisesRegex(ValueError, "unknown or circular"):
+                reserve(grants, {}, "worker-1", 1)
+        for units in (0, -1, True, 1.0):
+            with self.assertRaises(ValueError):
+                reserve(self.GRANTS, {}, "worker-1", units)
 
 
 class Recovery(unittest.TestCase):
@@ -258,6 +343,28 @@ class Recovery(unittest.TestCase):
         self.assertEqual(self.call("x", "reserve", "fund", 6), "REPLAY")
         self.assertEqual(self.book.position()["pending"], 3)
 
+    def test_void_replacement_late_capture_conflict_and_credit_excess_combined(self):
+        # CLS-021 + UNC-08: a void followed by a late contradictory capture blocks
+        # further replacement with CONFLICT+UNSATISFIED, while a pending relief draw
+        # racing a late independent refund exposes at_risk/excess and blocks new draws.
+        scope = binding(self.p)
+        closed = [Evidence(k, s, scope, 100, current=True) for k, s in self.p["required"].items()]
+        self.assertFalse(replacement_blockers(self.p, closed, 100))
+        late_capture = Evidence("payment", "CAPTURED", scope, 102, current=True)
+        self.assertEqual(
+            replacement_blockers(self.p, closed + [late_capture], 102),
+            {"payment": ["CONFLICT", "UNSATISFIED"]},
+        )
+        self.call("d1", "reserve", "relief-1", 6, tick=101)
+        self.call("c1", "credit", "bank-refund", 7, tick=102)
+        self.assertEqual(self.book.position(),
+                         dict(pending=6, received=7, excess=0, at_risk=3, available=0))
+        with self.assertRaises(ValueError):
+            self.call("d2", "reserve", "relief-2", 1, tick=103)
+        self.call("p1", "paid", "relief-1", 6, tick=104)
+        self.assertEqual(self.book.position(),
+                         dict(pending=0, received=13, excess=3, at_risk=0, available=0))
+
     def test_concurrent_serializations_respect_both_caps(self):
         # Independent ledger receipts represent disjoint sources for one loss.
         for credit, first, second in product(range(11), range(1,8), range(1,8)):
@@ -316,6 +423,27 @@ class Recovery(unittest.TestCase):
                          "OBSERVE_ONLY")
         self.assertEqual(handoff(self.p, replace(t, destination="engine-b/3", generation=1),
                                  src, True, unforeseen=False), "OBSERVE_ONLY")
+
+    def test_identity_recovery_blocks_stale_writer_and_cross_tenant_handoff_or_book(self):
+        # CORE-71/83 + TS-01 + UNC-11: identity recovery advancing writer generation/epoch
+        # fences stale writers and rejects cross-tenant scope or loss-group adoption.
+        src = self.p["choice"]["primary"]
+        other_tenant_plan = dict(self.p, scope="tenant-B/booking-1")
+        cross_tenant_handoff = Handoff(
+            binding(other_tenant_plan), src, "engine-b/3", 5,
+            True, True, True, True, True, True,
+        )
+        self.assertEqual(handoff(self.p, cross_tenant_handoff, src, 5, unforeseen=False), "OBSERVE_ONLY")
+        stale_writer_handoff = Handoff(
+            binding(self.p), src, "engine-b/3", 4,
+            True, True, True, True, True, True,
+        )
+        self.assertEqual(handoff(self.p, stale_writer_handoff, src, 5, unforeseen=False), "OBSERVE_ONLY")
+        book = LossBook(self.p, epoch=5)
+        for bad in (dict(epoch=4), dict(group="tenant-B-loss")):
+            args = dict(tick=101, epoch=5, group=self.p["loss_group"], approved=True) | bad
+            with self.assertRaises(ValueError):
+                book.apply("rec1", "reserve", "fund", 1, **args)
 
 
 if __name__ == "__main__":

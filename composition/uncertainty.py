@@ -55,6 +55,24 @@ def contract(text):
     return p
 
 
+def reserve(grants, used, grant, units):
+    """Count units against every grant from the actor up to the root, or against none.
+
+    grants: name -> (parent or None, limit, current). The owner of the limits runs
+    this in one step. Returns the new counts.
+    """
+    check(count(units) and units, "units")
+    chain, step = [], grant
+    while step is not None:
+        check(step in grants and step not in chain, "unknown or circular delegation")
+        parent, limit, current = grants[step]
+        check(current is True, "authority of " + step)
+        check(used.get(step, 0) + units <= limit, "limit of " + step)
+        chain.append(step)
+        step = parent
+    return {**used, **{k: used.get(k, 0) + units for k in chain}}
+
+
 @dataclass(frozen=True)
 class Evidence:
     owner: str

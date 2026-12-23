@@ -100,5 +100,10 @@
     "id": "TS-T20", "case": "Standing alone cannot override an exclusive choice already held by another operation",
     "steps": ["CHOICE_HELD", "TRY", "RESTART", "TRY"],
     "expect": [["PRESERVED", "BLOCK_OTHER", 0, 0, 0], ["PRESERVED", "BLOCK_OTHER", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T21", "case": "An unrevoked grant cannot outlive the authority of the delegate who passed it on",
+    "steps": ["DELEGATOR_GAP", "TRY", "DELEGATOR_DENIED", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["DEFEATED", "REFUSE", 0, 0, 0]]
   }
 ]

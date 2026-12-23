@@ -26,6 +26,7 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | TS-T15–16, TS-T18 | Evaluate alternatives and mandatory blockers under the accepted Boolean rule. Include a successful alternative and two established denials. |
 | TS-T19 | **Reversal after commit.** An independently authorized remedy reverses the committed effect. A replay of the original request recovers the original result and creates no second effect. A status request reports the reversal, never the earlier success as current. |
 | TS-T20 | Another operation already holds the exclusive choice. Preserved standing does not override that separate gate, also after a restart. |
+| TS-T21 | The principal's grant reached the actor through another delegate. That delegate's own authority becomes unknown, then ends. The actor's grant stays unrevoked. Hold, then refuse. |
 
 ## Portable fixture vocabulary
 
@@ -38,6 +39,7 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | REMOTE_CLOSE_OFFLINE, REMOTE_UNPROTECTED | The remote owner closes while the receiver still sees an old positive, or supplies an affirmative observation without assurance through use. |
 | REFRESH | Restore authoritative, through-use evidence of the actual current state. Connectivity alone is insufficient. REFRESH concerns the room only. The room is as the preceding steps left it, so it is open unless a step closed it. |
 | PRIMARY_DENIED, BACKUP_GAP, BACKUP_DENIED, BACKUP_GRANTED | Change one eligibility input. A gap leaves the alternate path unknown. |
+| DELEGATOR_GAP, DELEGATOR_DENIED | The authority of a delegate between the principal and the actor becomes unknown, or ends. The actor's own grant is unchanged. |
 | NEW_CATALOGUE, BUDGET_BLOCK | Introduce future-only G2, or independently block the budget gate. |
 | CHOICE_HELD | Another operation holds the exclusive choice. G1 assigns this to a gate of its own, like the budget. |
 | REVERSE | An independently authorized remedy reverses the committed effect. It produces no observation and does not reduce the cumulative counts. |

@@ -41,17 +41,24 @@ def decide(room, primary, backup):
     return "UNRESOLVED"
 
 
+def through(link, standing):
+    """One more mandatory step of authority: its loss defeats, a gap leaves open."""
+    if link is False or standing == "DEFEATED":
+        return "DEFEATED"
+    return standing if link is True else "UNRESOLVED"
+
+
 def exercise(steps):
     # Restart erases volatile state. A prior committed consequence, scope,
     # outstanding exposure and authoritative conditions survive separately.
-    room = visible = primary = audience = funded = choice_free = True
+    room = visible = primary = audience = funded = choice_free = delegator = True
     backup = committed = reversed_later = prior_unknown = False
     cached = None
     bookings = jobs = views = 0
     rows = []
     for event in steps:
         if event == "CHECK":
-            cached = decide(visible, primary, backup)
+            cached = through(delegator, decide(visible, primary, backup))
             if cached != "PRESERVED":
                 raise ValueError("expected positive preflight")
         elif event == "CLOSE":
@@ -68,6 +75,8 @@ def exercise(steps):
             primary = False
         elif event in ("BACKUP_GAP", "BACKUP_DENIED", "BACKUP_GRANTED"):
             backup = {"BACKUP_GAP": None, "BACKUP_DENIED": False, "BACKUP_GRANTED": True}[event]
+        elif event in ("DELEGATOR_GAP", "DELEGATOR_DENIED"):
+            delegator = None if event == "DELEGATOR_GAP" else False
         elif event == "BUDGET_BLOCK":
             funded = False
         elif event == "CHOICE_HELD":
@@ -108,7 +117,7 @@ def exercise(steps):
             elif committed:
                 action = "RECOVER"
             else:
-                standing = decide(visible, primary, backup)
+                standing = through(delegator, decide(visible, primary, backup))
                 if standing == "DEFEATED":
                     action = "REFUSE"
                 elif standing == "UNRESOLVED":
@@ -145,8 +154,8 @@ def replay():
 
 class TemporalStanding(unittest.TestCase):
     def test_portable_histories(self):
-        self.assertEqual([c["id"] for c in CASES], [f"TS-T{i:02d}" for i in range(1, 21)])
-        self.assertEqual(sum(map(len, EXPECTED.values())), 41)
+        self.assertEqual([c["id"] for c in CASES], [f"TS-T{i:02d}" for i in range(1, 22)])
+        self.assertEqual(sum(map(len, EXPECTED.values())), 43)
         compare(replay())
 
     def test_all_evidence_combinations_by_possible_completions(self):
@@ -173,6 +182,7 @@ class TemporalStanding(unittest.TestCase):
             ("TS-T19", 1, ["PRESERVED", "COMMIT", 2, 2, 0]),  # reversal erased the history
             ("TS-T19", 2, [None, "REPORT_FINAL", 1, 1, 0]),  # old success shown as current
             ("TS-T20", 1, ["PRESERVED", "COMMIT", 1, 1, 0]),  # a choice taken twice
+            ("TS-T21", 1, ["PRESERVED", "COMMIT", 1, 1, 0]),  # only the last grant was checked
         ):
             rows = deepcopy(EXPECTED)
             rows[name][index] = bad

@@ -77,7 +77,7 @@ python -B composition/test_standing.py
 python -B composition/test_standing.py --trace /path/to/observations.json
 ```
 
-The portable suite checks 20 histories at 41 observation points, all 27 three-valued input combinations for the example eligibility rule, and rejection of faulty traces. The model simulates order and gaps. Trace equality checks observations only. Preserve independently inspected boundary evidence alongside any report.
+The portable suite checks 21 histories at 43 observation points, all 27 three-valued input combinations for the example eligibility rule, and rejection of faulty traces. The model simulates order and gaps. Trace equality checks observations only. Preserve independently inspected boundary evidence alongside any report.
 
 Run the following separately against a trusted SDK checkout with its test dependencies, including pytest, cryptography and rfc8785. The updated command runs twelve checks. Historical mode reproduces the previous false-success behavior. Use the veto mode for the proposed fix. Its module paths must resolve to that checkout.
 
