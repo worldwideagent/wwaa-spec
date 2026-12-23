@@ -4,6 +4,8 @@ A sender can use the reference SDK, build its own client, or send the wire recor
 
 [Proposed CORE-102](../docs/proposals/temporal-standing/README.md) distinguishes PRESERVED, DEFEATED and UNRESOLVED at each consequential boundary. Apply that decision before enabling any new effect, including through retries. Recovery of a previous result does not authorize disclosure or certify that the result is still current. See the [local receiver experiments](STANDING.md).
 
+For a queued or delegated action, see the [downstream evidence study](DOWNSTREAM.md). A receipt can establish local acceptance without establishing completion at the next owner. Even a negative disposition for this attempt cannot retire an earlier instruction that escaped.
+
 ## Before accepting an action
 
 1. Select the local profile, permitted message types, receiver, domain and effect from trusted configuration. Parse a single record using the negotiated rules. Reject unsupported critical semantics. Preserve the original approved status and remedy paths for an older operation.

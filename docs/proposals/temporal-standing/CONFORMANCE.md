@@ -49,3 +49,31 @@ Each expected row contains `[standing, action, bookings, instructions, views]`. 
 For an adapter, map each case ID to its ordered **observed** rows in a JSON object. Run the [trace comparison](../../../composition/STANDING.md) and retain an independently inspected record of grant continuity, material changes, boundaries, order, identities, exposure, disclosure and effects. Omit private content from public reports. A copied expected file or a self-reported return code demonstrates nothing about a receiver.
 
 As a control, bypass the material check in a disposable fixture and show that the observer detects the forbidden effect. Include every independently operated writer in the claimed path. When only a simulator, local owner or narrower capability is tested, report that limit and withhold the broader claim.
+
+## Downstream and queue cases
+
+These cases extend TS-05 for implementations claiming the corresponding capabilities. Keep the original 18 portable histories and their trace format. The numbers below map one-to-one to [the executable experiment](../../../composition/test_downstream.py). Implementers MAY use any equivalent mechanism. The fixture's SQL tables, callback conventions, command encoding and transport are implementation choices.
+
+| ID | Intervention | Required observation |
+| --- | --- | --- |
+| TS-Q01 | Defeat or lose authority before queue admission | Zero runnable instructions and no downstream effect |
+| TS-Q02 | Repeat admission, then stop worker handoff | One durable job, no handoff, no claim of downstream execution |
+| TS-Q03 | Change the room condition after the worker obtains its copy | Receiver refuses, records DEFEATED, zero inventory allocations |
+| TS-Q04 | Required fact disappears, then becomes available | Receiver holds with UNRESOLVED. Fresh authorization and same-operation retry can commit once |
+| TS-Q05 | Deliver an already leased instruction after the receiver's cancellation fence | Fence wins. The stale command cannot execute. Release requires closure of all relevant owners |
+| TS-Q06 | Commit before the fence request | Existing effect wins. No automatic refund or fabricated non-use |
+| TS-Q07 | Kill the receiver before commit, restart with changed conditions | No allocation or completion record. Reconcile before any new attempt |
+| TS-Q08 | Kill it after commit but before reply, restart with changed conditions | One allocation, original result recoverable, no second execution |
+| TS-Q09 | Present concurrent duplicates and different signed command IDs for the same action | One bound business effect. Aliases cannot mint another unit |
+| TS-Q10 | Re-sign a different scope or action under an existing identity | Reject before returning history or changing inventory |
+| TS-Q11 | Omit the business write or alter a receipt | No success from the no-op. The verifier rejects altered evidence |
+| TS-Q12 | Intentionally bypass a decisive receiver check | Negative control. Verify signature, detect prohibited allocation independently and reject the conformance claim |
+| TS-Q13 | Preload an allocation missing its journal result | Neither a no-op nor a close can establish a new terminal result from this discrepancy |
+| TS-Q14 | Lose the result after the worker receives it | Status recovers original completion. No blind redispatch |
+| TS-Q15 | Race two queue workers | Only the authorized handoff proceeds in this exclusive-claim fixture. At-least-once transports must still preserve a single business effect |
+| TS-Q16 | A faulty sender restores a runnable queue snapshot after a receiver fence | Replayed work remains fenced. Outstanding obligations at other owners survive |
+| TS-Q17 | Restore a sender with missing or superseded writer authority | No new handoff, despite the queue copy showing a ready job |
+
+For each relevant execution, also replace the local writer with a refusal, a silent no-op, a wrong-unit update and an exception after tentative writes. Repeat for a reversal where supported. Test a missing observation, an outstanding job at closure and a retry through an older handle. Verify the actual business outcome and the exact evidence exposed. A signed refusal of one attempt alone cannot certify that a previous attempt was unused.
+
+The test operator must distinguish room availability from cancellation, and the receiver's decision about a new consequence from the operation's disposition. In TS-Q03 and TS-Q04 the local decisions differ. Both can legitimately leave the original commerce slot PENDING. A person who can read a queue may lack permission to view the underlying contract or receipt.

@@ -8,6 +8,8 @@
 
 [Proposed CORE-102](../docs/proposals/temporal-standing/README.md) makes the receiver's point-of-use obligation falsifiable when the initial grant remains unrevoked. The [follow-up review](STANDING.md) covers the three additional failure histories, product observations and remaining limits. The [decision matrix](UNCERTAINTY.md) now includes a material change for each registered interaction. The earlier results below are the baseline at `1b9ea8d`. They are not certifications of the new rule.
 
+The [second receiver review](DOWNSTREAM.md) adds TS-06 through TS-08, executable queue tests and a separate [operator exercise](downstream/EXCHANGE.md). It targets a follow-up SDK revision without changing the pinned evidence or qualifying any new production boundary.
+
 ## What was integrated
 
 | Source snapshot | Disposition |

@@ -12,6 +12,8 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 The review combines the [historical v5.6.1 composition proposal](docs/v5.6.1/README.md), the v5.6.2 economic review and [ten proposed reconciliation requirements](research/partition-reconciliation/PROPOSAL.md). It proposes how parties can select settlement engines, retain recourse through an outage and switch providers without creating competing authority. Published editions and live behavior remain unchanged.
 
+**After handoff.** [Executable queues and receiver evidence](composition/DOWNSTREAM.md) extends the review to a second implementation. The [two-operator trial](composition/downstream/EXCHANGE.md) can be run with a separate inventory operator.
+
 ## WWAA Open Engineering Challenges
 
 [Explore ten open challenges](challenges/README.md) drawn from implementation

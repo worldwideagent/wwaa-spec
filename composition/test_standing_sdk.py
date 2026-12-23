@@ -1,13 +1,15 @@
 """Optional SDK-specific Temporal Standing witnesses. Run against a trusted checkout.
 
-python -B composition/test_standing_sdk.py --sdk ../wwaa
+python -B composition/test_standing_sdk.py --sdk ../sdk-pin --false-hook historical
+python -B composition/test_standing_sdk.py --sdk ../sdk-veto --false-hook veto
 
 Rig supplies disposable signatures and a genuine signed EXECUTE command. The
 application's apply hook owns the live room check and the two business writes.
 DEFEATED and UNRESOLVED below label local refusals, not new SDK wire states.
 No external action is sent. The outbox row itself counts as a consequence.
-Two negative controls expose what the adapter leaves to the application.
-Omitting the check allows execution. Returning False does not veto a receipt.
+Select the expected behavior in advance. The historical baseline reproduces
+false-success receipts. The veto check requires rollback on explicit False.
+Both exercise the legacy apply API, including omitted checks and a no-op.
 """
 import argparse
 from contextlib import closing
@@ -16,9 +18,10 @@ import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock
 
 
-def run(sdk):
+def run(sdk, false_hook):
     sys.path[:0] = [str(sdk), str(sdk / "tests")]
     import test_commerce
     from wwaa_core import commerce
@@ -168,20 +171,19 @@ def run(sdk):
             self.assertEqual(recovered, self.observe(1))
             self.assertEqual(self.checks, 1)
 
+        def undo(self, db, p, kind, refund):
+            # Only this order owner. The local queue has never been drained.
+            self.assertEqual((p.cid, kind, refund), (self.plan.cid, "REVERSE", 0))
+            for table in ("bookings", "dispatch_queue"):
+                cursor = db.execute(f"DELETE FROM {table} WHERE action=?", (p.cid,))
+                self.assertEqual(cursor.rowcount, 1)
+
         def test_replay_after_reversal_is_historical(self):
             initial = self.attempt(3)
             self.assertEqual(initial, self.observe(1))
             self.assertEqual(initial["receipt"]["fence_version"], "1")
-
-            def undo(db, p, kind, refund):
-                # Only this order owner. The local queue has never been drained.
-                self.assertEqual((p.cid, kind, refund), (self.plan.cid, "REVERSE", 0))
-                for table in ("bookings", "dispatch_queue"):
-                    cursor = db.execute(f"DELETE FROM {table} WHERE action=?", (p.cid,))
-                    self.assertEqual(cursor.rowcount, 1)
-
             remedy = self.rig.close(refund=0)
-            owner = self.rig.owner(0, apply=undo)
+            owner = self.rig.owner(0, apply=self.undo)
             reversal = owner.process(self.plan, remedy, 4)
             body = commerce.validate(reversal, self.plan, self.plan.owners[0], self.rig.verify)
             self.assertEqual((body["disposition"], body["fence_version"]), ("EFFECT_REVERSED", "2"))
@@ -207,16 +209,71 @@ def run(sdk):
             self.observe(1)
             self.assertEqual(self.checks, 1)
 
-        def test_false_hook_return_does_not_veto_journal_transition(self):
-            # Negative control. A boolean return leaves a false success in the slot.
-            def invalid_veto(*args):
+        def check_false_hook(self, command, change):
+            # First decline before any business write. A historical owner
+            # signs an effect against an unchanged booking and unchanged queue.
+            before, after, disposition = {
+                "EXECUTE": (0, 1, "EFFECT_FINAL"),
+                "REVERSE": (1, 0, "EFFECT_REVERSED"),
+            }[command["kind"]]
+            original = commerce.encode(command)
+            if false_hook == "historical":
+                decline = Mock(return_value=False)
+                for _ in range(2):
+                    self.tick += 1
+                    receipt = self.rig.owner(0, apply=decline).process(self.plan, command, self.tick)
+                    self.assertEqual(receipt, self.observe(before, disposition=disposition))
+                decline.assert_called_once()
+                return
+
+            # Reopen the owner for each attempt. Also veto after staging both
+            # writes. Neither a signed success nor a replayable result may escape.
+            def staged_veto(*args):
+                change(*args)
                 return False
 
+            def journal():
+                return tuple(self.other.execute(f"SELECT * FROM {table} ORDER BY rowid").fetchall()
+                             for table in ("commerce_slots", "commerce_commands"))
+
+            prior = journal()
+            for decline in (Mock(return_value=False), Mock(side_effect=staged_veto)):
+                self.tick += 1
+                self.assertEqual(commerce.encode(command), original)
+                signer = Mock(wraps=self.rig.sign(self.plan.owners[0].issuer))
+                owner = self.rig.owner(0, apply=decline, signer=signer)
+                with self.assertRaisesRegex(commerce.Refused, "^application refused effect$"):
+                    owner.process(self.plan, command, self.tick)
+                decline.assert_called_once()
+                signer.assert_not_called()
+                self.assertEqual(journal(), prior)
+                self.observe(before)
+
+            # Fresh eligibility allows the original command exactly once.
+            perform = Mock(wraps=change)
+            for _ in range(2):
+                self.tick += 1
+                self.assertEqual(commerce.encode(command), original)
+                receipt = self.rig.owner(0, apply=perform).process(self.plan, command, self.tick)
+                self.assertEqual(receipt, self.observe(after, disposition=disposition))
+            perform.assert_called_once()
+
+        def test_false_hook_execute(self):
+            self.check_false_hook(self.command, self.guarded)
+
+        def test_false_hook_reverse(self):
+            self.assertEqual(self.attempt(3), self.observe(1))
+            self.check_false_hook(self.rig.close(refund=0), self.undo)
+
+        def test_noop_none_is_still_a_false_success_in_legacy_api(self):
+            # Explicit False handling alone does not verify a postcondition.
             self.other.execute("UPDATE room SET state='CLOSED'")
-            receipt = self.attempt(3, invalid_veto)
+            noop = Mock(return_value=None)
+            receipt = self.attempt(3, noop)
             self.assertEqual(receipt, self.observe(0, disposition="EFFECT_FINAL"))
             self.assertEqual(receipt, self.attempt(4))
             self.assertEqual(receipt, self.observe(0, disposition="EFFECT_FINAL"))
+            noop.assert_called_once()
             self.assertEqual(self.checks, 0)
 
         def test_missing_application_check_is_detectable(self):
@@ -227,10 +284,20 @@ def run(sdk):
 
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RoomReceiver)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    return result.wasSuccessful() and result.testsRun == 10 and not result.skipped
+    passed = result.wasSuccessful() and result.testsRun == 12 and not result.skipped
+    if passed:
+        if false_hook == "historical":
+            print("HISTORICAL: reproduced known false success on EXECUTE and REVERSE returning False.")
+        else:
+            print("VETO: explicit False blocked signing and rolled back EXECUTE and REVERSE.")
+        print("Legacy API negative controls reproduced: omitted eligibility and silent no-op (None).")
+    return passed
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", type=Path, required=True)
-    sys.exit(0 if run(parser.parse_args().sdk.resolve()) else 1)
+    parser.add_argument("--false-hook", choices=("historical", "veto"), default="historical",
+                        help="expect historical false success (default for evidence pin) or explicit veto")
+    args = parser.parse_args()
+    sys.exit(0 if run(args.sdk.resolve(), args.false_hook) else 1)
