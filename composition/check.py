@@ -114,7 +114,7 @@ def manifests():
         == "cace9f3ebca8540fa39cb3a7e0a468af460f862dee28d5e023082ffed86b0ab3",
         "historical composition review changed",
     )
-    for base in (BASE, parent, TIP):
+    for base in (BASE, parent, TIP, SPEC / "docs/v5.6.3"):
         for line in (base / "SHA256SUMS").read_text().splitlines():
             checksum, name = line.split("  ", 1)
             file = (base / name).resolve()
@@ -359,6 +359,7 @@ def _check_job(lines, commits, *, peer):
         f"git diff --exit-code {PUBLISHED} HEAD -- docs/v5.3 docs/v5.6 docs/v5.6.2",
         "python -B composition/check.py fast",
         "python -B docs/v5.6.2/verify.py --parent docs/v5.6.1",
+        "python -B tools/registers_563.py --check",
         "python -B research/partition-reconciliation/verify.py --wire --benchmark",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
