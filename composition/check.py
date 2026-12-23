@@ -349,7 +349,7 @@ def _check_job(lines, commits, *, peer):
     # Separate experimental SDK checkout, never a substitute for the evidence pin.
     require(any(step[0].startswith("uses: actions/checkout@") and {
         "  repository: worldwideagent/wwaa", "  path: sdk-evidence",
-        "  ref: ca11e61d372b3a9f3337def87033251ab40537f6",
+        "  ref: 121f14a8abc4cf52886f5b2ebbbf782be919dbc6",
     } <= set(step) for step in always), "missing strict SDK revision")
     require(any(step[0].startswith("uses: actions/setup-node@") and '  node-version: "24"' in step
                 for step in always), "missing receiver runtime")

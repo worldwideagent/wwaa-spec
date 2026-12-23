@@ -70,7 +70,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: worldwideagent/wwaa
-          ref: ca11e61d372b3a9f3337def87033251ab40537f6
+          ref: 121f14a8abc4cf52886f5b2ebbbf782be919dbc6
           persist-credentials: false
           path: sdk-evidence
       - name: Install isolated fixture tooling
