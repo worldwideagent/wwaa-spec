@@ -80,6 +80,10 @@ See the [follow-up cases](CONFORMANCE.md#downstream-and-queue-cases), [research 
 
 TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 and TS-08 bind only somebody who claims conformance, and only for the supported paths. TS-06 binds a participant that hands work to a queue, a worker or another owner. TS-07 binds the signer of a result. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
+## Reliance by the next owner
+
+Apply [proposed CORE-103](../evidence-reliance/README.md) when consuming these results. Even when a receipt supports reporting a past action, its use for a new consequence requires a separate assessment. An authentic statement can describe unauthorized conduct. The [paired histories](../evidence-reliance/CONFORMANCE.md) test that distinction.
+
 ## Implementation freedom
 
 The protocol specifies the observable duty. It does not prescribe a transaction manager, database, journal, lock, lease, coordination service, signature suite, settlement engine, reviewer or SDK. A receiver can use any mechanism that meets its declared guarantees. If it cannot keep a condition valid through the effect, it can still support a narrower operation such as recording a draft for review.

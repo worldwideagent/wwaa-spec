@@ -4,6 +4,10 @@
 
 [Proposed clauses](../docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](../docs/proposals/uncertainty/REVIEW.md) · [Example agreement](../docs/proposals/uncertainty/booking.json) · [Decision matrix](UNCERTAINTY.md) · [Partition study](../research/partition-reconciliation/README.md) · [Reconciliation amendments](../research/partition-reconciliation/PROPOSAL.md)
 
+## Evidence and reliance follow-up
+
+[Proposed CORE-103](../docs/proposals/evidence-reliance/README.md) extends the consuming owner's duties across [all 28 registered interactions](../docs/proposals/evidence-reliance/MATRIX.md). The [integration record](../docs/proposals/evidence-reliance/INTEGRATION.md) keeps verification, reliance, authority and execution distinct. It preserves the earlier evidence and product pins.
+
 ## Temporal Standing follow-up
 
 [Proposed CORE-102](../docs/proposals/temporal-standing/README.md) makes the receiver's point-of-use obligation falsifiable when the initial grant remains unrevoked. The [follow-up review](STANDING.md) covers the 20 conformance histories, product observations and remaining limits. The [decision matrix](UNCERTAINTY.md) now includes a material change for each registered interaction. The earlier results below are the baseline at `1b9ea8d`. They are not certifications of the new rule.

@@ -4,6 +4,8 @@
 
 Everything in this section is a proposal for review. None of it is part of a published edition.
 
+Start with [proposed CORE-103 on evidence and reliance](proposals/evidence-reliance/README.md). Its [application guide](proposals/evidence-reliance/MATRIX.md) covers all registered interactions. See the [complete review Markdown](proposals/evidence-reliance/WWAA-CORE-103-review.md) and [integration decisions](proposals/evidence-reliance/INTEGRATION.md).
+
 Read [proposed CORE-102 on Temporal Standing](proposals/temporal-standing/README.md) with the [receiver conformance cases](proposals/temporal-standing/CONFORMANCE.md). Tim Zlomke contributed the three-way decision rule and the unrevoked-grant challenge.
 
 Read the [participant choice and uncertainty clauses](proposals/uncertainty/README.md), [reconciliation amendments](../research/partition-reconciliation/PROPOSAL.md) and [integration report](../composition/INTEGRATION.md). The [review of the whole candidate](../composition/REVIEW-2026-12-23.md) lists what was corrected and what stays open.
