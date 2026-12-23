@@ -81,6 +81,9 @@ jobs:
           python -B composition/downstream/test_exchange.py --sdk sdk-evidence
           python -B composition/test_scenarios.py --sdk sdk-evidence --memory
           python -B composition/scenario_controls.py --sdk sdk-evidence
+          python -B composition/coverage/coverage.py --check --sdk sdk-evidence --poc poc
+          python -B composition/coverage/test_priority.py --sdk sdk-evidence
+          python -B composition/coverage/controls.py --sdk sdk-evidence
           (cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)
           make -C poc base
       - name: Rerun the supported matrix without changed-file exclusions

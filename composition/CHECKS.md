@@ -48,6 +48,10 @@ python3 -B composition/scenario_controls.py --sdk "$SDK"
 
 Two of the scenarios try all 5,040 orders. Add `--shard 1/10` to `--shard 10/10` to split them and `--memory` to keep the databases in memory. The [table of scenarios](EVIDENCE.md#seven-joined-scenarios-that-run) says which parts are models.
 
+## Coverage of the 1,013 requirements
+
+[The coverage report](coverage/README.md) says for every inherited requirement which harm a silent breach causes, and the strongest test that shows it. Most have none. The offline gate checks that the report follows from its sources. The page lists the commands for the twelve added tests and their controls.
+
 ## Combined product checks
 
 Use clean sibling source trees for the product commands. Install the SDK test

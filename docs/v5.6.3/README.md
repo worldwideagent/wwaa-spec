@@ -8,6 +8,7 @@
 
 - **The three shared rules on one page:** [charter overview](sources/charter.md), page 37c in the edition. CORE-101 stands on page 37a, CORE-102 and CORE-103 follow the overview.
 - **What the evidence shows and what it cannot:** [fourteen areas and seven scenarios](../../composition/EVIDENCE.md)
+- **What is tested and what is not:** [coverage of the 1,013 requirements](../../composition/coverage/README.md). Most have no direct test.
 - **What was corrected and what stays open:** [review of the whole candidate](../../composition/REVIEW-2026-12-23.md)
 - **How to try it with a second operator:** [exchange trial](../../composition/downstream/EXCHANGE.md). No outside operator has run it yet.
 

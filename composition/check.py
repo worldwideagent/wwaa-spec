@@ -371,6 +371,9 @@ def _check_job(lines, commits, *, peer):
         "python -B composition/downstream/test_exchange.py --sdk sdk-evidence",
         "python -B composition/test_scenarios.py --sdk sdk-evidence --memory",
         "python -B composition/scenario_controls.py --sdk sdk-evidence",
+        "python -B composition/coverage/coverage.py --check --sdk sdk-evidence --poc poc",
+        "python -B composition/coverage/test_priority.py --sdk sdk-evidence",
+        "python -B composition/coverage/controls.py --sdk sdk-evidence",
         "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)",
         "python -B replay.py",
         "python -B settlement_lab.py",
@@ -546,6 +549,7 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/test_standing.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance_withdrawal.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/coverage/coverage.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
