@@ -361,6 +361,7 @@ def _check_job(lines, commits, *, peer):
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
         "python -B composition/test_standing_sdk.py --sdk sdk --false-hook historical",
         "python -B composition/test_downstream.py --sdk sdk",
+        "python -B composition/test_indexed_composition.py --sdk sdk",
         "python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto",
         "python -B composition/test_downstream.py --sdk sdk-evidence",
         "python -B composition/downstream/test_exchange.py --sdk sdk-evidence",
