@@ -276,6 +276,7 @@ class RegisterChecks(unittest.TestCase):
             workflow.replace(" --wire", ""),
             workflow.replace("python -B tools/challenge_examples.py", "# missing challenge cases"),
             workflow.replace("python -B policy_lab.py", "# missing economic checks"),
+            workflow.replace("python -B composition/test_standing_sdk.py", "# missing standing check"),
             workflow.replace("git diff --exit-code", "git diff"),
             workflow.replace("    steps:", "    if: false\n    steps:"),
             workflow.replace("  peer:", "  peer:\n    needs: review"),

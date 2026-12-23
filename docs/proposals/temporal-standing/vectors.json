@@ -1,0 +1,94 @@
+[
+  {
+    "id": "TS-T01", "case": "Positive control. Same operation delivered twice",
+    "steps": ["TRY", "TRY"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T02", "case": "Material change without revocation, including delayed retry",
+    "steps": ["CLOSE", "TRY", "RESTART", "TRY"],
+    "expect": [["DEFEATED", "REFUSE", 0, 0, 0], ["DEFEATED", "REFUSE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T03", "case": "Unknown condition through retries, then established open",
+    "steps": ["GAP", "TRY", "RESTART", "TRY", "REFRESH", "TRY", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["UNRESOLVED", "HOLD", 0, 0, 0],
+               ["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T04", "case": "Positive check, competing closure takes effect first",
+    "steps": ["CHECK", "CLOSE", "TRY"],
+    "expect": [["DEFEATED", "REFUSE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T05", "case": "Positive check, execution wins the ordering",
+    "steps": ["CHECK", "TRY", "CLOSE", "TRY"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T06", "case": "Change and use cannot be ordered",
+    "steps": ["CHECK", "CONFLICT", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T07", "case": "Independent authority changes, then disappears with stale positive at receiver",
+    "steps": ["CHECK", "REMOTE_CLOSE_OFFLINE", "TRY", "RESTART", "TRY", "REFRESH", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["UNRESOLVED", "HOLD", 0, 0, 0],
+               ["DEFEATED", "REFUSE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T08", "case": "Commit, lose acknowledgement, then standing defeated before retry",
+    "steps": ["TRY", "LOSE_ACK", "CLOSE", "RESTART", "TRY", "TRY"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0], [null, "RECOVER", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T09", "case": "A previous result survives a change in disclosure rights",
+    "steps": ["TRY", "LOSE_ACK", "RESTRICT_AUDIENCE", "TRY", "DISCLOSE"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0], ["DEFEATED", "REFUSE", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T10", "case": "Recovery and authorized disclosure are distinct",
+    "steps": ["TRY", "CLOSE", "TRY", "DISCLOSE"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0], ["PRESERVED", "RELEASE_VIEW", 1, 1, 1]]
+  },
+  {
+    "id": "TS-T11", "case": "A later catalogue leaves accepted terms unchanged",
+    "steps": ["NEW_CATALOGUE", "TRY"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T12", "case": "Reused operation identity with changed tenant",
+    "steps": ["TRY", "WRONG_TENANT"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "REJECT_BINDING", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T13", "case": "A previous remote attempt is uncertain, then the room closes",
+    "steps": ["PRIOR_UNKNOWN", "TRY", "CLOSE", "TRY"],
+    "expect": [[null, "RECONCILE", 0, 0, 0], [null, "RECONCILE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T14", "case": "Standing alone cannot override a separate budget gate",
+    "steps": ["BUDGET_BLOCK", "TRY"],
+    "expect": [["PRESERVED", "BLOCK_OTHER", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T15", "case": "One eligibility path fails while the alternative is uncertain",
+    "steps": ["PRIMARY_DENIED", "BACKUP_GAP", "TRY", "BACKUP_DENIED", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["DEFEATED", "REFUSE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T16", "case": "Definite mandatory blocker remains decisive when a different input is missing",
+    "steps": ["CLOSE", "PRIMARY_DENIED", "BACKUP_GAP", "TRY"],
+    "expect": [["DEFEATED", "REFUSE", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T17", "case": "An otherwise positive remote read has no through-use guarantee",
+    "steps": ["CHECK", "REMOTE_UNPROTECTED", "TRY", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["UNRESOLVED", "HOLD", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T18", "case": "Established alternative satisfies eligibility despite denial of the primary",
+    "steps": ["PRIMARY_DENIED", "BACKUP_GRANTED", "TRY"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0]]
+  }
+]

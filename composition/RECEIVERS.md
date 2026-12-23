@@ -2,6 +2,8 @@
 
 A sender can use the reference SDK, build its own client, or send the wire record directly. The receiver's decision must be the same. This is an application of [CORE-09 and proposed CORE-101](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a) to a selected peer implementation. It adds no message field, new identity system or global deny list. Profile versions and previously accepted obligations stay in force.
 
+[Proposed CORE-102](../docs/proposals/temporal-standing/README.md) distinguishes PRESERVED, DEFEATED and UNRESOLVED at each consequential boundary. Apply that decision before enabling any new effect, including through retries. Recovery of a previous result does not authorize disclosure or certify that the result is still current. See the [local receiver experiments](STANDING.md).
+
 ## Before accepting an action
 
 1. Select the local profile, permitted message types, receiver, domain and effect from trusted configuration. Parse a single record using the negotiated rules. Reject unsupported critical semantics. Preserve the original approved status and remedy paths for an older operation.

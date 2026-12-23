@@ -4,6 +4,8 @@
 
 Read the companion [private evidence and independent review clauses](REVIEW.md). They specify how parties can choose a procedure without choosing the eventual panel, what reviewers may learn, and when even unanimous agreement is insufficient.
 
+At the point of use apply [proposed CORE-102 on Temporal Standing](../temporal-standing/README.md) alongside UNC-02, UNC-04 and UNC-05. A refusal or hold for a new effect leaves any earlier uncertain execution under recovery. Every substituted provider and every new disclosure needs its own assessment.
+
 ## Why this belongs in the protocol
 
 Connectivity, cooperation and agreement can all end. Two communities can exchange the same history after years apart and reach different decisions about a scientific withdrawal, a service or a debt. Neither community should have to adopt the other's software or tribunal to preserve what happened.

@@ -2,6 +2,8 @@
 
 ## Joint review
 
+Read [CORE-102 on Temporal Standing](proposals/temporal-standing/README.md) with the [receiver conformance cases](proposals/temporal-standing/CONFORMANCE.md). Tim Zlomke contributed the three-way decision rule and the unrevoked-grant challenge.
+
 Read the [participant choice and uncertainty clauses](proposals/uncertainty/README.md), [reconciliation amendments](../research/partition-reconciliation/PROPOSAL.md) and [integration report](../composition/INTEGRATION.md). These are proposed changes for review.
 
 The [historical v5.6.1 edition](v5.6.1/README.md) assembles the full public

@@ -65,7 +65,11 @@ class Decisions(unittest.TestCase):
         self.assertEqual(len(edges), 401)
         self.assertEqual(len(set(map(tuple, edges))), len(edges))
         matrix = (ROOT / "UNCERTAINTY.md").read_text().splitlines()
-        keys = [line.split("|")[1].strip() for line in matrix if line.startswith("| CMP-")]
+        matrix_rows = [line.split("|")[1:-1] for line in matrix if line.startswith("| CMP-")]
+        for row in matrix_rows:
+            self.assertEqual(len(row), 5)
+            self.assertRegex(row[-1].strip(), r"^(PRESERVED|DEFEATED|UNRESOLVED) .+")
+        keys = [row[0].strip() for row in matrix_rows]
         self.assertCountEqual(keys, list(topics))
         for a, b, resource, kind in edges:
             self.assertIn(resource, topics[a]["writes"])

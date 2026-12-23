@@ -2,6 +2,8 @@
 
 Start with the [joint integration audit](INTEGRATION.md), the [participant choice and uncertainty proposal](../docs/proposals/uncertainty/README.md) and [per-interaction decisions](UNCERTAINTY.md). The [historical reply draft](PUBLIC-DRAFT.md) is preserved for context.
 
+For [proposed CORE-102](../docs/proposals/temporal-standing/README.md), the fast check exercises [portable histories](../docs/proposals/temporal-standing/CONFORMANCE.md). The [separate receiver check](STANDING.md) uses the SDK as one implementation.
+
 The [integrated master](../docs/v5.6.2/README.md) carries forward the composition
 proposals from the v5.6.1 review. These tools trace the v5.6 baseline and check
 selected combinations against those proposals. The [economic examples](../docs/v5.6.2/README.md#reproduce-the-economic-examples)

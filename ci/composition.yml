@@ -63,6 +63,7 @@ jobs:
           python -m pip install -e './sdk[test]' fastapi==0.168.1 uvicorn==0.58.0 httpx==0.29.0 pydantic==2.14.4 jinja2==3.1.6 python-multipart==0.0.36 rfc8785==0.1.4
           (cd sdk && python scripts/build_oqs.py native)
           python -B composition/compare_allocation.py --sdk sdk --poc poc
+          python -B composition/test_standing_sdk.py --sdk sdk
           make -C poc base
       - name: Rerun the supported matrix without changed-file exclusions
         run: python -B composition/check.py full --sdk sdk --poc poc

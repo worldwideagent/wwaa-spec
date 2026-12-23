@@ -81,7 +81,8 @@ def manifests():
         == "7f55d1a92a8c58512b5c8cc9f171874b2a2d61f4af1728a02fb709ba231e87a7",
         "published v5.6 manifest changed",
     )
-    for path in ROOT.glob("*.md"):
+    proposal = SPEC / "docs/proposals/temporal-standing"
+    for path in [*ROOT.glob("*.md"), proposal / "README.md", proposal / "CONFORMANCE.md"]:
         for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
             if target.startswith("https://"):
                 continue
@@ -339,6 +340,7 @@ def _check_job(lines, commits, *, peer):
         "python -B research/partition-reconciliation/verify.py --wire",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
+        "python -B composition/test_standing_sdk.py --sdk sdk",
         "python -B replay.py",
         "python -B settlement_lab.py",
         "python -B policy_lab.py",
@@ -514,6 +516,7 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/test_checker.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_uncertainty.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_review_policy.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_standing.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
     if args.previous:

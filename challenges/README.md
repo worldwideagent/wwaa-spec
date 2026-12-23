@@ -26,6 +26,12 @@ The scenarios are our own. The proposals use the [published v5.6 draft](../docs/
 as a stable baseline. They do not amend it or establish conformance with
 the [v5.6.2 review](../docs/v5.6.2/README.md).
 
+**Related conformance challenge.** Tim Zlomke asked what a receiver should do
+when a material condition changes while a grant remains unrevoked. See
+[Temporal Standing](../docs/proposals/temporal-standing/README.md) and its
+[separate receiver tests](../composition/STANDING.md). This connects EC-04,
+EC-05, EC-08, EC-09 and EC-10 without changing the original examples.
+
 ## Run the examples
 
 From the repository root, with Python 3.9 or later:
