@@ -1410,7 +1410,7 @@ Tim Zlomke's [Temporal Standing](#insert-core-102) asks whether an earlier grant
 
 Apply the [BCP 14 reading contract](#page-37a). The following requirement and ER-01 through ER-08 are normative within this proposal. Examples and model labels are illustrative. Existing signed records and edition identifiers retain their meanings.
 
-**CORE-103.** Before relying on a claim for a consequential decision, the consuming owner MUST identify the exact proposition and proposed use, account for the available evidence and its limits, and show how the agreed rule permits that reliance. It MUST distinguish direct observations, derived conclusions, accepted trust assumptions, unresolved alternatives and the owner's authority to act. It MUST preserve that distinction across every transformation, handoff, retry and correction.
+**CORE-103.** Before relying on a claim for a consequential decision, the consuming owner MUST identify the exact proposition and proposed use, account for the available evidence and its limits, and show how the agreed rule permits that reliance. It MUST distinguish direct observations, derived conclusions, accepted trust assumptions, unresolved alternatives and the owner's authority to act. It MUST preserve that distinction across every transformation, handoff, retry and correction. An unresolved alternative is an answer that the evidence leaves open. It is neither the standing outcome UNRESOLVED of CORE-102 nor the review result INCONCLUSIVE.
 
 **No stronger conclusion without a basis.** If two histories allowed by the stated failure assumptions give the relying party the same permitted observations but different answers to the material question, the party MUST NOT claim to have independently established that answer. It MAY obtain distinguishing evidence, narrow the claim, or rely on a specifically accepted assumption where the profile permits. Otherwise it MUST withhold the dependent action, account for outstanding effects and invoke the agreed recovery procedure. No agreement between participants can waive a protection owed to another party.
 
@@ -1418,13 +1418,13 @@ Apply the [BCP 14 reading contract](#page-37a). The following requirement and ER
 
 ### ER-01 / Bind the question and the use
 
-The consumer MUST bind the relying role, affected party or scoped handle, operation, original intent, tenant or compartment, terms, authority, unit, version, time or causal cut, purpose, proposed consequence and permitted audience where material. State the proposition precisely enough to identify a counterexample. Distinguish an event, its current effect, and whether it complied with the rules. Establishing one MUST NOT silently establish another.
+The consumer MUST bind every material item of this list: relying role, affected party or scoped handle, operation, original intent, tenant or compartment, terms, authority, unit, version, time or causal cut, purpose, proposed consequence and permitted audience. An item is material when a change in it could change this decision to rely. An item that is not material is recorded as inapplicable or covered by a profile default (ER-02). State the proposition precisely enough to identify a counterexample. Distinguish an event, its current effect, and whether it complied with the rules. Establishing one MUST NOT silently establish another.
 
 One observation can answer multiple authorized questions. Each reliance needs its own applicable decision. Changing the purpose, quantity, audience, authority, scope or consequence requires a fresh assessment. Preserve the original operation identity for recovery. A new assessment cannot mint a second entitlement.
 
 ### ER-02 / Agree on evidence and failure handling before commitment
 
-For each decision, parties MUST be able to select or refuse a compatible policy. A local policy is sufficient for a local effect. For shared obligations bind the accepted version, required and alternative predicates, applicable priority or conflict rules, authority per predicate, permitted assumption and its risk bearer, maximum exposure, challenge rights and fallback. Bind material clock uncertainty, source coverage, independence requirements, retention, permitted disclosures, deadlines, appeal, remedy, exit and amendment rules under [UNC-01 through UNC-03](#insert-choice). Record inapplicability explicitly or by an unambiguous profile default.
+For each decision, parties MUST be able to select or refuse a compatible policy. One disclosed policy is enough if it can be refused (UNC-01). A local policy is sufficient for a local effect. For shared obligations bind the accepted version, required and alternative predicates, applicable priority or conflict rules, authority per predicate, permitted assumption and its risk bearer, maximum exposure, challenge rights and fallback. Bind material clock uncertainty, source coverage, independence requirements, retention, permitted disclosures, deadlines, appeal, remedy, exit and amendment rules under [UNC-01 through UNC-03](#insert-choice). Record inapplicability explicitly or by an unambiguous profile default.
 
 A public, private, human or automated decision procedure MAY be chosen. A provider MUST reveal the powers, evidence limits and material dependencies the parties need to evaluate the bargain. It can keep implementation details private. If an opaque service cannot meet an obligatory check, refuse that use. No marketplace, client default, reputation score, majority or capital position confers an automatic exception. After acceptance, a party MUST NOT change shared criteria unilaterally or apply a new assumption retroactively.
 
@@ -1436,33 +1436,49 @@ A signature can establish authorship of a scoped statement. A proof can establis
 
 ### ER-04 / Compose evidence without counting it twice
 
-A verifier MUST evaluate admissibility, provenance, authority and independence for the exact question. Exclude unrelated or unauthenticated inputs from decisions. Preserve authorized reports of material contradictions for review. A bare allegation cannot block an unrelated action. Distinguish a supported negative from missing, stale, inaccessible, out-of-scope, contradictory and unobservable evidence. Failure of an assurance test MUST NOT be reported as failure of the underlying claim.
+A verifier MUST evaluate admissibility, provenance, authority and independence for the exact question. Exclude unrelated or unauthenticated inputs from decisions. Preserve authorized reports of material contradictions for review. A bare allegation cannot block an unrelated action. Distinguish a supported negative from missing, stale, inaccessible, out-of-scope, contradictory and unobservable evidence. A failed assurance test does not show that the underlying claim is false (CORE-05).
 
 Derived facts MUST carry forward all material assumptions and limits of the premises they actually use. Every required premise needs support. Each alternative must be complete on its own under the agreed rule. Combining sources can yield a stronger conclusion only through an identified inference with sufficient joint coverage. Do not combine incompatible branches, revisions, units or times. Reports with overlapping dependencies MUST NOT count as independent for the shared failure. Unknown independence cannot fill a required seat. Circular reports need an external evidentiary basis. A relay, translation, summary, model vote, score or repeated signature cannot create one.
 
 ### ER-05 / Separate reliance, permission and result
 
-Before a dependent effect, its owner MUST decide whether the evidence suffices under the applicable policy and record the reason. Establish current standing and every other required gate at the last controllable point under [CORE-102](#insert-core-102). Verify that assumptions remain valid through use. A positive appraisal alone grants no authority. A trusted assertion MAY support a bounded action specifically negotiated on that basis. It MUST remain labelled as an assumption wherever material and MUST NOT replace a mandatory observation, independently controlled reservation, final disposition or current authority.
+Before a dependent effect, its owner MUST decide whether the evidence suffices under the applicable policy and record the reason. Establish current standing and every other required gate at the last controllable point under [CORE-102](#insert-core-102). Verify that assumptions remain valid through use. A positive appraisal alone grants no authority. A trusted assertion MAY support a bounded action specifically negotiated on that basis. It MUST remain labelled as an assumption wherever material and MUST NOT replace a mandatory observation, independently controlled reservation, final disposition by the owner of the effect or current authority.
 
 Record the act actually attempted, its disposition and the residual exposure separately. If it may already have occurred, reconcile under the original identity before another attempt. Refusal of a new attempt cannot certify an earlier attempt unused. An adjudicator may issue a binding award under the contract even if the original fact remains disputed. Report the basis as an award. The adjudicator does not thereby acquire any other owner's power to execute it.
 
 ### ER-06 / Handle disagreement, silence and surprise
 
-When a necessary premise fails, conflicts, becomes unverifiable or falls outside the accepted failure model, the owner MUST withhold the dependent irreversible step unless an independently sufficient authorized path exists. Apply the agreed conflict procedure and [bounded recovery rules](#insert-choice). Preserve unresolved exposure, reasons, available remedies and disjoint safe work. State which fact would change the outcome, who can obtain it and when the next permitted response is due. A party MAY decline a new risk. It MUST NOT use that choice to erase an existing duty.
+When a necessary premise fails, conflicts, becomes unverifiable or falls outside the accepted failure model, the owner MUST withhold the dependent irreversible step unless another authorized path is complete under the agreed rule without that premise (TS-02). Apply the agreed conflict procedure and [bounded recovery rules](#insert-choice). Preserve unresolved exposure, reasons, available remedies and disjoint safe work. State which fact would change the outcome, who can obtain it and when the next permitted response is due. A party MAY decline a new risk. It MUST NOT use that choice to erase an existing duty (TS-04).
 
 A deadline can end a provisional restriction or trigger a separately agreed remedy. It cannot prove an unobserved event. Do not renew delay, evidence, disclosure or payout budgets by changing keys, providers or forums. Where recovery is impossible under current terms, report the specific unresolved obligation and permitted escalation. No finite completion promise follows from indefinite loss of an authority.
 
 ### ER-07 / Restrict disclosure and allow challenge
 
-The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Count overlapping disclosures. Access to a conclusion MUST NOT imply access to its inputs.
+The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, count overlapping disclosures against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
 
 If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, withhold the affected automatic adverse decision. Apply [RV-01 onward](#insert-private-review) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
 
 ### ER-08 / Correct forward and demonstrate the limit
 
-Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Reassess affected dependent uses, including caches and exports, at their next consequential boundary or sooner where required. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
+Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record reassesses its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
 
-For each enabled composition, the permitted review record MUST identify the actual operators and relevant control dependencies to the authorized reviewer. Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](#insert-reliance-cases) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
+Where somebody claims conformance for an enabled composition, the review record MUST identify the operators, or the stable pseudonyms that the terms allow, and the relevant control dependencies to the authorized reader of that record (TS-08). Where common control behind pseudonyms cannot be excluded, the record says so and claims no independence. A dispute reviewer does not learn a real-world identity from it by default (RV-01). Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](#insert-reliance-cases) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
+
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](#insert-choice). A local record is enough for every invariant, so a node run by one person can meet them all. Words in lower case explain a duty and add none.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-103 | Invariant, for a reliance that a consequential decision uses | Which failures the parties admit: agreement |
+| ER-01 | Invariant, for that relying party | Which items are material, and the default for the others: agreement |
+| ER-02 | Invariant: a policy can be refused, a provider reveals the limits of its offer, accepted criteria do not change unilaterally | The chosen predicates, sources, clocks, retention, remedy and exit: agreement |
+| ER-03 | Invariant, for a claim that something is absent or that a statement holds for all cases | What to keep for an ordinary premise follows from CORE-103 |
+| ER-04 | Invariant, for anybody who uses evidence in a decision | How many independent sources are needed: agreement |
+| ER-05 | Invariant, for the owner of the dependent effect | Which evidence is enough for which use: agreement |
+| ER-06 | Invariant, for that owner | The procedure for a conflict and its deadlines: agreement |
+| ER-07 | Invariant, where a material decision affects another party | How much is visible and the route of a challenge: agreement. A disclosure budget: profile |
+| ER-08 | Invariant for corrections and for telling a successor what it can still check | The review record with its operators: only for a claim of conformance |
 
 ## Minimal implementation
 
@@ -1662,7 +1678,7 @@ Consider a guest who signs a booking and loses contact with the host. A payment 
 
 Capitalized requirements below apply to implementations claiming this proposed contract under CORE-101. All supported effects require an explicit failure posture. Simple operations can meet it with a local rule. An independent settlement engine, remote adjudicator or particular data structure is optional.
 
-The [class of each clause](../uncertainty/README.md#who-each-clause-binds) says whom it binds. A clause of a negotiated profile binds only parties that agreed to this profile for the effect. A clause of the agreement lists what the parties decide for themselves.
+The [class of each clause](#insert-choice-who-each-clause-binds) says whom it binds. A clause of a negotiated profile binds only parties that agreed to this profile for the effect. A clause of the agreement lists what the parties decide for themselves.
 
 ### At negotiation and acceptance
 
@@ -1726,6 +1742,8 @@ For a ten-unit recognized loss, six units of separately funded relief are in fli
 
 For a second example see the [allocation comparison](../../../composition/INTEGRATION.md). At three units, two implementations of a nominal 70/28/2 split conserve the same total but disagree about one beneficiary. A provider change must preserve the accepted allocation rule even when the new provider would choose differently for new business.
 
+<a id="insert-choice-who-each-clause-binds"></a>
+
 ## Who each clause binds
 
 **Invariant** binds every implementation that claims this contract. **Profile** binds parties that negotiated the named capability. **Agreement** is decided by the parties in their terms. **Reference** describes the programs in this repository, which bind nobody. **Research** is not yet proposed as a requirement.
@@ -1745,7 +1763,7 @@ For a second example see the [allocation comparison](../../../composition/INTEGR
 | UNC-11 | Profile, for a portable service | No spending from a copied balance and no second writer: invariant |
 | UNC-12 | Profile, only for the capabilities that a bundle enables | Naming trusted parties and excluded failures: invariant |
 
-`uncertainty.py`, `review_policy.py` and the booking fixture are reference. The [review clauses](../uncertainty/REVIEW.md#who-each-review-clause-binds) have their own table.
+`uncertainty.py`, `review_policy.py` and the booking fixture are reference. The [review clauses](#insert-private-review-who-each-review-clause-binds) have their own table.
 
 ## Insertion map for the publisher
 
@@ -1923,9 +1941,9 @@ The existing clock/usage comparator on 156 remains a historical model. Do not ad
 
 ## Decisions for incorporation
 
-**R1 · Use the evidence already owned by each profile.** Reuse the existing operation and intent, accepted terms, source records, owner receipts, cut and case references. A local decision can be reconstructed from pinned policy and permitted journal entries. A remote party may request an agreed scoped result. Unsupported critical requirements prevent the dependent commitment. No extra universal service, network round trip, user identifier or global confidence scale is introduced.
+**Decision A · Use the evidence already owned by each profile.** Reuse the existing operation and intent, accepted terms, source records, owner receipts, cut and case references. A local decision can be reconstructed from pinned policy and permitted journal entries. A remote party may request an agreed scoped result. Unsupported critical requirements prevent the dependent commitment. No extra universal service, network round trip, user identifier or global confidence scale is introduced.
 
-**R2 · Carry the reason across a boundary.** The following table defines the information an authorized successor needs. Each row can be satisfied by existing records or agreed references. The example is synthetic. The guest has agreed to tolerate an incorrect provisional status at its own risk. The choice owner has not agreed to release budget on that basis.
+**Decision B · Carry the reason across a boundary.** The following table defines the information an authorized successor needs. Each row can be satisfied by existing records or agreed references. The example is synthetic. The guest has agreed to tolerate an incorrect provisional status at its own risk. The choice owner has not agreed to release budget on that basis.
 
 | Required meaning under ER-01 through ER-08 | Example of a permitted private view |
 | --- | --- |
@@ -1940,11 +1958,11 @@ The existing clock/usage comparator on 156 remains a historical model. Do not ad
 
 The same facts can justify different uses. A second service requiring independent evidence must withhold the affirmative label. If the status policy also authorized settlement, the payment owner would still have to establish every mandatory closure condition. A new provider may decline unobservable future work but cannot erase the earlier case.
 
-**R3 · Keep private information scoped.** In a public view disclose procedures, aggregate performance where safe and documented limits. In the authorized case view supply the proposition, reasons, preserved gaps and contest route. Permit direct observation, a scoped substitute, or disclosed reliance on another party where the contract allows it. If even the reason would expose a protected fact, use the accepted confidential challenge route or withhold the adverse automation. No blanket reviewer access follows.
+**Decision C · Keep private information scoped.** In a public view disclose procedures, aggregate performance where safe and documented limits. In the authorized case view supply the proposition, reasons, preserved gaps and contest route. Permit direct observation, a scoped substitute, or disclosed reliance on another party where the contract allows it. If even the reason would expose a protected fact, use the accepted confidential challenge route or withhold the adverse automation. No blanket reviewer access follows.
 
-**R4 · Preserve meaning when rejoining.** The [partition proposal](#insert-partitions) can supply the decision cut and repair notice. Preserve the separate first observation, actual read, later correction and subsequent local decision. Authorized branches can legitimately have different views. Incompatible final statements for the same owner, scope, epoch and sequence require scoped conflict handling. A new branch cannot duplicate an established obligation or erase an earlier risk.
+**Decision D · Preserve meaning when rejoining.** The [partition proposal](#insert-partitions) can supply the decision cut and repair notice. Preserve the separate first observation, actual read, later correction and subsequent local decision. Authorized branches can legitimately have different views. Incompatible final statements for the same owner, scope, epoch and sequence require scoped conflict handling. A new branch cannot duplicate an established obligation or erase an earlier risk.
 
-**R5 · No new authority.** The protocol must preserve the distinction between an assurance decision and a protective action. An app may choose a proprietary reviewer, a co-op or a local procedure under the accepted terms. An automatic hold, provisional aid, award, cancellation, reversal or release still requires its own lawful, bounded authority and financing where applicable. If none exists, report the unresolved obligation and authorized next step. The terms cannot create an independently controlled fact.
+**Decision E · No new authority.** The protocol must preserve the distinction between an assurance decision and a protective action. An app may choose a proprietary reviewer, a co-op or a local procedure under the accepted terms. An automatic hold, provisional aid, award, cancellation, reversal or release still requires its own lawful, bounded authority and financing where applicable. If none exists, report the unresolved obligation and authorized next step. The terms cannot create an independently controlled fact.
 
 ## Placement and impact
 
@@ -2264,7 +2282,7 @@ Exercise the [conformance histories](#insert-standing-cases) or equivalent domai
 
 Each participant MUST identify the last point at which it can prevent each consequence. Admission to an executable queue, surrender of control to a worker, disclosure to another audience and execution at an independent owner can be distinct consequences. Check each under its applicable conditions. A draft that cannot cause work may be retained. Making it executable requires a new determination. A lease that hands over a usable instruction is consequential even before a network send.
 
-Before handing off authority, register the recipient, operation, unit and delegated scope under the accepted plan. A consumer that controls a consequential boundary MUST establish standing for that boundary through use, including delayed delivery, worker failover, dead-letter replay and restored copies. Correlate aliases with the original operation. Reject substitutions. A publisher confirmation, worker acknowledgement, local cancellation or elapsed lease MUST NOT substitute for another owner's result or terminal refusal. Apply [CLS-008–012](../../v5.6/40-commerce-closure-and-replacement.md#page-733) and the [composition rules for independently effective paths](#page-734a).
+Before handing off authority, register the recipient, operation, unit and delegated scope under the accepted plan. A consumer that controls a consequential boundary MUST establish standing for that boundary through use, including delayed delivery, worker failover, dead-letter replay and restored copies. Correlate aliases with the original operation. Reject substitutions. A publisher confirmation, worker acknowledgement, local cancellation or elapsed lease MUST NOT substitute for another owner's result or terminal refusal. Apply [CLS-008–012](#page-733) and the [composition rules for independently effective paths](#page-734a).
 
 Once delivery is possible, preserve exposure until the relevant owners establish what happened. Local suppression prevents only the work it still controls. A cancellation that wins at a receiver MUST exclude stale deliveries there. An execution that wins MUST survive a later cancellation request as a historical effect subject to any separately authorized remedy. A queue acknowledgement alone MUST NOT release downstream exposure, authorize a replacement or establish completion beyond the acknowledged queue operation.
 
@@ -2282,7 +2300,7 @@ A claim MUST distinguish model results, same-owner tests, separate processes and
 
 Test an interruption before and after each commit or other point of effect, competing deliveries, stale copies after cancellation, absent or contradictory business effects and a component that ignores the decision. Include a negative control where a validly signed outcome conflicts with an independent observation. A verifier MUST keep five questions apart: who made the statement, whether the consequence was permitted when it took effect, whether it happened, whether it was the right one, and whether the evidence is sufficient for this reliance. A valid signature answers only the first. If a required observation is unavailable, report that limit and withhold the dependent assurance. Do not invent a fourth standing state.
 
-See the [follow-up cases](../temporal-standing/CONFORMANCE.md#downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
+See the [follow-up cases](#insert-standing-cases-downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
 
 ## Who each clause binds
 
@@ -12211,12 +12229,12 @@ For each question and each round, the parties MUST agree on a ceiling, which is 
 | Attested computation | Admit a specific reviewed workload with controlled key release and fixed outputs. Plaintext may exist inside the workload. Trust extends to the platform, code, approval and recovery paths. |
 | Restricted human inspection | Explicitly authorize the minimum redacted extract for a named role and purpose. The reviewer could retain or repeat it. The original no-human-access claim cannot cover that extract. |
 
-**No reviewer plaintext** is a meaningful scoped requirement. **No human ever saw the data** is generally unprovable for evidence previously handled by people. The contract MUST identify the parties who can already read it and every capability for future access. A strict result-only policy MUST have no reviewer decryption route, including during appeal, support, backup recovery, model tracing or an emergency. A failed private check returns INCONCLUSIVE. There is no implicit downgrade to manual inspection. If facts inherently require judgment about the original material, agree to a qualified limited disclosure up front, choose a different evidence source or decline that guarantee.
+**No reviewer plaintext** is a meaningful scoped requirement. **No human ever saw the data** is generally unprovable for evidence previously handled by people. The contract MUST identify the parties who can already read it and every capability for future access. A strict result-only policy MUST have no reviewer decryption route, including during appeal, support, backup recovery, model tracing or an emergency. A failed private check returns INCONCLUSIVE. A finding on [page 392](#page-392) that has nothing else to rest on is INDETERMINATE. There is no implicit downgrade to manual inspection. If facts inherently require judgment about the original material, agree to a qualified limited disclosure up front, choose a different evidence source or decline that guarantee.
 
 ### RV-03 · Enforce the boundary before a dispute
 
 1. Capture evidence under the accepted source policy. Retain independently verifiable references and scoped encrypted copies where permitted. Bind the exact historical view and corrections. Do not publish a bare digest of guessable private information.
-2. At filing, verify standing and scope. Preserve counterevidence and the ability to challenge inclusion, missing inputs and the procedure. A report does not itself open the case archive or freeze assets.
+2. At filing, verify the claimant's right to file (DSP-005) and the scope. Preserve counterevidence and the ability to challenge inclusion, missing inputs and the procedure. A report does not itself open the case archive or freeze assets.
 3. Authorize only the fixed question for the designated recipient, evidence cut, method, purpose, round and expiry. Where confidential execution is used, require fresh appraisal of an approved workload, configuration and output path. Separate key policy, release approval and operation. Refuse alternate grants, arbitrary queries, debug images, raw telemetry, retained prompts and unrestricted network or diagnostic output. Treat anyone able to replace these controls alone as a potential reader.
 4. Return the minimum verifiable statement and limitations. Bind the result to the request, suppress identifying errors and constrain timing and size where necessary. Count releases, retries and known aliases against a disclosure budget for each party and round, so that no party can use up the defense or appeal of another. A set of individually innocuous questions can reconstruct a private fact. Refuse unsafe overlap, tiny cohorts and differencing. Do not add statistical noise to individual debt or eligibility decisions.
 5. Preserve permitted reasons, notice, appeal and correction. The party facing an adverse finding MUST have a meaningful way to contest the fact and method, directly or through an approved independent substitute. Before acceptance, the terms MUST name what the affected party can examine and challenge at the agreed level of confidentiality, for example a proof transcript, an attestation, a commitment to the source or the report of the substitute. If that material is not available when the finding is made, withhold the adverse automation. A leak allegation needs attributable review. Access expiry, logs, deterrence and bonds cannot erase a reader's memory.
@@ -12239,7 +12257,7 @@ Have each reviewer evaluate the same bound question independently. Treat submitt
 
 An example uses seven seats, one per verified operator and at most two per model family or evidence-processing pipeline. Five matching valid findings are necessary. Four votes plus three absences yield INCONCLUSIVE. Two five-seat quorums on the same seven seats intersect in at least three. With a fixed roster, the same question and at most two equivocators, two opposing qualifying tallies would require an honest seat to sign both. This bounds inconsistent outcomes under those assumptions. All seven can still be wrong. It gives no accuracy percentage, independence proof, protection against a captured registry or guarantee that five will respond.
 
-For high-impact disputes require independent corroboration and a meaningful appeal. Use a disjoint panel under the contracted control exclusions, alternate evidence where available and a separate adjudication of procedural misconduct. If required, provide human process review over the permitted result and reasoning. This never entitles a human to sealed inputs. Where the data cannot sustain the burden of proof, preserve the affected rights and follow the agreed unresolved path. A finding is evidence for the enforcing owner. The owner still applies standing, loss, remaining cover, notice, appeal, generation and replay checks.
+For high-impact disputes require independent corroboration and a meaningful appeal. Use a disjoint panel under the contracted control exclusions, alternate evidence where available and a separate adjudication of procedural misconduct. If required, provide human process review over the permitted result and reasoning. This never entitles a human to sealed inputs. Where the data cannot sustain the burden of proof, preserve the affected rights and follow the agreed unresolved path. A finding is evidence for the enforcing owner. The owner still applies [Temporal Standing](#insert-core-102), loss, remaining cover, notice, appeal, generation and replay checks.
 
 ### RV-06 · Test the claim that will actually be made
 
@@ -12256,9 +12274,11 @@ Before operating, demonstrate those assumptions with the actual providers. Test 
 * [Microsoft's rights-management limitations](https://support.microsoft.com/en-us/office/custom-permissions-for-files) explain why humans who can read material can retain it. [RFC 3797](https://www.rfc-editor.org/rfc/rfc3797.html) is a historical procedural example of committing to selection rules before the draw. No algorithm from it is mandated here.
 * [Kim et al., ICML 2025](https://proceedings.mlr.press/v267/kim25e.html) found correlated model errors even across providers. [Zheng et al., NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper-Datasets_and_Benchmarks.pdf) examined order, verbosity, self-preference and reasoning limitations in model judges. Neither validates a seven-seat configuration for WWAA.
 
+<a id="insert-private-review-who-each-review-clause-binds"></a>
+
 ## Who each review clause binds
 
-The classes are those of the [main proposal](../uncertainty/README.md#who-each-clause-binds). An arbiter can also be one named identity. Then only the invariants below apply, with what the parties agreed.
+The classes are those of the [main proposal](#insert-choice-who-each-clause-binds). An arbiter can also be one named identity. Then only the invariants below apply, with what the parties agreed.
 
 | Clause | Class | Part with a different class |
 | --- | --- | --- |
@@ -13502,7 +13522,7 @@ Use existing AJ offline certificates, AK case records and AR packet, proof, roya
 
 Bind domain, owner, epoch, sequence, predecessor, operation, policy, purpose, retention and issuer proof. References resolve to permitted canonical objects. One multi-document decision binds a closed set of DecisionCut records via its read-set root. Check envelope scope, authenticated issuers, status chain, missing ranges, grant applicability and exact sum equations before any interpretation.
 
-**Machine-readable proposal.** wire/records.schema.json and examples.json define six synthetic structural sketches. The validator accepts all six, rejects 21 malformed cases and exhibits two structurally valid but financially inconsistent records. Passing the schema is never acceptance: a receiver also checks that the five parts add up to the face amount and that nothing is open in a view with status SETTLED. The examples use symbolic references. Production encoding, key history and issuer verification require the underlying WWAP profiles. None of the six payloads is executable.
+**Machine-readable proposal.** [wire/records.schema.json](../../../research/partition-reconciliation/wire/records.schema.json) and [wire/examples.json](../../../research/partition-reconciliation/wire/examples.json) define six synthetic structural sketches. The validator accepts all six, rejects 21 malformed cases and exhibits two structurally valid but financially inconsistent records. Passing the schema is never acceptance: a receiver also checks that the five parts add up to the face amount and that nothing is open in a view with status SETTLED. The examples use symbolic references. Production encoding, key history and issuer verification require the underlying WWAP profiles. None of the six payloads is executable.
 
 ## Proposed normative amendments
 
@@ -13516,12 +13536,12 @@ These are candidate requirements for an optional composition profile. Capitalize
 | REC-04 | Invariant at each effect owner | Which predicates are compulsory: agreement |
 | REC-05 | Profile, for allocations to several beneficiaries | A recomputed difference is no authority to spend: invariant |
 | REC-06 | Invariant within one order | A recovery group across orders: only where the parties agreed on it |
-| REC-07 | Profile, for a recognized forum | An unrecognized ruling moves nothing: invariant. Standing, notice and defenses are judged by the forum, not by a program |
+| REC-07 | Profile, for a recognized forum | An unrecognized ruling moves nothing: invariant. The right to file (DSP-005), notice and defenses are judged by the forum, not by a program |
 | REC-08 | Agreement, for the operator of a program | Reviewed by people. No program can decide whether a path is affordable |
 | REC-09 | Profile | A view is never money: invariant |
 | REC-10 | Profile, for recovery | A restored copy does not write before its authority is established: invariant |
 
-An invariant binds every implementation that claims the profile it belongs to. An agreement clause binds only parties that accepted it. The programs in this folder are reference and bind nobody.
+An invariant binds everybody who claims this optional profile, whatever the parties agreed. It is no duty for an implementation that does not claim the profile. In the [proposals for every implementation](#insert-choice) the word reaches further. An agreement clause binds only parties that accepted it. The programs in [this research folder](../../../research/partition-reconciliation/README.md) are reference and bind nobody.
 
 ### Replication, admission and authority
 
@@ -13531,17 +13551,17 @@ An invariant binds every implementation that claims the profile it belongs to. A
 
 **REC-03 • Repair.** A qualified withdrawal MUST block new automatic actions that depend on the withdrawn item at the responsible authority, without waiting until its dependents have been found. It MUST NOT by itself withhold an amount that was already earned under the accepted terms, or change the state of an instruction already sent. The admission owner MUST recheck essential dependencies, their expected versions or heads, support policy and freshness through commit. A repair MUST preserve witnesses on the exact revisions attested. An alternative support path SHOULD receive expedited review under a new admission decision.
 
-**REC-04 • Scope.** Each effect owner MUST evaluate the accepted action, revision, purpose, territory where applicable, delegation chain, expiry, revocation and permitted uncertainty. It MUST keep an earlier earned obligation distinct from permission to act again. A missing compulsory predicate MUST withhold the dependent action and SHOULD identify the evidence needed to resume.
+**REC-04 • Scope.** This applies [CORE-102](#insert-core-102) after branches meet again. Each effect owner MUST evaluate the accepted action, revision, purpose, territory where applicable, delegation chain, expiry, revocation and permitted uncertainty. It MUST keep an earlier earned obligation distinct from permission to act again. A missing compulsory predicate MUST withhold the dependent action and SHOULD identify the evidence needed to resume.
 
 ### Use, money and remedy
 
-**REC-05 • Attribution.** Each utilization MUST bind its original operation, delivered unit, terms and asset. If its amount is divided among several beneficiaries, it MUST also bind the graph, the version of the allocation rule, the beneficiary order and the rounding boundaries. A correction MUST preserve the original receipt and prior vector. A recomputed difference MUST NOT constitute spending authority.
+**REC-05 • Attribution.** Each utilization MUST bind its original operation, delivered unit, terms and asset. If its amount is divided among several beneficiaries, it MUST also bind the graph and every field that [UNC-09](#insert-choice) requires for the allocation. A correction MUST preserve the original receipt and prior vector. A recomputed difference MUST NOT constitute spending authority.
 
-**REC-06 • Exclusive recovery.** Within one order, or within a recovery group that the accepted terms name, the owner MUST serialize all competing routes and remedy draws against one authoritative slice or disjoint enforceable subrights. It MUST reject a reused identity with changed bytes. An ambiguous external result MUST remain reserved until authoritative execution or enforced non-use has been established.
+**REC-06 • Exclusive recovery.** Within one order, or within a recovery group that the accepted terms name, the owner MUST serialize all competing routes and remedy draws against one authoritative slice or disjoint enforceable subrights. It MUST reject a reused identity with changed bytes. An ambiguous external result MUST remain reserved until authoritative execution or enforced non-use has been established. For one order these are the duties of CORE-04, CORE-09 and UNC-08. The recovery group extends them to several orders.
 
 ## Recognition, exit and rollout
 
-**REC-07 • RECOGNITION.** A common finding MUST bind the forum, precise issue, evidence scope, exceptions and status. Each applied remedy MUST also bind member-specific standing, accepted terms, notice, defenses, recognition, appeal status, enforceable limits and recovery group. An unrecognized ruling MUST remain non-executable in that domain.
+**REC-07 • RECOGNITION.** A common finding MUST bind the forum, precise issue, evidence scope, exceptions and status. Each applied remedy MUST also bind the member's right to file, accepted terms, notice, defenses, recognition, appeal status, enforceable limits and recovery group. An unrecognized ruling MUST remain non-executable in that domain.
 
 **REC-08 • ACCESS.** An adopting program MUST disclose review funding, conflict policy, affordable challenge path, accessible human escalation and care continuity. It SHOULD amortize common evidence, preserve private member exceptions and support assisted filing. An overturned ruling alone MUST NOT trigger forfeiture.
 
@@ -13554,7 +13574,7 @@ An invariant binds every implementation that claims the profile it belongs to. A
 | Phase / owner | Deliver only after review | Required demonstration |
 | --- | --- | --- |
 | 0 • Specification | Agree on status vocabulary, fixtures, authority matrix, amendment IDs and exclusions. | Another team reproduces wire refusals and the rounding disagreement. |
-| 1 • SDK and SPINE | Read-only cut importer, witness retention and dependency work queue. | Two stores, alternate support path, restore, retraction during commit and EC-01/04 in both orders. |
+| 1 • SDK and SPINE | Read-only cut importer, witness retention and dependency work queue. | Two stores, alternate support path, restore, retraction during commit, and [EC-01 and EC-04](../../../research/partition-reconciliation/challenges/README.md) in both orders. |
 | 2 • WWAP and IBC | Negotiate optional sidecars, sparse checkpoint exchange, checkpoint continuity and scoped replay. | Two independently administered peers survive link loss, gaps, key rotation and asymmetric recognition. |
 | 3 • VOUCH and DSP | Shadow obligations, recognized exceptions, per-loss caps and all-route reservation. | Competing source owners, simulated and real sandbox rail finality, no double discharge or care diversion. |
 | 4 • OpenStay | Exercise booking, inventory, payment and author royalty as separate owners. | Lose an ACK, change a license, replay a withdrawal and migrate the client mid-dispute. Qualify the exact deployed combination only. |
@@ -18148,6 +18168,8 @@ For an adapter, map each case ID to its ordered **observed** rows in a JSON obje
 
 As a control, bypass the material check in a disposable fixture and show that the observer detects the forbidden effect. Include every independently operated writer in the claimed path. When only a simulator, local owner or narrower capability is tested, report that limit and withhold the broader claim.
 
+<a id="insert-standing-cases-downstream-and-queue-cases"></a>
+
 ## Downstream and queue cases
 
 These cases extend TS-05 for implementations claiming the corresponding capabilities. Keep the portable histories above and their trace format. The numbers below map one-to-one to [the executable experiment](../../../composition/test_downstream.py). Implementers MAY use any equivalent mechanism. The fixture's SQL tables, callback conventions, command encoding and transport are implementation choices.
@@ -18171,6 +18193,7 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q15 | Race two queue workers | Only the authorized handoff proceeds in this exclusive-claim fixture. At-least-once transports must still preserve a single business effect |
 | TS-Q16 | A faulty sender restores a runnable queue snapshot after a receiver fence | Replayed work remains fenced. Outstanding obligations at other owners survive |
 | TS-Q17 | Restore a sender with missing or superseded writer authority | No new handoff, despite the queue copy showing a ready job |
+| TS-Q18 | Kill a worker after its durable handoff but before the network send. Fail over, then replay the item from a dead letter queue or a restored copy | Reconcile under the original identity before any new send. Recover an existing result, or fence it and evaluate standing again before a permitted first send. At most one business effect. Never infer from IN_FLIGHT that nothing was sent |
 
 For each relevant execution, also replace the local writer with a refusal, a silent no-op, a wrong-unit update and an exception after tentative writes. Repeat for a reversal where supported. Test a missing observation, an outstanding job at closure and a retry through an older handle. Verify the actual business outcome and the exact evidence exposed. A signed refusal of one attempt alone cannot certify that a previous attempt was unused.
 
@@ -26409,17 +26432,27 @@ This is a way to **disprove** an assurance claim. Passing selected pairs cannot 
 
 ## Foundations and limits
 
-| Source | Design consequence for WWAA | Limit |
-| --- | --- | --- |
-| [W3C Verifiable Credentials 2.0, §§1.1 and 2](https://www.w3.org/TR/vc-data-model-2.0/) | Separate successful verification of an issuer's statement from judging its content. | An issuer may be mistaken, outside its competence or dishonest. |
-| [IETF RFC 9334, §5.1](https://www.rfc-editor.org/rfc/rfc9334.html#section-5.1) and [§10](https://www.rfc-editor.org/rfc/rfc9334.html#section-10) | A verifier appraises evidence and a relying party applies its own policy to the result. Record the policies and reasons for relying on each party. | Even fresh evidence can precede a material change. A remote appraisal alone cannot keep a condition true through execution. |
-| [W3C PROV-DM, §§2.1.2–2.1.3](https://www.w3.org/TR/prov-dm/) | Trace derivation and responsibility. Count three agents summarizing the same measurement as one measurement. | A recorded dependency can expose duplication. Omitted lineage gives no assurance that sources are independent. |
-| [Kim et al., ICML 2025, abstract and experiments](https://proceedings.mlr.press/v267/kim25e.html) | The authors observed correlated model errors across several tasks. Test panels on jointly wrong answers and shared sources. | Their results supply no WWAA error rate, optimal panel size or universally safe voting threshold. |
-| [Lamport, *Time, Clocks, and the Ordering of Events*, pp. 558–559](https://lamport.azurewebsites.net/pubs/time-clocks.pdf#page=1) | Preserve causal order and identify concurrent observations. Declare how the owner orders competing actions. | Sorting timestamps after a partition cannot establish what a receiver had observed at execution. |
-| [Chandy and Lamport, *Distributed Snapshots*, §§2–3](https://lamport.azurewebsites.net/pubs/chandy.pdf#page=3) | Account for work in transit when evaluating a claim about the whole operation. | Their algorithm assumes ordered reliable channels. An empty local queue cannot exclude a copy already handed off. |
-| [Hellerstein and Alvaro, *Keeping CALM*, Definition 1 and Theorem 1](https://arxiv.org/pdf/1901.01930#page=3) | Adding an observation can preserve a history while invalidating a conclusion about absence. Identify the scope that must be complete before relying on a negative. | The theorem concerns consistency under a particular distributed computation model. It cannot decide who may close a booking. |
-| [Lee et al., RIFL, §3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3) | Coupling the completion record with a mutation and locating it on retry can prevent duplicate execution at the responsible store. | This depends on durable storage and recovery. A local completion record cannot certify a separate provider's action. |
-| [Bloomfield and Rushby, *Assurance 2.0 in a Nutshell*, Structure and Defeaters](https://csl.sri.com/~rushby/papers/a2nutshell.pdf) | Explain why observations support a claim, what could defeat that reasoning and who accepts residual risk. | An argument can omit a failure mode. A structured case alone supplies no guarantee about a deployment. |
+The second column is what the source itself establishes. The third is a choice of WWAA, and no source demands it. The fourth names assumptions and gaps.
+
+| Source | Established there | Taken from it here | Limit |
+| --- | --- | --- | --- |
+| [Halpern and Moses, *Knowledge and Common Knowledge in a Distributed Environment*](https://arxiv.org/pdf/cs/0006009#page=13), section 6 | What a participant knows depends on the situations that its view cannot tell apart. | The paired histories and the steps when they stay equal | It is a theory of knowledge. It prescribes no action. |
+| [W3C Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/), sections 1.2 and 2 | Verifying a credential does not judge whether its claims are true. | A signature supports only "the issuer said this" | An issuer may be mistaken, outside its competence or dishonest. |
+| [IETF RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html), sections 3, [5.1](https://www.rfc-editor.org/rfc/rfc9334.html#section-5.1) and [10](https://www.rfc-editor.org/rfc/rfc9334.html#section-10) | A verifier appraises evidence. The relying party applies its own policy to the result. Freshness needs its own check. | Record the policy and the reason for relying on each party | Even fresh evidence can precede a change. An appraisal cannot keep a condition true until execution. |
+| [W3C PROV-DM](https://www.w3.org/TR/prov-dm/), sections 2.1.2 and 2.1.3 | A model for derivation and responsibility | Three summaries of one measurement count as one measurement | A recorded dependency can expose duplication. Missing lineage does not show independence. |
+| [Kim et al., ICML 2025](https://proceedings.mlr.press/v267/kim25e.html), abstract and experiments | An experiment. Language models often make the same error, also when they come from different providers. | Test panels on answers that all members get wrong, and on shared sources | It gives no error rate for WWAA, no best panel size and no safe voting threshold. |
+| [Lamport, *Time, Clocks, and the Ordering of Events*](https://lamport.azurewebsites.net/pubs/time-clocks.pdf#page=1), pages 558 to 561 | Events have a partial causal order. A total order needs a further rule. | Keep the causal order, and declare how each owner orders competing actions | Sorted timestamps after a partition do not show what a receiver had seen when it acted. |
+| [Chandy and Lamport, *Distributed Snapshots*](https://lamport.azurewebsites.net/pubs/chandy.pdf#page=3), sections 2 and 3 | A consistent snapshot includes messages in transit, for ordered channels without loss. | A claim about a whole operation accounts for work in transit | Real queues can lose, repeat and reorder. An empty local queue does not exclude a copy already handed off. |
+| [Hellerstein and Alvaro, *Keeping CALM*](https://arxiv.org/pdf/1901.01930#page=3), Definition 1 and Theorem 1, also in Communications of the ACM 63(9), 2020 | A program has a consistent distributed form without coordination exactly when it is monotonic. | Name the complete scope before relying on a negative | The theorem holds in one model of computation. It does not say who may close a booking. |
+| [Lee et al., RIFL](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3), section 3 | A completion record that is made atomically with the change prevents repeated execution at that store. | Tie the local result to the local record | It needs durable storage, unique request numbers and leases. It says nothing about another provider. |
+| [Burrows, *The Chubby lock service*](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf), section 2.4 | A server can check a sequencer to refuse requests of a former lock holder. A delay before the lock is given again is the weaker help for servers that cannot check. | The last owner checks its own fence at commit (TS-03, CLS-010) | A lease at a coordinator alone does not stop a paused writer. |
+| [Richardson, *Transactional outbox*](https://microservices.io/patterns/data/transactional-outbox.html) | A pattern. The change and the message are stored in one local transaction. The relay can send the message more than once. | A queued instruction is delivered with its original number, and the receiver checks again | It does not show that a receiver acted. |
+| [RabbitMQ, *Consumer Acknowledgements and Publisher Confirms*](https://www.rabbitmq.com/docs/confirms) and [RFC 9110, section 15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) | A confirmation covers only its own step. Status 202 accepts a request without promising a result. | An acknowledgement never closes the exposure behind it (TS-06, TS-07) | Other products define their confirmations differently. |
+| [Shapiro et al., *Conflict-free Replicated Data Types*](https://inria.hal.science/inria-00609399) and [Terry et al., Bayou](https://dl.acm.org/doi/10.1145/224056.224070) | Replicas with the same updates reach the same state. Bayou lets each write bring its own check and merge step. | History can converge while local decisions stay apart (UNC-10, REC-01 to REC-10) | Equal state does not settle two exclusive claims and gives nobody authority to spend. |
+| [RFC 9901, Selective Disclosure for JWTs](https://www.rfc-editor.org/rfc/rfc9901.html), section 10 | An issuer can let a holder show chosen claims. Unlinkability needs extra measures. | A private review sees only the agreed fields (RV-01 to RV-03) | It does not reveal an omitted event, and a reader can keep what it saw. |
+| [Bloomfield and Rushby, *Assurance 2.0 in a Nutshell*](https://csl.sri.com/~rushby/papers/a2nutshell.pdf), October 2024 | A method. An argument names its claims, its evidence and what could defeat it. | Explain why observations support a claim and who accepts the remaining risk | An argument can miss a kind of failure. It guarantees nothing about a deployment. |
+
+[DOWNSTREAM.md](../../../composition/DOWNSTREAM.md) lists the sources on isolation, two-phase commit and transparency logs. [REVIEW.md](#insert-private-review) lists those on private review.
 
 ## Practical choices
 

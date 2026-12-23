@@ -79,6 +79,7 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q15 | Race two queue workers | Only the authorized handoff proceeds in this exclusive-claim fixture. At-least-once transports must still preserve a single business effect |
 | TS-Q16 | A faulty sender restores a runnable queue snapshot after a receiver fence | Replayed work remains fenced. Outstanding obligations at other owners survive |
 | TS-Q17 | Restore a sender with missing or superseded writer authority | No new handoff, despite the queue copy showing a ready job |
+| TS-Q18 | Kill a worker after its durable handoff but before the network send. Fail over, then replay the item from a dead letter queue or a restored copy | Reconcile under the original identity before any new send. Recover an existing result, or fence it and evaluate standing again before a permitted first send. At most one business effect. Never infer from IN_FLIGHT that nothing was sent |
 
 For each relevant execution, also replace the local writer with a refusal, a silent no-op, a wrong-unit update and an exception after tentative writes. Repeat for a reversal where supported. Test a missing observation, an outstanding job at closure and a retry through an older handle. Verify the actual business outcome and the exact evidence exposed. A signed refusal of one attempt alone cannot certify that a previous attempt was unused.
 

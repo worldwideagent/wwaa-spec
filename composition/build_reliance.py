@@ -44,13 +44,23 @@ def relocate(source, text):
         dest = (source.parent / name).resolve() if name else source
         if dest == MASTER or dest == OUTPUT:
             url = "#" + anchor if anchor else "#review-index"
-        elif dest in ANCHORS and not sep:
-            url = ANCHORS[dest]
+        elif dest in ANCHORS:
+            url = ANCHORS[dest] + ("-" + anchor if anchor else "")
         else:
-            # Section links into other inserts retain the precise source heading.
             url = relative(dest) + sep + anchor
         return "](" + url + ")"
     return INLINE.sub(link, text)
+
+
+def slug(title):
+    # The identifier that GitHub derives from a heading.
+    title = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", title).lower()
+    return re.sub(r"[^\w\- ]", "", title).strip().replace(" ", "-")
+
+
+def headings(text):
+    # Headings inside a fenced block are no headings.
+    return re.findall(r"^#{1,6} (.+)$", re.sub(r"^```.*?^```", "", text, flags=re.M | re.S), re.M)
 
 
 def assemble():
@@ -78,11 +88,20 @@ def assemble():
         "| After folio | Review insert | Source |", "| --- | --- | --- |",
     ]
     after = {}
+    linked = "\n".join(relocate(s, s.read_text(encoding="utf-8")) for _, _, s in INSERTS)
     for page, label, source in INSERTS:
         body = relocate(source, source.read_text(encoding="utf-8")).rstrip("\n")
         heading = re.search(r"^#{1,3} (.+)$", body, re.M)
         if not heading:
             raise ValueError(f"Missing heading in {source.name}")
+        # Several proposals have equal headings. Give each linked one its own identifier.
+        for name in re.findall(r"\]\(#insert-" + label + r"-([^)\s]+)\)", linked):
+            found = [h for h in headings(body) if slug(h) == name]
+            if len(found) != 1:
+                raise ValueError(f"No single heading {name} in {source.name}")
+            line = re.compile(r"^(#{1,6} " + re.escape(found[0]) + r")$", re.M)
+            if f'<a id="insert-{label}-{name}"></a>' not in body:
+                body = line.sub(lambda m: f'<a id="insert-{label}-{name}"></a>\n\n{m[1]}', body, count=1)
         title = heading[1].strip().replace("|", r"\|")
         url = relative(source)
         front.append(f"| [{page}](#page-{page}) | [{title}](#insert-{label}) | [Markdown]({url}) |")
@@ -106,9 +125,14 @@ def assemble():
             if link[1:] not in unique:
                 raise ValueError("Review target missing " + link)
         elif not link.startswith(("https://", "http://")):
-            destination = (HERE / link.split("#")[0]).resolve()
+            name, _, anchor = link.partition("#")
+            destination = (HERE / name).resolve()
             if ROOT not in destination.parents or not destination.is_file():
                 raise ValueError("Missing local document " + link)
+            if anchor and destination.suffix == ".md":
+                text = destination.read_text(encoding="utf-8")
+                if f'id="{anchor}"' not in text and anchor not in map(slug, headings(text)):
+                    raise ValueError("Missing section " + link)
     # Preserve the source bibliography’s hard line breaks in backslash form.
     return result.replace("  \n", "\\\n").encode("utf-8")
 
