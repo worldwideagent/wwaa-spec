@@ -154,6 +154,13 @@ def run_suite(sdk):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             return path, proc.stdout.strip()
 
+        def progress(self, process, word):
+            # Some Node versions print a warning about their SQLite module first.
+            for line in process.stderr:
+                if line.startswith(word):
+                    return line
+            self.fail(f"{word} did not appear")
+
         def run_three_party(self, challenge_path, resp_name="response.json", att_name="attestation.json"):
             db_path = self.root / f"shared_{resp_name}.db"
             resp_path = self.root / resp_name
@@ -171,11 +178,11 @@ def run_suite(sdk):
             )
             try:
                 for step in range(len(schedule) + 1):
-                    ready = op.stderr.readline()
+                    ready = self.progress(op, "READY")
                     self.assertIn(f"READY step={step}/{len(schedule)}", ready)
                     ob.stdin.write("\n")
                     ob.stdin.flush()
-                    observed = ob.stderr.readline()
+                    observed = self.progress(ob, "OBSERVED")
                     self.assertIn(f"OBSERVED step={step}/{len(schedule)}", observed)
                     if step == len(schedule):
                         ob.stdin.close()
