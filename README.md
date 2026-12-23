@@ -6,6 +6,8 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 ## Integration review
 
+**Discover services and recognize useful work.** [Proposed CORE-104](docs/proposals/service-discovery/README.md) connects service and settlement discovery to verified contributions and observer-relative evidence. Explore the [integration profile](docs/proposals/service-discovery/PROFILE.md), [nine verticals](docs/proposals/service-discovery/CONFORMANCE.md), [combined review Markdown](docs/proposals/service-discovery/WWAA-CORE-104-review.md) and [companion SDK templates](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md).
+
 [Start with the audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
 
 **Evidence and reliance.** [Proposed CORE-103](docs/proposals/evidence-reliance/README.md) asks what the next participant can conclude, which assumptions it accepts and what happens if the evidence runs out. See the [28 interactions](docs/proposals/evidence-reliance/MATRIX.md), [paired histories](docs/proposals/evidence-reliance/CONFORMANCE.md), [research](docs/proposals/evidence-reliance/RESEARCH.md) and [combined review copy](docs/proposals/evidence-reliance/WWAA-CORE-103-review.md).
