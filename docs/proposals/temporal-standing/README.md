@@ -50,9 +50,35 @@ A conforming claim MUST demonstrate receiver enforcement under each supported fa
 
 Exercise the [conformance histories](CONFORMANCE.md) or equivalent domain fixtures, including a successful control and a deliberately ineffective guard. Verify **zero new unauthorized consequences** at each boundary, including queued work, after crashes and on delayed delivery. A refusal log or final net balance alone is insufficient. Identify unobserved boundaries, untested assumptions and unsupported capabilities. Such gaps MUST preclude claims that depend on them.
 
+### TS-06 / Separate authority to enqueue, deliver and perform
+
+**Follow-up from Tim Zlomke.** His second review identified executable queues, downstream owners and callback misuse as the next places to falsify the rule. TS-06 through TS-08 are WWAA's proposed response. The implementation experiments remain review evidence.
+
+Each participant MUST identify the last point at which it can prevent each consequence. Admission to an executable queue, surrender of control to a worker, disclosure to another audience and execution at an independent owner can be distinct consequences. Check each under its applicable conditions. A draft that cannot cause work may be retained. Making it executable requires a new determination. A lease that hands over a usable instruction is consequential even before a network send.
+
+Before handing off authority, register the recipient, operation, unit and delegated scope under the accepted plan. A consumer MUST establish its own standing through use, including delayed delivery, worker failover, dead-letter replay and restored copies. Correlate aliases with the original operation. Reject substitutions. A publisher confirmation, worker acknowledgement, local cancellation or elapsed lease MUST NOT substitute for another owner's result or terminal refusal. Apply [CLS-008–012](../../v5.6/40-commerce-closure-and-replacement.md#page-733) and the [composition rules for independently effective paths](../../v5.6.2/wwaa-master-specification-v5.6.2.md#page-734a).
+
+Once delivery is possible, preserve exposure until the relevant owners establish what happened. Local suppression prevents only the work it still controls. A cancellation that wins at a receiver MUST exclude stale deliveries there. An execution that wins MUST survive a later cancellation request as a historical effect subject to any separately authorized remedy. A queue acknowledgement alone MUST NOT release downstream exposure, authorize a replacement or establish completion beyond the acknowledged queue operation.
+
+### TS-07 / Match evidence to the claimed result
+
+The signer MUST limit a result to what the issuing owner can establish. An acknowledgement of accepted work can be final for that specific acceptance. It MUST NOT be represented as completion of a downstream obligation.
+
+For a new execution or reversal, establish the required business outcome for the bound operation, owner and unit. Demonstrate the relevant prior state, the resulting state and how those observations correspond to the same committed transition. A callback returning normally, an affirmative flag, a journal entry or a row count alone is insufficient. The owner MUST prevent a success claim for an absent, rejected, mismatched or rolled-back outcome, including a downstream action that is still queued. Establish non-use affirmatively before certifying an unused fence. Account for conflicting business records, outstanding executable work and previously delegated paths. Missing evidence cannot prove absence.
+
+When the outcome cannot be established, withhold unsupported finality, retain evidence and reconcile under the original identity. Never require an external effect to be rolled back merely because evidence delivery failed. Preserve the evidence level of legacy records. A new implementation cannot retroactively certify their creation. A signature attributes a claim to its issuer. Any stronger assurance requires the evidence and trust assumptions negotiated for that consequence.
+
+### TS-08 / State and falsify the enforcement boundary
+
+A claim MUST distinguish model results, same-owner tests, separate processes and stores, and independently operated deployments. Name the actual operators, failure domains, shared control assumptions and verification method in the permitted review record. Public disclosure of operator identities is unnecessary. Demonstrating the stronger claim requires independently observable evidence from each relevant owner, including escaped work. Independent administration alone does not prove honest execution.
+
+Test both sides of commit, competing deliveries, stale copies after cancellation, absent or contradictory business effects and callback misuse. Include a negative control where a validly signed outcome conflicts with an independent observation. A verifier MUST distinguish verified authorship from evidence sufficient to justify reliance. If a required observation is unavailable, report that limit and withhold the dependent assurance. Do not invent a fourth standing state.
+
+See the [follow-up cases](CONFORMANCE.md#downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
+
 ## Who each clause binds
 
-TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 binds only somebody who claims conformance, and only for the supported paths. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
+TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 and TS-08 bind only somebody who claims conformance, and only for the supported paths. TS-06 binds a participant that hands work to a queue, a worker or another owner. TS-07 binds the signer of a result. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
 ## Implementation freedom
 

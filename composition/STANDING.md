@@ -2,6 +2,8 @@
 
 **23 December 2026 · Engineering evidence for the review branch.** [CORE-102](../docs/proposals/temporal-standing/README.md) contains the proposed protocol rule. [Conformance histories](../docs/proposals/temporal-standing/CONFORMANCE.md) describe observable outcomes. This document reviews a particular implementation and its limits. No implementation choice below is a prerequisite for WWAP.
 
+**Follow-up.** Read the [downstream evidence study](DOWNSTREAM.md) for the separate Node.js inventory receiver, the SDK callback fix and the new strict local checks. Results on this page refer to the initial review at `1c9c75f`.
+
 ## What changes
 
 The existing [point-of-use guard](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-51a) already requires continuity. Tim Zlomke's contribution makes that duty testable even when nobody revokes the original grant. Ask an independent observer to count what the receiver actually did after a material change. A valid signature, successful admission, historical receipt and present authority answer different questions.
@@ -77,10 +79,11 @@ python -B composition/test_standing.py --trace /path/to/observations.json
 
 The portable suite checks 20 histories at 41 observation points, all 27 three-valued input combinations for the example eligibility rule, and rejection of faulty traces. The model simulates order and gaps. Trace equality checks observations only. Preserve independently inspected boundary evidence alongside any report.
 
-Run the following separately against a trusted SDK checkout with its test dependencies, including pytest, cryptography and rfc8785. The command runs ten checks, including the two negative controls. Its module paths must resolve to that checkout.
+Run the following separately against a trusted SDK checkout with its test dependencies, including pytest, cryptography and rfc8785. The updated command runs twelve checks. Historical mode reproduces the previous false-success behavior. Use the veto mode for the proposed fix. Its module paths must resolve to that checkout.
 
 ```sh
-python -B composition/test_standing_sdk.py --sdk ../wwaa
+python -B composition/test_standing_sdk.py --sdk ../sdk-pin --false-hook historical
+python -B composition/test_standing_sdk.py --sdk ../sdk-evidence --false-hook veto
 ```
 
 The [review workflow template](../ci/composition.yml) runs the receiver checks against the pinned SDK separately from the portable suite. Existing [product and release checks](CHECKS.md) remain required. These tests neither replace those checks nor alter the production flags.

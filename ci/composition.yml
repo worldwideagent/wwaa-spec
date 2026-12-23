@@ -58,12 +58,25 @@ jobs:
           ref: eb8b146298f9525a88e5c25ba90430d67b755183
           persist-credentials: false
           path: poc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa
+          ref: ca11e61d372b3a9f3337def87033251ab40537f6
+          persist-credentials: false
+          path: sdk-evidence
       - name: Install isolated fixture tooling
         run: |
           python -m pip install -e './sdk[test]' fastapi==0.168.1 uvicorn==0.58.0 httpx==0.29.0 pydantic==2.14.4 jinja2==3.1.6 python-multipart==0.0.36 rfc8785==0.1.4
           (cd sdk && python scripts/build_oqs.py native)
           python -B composition/compare_allocation.py --sdk sdk --poc poc
-          python -B composition/test_standing_sdk.py --sdk sdk
+          python -B composition/test_standing_sdk.py --sdk sdk --false-hook historical
+          python -B composition/test_downstream.py --sdk sdk
+          python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto
+          python -B composition/test_downstream.py --sdk sdk-evidence
+          (cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)
           make -C poc base
       - name: Rerun the supported matrix without changed-file exclusions
         run: python -B composition/check.py full --sdk sdk --poc poc

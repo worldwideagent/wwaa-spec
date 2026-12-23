@@ -82,7 +82,8 @@ def manifests():
         "published v5.6 manifest changed",
     )
     proposal = SPEC / "docs/proposals/temporal-standing"
-    for path in [*ROOT.glob("*.md"), proposal / "README.md", proposal / "CONFORMANCE.md"]:
+    for path in [*ROOT.glob("*.md"), proposal / "README.md", proposal / "CONFORMANCE.md",
+                 ROOT / "downstream" / "EXCHANGE.md"]:
         for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
             if target.startswith("https://"):
                 continue
@@ -342,6 +343,13 @@ def _check_job(lines, commits, *, peer):
             "missing independent receiver check",
         )
         return
+    # Separate experimental SDK checkout, never a substitute for the evidence pin.
+    require(any(step[0].startswith("uses: actions/checkout@") and {
+        "  repository: worldwideagent/wwaa", "  path: sdk-evidence",
+        "  ref: ca11e61d372b3a9f3337def87033251ab40537f6",
+    } <= set(step) for step in always), "missing strict SDK revision")
+    require(any(step[0].startswith("uses: actions/setup-node@") and '  node-version: "24"' in step
+                for step in always), "missing receiver runtime")
     # The edition, its models and the product jobs must be checked together.
     scripts = [step for step in always if "run: |" in step]
     for command in (
@@ -351,7 +359,11 @@ def _check_job(lines, commits, *, peer):
         "python -B research/partition-reconciliation/verify.py --wire --benchmark",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
-        "python -B composition/test_standing_sdk.py --sdk sdk",
+        "python -B composition/test_standing_sdk.py --sdk sdk --false-hook historical",
+        "python -B composition/test_downstream.py --sdk sdk",
+        "python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto",
+        "python -B composition/test_downstream.py --sdk sdk-evidence",
+        "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)",
         "python -B replay.py",
         "python -B settlement_lab.py",
         "python -B policy_lab.py",
