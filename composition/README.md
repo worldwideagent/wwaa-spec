@@ -2,7 +2,7 @@
 
 Start with the [review of the whole candidate](REVIEW-2026-12-23.md) and the [joint integration audit](INTEGRATION.md), the [participant choice and uncertainty proposal](../docs/proposals/uncertainty/README.md) and [per-interaction decisions](UNCERTAINTY.md). The [historical reply draft](PUBLIC-DRAFT.md) is preserved for context.
 
-The [CORE-103 conformance method](../docs/proposals/evidence-reliance/CONFORMANCE.md) adds two controlled experiments to the fast check. Inspect the [paired cases](../docs/proposals/evidence-reliance/pairs.psv) before selecting an adapter or making a deployment claim.
+The [CORE-103 conformance method](../docs/proposals/evidence-reliance/CONFORMANCE.md) adds two controlled experiments to the fast check. Inspect the [paired cases](../docs/proposals/evidence-reliance/pairs.psv) and their [models](test_pairs.py) before selecting an adapter or making a deployment claim. The [final answer](ANSWER.md) says what two strangers can and cannot do with this today.
 
 For [proposed CORE-102](../docs/proposals/temporal-standing/README.md), the fast check exercises [portable histories](../docs/proposals/temporal-standing/CONFORMANCE.md). The [separate receiver check](STANDING.md) uses the SDK as one implementation.
 

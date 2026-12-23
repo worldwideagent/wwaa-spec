@@ -83,7 +83,7 @@ The [assurance matrix](assurance.csv) gives for each area the claim, what is obs
 
 ## Seven joined scenarios that run
 
-[test_scenarios.py](test_scenarios.py) plays each scenario across several profiles and checks the books after every step. The oracle follows from the order of the events, not from the answers of the program. [scenario_controls.py](scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
+[test_scenarios.py](test_scenarios.py) plays each scenario across several profiles and checks the books after every step. In A and B the expected result follows from the order of the events. The recovery at the end of B also uses the rows that were checked before. C to G check selected observations against modelled inputs. [scenario_controls.py](scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
 
 | Scenario | Histories | SDK code that runs | Modelled | What holds |
 | --- | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ The [assurance matrix](assurance.csv) gives for each area the claim, what is obs
 | C. An authentic receipt is wrong | One history with a real and a false payment behind equal receipts | Broker, owner journals | Bank evidence and the panel | The deposit stays held. A signature or a vote does not release it |
 | D. Reviewers depend on each other | Shared operator, model or pipeline, with and without reserves, and seven votes from one laboratory | None | Panel rules | Votes with one origin or missing evidence stay INCONCLUSIVE |
 | E. Two communities are separated for a long time | One history with separation, contest and return | Two state journals and their projections | The reconciliation model and the common right | Each side keeps its history. A restored writer stays fenced. The right is spent once |
-| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private, and only the authorized successor writes |
+| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private. The first client is refused, and the successor closes under a modelled lease |
 | G. Payment for care is contested | One history with a claim, an appeal and an urgent service | Holds and the state journal | Care agreement and loss limits | The delivered service and its amount stay on record. Urgent help has its own fund |
 
 All owners run in one process on one machine. The scenarios show that these rules fit together in the cases tried. They are no evidence about a deployment, and Scenario B needs the SDK's opt-in checks for standing and effects.

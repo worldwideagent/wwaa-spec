@@ -35,17 +35,17 @@ None means no direct test was identified. No level implies a higher one or cover
 
 | Category | Inherited requirements | Proposed test cases |
 | --- | --- | --- |
-| Normative specification | 1,013 inherited requirements of v5.6, a draft |  |
+| Normative specification | 1,013 inherited candidates of v5.6, a draft. Two of them are proposals |  |
 | Research proposal | 76 clauses and decisions proposed since v5.6 |  |
 | Illustrative example | 7 labelled fixtures in v5.6, and every worked example |  |
 | Structural validation | 0 | 8 |
-| Finite model coverage | 22 | 23 |
+| Finite model coverage | 22 | 24 |
 | SDK implementation coverage | 85 | 18 |
 | Cross-process integration coverage | 33 | 19 |
 | Independent deployment evidence | 0 | 0 |
 | Production qualification | 0 | 0 |
 
-Proposed cases that no program runs yet: 1. See the [list of cases](../../docs/v5.6.3/conformance.csv).
+Proposed cases that no program runs yet: 0. See the [list of cases](../../docs/v5.6.3/conformance.csv).
 
 A category is no step towards the next one. Nobody may present a model as a test of software, or a test on one machine as evidence from independent operators.
 

@@ -4,6 +4,7 @@ Run with --sdk PATH. Works on temporary copies and changes neither checkout.
 """
 import argparse
 from pathlib import Path
+import re
 from shutil import copytree, ignore_patterns
 import subprocess
 import sys
@@ -64,8 +65,9 @@ def main():
             path.write_text(text.replace(rule, instead), encoding="utf-8")
             result = run(root, scenario)
             path.write_text(text, encoding="utf-8")
-            # A broken import would also end with an error. Only a test that ran counts.
-            noticed = result.returncode and "Ran 1 test" in result.stderr and "FAILED" in result.stderr
+            # Only a failed assertion counts. A crash or a broken import is an error, not a failure.
+            noticed = (result.returncode == 1 and "Ran 1 test" in result.stderr
+                       and re.search(r"^FAILED \(failures=\d+\)$", result.stderr, re.M))
             missed += not noticed
             print(f"{scenario}  {'noticed' if noticed else 'MISSED '}  {meaning}")
     print(f"{len(CONTROLS) - missed} of {len(CONTROLS)} removed rules noticed")

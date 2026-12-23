@@ -259,12 +259,28 @@ See the [follow-up cases](appendix-p-implementation-audit.md#558b-downstream-and
 
 ## Who each clause binds
 
-TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 and TS-08 bind only somebody who claims conformance, and only for the supported paths. TS-06 binds a participant that hands work to a queue, a worker or another owner. TS-07 binds the signer of a result. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
+The classes are those of the [uncertainty contract](#page-39b).
 
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-102 | Invariant, for every implementation that claims CORE-101 | Which predicates are material and which sources count: agreement |
+| TS-01 | Invariant, for every implementation that claims CORE-101 | How long evidence is valid: agreement |
+| TS-02 | Invariant, for every implementation that claims CORE-101 | What to do while standing is unresolved: agreement |
 
 <a id="page-37h"></a>
 
 [Folio 37h](../wwaa-master-specification-v5.6.3.pdf#page=49) · [Insert index](README.md#review-index)
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| TS-03 | Invariant, for every implementation that claims CORE-101 | The mechanism is free |
+| TS-04 | Invariant, for every implementation that claims CORE-101 | What an attempt may cost: agreement |
+| TS-05 | Only for a claim of conformance, on the supported paths | None |
+| TS-06 | Invariant, for whoever hands work to a queue, a worker or another owner, and for whoever takes it up at an effect | The transport is free |
+| TS-07 | Invariant, for the signer of a result | How the outcome is shown: agreement |
+| TS-08 | Only for a claim of conformance, on the supported paths | None |
+
+The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
 <a id="37d-reliance-by-the-next-owner"></a>
 
@@ -378,9 +394,9 @@ A deadline can end a provisional restriction or trigger a separately agreed reme
 
 ### ER-07 / Restrict disclosure and allow challenge
 
-The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, count overlapping disclosures against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
+The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, the owner MUST count the overlapping disclosures that it knows of against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
 
-If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, withhold the affected automatic adverse decision. Apply [RV-01 onward](32-continuous-mesh-and-streets.md#page-395a) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
+If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, the owner MUST withhold the affected automatic adverse decision. Apply [RV-01 onward](32-continuous-mesh-and-streets.md#page-395a) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
 
 <a id="37i-er-08-correct-forward-and-demonstrate-the-limit"></a>
 
@@ -391,15 +407,20 @@ If a recipient cannot inspect a premise, identify the remaining trust dependency
 
 [Folio 37l](../wwaa-master-specification-v5.6.3.pdf#page=53) · [Insert index](README.md#review-index)
 
-Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record reassesses its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
+Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record MUST reassess its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
 
 Where somebody claims conformance for an enabled composition, the review record MUST identify the operators, or the stable pseudonyms that the terms allow, and the relevant control dependencies to the authorized reader of that record (TS-08). Where common control behind pseudonyms cannot be excluded, the record says so and claims no independence. A dispute reviewer does not learn a real-world identity from it by default (RV-01). Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](appendix-p-implementation-audit.md#page-558f) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
+
+
+<a id="page-37m"></a>
+
+[Folio 37m](../wwaa-master-specification-v5.6.3.pdf#page=54) · [Insert index](README.md#review-index)
 
 <a id="37i-who-each-clause-binds"></a>
 
 ## Who each clause binds
 
-The classes are those of the [uncertainty contract](#page-39b). A local record is enough for every invariant, so a node run by one person can meet them all. Words in lower case explain a duty and add none.
+The classes are those of the [uncertainty contract](#page-39b). A local record is enough for a decision that affects nobody else, so a node run by one person can meet every invariant. Whoever is affected by a decision keeps their rights under ER-07. Words in lower case explain a duty and add none.
 
 | Clause | Class | Part with a different class |
 | --- | --- | --- |
@@ -412,11 +433,6 @@ The classes are those of the [uncertainty contract](#page-39b). A local record i
 | ER-06 | Invariant, for that owner | The procedure for a conflict and its deadlines: agreement |
 | ER-07 | Invariant, where a material decision affects another party | How much is visible and the route of a challenge: agreement. A disclosure budget: profile |
 | ER-08 | Invariant for corrections and for telling a successor what it can still check | The review record with its operators: only for a claim of conformance |
-
-
-<a id="page-37m"></a>
-
-[Folio 37m](../wwaa-master-specification-v5.6.3.pdf#page=54) · [Insert index](README.md#review-index)
 
 <a id="37i-minimal-implementation"></a>
 

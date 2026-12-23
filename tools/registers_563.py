@@ -25,7 +25,8 @@ def read(name):
 
 def plain(text):
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
-    return re.sub(r"\s+", " ", re.sub(r"[*`]", "", text)).strip()
+    # A star that Markdown escapes is part of a symbol, for example V*.
+    return re.sub(r"\s+", " ", re.sub(r"(?<!\\)[*`]", "", text)).replace("\\*", "*").strip()
 
 
 def link(name):
@@ -33,8 +34,10 @@ def link(name):
 
 
 def classes(name):
-    """The class of each clause from the table in its own document."""
-    return {m[1]: plain(m[2]) for m in re.finditer(r"^\| ((?:ER|UNC|RV|REC)-\d+|CORE-103) \| ([^|]+) \|", read(name), re.M)}
+    """The class of each clause and of its other parts, from the table in its own document."""
+    where = "In the optional reconciliation profile. " if name == REC else ""
+    row = r"^\| ((?:TS|ER|UNC|RV|REC)-\d+|CORE-10[23]) \| ([^|]+) \| ([^|]+) \|$"
+    return {m[1]: f"{where}{plain(m[2])}. Other parts: {plain(m[3])}" for m in re.finditer(row, read(name), re.M)}
 
 
 def requirements():
@@ -59,15 +62,14 @@ def requirements():
         yield (name, page(at.start()), "proposed in v5.6.1", "reconciliation decision", plain(at[1]),
                folio + page(at.start()))
     for m in re.finditer(r"^(?:> )?(?:\*\*)?(LIQ-\d{3})\s{3}(.+)$", text, re.M):
-        yield (m[1], page(m.start()), "proposed in v5.6.2", "observer of the economic profile", plain(m[2]),
+        yield (m[1], page(m.start()), "proposed in v5.6.2", "whoever takes the step in the optional economic profile", plain(m[2]),
                folio + page(m.start()))
     body = read(TS)
     core = re.search(CORE_102, body, re.M)
-    yield ("CORE-102", "", PROPOSED, "every implementation that claims CORE-101", plain(core[0]), link(TS))
+    who = classes(TS)
+    yield "CORE-102", "", PROPOSED, who["CORE-102"], plain(core[0]), link(TS)
     for name, head in re.findall(r"^### (TS-\d\d) / (.+)$", body, re.M):
-        binds = {"TS-05": "a claim of conformance", "TS-08": "a claim of conformance",
-                 "TS-06": "who hands work to another owner", "TS-07": "the signer of a result"}
-        yield name, "", PROPOSED, binds.get(name, "every implementation that claims CORE-101"), plain(head), link(TS)
+        yield name, "", PROPOSED, who[name], plain(head), link(TS)
     who = classes(ER)
     core = re.search(r"^\*\*CORE-103\.\*\* (.+)$", read(ER), re.M)
     yield "CORE-103", "", PROPOSED, who["CORE-103"], plain(core[1]), link(ER)
@@ -91,8 +93,17 @@ ER_RUN = {  # Where a case of CORE-103 runs. An empty entry says that nothing ru
     6: (MODEL, "test_reliance.py"), 7: (MODEL, "test_reliance.py"), 8: (MODEL, "test_reliance.py"),
     9: (PROCESSES, "test_downstream.py 08, 16 and 17"), 10: (SDK, "test_scenarios.py C and D"),
     11: (SDK, "test_scenarios.py F"), 12: (SDK, "test_reliance_withdrawal.py, test_scenarios.py A"),
-    13: ("", ""), 14: (MODEL, "test_uncertainty.py"),
+    13: (MODEL, "test_pairs.py, topic EXIT"), 14: (MODEL, "test_uncertainty.py"),
 }
+PARTLY = {  # Where the program runs only a part of the row.
+    "TS-T04–06": "one after the other, both at once in test_standing_sdk.py", "ER-T06": "six fields of the model",
+    "ER-T09": "separate histories", "ER-T10": "the panel, not the remedy", "ER-T13": "the omission, not a rate",
+    "ER-T14": "the refused default, not the recovery record",
+}
+
+
+def part(name):
+    return f" (partly: {PARTLY[name]})" if name in PARTLY else ""
 
 
 def conformance():
@@ -100,18 +111,18 @@ def conformance():
     run = "../../composition/"
     for name, asks, _ in cases(P + "temporal-standing/CONFORMANCE.md", "TS-T"):
         # This table has one column for the change and the observation together.
-        yield name, "See the expected result", asks, MODEL, run + "test_standing.py"
+        yield name, "See the expected result", asks, MODEL, run + "test_standing.py" + part(name)
     for name, asks, expects in cases(P + "temporal-standing/CONFORMANCE.md", "TS-Q"):
         yield name, asks, expects, PROCESSES, run + "test_downstream.py"
     for name, asks, expects in cases(P + "evidence-reliance/CONFORMANCE.md", "ER-T"):
         kind, program = ER_RUN[int(name[-2:])]
-        yield name, asks, expects, kind or "nothing runs this case", program and run + program
+        yield name, asks, expects, kind or "nothing runs this case", program and run + program + part(name)
     text = MASTER.read_text(encoding="utf-8")
     for m in re.finditer(r"^### (CLS-T17-[A-I]) / (.+)\n\n(.+)$", text, re.M):
         yield m[1], plain(m[2]), plain(m[3]), SDK, "tests/test_commerce_t17.py in the SDK"
     for m in re.finditer(r"^\| (EC-\d\d) \| \[([^\]]+)\]\(([^)]+)\)", read("challenges/README.md"), re.M):
         replay = m[1] in ("EC-01", "EC-04")
-        yield (m[1], m[2], "See the linked challenge", MODEL if replay else SHAPE,
+        yield (m[1], m[2], "See ../../challenges/" + m[3], MODEL if replay else SHAPE,
                "../../research/partition-reconciliation/challenges/ec_replay.py" if replay
                else "../../tools/challenge_examples.py")
     for m in re.finditer(r"^\| ([A-G])\. ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$",
@@ -132,7 +143,7 @@ def main():
         idents = [r[0] for r in rows]
         if len(set(idents)) != len(idents):
             parser.error("an identifier appears twice in " + name)
-        if any(not str(cell).strip() for r in rows for cell in (r[0], r[2])) or len(rows) - 1 != COUNTS[name]:
+        if any(not str(cell).strip() for r in rows for cell in (r[0], r[2], r[3])) or len(rows) - 1 != COUNTS[name]:
             parser.error(f"{name}: {len(rows) - 1} rows, {COUNTS[name]} expected, or an empty text")
         out = io.StringIO()
         csv.writer(out, lineterminator="\n").writerows(rows)

@@ -19,9 +19,9 @@ v5.6.3 adds text and changes no older page. Three decision anchors that appeared
 
 - **Nothing changes for contracts already accepted.** They keep their edition, their receipts and their meaning.
 - **No new wire field, signature or message.** The rules work on existing records. A local note is enough for a node run by one person.
-- **CORE-102 and CORE-103 apply once you claim them.** Each document has a table that says whom a clause binds.
+- **Whom the new rules bind.** In this proposed edition a claim of CORE-101 includes CORE-102 and TS-01 to TS-04. CORE-103 applies to every reliance that a consequential decision uses. Each document has a table with the exceptions.
 - **A claim of conformance names what was tested**, with versions, failures covered and limits.
-- **The Python SDK has optional checks** for effects, standing and reliance. They are off unless you turn them on, and they do not protect against an operator who falsifies its own records.
+- **The Python SDK has optional checks** for effects and standing. They are off unless you turn them on. Reliance is shown by [a separate model](../../composition/reliance.py). None of them protects against an operator who falsifies its own records.
 - **Economics.** Epoch 0, supply, rates and reserves are unchanged. The liquidity observer only reads.
 
 ## Differences in reading

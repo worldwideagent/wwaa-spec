@@ -75,7 +75,8 @@ With an observer add `--attestation attestation.json --observer-fingerprint "$OB
 | Do the receipts belong to this challenge and the confirmed operator key? | Yes | Yes |
 | Did the operator sign the whole course of the trial, and the digests of the programs? | Yes, as a claim | Yes, as a claim |
 | Were the refusals, the hold, the one allocation and the result in the database, in this order? | Not shown | Yes, if the observer is honest |
-| Did the allocation happen only while the room was open? | Not shown | Yes, if the observer is honest |
+| Does the recorded allocation name a revision at which the room was open? | Not shown | Yes, if the observer is honest |
+| Was the room open at the instant of the allocation? | Not shown | Not shown by snapshots alone. It takes a complete history and a receiver that enforces the check in the same write |
 | Are operator and observer independent of each other? | Does not apply | Not shown. Two keys can belong to one person |
 
 These forgeries still pass, and [test_exchange.py](test_exchange.py) shows them:

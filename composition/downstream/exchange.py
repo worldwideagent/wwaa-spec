@@ -216,6 +216,7 @@ def read_snapshot(db_path):
     require(db_path.is_file(), "database file not found")
     url = db_path.resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(url, uri=True, timeout=5)) as db:
+        db.execute("BEGIN")  # one state for all four tables
         room = db.execute("SELECT state, revision FROM room").fetchall()
         require(len(room) == 1, "unexpected room table rows")
         decisions = db.execute("SELECT action, revision, outcome FROM decisions ORDER BY rowid").fetchall()

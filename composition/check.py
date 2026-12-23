@@ -360,6 +360,10 @@ def _check_job(lines, commits, *, peer):
         "python -B composition/check.py fast",
         "python -B docs/v5.6.2/verify.py --parent docs/v5.6.1",
         "python -B tools/registers_563.py --check",
+        "python -B tools/test_publish_563.py",
+        "python -B tools/publish_563.py --check",
+        "if python -B composition/check.py release > release.log 2>&1; then exit 1; fi",
+        "grep '^ValueError: No production evidence for CMP-' release.log",
         "python -B research/partition-reconciliation/verify.py --wire --benchmark",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
@@ -374,7 +378,7 @@ def _check_job(lines, commits, *, peer):
         "python -B composition/coverage/coverage.py --check --sdk sdk-evidence --poc poc",
         "python -B composition/coverage/test_priority.py --sdk sdk-evidence",
         "python -B composition/coverage/controls.py --sdk sdk-evidence",
-        "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)",
+        "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py tests/test_commerce_standing.py tests/test_commerce_composition.py tests/test_protocol_invariants.py)",
         "python -B replay.py",
         "python -B settlement_lab.py",
         "python -B policy_lab.py",
@@ -549,6 +553,7 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/test_standing.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance_withdrawal.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_pairs.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/coverage/coverage.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")

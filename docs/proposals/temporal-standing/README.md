@@ -78,7 +78,21 @@ See the [follow-up cases](CONFORMANCE.md#downstream-and-queue-cases), [research 
 
 ## Who each clause binds
 
-TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 and TS-08 bind only somebody who claims conformance, and only for the supported paths. TS-06 binds a participant that hands work to a queue, a worker or another owner. TS-07 binds the signer of a result. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
+The classes are those of the [uncertainty contract](../uncertainty/README.md).
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-102 | Invariant, for every implementation that claims CORE-101 | Which predicates are material and which sources count: agreement |
+| TS-01 | Invariant, for every implementation that claims CORE-101 | How long evidence is valid: agreement |
+| TS-02 | Invariant, for every implementation that claims CORE-101 | What to do while standing is unresolved: agreement |
+| TS-03 | Invariant, for every implementation that claims CORE-101 | The mechanism is free |
+| TS-04 | Invariant, for every implementation that claims CORE-101 | What an attempt may cost: agreement |
+| TS-05 | Only for a claim of conformance, on the supported paths | None |
+| TS-06 | Invariant, for whoever hands work to a queue, a worker or another owner, and for whoever takes it up at an effect | The transport is free |
+| TS-07 | Invariant, for the signer of a result | How the outcome is shown: agreement |
+| TS-08 | Only for a claim of conformance, on the supported paths | None |
+
+The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
 ## Reliance by the next owner
 

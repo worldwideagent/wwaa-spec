@@ -76,7 +76,7 @@ def categories(counts):
              "nothing runs this case"}
     require(set(cases) <= names, f"unknown kind of case {set(cases) - names}")
     rows = [
-        ("Normative specification", "1,013 inherited requirements of v5.6, a draft", ""),
+        ("Normative specification", "1,013 inherited candidates of v5.6, a draft. Two of them are proposals", ""),
         ("Research proposal", f"{clauses['proposed']} clauses and decisions proposed since v5.6", ""),
         ("Illustrative example", f"{clauses['fixture label']} labelled fixtures in v5.6, and every worked example", ""),
         ("Structural validation", level["structure"], cases["structure only"]),

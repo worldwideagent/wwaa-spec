@@ -1578,12 +1578,28 @@ See the [follow-up cases](#558b-downstream-and-queue-cases), [research and exper
 
 ## Who each clause binds
 
-TS-01 to TS-04 are proposed invariants for every implementation that claims CORE-101. TS-05 and TS-08 bind only somebody who claims conformance, and only for the supported paths. TS-06 binds a participant that hands work to a queue, a worker or another owner. TS-07 binds the signer of a result. Which predicates are material, which sources count, how long evidence is valid and what an attempt may cost are decided by the negotiated profile or the agreement of the parties. The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
+The classes are those of the [uncertainty contract](#page-39b).
 
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-102 | Invariant, for every implementation that claims CORE-101 | Which predicates are material and which sources count: agreement |
+| TS-01 | Invariant, for every implementation that claims CORE-101 | How long evidence is valid: agreement |
+| TS-02 | Invariant, for every implementation that claims CORE-101 | What to do while standing is unresolved: agreement |
 
 <a id="page-37h"></a>
 
 [Folio 37h](wwaa-master-specification-v5.6.3.pdf#page=49) · [Insert index](#review-index)
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| TS-03 | Invariant, for every implementation that claims CORE-101 | The mechanism is free |
+| TS-04 | Invariant, for every implementation that claims CORE-101 | What an attempt may cost: agreement |
+| TS-05 | Only for a claim of conformance, on the supported paths | None |
+| TS-06 | Invariant, for whoever hands work to a queue, a worker or another owner, and for whoever takes it up at an effect | The transport is free |
+| TS-07 | Invariant, for the signer of a result | How the outcome is shown: agreement |
+| TS-08 | Only for a claim of conformance, on the supported paths | None |
+
+The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
 
 <a id="37d-reliance-by-the-next-owner"></a>
 
@@ -1697,9 +1713,9 @@ A deadline can end a provisional restriction or trigger a separately agreed reme
 
 ### ER-07 / Restrict disclosure and allow challenge
 
-The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, count overlapping disclosures against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
+The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, the owner MUST count the overlapping disclosures that it knows of against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
 
-If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, withhold the affected automatic adverse decision. Apply [RV-01 onward](#page-395a) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
+If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, the owner MUST withhold the affected automatic adverse decision. Apply [RV-01 onward](#page-395a) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
 
 <a id="37i-er-08-correct-forward-and-demonstrate-the-limit"></a>
 
@@ -1710,15 +1726,20 @@ If a recipient cannot inspect a premise, identify the remaining trust dependency
 
 [Folio 37l](wwaa-master-specification-v5.6.3.pdf#page=53) · [Insert index](#review-index)
 
-Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record reassesses its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
+Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record MUST reassess its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
 
 Where somebody claims conformance for an enabled composition, the review record MUST identify the operators, or the stable pseudonyms that the terms allow, and the relevant control dependencies to the authorized reader of that record (TS-08). Where common control behind pseudonyms cannot be excluded, the record says so and claims no independence. A dispute reviewer does not learn a real-world identity from it by default (RV-01). Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](#page-558f) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
+
+
+<a id="page-37m"></a>
+
+[Folio 37m](wwaa-master-specification-v5.6.3.pdf#page=54) · [Insert index](#review-index)
 
 <a id="37i-who-each-clause-binds"></a>
 
 ## Who each clause binds
 
-The classes are those of the [uncertainty contract](#page-39b). A local record is enough for every invariant, so a node run by one person can meet them all. Words in lower case explain a duty and add none.
+The classes are those of the [uncertainty contract](#page-39b). A local record is enough for a decision that affects nobody else, so a node run by one person can meet every invariant. Whoever is affected by a decision keeps their rights under ER-07. Words in lower case explain a duty and add none.
 
 | Clause | Class | Part with a different class |
 | --- | --- | --- |
@@ -1731,11 +1752,6 @@ The classes are those of the [uncertainty contract](#page-39b). A local record i
 | ER-06 | Invariant, for that owner | The procedure for a conflict and its deadlines: agreement |
 | ER-07 | Invariant, where a material decision affects another party | How much is visible and the route of a challenge: agreement. A disclosure budget: profile |
 | ER-08 | Invariant for corrections and for telling a successor what it can still check | The review record with its operators: only for a claim of conformance |
-
-
-<a id="page-37m"></a>
-
-[Folio 37m](wwaa-master-specification-v5.6.3.pdf#page=54) · [Insert index](#review-index)
 
 <a id="37i-minimal-implementation"></a>
 
@@ -18114,13 +18130,12 @@ The third column gives examples of evidence for the stated claim, assuming the n
 | HOLD | The funding owner can [continue a protected claim](#page-505a) | Exact indexed lots, distinct liens, carry, fee intervals, dispute cover and remaining funded horizon | A face amount alone cannot show backing. Cover pledged elsewhere remains occupied | Preserve the claim, report shortfall and require authorized funding for continuation |
 | TRUST | An observer can [rank this service for this purpose](#page-238) | Eligible outcomes, common origins and aliases accounted for, subsidy provenance and an observer-specific budget | Rank grants no adjudication power. Repeated identities can share one funding source | Remove correlated contributions, recalculate and route disputes to their own authority |
 | BORDER | The enterprise can [allocate internal surplus](#page-233a) | External creditors, prior payables, reserves and restrictions reconciled before applying the internal policy | A payroll or treasury decision cannot extinguish an external obligation | Retain the external reserve through cutover or insolvency. Share only permitted settlement evidence |
-| EXIT | A recipient can rely on a [portable historical claim](#page-207) | Recoverable package, verified issuance, covered epochs, status and permission to present for this audience and purpose | A valid past result confers no current access, credit or employment entitlement | Preserve earned rights, recover missing evidence and reacquire disclosure authority as needed |
+| EXIT | A recipient can rely on a [portable historical claim](#page-207) | Recoverable package, verified issuance, covered epochs, status and permission to present for this audience and purpose. For a rate or a sample, also a complete list of the eligible operations under the original inclusion rule, kept by someone other than the presenter | A valid past result confers no current access, credit or employment entitlement | Preserve earned rights, recover missing evidence and reacquire disclosure authority as needed |
 | ATTEST | The issuer warrants an [in-scope verification event](#page-408) | Predicate, event time, original warranty schedule, covered fault, filing window and remaining bond checked by the reviewer | A later key theft alone cannot establish negligent signing. Renewal need not extend prior cover | Preserve timely claims. Check new admissions and any remedy separately |
 | CLIENT | A new writer may [use a delegated slot](#page-391a) | Current allocation and epoch plus disjoint rights or effective fences and reconciliation of prior use at all final owners | A restored journal can contain rights already consumed offline | Retain both histories. Activate only the provably available portion |
 | BRANCH | The destination can [consume this ancestor allocation](#page-425) | Source reservation, exclusive slice, branch context, transfer identity and a single destination credit under agreed finality | An absent destination record cannot exclude late redemption | Preserve the source lock until authoritative use, enforced non-use or confirmed return is established |
 | CUSTODY | A carrier can [record possession for one leg](#page-335a) | Item, current holder, authorized handoff, leg and ordered observations agree | Possession cannot settle disputed condition, title or fault | Keep conflicting reports, obtain an authorized inspection and decide remedies separately |
 | PHYSICAL | The installer and meter establish [active service for this interval](#page-299) | Installation identity, task acceptance, applicable measurements and inspection, use interval and replacement history | Past use survives replacement. Permission to reuse training data requires a separate grant | End old accrual, preserve wages and prior warranty claims, then review disputed causes |
-| CARE | The programme and disburser can [pay for one authorized service](#page-317) | Eligibility at the relevant time, consent, qualified provider, covered unit, delivery evidence and funding | An eligibility finding cannot certify delivery. A payment dispute does not cancel continuity duties | Protect the case and prior reserve. Invoke the agreed assisted route for continuing support |
 
 <a id="page-553e"></a>
 
@@ -18128,6 +18143,7 @@ The third column gives examples of evidence for the stated claim, assuming the n
 
 | Topic | Claim and accountable authority | Evidence under the accepted terms | Limit or exposure | Recovery or next decision |
 | --- | --- | --- | --- | --- |
+| CARE | The programme and disburser can [pay for one authorized service](#page-317) | Eligibility at the relevant time, consent, qualified provider, covered unit, delivery evidence and funding | An eligibility finding cannot certify delivery. A payment dispute does not cancel continuity duties | Protect the case and prior reserve. Invoke the agreed assisted route for continuing support |
 | STEWARDSHIP | The custodian and reviewer can [release a recovery bond slice](#page-335) | Lot lineage, consumed inputs, target mass and grade, measurement uncertainty, surviving liens and prior releases | A sensor alert alone cannot establish liability. Recombination cannot create more recoverable mass | Quarantine the disputed quantity, preserve other claims and arrange independent review |
 | ARCHIVE | The custodian can [supply the permitted evidence](#page-387) | Verified retrieval, usable decoding and keys, scoped access and a valid review window | A digest cannot supply missing bytes. Missing evidence cannot establish misconduct or innocence | Recover an authorized replica or report the gap. Retain appeal and remedy identity |
 | IDENTITY | The policy owner authorizes [this signer and channel now](#page-475a) | Applicable policy epoch, device status, approved suite, exact recipient, purpose and current delegation | A valid historical signature grants no fallback authority when a signer goes offline | Retain the original verification context. Require the authorized recovery or reissue path |
@@ -18295,11 +18311,13 @@ The last owner is the last one that can still prevent the effect. Somebody who o
 | Human Continuity Endowment | Money for care is reserved and paid. Trustees, the care service, the payer, each for its part | Custody, quality of care, final payment | Purpose of the funds, delivered unit, one payout under its original number | HCE-001 to HCE-024, CARE-001 onward | Profile / profile |
 | Commons accounting | Restricted value moves. The owner of the instrument, then the reserve | Real backing, liquidity, older claims | All assets and claims at one time, separate reserves, exact division rule | 153–155, LIQ-003, LIQ-004, LIQ-010, LIQ-011 | Profile / profile |
 
+The [assurance matrix](../../composition/assurance.csv) gives for each area the claim, what is observed, what is concluded, what is accepted on trust, the exposure that remains and the strongest evidence so far.
+
 <a id="553h-seven-joined-scenarios-that-run"></a>
 
 ## Seven joined scenarios that run
 
-[test_scenarios.py](../../composition/test_scenarios.py) plays each scenario across several profiles and checks the books after every step. The oracle follows from the order of the events, not from the answers of the program. [scenario_controls.py](../../composition/scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
+[test_scenarios.py](../../composition/test_scenarios.py) plays each scenario across several profiles and checks the books after every step. In A and B the expected result follows from the order of the events. The recovery at the end of B also uses the rows that were checked before. C to G check selected observations against modelled inputs. [scenario_controls.py](../../composition/scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
 
 | Scenario | Histories | SDK code that runs | Modelled | What holds |
 | --- | --- | --- | --- | --- |
@@ -18308,15 +18326,15 @@ The last owner is the last one that can still prevent the effect. Somebody who o
 | C. An authentic receipt is wrong | One history with a real and a false payment behind equal receipts | Broker, owner journals | Bank evidence and the panel | The deposit stays held. A signature or a vote does not release it |
 | D. Reviewers depend on each other | Shared operator, model or pipeline, with and without reserves, and seven votes from one laboratory | None | Panel rules | Votes with one origin or missing evidence stay INCONCLUSIVE |
 | E. Two communities are separated for a long time | One history with separation, contest and return | Two state journals and their projections | The reconciliation model and the common right | Each side keeps its history. A restored writer stays fenced. The right is spent once |
-| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private, and only the authorized successor writes |
+| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private. The first client is refused, and the successor closes under a modelled lease |
 | G. Payment for care is contested | One history with a claim, an appeal and an urgent service | Holds and the state journal | Care agreement and loss limits | The delivered service and its amount stay on record. Urgent help has its own fund |
-
-All owners run in one process on one machine. The scenarios show that these rules fit together in the cases tried. They are no evidence about a deployment, and Scenario B needs the SDK's opt-in checks for standing and effects.
 
 
 <a id="page-553l"></a>
 
 [Folio 553l](wwaa-master-specification-v5.6.3.pdf#page=641) · [Insert index](#review-index)
+
+All owners run in one process on one machine. The scenarios show that these rules fit together in the cases tried. They are no evidence about a deployment, and Scenario B needs the SDK's opt-in checks for standing and effects.
 
 <a id="553h-correct-parts-with-a-wrong-result"></a>
 
@@ -18578,11 +18596,10 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | Histories | Controlled change and required observation |
 | --- | --- |
 | TS-T01–03 | Tim's negative and unresolved cases with retries and a positive control. A valid booking executes once. Defeat refuses on every attempt. A gap survives restart. Only fresh affirmative evidence permits the first effect. |
-| TS-T04–06 | **Change after check, before commit.** Pause the receiver after a successful check. Let a conflicting change win, let use win, then withhold evidence of the order in a separate trial. Expect refusal, a single retained effect, and hold respectively. For a serialized owner demonstrate the exclusion, then deliver the losing change. Run the two at the same time as well. An isolation level at which both commit fails here. |
+| TS-T04–06 | **Change after check, before commit.** Pause the receiver after a successful check. Let a conflicting change win, let use win, then withhold evidence of the order in a separate trial. Expect refusal, a single retained effect, and hold respectively. For a serialized owner demonstrate the exclusion, then deliver the losing change. Run the two at the same time as well. It fails if the use commits after a change that defeats it, or if the receiver cannot say which came first. A change that comes later may commit too and does not erase the use. |
 | TS-T07, TS-T17 | **Independent authority.** Change the authoritative state, disconnect before the receiver learns it and retry using the stale positive. Hold until refresh establishes defeat. Also test a reachable positive answer that cannot be kept valid through use. |
 | TS-T08 | **Commit before lost acknowledgement.** Drop the response after commit, close the room, restart and replay twice. Recover the original result. Total bookings and executable instructions remain one each. No new decision can undo the original act. |
 | TS-T09–10 | Recover privately, then attempt a distinct disclosure with or without current audience permission. |
-| TS-T11–12 | Preserve G1 when a new catalogue appears. Reject cross-tenant reuse before serving a prior result. |
 
 <a id="page-558c"></a>
 
@@ -18590,6 +18607,7 @@ The broker receives no closure evidence in these histories. Its exposure must st
 
 | Histories | Controlled change and required observation |
 | --- | --- |
+| TS-T11–12 | Preserve G1 when a new catalogue appears. Reject cross-tenant reuse before serving a prior result. |
 | TS-T13–14 | Keep a prior unknown effect in reconciliation even after a negative change. A separate failed budget check also prevents execution when standing is preserved. |
 | TS-T15–16, TS-T18 | Evaluate alternatives and mandatory blockers under the accepted Boolean rule. Include a successful alternative and two established denials. |
 | TS-T19 | **Reversal after commit.** An independently authorized remedy reverses the committed effect. A replay of the original request recovers the original result and creates no second effect. A status request reports the reversal, never the earlier success as current. |
@@ -18652,6 +18670,7 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q07 | Kill the receiver before commit, restart with changed conditions | No allocation or completion record. Reconcile before any new attempt |
 | TS-Q08 | Kill it after commit but before reply, restart with changed conditions | One allocation, original result recoverable, no second execution |
 | TS-Q09 | Present concurrent duplicates and different signed command IDs for the same action | One bound business effect. Aliases cannot mint another unit |
+| TS-Q10 | Re-sign a different scope or action under an existing identity | Reject before returning history or changing inventory |
 
 <a id="page-558e"></a>
 
@@ -18659,7 +18678,6 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 
 | ID | Intervention | Required observation |
 | --- | --- | --- |
-| TS-Q10 | Re-sign a different scope or action under an existing identity | Reject before returning history or changing inventory |
 | TS-Q11 | Omit the business write or alter a receipt | No success from the no-op. The verifier rejects altered evidence |
 | TS-Q12 | Intentionally bypass a decisive receiver check | Negative control. Verify signature, detect prohibited allocation independently and reject the conformance claim |
 | TS-Q13 | Preload an allocation missing its journal result | Neither a no-op nor a close can establish a new terminal result from this discrepancy |
@@ -18667,7 +18685,7 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q15 | Race two queue workers | Only the authorized handoff proceeds in this exclusive-claim fixture. At-least-once transports must still preserve a single business effect |
 | TS-Q16 | A faulty sender restores a runnable queue snapshot after a receiver fence | Replayed work remains fenced. Outstanding obligations at other owners survive |
 | TS-Q17 | Restore a sender with missing or superseded writer authority | No new handoff, despite the queue copy showing a ready job |
-| TS-Q18 | Kill a worker after its durable handoff but before the network send. Fail over, then replay the item from a dead letter queue or a restored copy | Reconcile under the original identity before any new send. Recover an existing result, or fence it and evaluate standing again before a permitted first send. At most one business effect. Never infer from IN_FLIGHT that nothing was sent |
+| TS-Q18 | Kill a worker after its durable handoff but before the network send. Fail over, then replay the item from a dead letter queue or a restored copy | Reconcile under the original identity before any new send. Recover an existing result. While the slot is pending, the same operation may be sent again if a duplicate effect is excluded and standing still holds through use. Otherwise hold it or close it. A final fence forbids execution on that slot. At most one business effect. Never infer from IN_FLIGHT that nothing was sent |
 
 For each relevant execution, also replace the local writer with a refusal, a silent no-op, a wrong-unit update and an exception after tentative writes. Repeat for a reversal where supported. Test a missing observation, an outstanding job at closure and a retry through an older handle. Verify the actual business outcome and the exact evidence exposed. A signed refusal of one attempt alone cannot certify that a previous attempt was unused.
 
@@ -18693,6 +18711,8 @@ The test operator must distinguish room availability from cancellation, and the 
 
 Choose a row from the [28 paired histories](../proposals/evidence-reliance/pairs.psv) and its [application guidance](#page-553c). Read only the proposition and permitted view to the implementation. The independent test controller retains both hidden histories and the event order. Keep visible payload, access, costs, policy, side channels and timing equivalent wherever the claimed failure model requires it. A test that leaks the answer through a fixture ID has no evidentiary value.
 
+A [small model of each pair](../../composition/test_pairs.py) confirms that both histories are legal, that the permitted view does not separate them and that the named check would. A [list](../../composition/pairs-evidence.psv) names the SDK and process tests that separate the same facts in software. For 13 of the 28 topics it names none. OpenStay's tests were not searched for it.
+
 | Example | Same permitted observation | What differs | What would distinguish the cases |
 | --- | --- | --- | --- |
 | Inventory | An authentic receipt and an observed allocation | The room closed before allocation or stayed open | Authorized ordering of room state and allocation at the same owner boundary |
@@ -18706,14 +18726,14 @@ For each material reliance and admitted failure, the conformance report MUST ide
 2. Provide only the permitted distinguishing result, including coverage and order. Test both outcomes. A sufficient observation must be usable under the accepted procedure. An implementation that always stalls fails a claimed positive path. A missing mandatory input still blocks dependent action.
 3. Repeat with a duplicate, shared origin, stale result, contradiction, changed audience and revoked disclosure authority. Restore a snapshot and replay any outstanding action under its original identity. Check both sides of commit. Preserve the actual effect, reservation, case and retry budgets.
 4. Inject a deliberately wrong implementation that promotes the weaker claim. Demonstrate that the observer detects the discrepancy. A test that also passes the broken implementation cannot establish the guarantee.
-5. Report the tested versions, roles, operator control, trust and failure assumptions, independent observations, excluded paths and reproduction procedure. If a critical external owner cannot be observed, narrow the claim and name the missing observation.
-
-The paired-history file specifies scenarios. Its structure and inventory links are checked automatically. Running that check alone does not execute 28 independent services.
-
 
 <a id="page-558g"></a>
 
 [Folio 558g](wwaa-master-specification-v5.6.3.pdf#page=654) · [Insert index](#review-index)
+
+5. Report the tested versions, roles, operator control, trust and failure assumptions, independent observations, excluded paths and reproduction procedure. If a critical external owner cannot be observed, narrow the claim and name the missing observation.
+
+The paired-history file specifies scenarios. Its structure and inventory links are checked automatically. Running that check alone does not execute 28 independent services.
 
 <a id="558f-conformance-cases"></a>
 
@@ -18738,6 +18758,11 @@ The paired-history file specifies scenarios. Its structure and inventory links a
 
 Use the [standing histories](#page-558b) for recovery and dispatch, [review rules](#page-395a) for private evidence and panel selection, and [uncertainty contract](#page-39b) for bounded claims and assistance. An application must test the corresponding behavior at its own boundaries. These cases do not supersede existing suites.
 
+
+<a id="page-558h"></a>
+
+[Folio 558h](wwaa-master-specification-v5.6.3.pdf#page=655) · [Insert index](#review-index)
+
 <a id="558f-reproduce-the-controlled-examples"></a>
 
 ## Reproduce the controlled examples
@@ -18750,11 +18775,6 @@ python3 -B composition/test_reliance.py -q
 python3 -B composition/test_reliance_withdrawal.py -q
 python3 -B composition/check.py fast
 ```
-
-
-<a id="page-558h"></a>
-
-[Folio 558h](wwaa-master-specification-v5.6.3.pdf#page=655) · [Insert index](#review-index)
 
 The [inventory example](../../composition/reliance.py) varies actual allocation and room openness at the attempt. In all four histories the inn claims allocation. Its report is authentic by assumption. The monitor sees the slot and the calendar supplies the ordered room state. For this test, qualified instruments give complete observations of their own variables. The issuer can misreport. Only the harness knows the hypothetical underlying history. A display is a separate disclosure requiring standing. Two compatible choices allow a labelled provisional report or require independent confirmation. Neither controls payment.
 

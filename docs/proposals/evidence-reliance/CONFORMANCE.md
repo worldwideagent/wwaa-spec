@@ -6,6 +6,8 @@
 
 Choose a row from the [28 paired histories](pairs.psv) and its [application guidance](MATRIX.md). Read only the proposition and permitted view to the implementation. The independent test controller retains both hidden histories and the event order. Keep visible payload, access, costs, policy, side channels and timing equivalent wherever the claimed failure model requires it. A test that leaks the answer through a fixture ID has no evidentiary value.
 
+A [small model of each pair](../../../composition/test_pairs.py) confirms that both histories are legal, that the permitted view does not separate them and that the named check would. A [list](../../../composition/pairs-evidence.psv) names the SDK and process tests that separate the same facts in software. For 13 of the 28 topics it names none. OpenStay's tests were not searched for it.
+
 | Example | Same permitted observation | What differs | What would distinguish the cases |
 | --- | --- | --- | --- |
 | Inventory | An authentic receipt and an observed allocation | The room closed before allocation or stayed open | Authorized ordering of room state and allocation at the same owner boundary |
