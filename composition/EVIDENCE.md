@@ -79,6 +79,8 @@ The last owner is the last one that can still prevent the effect. Somebody who o
 | Human Continuity Endowment | Money for care is reserved and paid. Trustees, the care service, the payer, each for its part | Custody, quality of care, final payment | Purpose of the funds, delivered unit, one payout under its original number | HCE-001 to HCE-024, CARE-001 onward | Profile / profile |
 | Commons accounting | Restricted value moves. The owner of the instrument, then the reserve | Real backing, liquidity, older claims | All assets and claims at one time, separate reserves, exact division rule | 153–155, LIQ-003, LIQ-004, LIQ-010, LIQ-011 | Profile / profile |
 
+The [assurance matrix](assurance.csv) gives for each area the claim, what is observed, what is concluded, what is accepted on trust, the exposure that remains and the strongest evidence so far.
+
 ## Seven joined scenarios that run
 
 [test_scenarios.py](test_scenarios.py) plays each scenario across several profiles and checks the books after every step. The oracle follows from the order of the events, not from the answers of the program. [scenario_controls.py](scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
