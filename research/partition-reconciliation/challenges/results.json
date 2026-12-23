@@ -1,0 +1,218 @@
+{
+  "EC-01": {
+    "fresh_attestation": {
+      "employer": "Beta",
+      "issuer": "editor",
+      "revision": "r2",
+      "state": "HISTORICAL_VIEW",
+      "witnesses": [
+        "w2"
+      ]
+    },
+    "friday_trace": [
+      "GAP",
+      "GAP",
+      "GAP",
+      "HISTORICAL_VIEW"
+    ],
+    "received": [
+      "s1",
+      "r2",
+      "w1",
+      "r1"
+    ],
+    "sent": [
+      {
+        "employer": "Acme",
+        "id": "r1",
+        "issuer": "Alice",
+        "kind": "claim",
+        "observed": "2026-12-22T08:30:00Z",
+        "pos": 1,
+        "recorded": "2026-12-22T09:00:00Z",
+        "valid_from": "2026-12-21"
+      },
+      {
+        "id": "w1",
+        "issuer": "Alice",
+        "kind": "witness",
+        "observed": "2026-12-22T09:01:00Z",
+        "pos": 2,
+        "recorded": "2026-12-22T09:02:00Z",
+        "target": "r1"
+      },
+      {
+        "employer": "Beta",
+        "id": "r2",
+        "issuer": "editor",
+        "kind": "claim",
+        "observed": "2026-12-25T09:00:00Z",
+        "pos": 3,
+        "recorded": "2026-12-25T09:04:00Z",
+        "valid_from": "2026-12-21"
+      },
+      {
+        "id": "s1",
+        "issuer": "editor",
+        "kind": "supersedes",
+        "new": "r2",
+        "old": "r1",
+        "pos": 4,
+        "recorded": "2026-12-25T09:04:00Z"
+      }
+    ],
+    "source_scope": [
+      "history-A",
+      "employment:Alice"
+    ],
+    "source_views": {
+      "friday": {
+        "employer": "Beta",
+        "issuer": "editor",
+        "revision": "r2",
+        "state": "HISTORICAL_VIEW",
+        "witnesses": []
+      },
+      "tuesday": {
+        "employer": "Acme",
+        "issuer": "Alice",
+        "revision": "r1",
+        "state": "HISTORICAL_VIEW",
+        "witnesses": [
+          "w1"
+        ]
+      }
+    }
+  },
+  "EC-04": {
+    "expired": {
+      "asset": {
+        "exponent": 2,
+        "id": "example:USD"
+      },
+      "grant_digest": "d6fb12d50cfa6be71bacb85001e5a7d49ddaf57e65d29b2fe16235459b8d700c",
+      "total_earned_units": 3,
+      "uses": {
+        "u1": {
+          "decision": "ALLOW",
+          "earned_units": 3,
+          "performed": true,
+          "request": {
+            "action": "retrieve",
+            "article": "feature:7",
+            "at": "2026-12-22T11:59:00Z",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u1",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        },
+        "u2": {
+          "decision": "DENY_WINDOW",
+          "earned_units": 0,
+          "performed": false,
+          "request": {
+            "action": "quote",
+            "article": "feature:7",
+            "at": "2026-12-22T12:01:00Z",
+            "credit": "newsroom",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u2",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        }
+      }
+    },
+    "retrieve_only": {
+      "asset": {
+        "exponent": 2,
+        "id": "example:USD"
+      },
+      "grant_digest": "2bf73fadb2e97b81af7d6cf2088f7e73c0ee392fe72ab5d76c4163094060e2d1",
+      "total_earned_units": 3,
+      "uses": {
+        "u1": {
+          "decision": "ALLOW",
+          "earned_units": 3,
+          "performed": true,
+          "request": {
+            "action": "retrieve",
+            "article": "feature:7",
+            "at": "2026-12-22T11:59:00Z",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u1",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        },
+        "u2": {
+          "decision": "DENY_ACTION",
+          "earned_units": 0,
+          "performed": false,
+          "request": {
+            "action": "quote",
+            "article": "feature:7",
+            "at": "2026-12-22T12:01:00Z",
+            "credit": "newsroom",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u2",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        }
+      }
+    },
+    "surviving": {
+      "asset": {
+        "exponent": 2,
+        "id": "example:USD"
+      },
+      "grant_digest": "98654f552b6ba57baacd27bc5b748e6bd3f04827a3cb04d9afb0a5ff1411f11f",
+      "total_earned_units": 10,
+      "uses": {
+        "u1": {
+          "decision": "ALLOW",
+          "earned_units": 3,
+          "performed": true,
+          "request": {
+            "action": "retrieve",
+            "article": "feature:7",
+            "at": "2026-12-22T11:59:00Z",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u1",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        },
+        "u2": {
+          "decision": "ALLOW",
+          "earned_units": 7,
+          "performed": true,
+          "request": {
+            "action": "quote",
+            "article": "feature:7",
+            "at": "2026-12-22T12:01:00Z",
+            "credit": "newsroom",
+            "grant": "G1",
+            "holder": "editor-7",
+            "id": "u2",
+            "purpose": "editorial",
+            "revision": "R",
+            "work": "dispatch"
+          }
+        }
+      }
+    }
+  }
+}

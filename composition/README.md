@@ -1,5 +1,7 @@
 # Composition checks for the WWAA v5.6.2 review
 
+Start with the [joint integration audit](INTEGRATION.md), the [participant choice and uncertainty proposal](../docs/proposals/uncertainty/README.md) and [per-interaction decisions](UNCERTAINTY.md). The [historical reply draft](PUBLIC-DRAFT.md) is preserved for context.
+
 The [integrated master](../docs/v5.6.2/README.md) carries forward the composition
 proposals from the v5.6.1 review. These tools trace the v5.6 baseline and check
 selected combinations against those proposals. The [economic examples](../docs/v5.6.2/README.md#reproduce-the-economic-examples)

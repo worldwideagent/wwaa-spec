@@ -103,7 +103,13 @@ def manifests():
         == "03906e4cefda0df88783df0f87a95118762c4d6b113b3e2cf31b6d8cc69ab9d6",
         "v5.6.2 economic review changed, review the new edition before repinning",
     )
-    for base in (BASE, TIP):
+    parent = SPEC / "docs/v5.6.1"
+    require(
+        hashlib.sha256((parent / "SHA256SUMS").read_bytes()).hexdigest()
+        == "cace9f3ebca8540fa39cb3a7e0a468af460f862dee28d5e023082ffed86b0ab3",
+        "historical composition review changed",
+    )
+    for base in (BASE, parent, TIP):
         for line in (base / "SHA256SUMS").read_text().splitlines():
             checksum, name = line.split("  ", 1)
             file = (base / name).resolve()
@@ -329,7 +335,10 @@ def _check_job(lines, commits, *, peer):
     for command in (
         f"git diff --exit-code {PUBLISHED} HEAD -- docs/v5.3 docs/v5.6 docs/v5.6.2",
         "python -B composition/check.py fast",
-        "python -B docs/v5.6.2/verify.py",
+        "python -B docs/v5.6.2/verify.py --parent docs/v5.6.1",
+        "python -B research/partition-reconciliation/verify.py --wire",
+        "python -B tools/challenge_examples.py",
+        "python -B composition/compare_allocation.py --sdk sdk --poc poc",
         "python -B replay.py",
         "python -B settlement_lab.py",
         "python -B policy_lab.py",
@@ -503,6 +512,8 @@ def main():
         manifests()
     else:
         run(SPEC, sys.executable, "-B", "composition/test_checker.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_uncertainty.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_review_policy.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")
     if args.previous:

@@ -1,0 +1,39 @@
+{
+  "chain": {
+    "affected_cash_uses": 1,
+    "all_scoped_uses_full_replay_ms": 24.8266,
+    "alternatives": 0,
+    "build_ms": 352.6321,
+    "cash_splits_recomputed": 1,
+    "equivalence_checked": true,
+    "evidence_traversal_ms": 14.1784,
+    "facts": 10001,
+    "index_build_peak_python_bytes": 12032240,
+    "pin": "5b42bbe24a2d44c5e1380b4a404e4055d4a2baae9ab8844e1e215ae4eaeef797",
+    "proposal_ms": 0.0189,
+    "review_uses": 1,
+    "splits": 10001,
+    "uses": 1
+  },
+  "fanout": {
+    "affected_cash_uses": 100,
+    "all_scoped_uses_full_replay_ms": 102.929,
+    "alternatives": 2500,
+    "build_ms": 266.4829,
+    "cash_splits_recomputed": 100,
+    "equivalence_checked": true,
+    "evidence_traversal_ms": 18.2617,
+    "facts": 10002,
+    "index_build_peak_python_bytes": 16800736,
+    "pin": "13cf3e407dc959183b60cc661112792de2c4c135bbf213641767862993d2b026",
+    "proposal_ms": 4.0058,
+    "review_uses": 10000,
+    "splits": 2,
+    "uses": 10000
+  },
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "samples": 5,
+  "system": "Linux",
+  "timer": "perf_counter_ns"
+}

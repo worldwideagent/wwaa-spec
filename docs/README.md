@@ -1,7 +1,20 @@
 # Specification documents
 
+## Joint review
+
+Read the [participant choice and uncertainty clauses](proposals/uncertainty/README.md), [reconciliation amendments](../research/partition-reconciliation/PROPOSAL.md) and [integration report](../composition/INTEGRATION.md). These are proposed changes for review.
+
+The [historical v5.6.1 edition](v5.6.1/README.md) assembles the full public
+v5.6 text with lettered insertions. Its insertions are carried forward in the v5.6.2 proposal.
+Read the [PDF](v5.6.1/wwaa-master-specification-v5.6.1.pdf),
+[single-file Markdown](v5.6.1/wwaa-master-specification-v5.6.1.md),
+[change notes](v5.6.1/RELEASE.md) and [checksums](v5.6.1/SHA256SUMS).
+
+## Published editions
+
 | Version | Status | PDF (authoritative) | Markdown | SHA-256 of the PDF |
 |---|---|---|---|---|
+| [v5.6](v5.6/README.md) | Engineering Draft 0.1, public edition, 20 December 2026 | [wwaa-master-specification-v5.6.pdf](v5.6/wwaa-master-specification-v5.6.pdf) | [Contents](v5.6/README.md) | [`v5.6/SHA256SUMS`](v5.6/SHA256SUMS) |
 | [v5.3](v5.3/README.md) | Engineering Draft 0.1, public edition, 26 November 2026 | [wwaa-master-specification-v5.3.pdf](v5.3/wwaa-master-specification-v5.3.pdf) | [Contents](v5.3/README.md) | [`v5.3/SHA256SUMS`](v5.3/SHA256SUMS) |
 
 Each version has its own folder and is not changed after publication, apart from regenerating its Markdown when the conversion scripts in [`../tools/`](../tools/) improve. The text is licensed under CC BY 4.0; see the [repository README](../README.md#licence).

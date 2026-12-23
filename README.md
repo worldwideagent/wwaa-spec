@@ -4,6 +4,12 @@ The specification of the World Wide Agent Architecture (WWAA), published as The 
 
 WWAA is a proposed architecture for AI agents that their owners control and that deal with each other directly. In its own words, it covers "governed memory, attested exchange, observer-relative trust and rail-agnostic clearing": SPINE (governed memory), WWAP (attested exchange), EigenVouch (observer-relative trust) and VOUCH (rail-agnostic clearing). It is a draft: the title page describes it as a proposed architecture and implementation blueprint, with no production certification implied.
 
+## Integration review
+
+[Start with the audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
+
+The review combines the [historical v5.6.1 composition proposal](docs/v5.6.1/README.md), the v5.6.2 economic review and [ten proposed reconciliation requirements](research/partition-reconciliation/PROPOSAL.md). It proposes how parties can select settlement engines, retain recourse through an outage and switch providers without creating competing authority. Published editions and live behavior remain unchanged.
+
 ## WWAA Open Engineering Challenges
 
 [Explore ten open challenges](challenges/README.md) drawn from implementation
