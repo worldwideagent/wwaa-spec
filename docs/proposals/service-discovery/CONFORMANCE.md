@@ -1,8 +1,17 @@
 # Nine ways to build on WWAP
 
-**Proposed interoperability examinations · Synthetic examples · No partners or product certifications implied**
+**Worked examples for nine integrations · Synthetic · No partners or product certifications implied**
 
-Start with a capability, the final writer and one observable consequence. Reuse the participant's current software. Bind evidence fields to their actual sources before testing. The examples in [vectors.json](vectors.json) are portable across languages. Each case includes a complete observation, a one-field counterexample and a missing fact. They exercise comparison logic. They cannot establish how an operator obtained its observations.
+Start with a capability, the final writer and one observable consequence. Reuse the participant's current software. Bind evidence fields to their actual sources before testing. The examples in [vectors.json](vectors.json) are portable across languages. Each case includes a complete observation, a one-field counterexample and a missing fact. They exercise comparison logic. They cannot establish how an operator obtained its observations, and they do not examine the clauses SD-01 to SD-08. The [language-neutral suite](../../../conformance/independent-implementation/README.md) does that for the parts a program can show.
+
+**Comparison rule.** The inputs are the name of the case and a JSON object with observations. (AMB-029)
+
+- Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `"800"` is not 800. An empty text is malformed.
+- A field that is absent or `null` is missing. It is never zero, false or empty.
+- One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it. Report the missing fields too.
+- Otherwise a missing field gives `INCONCLUSIVE`. Otherwise the result is `MATCH`.
+
+A MATCH says that the reported observations equal the published ones. It does not show that anyone did the work.
 
 ## Integration map
 
@@ -15,7 +24,7 @@ Start with a capability, the final writer and one observable consequence. Reuse 
 | `payment` · payment.examine | An [x402 facilitator](https://docs.x402.org/core-concepts/facilitator) can verify a payment payload and separately handle settlement. | Bind the selected scheme, network, asset, precision, recipient, amount, request, rail reference, finality and replay identity. Retain PAYMENT_UNKNOWN after an ambiguous reply. Recover the original debit exactly once. Do not advertise a reserve, refund or finality guarantee absent from the chosen rail. The paid examination and its own payment are different operations. |
 | `commerce` · commerce.reconcile | A booking marketplace can provide order status and independent inventory and payment references. [OpenStay test implementation](https://github.com/worldwideagent/wwaa-poc/tree/eb8b146298f9525a88e5c25ba90430d67b755183) | Race cancellation against capture, then have two agents pursue a replacement. Require a durable order fence, inventory disposition, final rail outcome and all dependent closures. Keep budget bound if one authority is missing. Admit at most one authorized replacement after the original operation closes. |
 | `science` · science.revalidate | Research archives and [Crossref Crossmark](https://www.crossref.org/documentation/crossmark/) can supply identifiers, status updates, corrections and retractions. | Bind the exact claim revision to its evidence, rights and SPINE-BOM use. Withdraw it after citation. Reassess dependent claims, withhold unsupported future reliance and keep the historical citation, earned obligations and correction. A DOI alone cannot assign authorship, rights or payee. |
-| `enterprise` · enterprise.examine | A change system or [workflow engine](https://docs.temporal.io/activities) can expose approval history, queue state, retries and writer observations. | Preserve the original action through delegation. Close the maintenance window after queue admission. Delayed delivery and retry must produce zero new mutations at the actual device or system owner. Repeat with an open window and a lost acknowledgement, requiring one durable change. A work ticket alone cannot prove either result. |
+| `enterprise` · enterprise.examine | A change system can expose approval history. A [workflow engine](https://docs.temporal.io/activities) can expose queue state and retries. Writer observations come from the system that owns the write. | Preserve the original action through delegation. Close the maintenance window after queue admission. Delayed delivery and retry must produce zero new mutations at the actual device or system owner. Repeat with an open window and a lost acknowledgement, requiring one durable change. A work ticket alone cannot prove either result. |
 | `economics` · economics.reconcile | Independent economists can provide allocation mechanisms, counterfactuals and evaluation rules. [Food bank allocation research](https://www.chicagobooth.edu/research/rustandy/social-impact-research/research-papers/2016/the-allocation-of-food-to-food-banks) illustrates local preference discovery using specialized credits. | Freeze a cohort and currency. Pay 95 and 5 from 100 units for one verified service and adapter. Replay receipts. Check conservation, unmet need, subsidy, adverse outcomes and concentration under alternative policies. Artificial credits cannot enter independent KNC support. Simulations cannot change Epoch-0. |
 
 The nine examples use an observational service, an independent adapter and a settlement role. They expose separate questions that a production integration would have to answer. A MATCH on the payment example cannot turn the example examiner into a payment operator. A match on a refusal case can mean that refusing was the right result.
@@ -30,7 +39,7 @@ The nine examples use an observational service, an independent adapter and a set
 
 ## Reproduction and evidence limits
 
-Run from the specification checkout with Python 3.12.
+The rules are in the texts and in [vectors.json](vectors.json). The programs below only check them. Reading or running them is no requirement for an implementer. (AMB-039) Run from the specification checkout with Python 3.12.
 
 ```sh
 python -B composition/test_service_discovery.py
@@ -48,7 +57,7 @@ python -m wwaa_core.verticals demo
 python -m wwaa_core.service_demo
 ```
 
-The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
+The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. An independent [Go implementation](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go), written from the text alone, exchanges records with the SDK in the [first examination](../../../conformance/independent-implementation/reports/core-104/README.md). The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
 
 | Additional evidence available | Boundary left open |
 | --- | --- |
