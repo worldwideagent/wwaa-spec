@@ -405,11 +405,11 @@ def slots():
     stop = {"type": "wwap.revocation", "version": 1, "identity": NODE, "identity_sequence": "0", "delegation_ids": ["d1"], "effective_at": day(3), "reason": "stolen", **SIGNED}
     ten_days = {"type": "wwap.delegation", "version": 1, "delegation_id": "d1", "identity": B, "identity_sequence": "0", "key": base.key("mesh-work")["entry"], "purposes": ["offer"], "limits": [], "not_before": day(0), "expires_at": day(10), **SIGNED}
     thief, owner = node(2, at=[], region=None, withdrawn=True), node(3)
-    start = {**base.first("mesh slots", 1, ["mesh-node"], None), **SIGNED}
+    start = {**base.first("mesh slots", 1, ["mesh-node"], base.commitment(1, "mesh-next")), **SIGNED}
     me = digest(start)
     base.PENDING.clear()
-    grant = {"type": "wwap.delegation", "version": 1, "delegation_id": "d1", "identity": me, "identity_sequence": "0", "key": base.key("mesh-work")["entry"], "purposes": ["mesh"], "limits": [], "not_before": day(0), "expires_at": day(60), **SIGNED}
-    renewed = {**start, "sequence": "1", "identity": me, "previous": me, "nonce": base.ident("mesh slots 1"), "issued_at": day(2)}
+    grant = {"type": "wwap.delegation", "version": 1, "delegation_id": "d1", "identity": me, "identity_sequence": "0", "key": base.key("mesh-work")["entry"], "purposes": ["offer"], "limits": [], "not_before": day(0), "expires_at": day(60), **SIGNED}
+    renewed = {**start, "sequence": "1", "identity": me, "previous": me, "keys": base.entries("mesh-next"), "next": None, "nonce": base.ident("mesh slots 1"), "issued_at": day(2)}
     mine = listing(issuer=me)
     agreed = [(book, {"type": "wwap.book-consent", "version": 1, "issuer": KEEPS, "book_record": book, "issued_at": day(0), **SIGNED}) for KEEPS in [name("keeper of the older ledger")] for book in (name("first new book"), name("second new book"))]
     cases = [
