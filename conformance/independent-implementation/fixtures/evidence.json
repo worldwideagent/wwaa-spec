@@ -1,0 +1,3971 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "EVD-001",
+      "kind": "positive",
+      "clause": "README.md SD-07",
+      "quote": "Where an observer admits KNC evidence, it MUST be able to recognize qualified, independently funded, useful service after finality and maturity.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-002",
+      "kind": "positive",
+      "clause": "README.md SD-07",
+      "quote": "Measure distinct effective funders and recurrence under a declared policy.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "40",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-003",
+      "kind": "positive",
+      "clause": "README.md SD-07",
+      "quote": "Measure distinct effective funders and recurrence under a declared policy.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:2",
+            "net": "40",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 2,
+            "net": "70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-004",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "One economic unit, never four",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-005",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "Both can receive role-specific credit for verified work.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "free",
+            "funder": null,
+            "net": "0",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "100"
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-006",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 4",
+      "quote": "If the single fee cannot be unambiguously partitioned for support, withhold that support.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "95",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "5",
+            "final": true
+          }
+        ]
+      },
+      "open": "PROFILE.md allows role-specific credit on a 95/5 split when unambiguously partitioned, while noting conservative implementations withhold multi-fee paid support on one unit.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 1,
+              "net": "95"
+            },
+            {
+              "subject": {
+                "issuer": "demo:adapter",
+                "role": "adapter",
+                "capability": "temporal-standing.examine",
+                "release": "a1",
+                "basis": "basis-a1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 1,
+              "net": "5"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            },
+            {
+              "subject": {
+                "issuer": "demo:adapter",
+                "role": "adapter",
+                "capability": "temporal-standing.examine",
+                "release": "a1",
+                "basis": "basis-a1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-007",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 4",
+      "quote": "One economic unit, never four",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          }
+        ]
+      },
+      "open": "Two roles claiming overlapping fees on one unit cannot both receive KNC support, leaving open whether paid support is withheld on both or the call is refused as CONFLICT.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            },
+            {
+              "subject": {
+                "issuer": "demo:adapter",
+                "role": "adapter",
+                "capability": "temporal-standing.examine",
+                "release": "a1",
+                "basis": "basis-a1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "refused",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-008",
+      "kind": "positive",
+      "clause": "README.md SD-08",
+      "quote": "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "40",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-009",
+      "kind": "positive",
+      "clause": "README.md SD-08",
+      "quote": "A refunded fee may remove funded support while independent evidence of useful work survives.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "0",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-010",
+      "kind": "positive",
+      "clause": "README.md SD-08",
+      "quote": "A finding that the work never occurred removes both.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "adverse",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "0",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 1,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-011",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-3",
+            "corrects": "rev-2",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "15",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "100",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-012",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-missing",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a dangling corrects reference fails the call, quarantines the unit as unknown, or excludes it.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED",
+            "INCOMPLETE",
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "INCOMPLETE",
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-013",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a self-correcting revision fails the call or quarantines the unit.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED",
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-014",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": "rev-2",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "20",
+            "final": true
+          }
+        ]
+      },
+      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a correction cycle fails the call or quarantines the unit.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED",
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-015",
+      "kind": "positive",
+      "clause": "README.md SD-08",
+      "quote": "A refunded fee may remove funded support while independent evidence of useful work survives.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "r1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "60",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "r2",
+            "corrects": "r1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "0",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "r1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:2",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-016",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "An ambiguous reversal holds the affected paid evidence.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": true,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-017",
+      "kind": "unresolved",
+      "clause": "README.md SD-08",
+      "quote": "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": true,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "A disputed useful observation cannot count as useful or funded support, leaving open whether it is reported as unknown: 1 or excluded from counts.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-018",
+      "kind": "unresolved",
+      "clause": "README.md SD-08",
+      "quote": "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "adverse",
+            "independent": true,
+            "disputed": true,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "PROFILE.md does not specify whether a disputed adverse observation remains adverse: 1 or becomes unknown: 1.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 1,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-019",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "None until finality and maturity",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900001001,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-020",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "None until finality and maturity",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": false
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-021",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "integer seconds, expiry is exclusive",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900001000,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "open": "INTERFACE.md states expiry is exclusive without stating whether mature is inclusive (mature <= now) or exclusive (mature < now).",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 1,
+              "net": "30"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-022",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "integer seconds, expiry is exclusive",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001001,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-023",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "integer seconds, expiry is exclusive",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001000,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 1,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-024",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "integer seconds, expiry is exclusive",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900000999,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 1,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-025",
+      "kind": "negative",
+      "clause": "PROFILE.md section 4",
+      "quote": "Expired findings appear separately.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001000,
+            "outcome": "adverse",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 1,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-026",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`funders` and `net` count only qualified, independent, final and mature KNC support.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "related",
+            "funder": "funder:rel",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-027",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "None for KNC.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "sponsored",
+            "funder": "sponsor:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-028",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "None for KNC.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "free",
+            "funder": null,
+            "net": "0",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-029",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "None for KNC.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "other",
+            "funder": "funder:fiat",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-030",
+      "kind": "unresolved",
+      "clause": "README.md SD-07",
+      "quote": "Measure distinct effective funders and recurrence under a declared policy.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": null,
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "An independent_knc row with funder: null cannot establish an effective funder, leaving open whether KNC support is withheld or the row is refused as malformed.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 1,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED",
+            "INCOMPLETE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-031",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 4",
+      "quote": "None toward useful-service credibility",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "unknown",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-032",
+      "kind": "negative",
+      "clause": "PROFILE.md section 4",
+      "quote": "None toward useful-service credibility",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "adverse",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 1,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-033",
+      "kind": "unresolved",
+      "clause": "README.md SD-06",
+      "quote": "a self-issued success receipt cannot establish that finding.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": false,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "A non-independent useful receipt cannot establish useful work or KNC support, leaving open whether it counts as unknown: 1 or is excluded.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-034",
+      "kind": "unresolved",
+      "clause": "README.md SD-06",
+      "quote": "Require independent evidence of the claimed benefit",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "adverse",
+            "independent": false,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "SD-06 requires independent evidence of the claimed benefit without stating whether a non-independent adverse report counts as adverse, unknown, or excluded.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 1,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "EVD-035",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "for whom the row counts",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:b",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "90",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-036",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "for whom the row counts",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:2",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "90",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-037",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "for whom the row counts",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:b",
+            "scope": "scope:2",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "90",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": []
+      }
+    },
+    {
+      "id": "EVD-038",
+      "kind": "positive",
+      "clause": "README.md SD-08",
+      "quote": "A changed release or controller needs demonstrated continuity for any carryover.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v2",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "40",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v2",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-039",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "Changing the endpoint, role, proof, terms, audience, effect, rail or release resets this comparison even under the same release label.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-2"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "40",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-2"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-040",
+      "kind": "unresolved",
+      "clause": "CORE-105.md IIC-08",
+      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "open": "Two unlinked revisions for one unit cannot become useful or funded support, leaving open whether the unit becomes unknown, is excluded, or fails with CONFLICT.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        },
+        {
+          "status": "refused",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-041",
+      "kind": "unresolved",
+      "clause": "CORE-105.md IIC-08",
+      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2a",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "20",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2b",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "10",
+            "final": true
+          }
+        ]
+      },
+      "open": "Forked corrections replacing the same parent cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        },
+        {
+          "status": "refused",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-042",
+      "kind": "unresolved",
+      "clause": "CORE-105.md IIC-08",
+      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "adverse",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "0",
+            "final": true
+          }
+        ]
+      },
+      "open": "Divergent rows with the same revision ID cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 1,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 0,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 0,
+              "net": "0"
+            }
+          ]
+        },
+        {
+          "status": "ok",
+          "value": []
+        },
+        {
+          "status": "refused",
+          "class": [
+            "CONFLICT"
+          ]
+        },
+        {
+          "status": "unresolved",
+          "class": [
+            "CONFLICT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVD-043",
+      "kind": "positive",
+      "clause": "README.md SD-05",
+      "quote": "Conserve integer units per asset.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "4611686018427387903",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:2",
+            "net": "4611686018427387904",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 2,
+            "net": "9223372036854775807"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-044",
+      "kind": "positive",
+      "clause": "README.md SD-05",
+      "quote": "Conserve integer units per asset.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "9223372036854775807",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u2",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:2",
+            "net": "1",
+            "final": true
+          }
+        ]
+      },
+      "open": "INTERFACE.md encodes net as decimal text without naming a maximum bit width, so arbitrary-precision arithmetic returns 9223372036854775808 while an int64-bounded program may refuse overflow.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": [
+            {
+              "subject": {
+                "issuer": "demo:service",
+                "role": "service",
+                "capability": "temporal-standing.examine",
+                "release": "v1",
+                "basis": "basis-1"
+              },
+              "useful": 2,
+              "adverse": 0,
+              "unknown": 0,
+              "expired": 0,
+              "funders": 2,
+              "net": "9223372036854775808"
+            }
+          ]
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    }
+  ]
+}

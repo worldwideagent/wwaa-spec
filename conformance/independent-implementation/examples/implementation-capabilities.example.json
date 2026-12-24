@@ -1,0 +1,56 @@
+{
+  "schema": "WWAA-IMPL-CAPABILITIES/0.1",
+  "implementation": {
+    "name": "acme-wwap-engine",
+    "version": "0.1.0",
+    "vendor": "Acme Systems Ltd.",
+    "language": "Rust",
+    "runtime": "native binary",
+    "source_available": false,
+    "source_reference": null
+  },
+  "interface": "WWAA-IMPL-EXAM/0.1",
+  "profiles": [
+    "WWAP-SERVICE/0.1"
+  ],
+  "auth_profiles": [
+    "EXAM-ED25519/0.1"
+  ],
+  "operations": [
+    "capabilities",
+    "canonical",
+    "offer.check",
+    "offer.signing_input",
+    "offer.sign",
+    "offer.verify",
+    "directory.run",
+    "directory.export",
+    "evidence.assess",
+    "case.evaluate"
+  ],
+  "roles": [
+    "service",
+    "adapter",
+    "settlement"
+  ],
+  "query_requirements": [
+    "role",
+    "capability",
+    "audience",
+    "effect",
+    "terms",
+    "proof",
+    "release",
+    "asset_id",
+    "rail_id",
+    "operations",
+    "issuers",
+    "settlers",
+    "include_sponsored",
+    "paid"
+  ],
+  "limits": [
+    "Synthetic examination adapter only; no network transport.",
+    "Arbitrary-precision decimal sums for evidence.assess net fees."
+  ]
+}

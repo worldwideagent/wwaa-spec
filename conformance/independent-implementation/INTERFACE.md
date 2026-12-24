@@ -1,0 +1,80 @@
+# Interface for an implementation in any language
+
+**WWAA-IMPL-EXAM/0.1 · Test interface only. It is not part of the WWAP wire.**
+
+The [runner](runners/run.py) starts your program and talks to it over standard input and standard output. One JSON object per line in each direction, UTF-8, no network. Your program needs no SDK and no source release. A small adapter around an existing product is enough.
+
+Request: `{"id": "case-1", "op": "offer.check", "input": {...}}`
+
+Answer: `{"id": "case-1", "status": "ok", "value": {...}}`
+
+| Status | Meaning | Extra member |
+| --- | --- | --- |
+| `ok` | The operation was carried out | `value` |
+| `refused` | The input is not usable under the profile | `class`, and `reason` in your own words |
+| `unresolved` | The facts do not allow a decision | `class`, and `reason` in your own words |
+| `unsupported` | This program does not offer the operation or option | `reason` |
+
+`class` is one of `MALFORMED` (shape, type, limit, encoding), `UNSUPPORTED` (unknown profile, field or value that has to be understood), `UNAUTHENTIC`, `STALE` (older than what is held), `WITHDRAWN`, `EXPIRED`, `CONFLICT` (contradicting statements of one authority), `INCOMPATIBLE` (no match for a hard requirement), `INCOMPLETE` (a needed fact is missing). The program ends when its standard input closes. An unknown operation gets `unsupported`. Nothing may be written to standard output except answers.
+
+## The authentication profile of the suite
+
+CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside the record. For the suite this is `EXAM-ED25519/0.1`: Ed25519 over the signing input of the profile, the signature in lowercase hexadecimal (128 characters). `trust` lists who may sign for whom:
+
+`[{"issuer": "demo:a", "public_key": "<64 hex>", "roles": ["service"], "audiences": ["demo"]}]`
+
+An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`. All keys in the suite are public test values. Never use them elsewhere.
+
+## Operations
+
+| Operation | Input | `value` |
+| --- | --- | --- |
+| `capabilities` | none | your [capability declaration](implementation-capabilities.schema.json) |
+| `canonical` | `raw`: JSON text | `bytes`: canonical bytes as lowercase hex |
+| `offer.check` | `raw`: JSON text of an unsigned offer or withdrawal | `kind` (`offer` or `withdrawal`), `body` as parsed |
+| `offer.signing_input` | `raw`: unsigned body | `bytes`: exact signing input as hex |
+| `offer.sign` | `raw`: unsigned body, `secret_key`: 32-byte seed as hex | `record`: JSON text of the signed record |
+| `offer.verify` | `record`: JSON text, `trust` | `kind`, `body` |
+| `directory.run` | `now`, `trust`, `steps`, `query` | `candidates`, `complete` |
+| `directory.export` | `now`, `trust`, `steps` | `records`: retained signed records as JSON text, everything that a successor needs |
+| `evidence.assess` | `observer`, `scope`, `now`, `rows` | one entry for each subject |
+| `case.evaluate` | `slug`, `facts` for one of the nine published cases | `result`: `MATCH`, `CONTRADICTION` or `INCONCLUSIVE` |
+
+### `directory.run`
+
+`steps` run in order: `{"ingest": "<record text>", "source": "mirror-a"}` gives one signed record from a source, `{"restart": true}` ends the process state and continues from what was saved, `{"now": 1900000100}` sets the clock. A refused record does not end the run.
+
+`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). A requirement your program cannot check makes the answer `unsupported`. Never ignore it.
+
+`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known gap or conflict could hide a candidate. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing.
+
+### `evidence.assess`
+
+Each row is one observation that the observer already authenticated:
+
+| Member | Meaning |
+| --- | --- |
+| `subject` | `issuer`, `role`, `capability`, `release`, `basis` (reference of the evidentiary basis) |
+| `observer`, `scope` | for whom the row counts |
+| `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. |
+| `revision`, `corrects` | `corrects` names the revision that this row replaces, or `null` |
+| `observed`, `mature`, `expires` | integer seconds, expiry is exclusive |
+| `outcome` | `useful`, `adverse` or `unknown` |
+| `independent` | the outcome was checked independently |
+| `disputed`, `payment_disputed` | booleans |
+| `funding` | `independent_knc`, `sponsored`, `related`, `free` or `other` |
+| `funder` | effective funder or `null` |
+| `net` | retained eligible fee in the smallest unit as decimal text |
+| `final` | the payment is final |
+
+The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support.
+
+## Taking part with a new language
+
+1. Read the profile and write your program from it. Record what you had to guess.
+2. Keep that first version and its results.
+3. Write the adapter, fill in the [independence declaration](independence-declaration.schema.json) and run `python3 runners/run.py --impl NAME=COMMAND`.
+4. Add your program beside the others: `--impl py=... --impl go=... --impl rust=./target/release/wwap-exam`. The runner exchanges records in every direction.
+5. Publish the result file. Nobody has to approve it.
+
+A Rust, TypeScript, Java, C++ or closed program uses the same steps. For a closed program the declaration names the vendor and the version and leaves the source empty.

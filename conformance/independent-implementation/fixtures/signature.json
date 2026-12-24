@@ -1,0 +1,2512 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "SIG-001",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.signing_input",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "575741502d534552564943452f302e31007b2261756469656e6365223a2264656d6f222c226361706162696c697479223a2274656d706f72616c2d7374616e64696e672e6578616d696e65222c22656666656374223a226f627365727665222c22656e64706f696e74223a2268747470733a2f2f736572766963652e6578616d706c652f617069222c2265787069726573223a323030303030303030302c22697373756572223a2264656d6f3a73657276696365222c2270726f66696c65223a22575741502d534552564943452f302e31222c2270726f6f66223a2270726f6f662d7631222c227261696c73223a5b7b22616c6c6f7765645f69737375657273223a5b2264656d6f3a736574746c656d656e74225d2c2261737365745f6964223a224b4e432d47454e45534953222c226578706f6e656e74223a362c2266696e616c697479223a22626f6f6b6564222c226f7065726174696f6e73223a5b2272657365727665222c22737461747573222c227265636f6e63696c65222c22726566756e64225d2c2270726f6f665f706f6c696379223a22626f6f6b2d7631222c227261696c5f6964223a22636c656172696e67227d5d2c2272656c65617365223a227631222c22726f6c65223a2273657276696365222c2273657175656e6365223a312c2273706f6e736f726564223a66616c73652c227465726d73223a227465726d732d7631222c227472616e73706f7274223a224854545053227d"
+        }
+      }
+    },
+    {
+      "id": "SIG-002",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.signing_input",
+      "input": {
+        "raw": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"issuer\": \"demo:service\",\n  \"role\": \"service\",\n  \"capability\": \"temporal-standing.examine\",\n  \"release\": \"v1\",\n  \"audience\": \"demo\",\n  \"sequence\": 1,\n  \"expires\": 2000000000,\n  \"transport\": \"HTTPS\",\n  \"endpoint\": \"https://service.example/api\",\n  \"terms\": \"terms-v1\",\n  \"proof\": \"proof-v1\",\n  \"effect\": \"observe\",\n  \"sponsored\": false,\n  \"rails\": [\n    {\n      \"rail_id\": \"clearing\",\n      \"asset_id\": \"KNC-GENESIS\",\n      \"exponent\": 6,\n      \"proof_policy\": \"book-v1\",\n      \"finality\": \"booked\",\n      \"operations\": [\n        \"reserve\",\n        \"status\",\n        \"reconcile\",\n        \"refund\"\n      ],\n      \"allowed_issuers\": [\n        \"demo:settlement\"\n      ]\n    }\n  ]\n}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "575741502d534552564943452f302e31007b2261756469656e6365223a2264656d6f222c226361706162696c697479223a2274656d706f72616c2d7374616e64696e672e6578616d696e65222c22656666656374223a226f627365727665222c22656e64706f696e74223a2268747470733a2f2f736572766963652e6578616d706c652f617069222c2265787069726573223a323030303030303030302c22697373756572223a2264656d6f3a73657276696365222c2270726f66696c65223a22575741502d534552564943452f302e31222c2270726f6f66223a2270726f6f662d7631222c227261696c73223a5b7b22616c6c6f7765645f69737375657273223a5b2264656d6f3a736574746c656d656e74225d2c2261737365745f6964223a224b4e432d47454e45534953222c226578706f6e656e74223a362c2266696e616c697479223a22626f6f6b6564222c226f7065726174696f6e73223a5b2272657365727665222c22737461747573222c227265636f6e63696c65222c22726566756e64225d2c2270726f6f665f706f6c696379223a22626f6f6b2d7631222c227261696c5f6964223a22636c656172696e67227d5d2c2272656c65617365223a227631222c22726f6c65223a2273657276696365222c2273657175656e6365223a312c2273706f6e736f726564223a66616c73652c227465726d73223a227465726d732d7631222c227472616e73706f7274223a224854545053227d"
+        }
+      }
+    },
+    {
+      "id": "SIG-003",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.signing_input",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "575741502d534552564943452f302e31007b2261756469656e6365223a2264656d6f222c226361706162696c697479223a2274656d706f72616c2d7374616e64696e672e6578616d696e65222c22697373756572223a2264656d6f3a73657276696365222c2270726f66696c65223a22575741502d534552564943452f302e31222c22726f6c65223a2273657276696365222c2273657175656e6365223a322c2277697468647261776e223a747275657d"
+        }
+      }
+    },
+    {
+      "id": "SIG-004",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.signing_input",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-005",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.sign",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+        "secret_key": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {}
+      }
+    },
+    {
+      "id": "SIG-006",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.sign",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+        "secret_key": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {}
+      }
+    },
+    {
+      "id": "SIG-007",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "`secret_key`: 32-byte seed as hex",
+      "op": "offer.sign",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+        "secret_key": "deadbeef"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-008",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service",
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-009",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+            "key": "settlement_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:settlement",
+            "role": "settlement"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-010",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "withdrawal",
+          "body": {
+            "issuer": "demo:service",
+            "sequence": 2,
+            "withdrawn": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-011",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "reformat"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-012",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-013",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "profile"
+                ],
+                "value": "WWAP-SERVICE/0.2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC",
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-014",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "issuer"
+                ],
+                "value": "demo:service-b"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-015",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "role"
+                ],
+                "value": "adapter"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-016",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "capability"
+                ],
+                "value": "other.cap"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-017",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "release"
+                ],
+                "value": "v2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-018",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "audience"
+                ],
+                "value": "demo2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-019",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "sequence"
+                ],
+                "value": 2
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-020",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "expires"
+                ],
+                "value": 2000000001
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-021",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "transport"
+                ],
+                "value": "MCP"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-022",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "endpoint"
+                ],
+                "value": "https://evil.example/api"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-023",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "terms"
+                ],
+                "value": "terms-v2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-024",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "proof"
+                ],
+                "value": "proof-v2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-025",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "effect"
+                ],
+                "value": "execute"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-026",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "sponsored"
+                ],
+                "value": true
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-027",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails"
+                ],
+                "value": []
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-028",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "rail_id"
+                ],
+                "value": "clearing-2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-029",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "asset_id"
+                ],
+                "value": "fiat:EUR"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-030",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "exponent"
+                ],
+                "value": 4
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-031",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "proof_policy"
+                ],
+                "value": "book-v2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-032",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "finality"
+                ],
+                "value": "final"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-033",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "operations"
+                ],
+                "value": [
+                  "status",
+                  "reconcile"
+                ]
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-034",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "rails",
+                  0,
+                  "allowed_issuers"
+                ],
+                "value": [
+                  "demo:settlement-b"
+                ]
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-035",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "sequence"
+                ],
+                "value": 3
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-036",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "capability"
+                ],
+                "value": "other.cap"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-037",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "audience"
+                ],
+                "value": "demo2"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "demo2"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-038",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "flip_sig"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-039",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "the signature in lowercase hexadecimal (128 characters).",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "truncate_sig",
+                "len": 64
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-040",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "A single advertisement has the body below plus exactly one `signature` string.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "delete",
+                "path": [
+                  "signature"
+                ]
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNAUTHENTIC",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "SIG-041",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "replace_raw",
+                "old": "\"signature\":",
+                "new": "\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"signature\":"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-042",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "the signature in lowercase hexadecimal (128 characters).",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "upper_sig"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "open": "INTERFACE.md specifies lowercase hexadecimal for signatures while PROFILE.md leaves encoding to the authentication profile, so a case-insensitive hex parser may accept uppercase.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED",
+            "UNAUTHENTIC"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SIG-043",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_b"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-044",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": []
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-045",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-046",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "other-aud"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-047",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"signature\":\"e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-048",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Sign the ASCII profile followed by a zero byte and the canonical unsigned body.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "set",
+                "path": [
+                  "profile"
+                ],
+                "value": "WWAP-OTHER/0.1"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC",
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    }
+  ],
+  "rfc8032_known_answers": [
+    {
+      "source": "from RFC 8032",
+      "vector": "RFC 8032 section 7.1 TEST 1",
+      "key_name": "service_a",
+      "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "message_hex": "",
+      "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+    },
+    {
+      "source": "from RFC 8032",
+      "vector": "RFC 8032 section 7.1 TEST 2",
+      "key_name": "settlement_a",
+      "seed": "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+      "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+      "message_hex": "72",
+      "signature_hex": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+    },
+    {
+      "source": "from RFC 8032",
+      "vector": "RFC 8032 section 7.1 TEST 3",
+      "key_name": "service_b",
+      "seed": "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+      "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+      "message_hex": "af82",
+      "signature_hex": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a"
+    },
+    {
+      "source": "from RFC 8032",
+      "vector": "RFC 8032 section 7.1 TEST SHA(abc)",
+      "key_name": "other_a",
+      "seed": "833fe62409237b9d62ec77587520911e9a759cec1d19755b7da901b96dca3d42",
+      "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+      "message_hex": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f",
+      "signature_hex": "dc2a4459e7369633a52b1bf277839a00201009a3efbf3ecb69bea2186c26b58909351fc9ac90b3ecfdfbc7c66431e0303dca179c138ac17ad9bef1177331a704"
+    }
+  ]
+}

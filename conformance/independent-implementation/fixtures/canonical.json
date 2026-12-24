@@ -1,0 +1,371 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "CAN-001",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": " { \"b\" : 1 , \"a\" : 2 } "
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a322c2262223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-002",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"z\":[3,1,2],\"a\":{\"d\":true,\"c\":false,\"b\":null}}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a7b2262223a6e756c6c2c2263223a66616c73652c2264223a747275657d2c227a223a5b332c312c325d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-003",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\ue000\":1,\"\\ud800\\udc00\":2}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b22f0908080223a322c22ee8080223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-004",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\ufb33\":1,\"\\ud83d\\ude00\":2,\"a\":3,\"\\u00e9\":4}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a332c22c3a9223a342c22f09f9880223a322c22efacb3223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-005",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"s\":\"\\u0041\\/\\b\\f\\n\\r\\t\\u0000\\u000B\\u001F\\u00e9\\ud83d\\ude00\\\"\\\\\"}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2273223a22412f5c625c665c6e5c725c745c75303030305c75303030625c7530303166c3a9f09f98805c225c5c227d"
+        }
+      }
+    },
+    {
+      "id": "CAN-006",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\u0062\":1,\"a\":2}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a322c2262223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-007",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"arr\":[],\"obj\":{}}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b22617272223a5b5d2c226f626a223a7b7d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-008",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"max\":9007199254740991,\"min\":-9007199254740991,\"zero\":0}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b226d6178223a393030373139393235343734303939312c226d696e223a2d393030373139393235343734303939312c227a65726f223a307d"
+        }
+      }
+    },
+    {
+      "id": "CAN-009",
+      "kind": "unresolved",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":9007199254740992}"
+      },
+      "open": "RFC 8785 serializes 2^53 as 9007199254740992, while I-JSON validation rejects integers outside [-(2^53)+1, (2^53)-1].",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "bytes": "7b226e223a393030373139393235343734303939327d"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAN-010",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1.0}"
+      },
+      "open": "General RFC 8785 serializes 1.0 as 1, while applying the pilot no-floats rule inside canonical refuses it.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "bytes": "7b226e223a317d"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAN-011",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1e3}"
+      },
+      "open": "General RFC 8785 serializes 1e3 as 1000, while applying the pilot no-floats rule inside canonical refuses it.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "bytes": "7b226e223a313030307d"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAN-012",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1.5}"
+      },
+      "open": "General RFC 8785 serializes 1.5 as 1.5, while applying the pilot no-floats rule inside canonical refuses it.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "bytes": "7b226e223a312e357d"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAN-013",
+      "kind": "unresolved",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":-0}"
+      },
+      "open": "RFC 8785 normalizes -0 to 0, while a strict integer-only pilot canonicalizer may refuse -0.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "bytes": "7b226e223a307d"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAN-014",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,\"a\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-015",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,\"\\u0061\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-016",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"s\":\"\\ud800\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-017",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-018",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-019",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":NaN}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-020",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1} {\"b\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    }
+  ]
+}

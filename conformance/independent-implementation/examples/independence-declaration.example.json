@@ -1,0 +1,87 @@
+{
+  "schema": "WWAA-INDEPENDENCE-DECLARATION/0.1",
+  "subject_implementation": {
+    "name": "acme-wwap-engine",
+    "version": "0.1.0",
+    "vendor": "Acme Systems Ltd.",
+    "language": "Rust",
+    "runtime": "native binary (x86_64-linux)",
+    "source_available": false,
+    "source_reference": null
+  },
+  "compared_against": [
+    {
+      "name": "go-wwap-exam",
+      "version": "0.1.0",
+      "vendor": "Independent Contributor B",
+      "language": "Go",
+      "runtime": "Go 1.23",
+      "source_available": true,
+      "source_reference": "git:0123456789abcdef"
+    }
+  ],
+  "specification": {
+    "revision": "WWAA v5.6.2 + CORE-104 review 2026-12-23",
+    "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "profile": "WWAP-SERVICE/0.1",
+    "negotiated_profile": "EXAM-ED25519/0.1"
+  },
+  "dimensions": {
+    "source": {
+      "status": "demonstrated",
+      "reason": "Written from specification text alone without viewing compared source, tests or traces."
+    },
+    "language": {
+      "status": "demonstrated",
+      "reason": "Rust versus Go."
+    },
+    "runtime": {
+      "status": "demonstrated",
+      "reason": "Native Rust binary versus Go runtime."
+    },
+    "library": {
+      "status": "demonstrated",
+      "reason": "No shared protocol, JSON or cryptographic library; uses Rust ed25519-dalek versus Go crypto/ed25519."
+    },
+    "test_author": {
+      "status": "demonstrated",
+      "reason": "Suite fixtures written by a separate author from specification text alone."
+    },
+    "organization": {
+      "status": "demonstrated",
+      "reason": "Two separate organizations with no shared engineering staff."
+    },
+    "infrastructure": {
+      "status": "not_demonstrated",
+      "reason": "Both adapters ran on one examination host over stdio."
+    },
+    "administration": {
+      "status": "not_demonstrated",
+      "reason": "One examiner launched both programs with synthetic test keys."
+    },
+    "evidence_custody": {
+      "status": "not_applicable",
+      "reason": "Synthetic fixtures only; no live operator records."
+    },
+    "economic": {
+      "status": "demonstrated",
+      "reason": "Neither party pays, owns or depends on the other."
+    }
+  },
+  "shared_dependencies": [],
+  "independent_phase": {
+    "started_at": "2026-12-23T12:00:00Z",
+    "first_result_preserved": true,
+    "first_result_reference": "reports/first-run-result.json",
+    "consulted_other_implementation": false
+  },
+  "declarant": {
+    "name": "Jane Doe",
+    "organization": "Acme Systems Ltd.",
+    "declared_at": "2026-12-23T16:00:00Z"
+  },
+  "limits": [
+    "Examined as a black box without source publication.",
+    "Synthetic test keys and single-host stdio run; no operator independence (L4) claimed."
+  ]
+}

@@ -1,0 +1,2801 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "OFF-001",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "A single advertisement has the body below plus exactly one `signature` string.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service",
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-002",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "An empty list on a service means no fee for this offering. It cannot authorize a later charge.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "rails": []
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-003",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "role": "settlement",
+            "effect": "settle"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-004",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "withdrawal",
+          "body": {
+            "sequence": 2,
+            "withdrawn": true
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-005",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"MCP\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "transport": "MCP"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-006",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"A2A\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "transport": "A2A"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-007",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"execute\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-008",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-009",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-010",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"execute\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-011",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-012",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-013",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"execute\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-014",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Issuer, audience, capability and role",
+      "quote": "Use `service`, `adapter` or `settlement` and a nonexclusive capability identifier.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"oracle\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-015",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"delete\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-016",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"GRPC\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED",
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-017",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-018",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-OTHER/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-019",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-020",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-021",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-022",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-023",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-024",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-025",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-026",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-027",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-028",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-029",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-030",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-031",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-032",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-033",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-034",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-035",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-036",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-037",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-038",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-039",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-040",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-041",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-042",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-043",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":null,\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-044",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":null,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-045",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":null,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-046",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":null,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-047",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":null}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-048",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "Refuse missing required semantics.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":null,\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-049",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[null]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-050",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":null,\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-051",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-052",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-053",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-054",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-055",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-056",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "An empty list on a service means no fee for this offering. It cannot authorize a later charge.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}"
+      },
+      "open": "Rails row says an empty list on a service means no fee without stating whether an adapter shares that rule.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer",
+            "body": {
+              "role": "adapter",
+              "rails": []
+            }
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFF-057",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Rails",
+      "quote": "An empty list on a service means no fee for this offering. It cannot authorize a later charge.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[]}"
+      },
+      "open": "Rails row explains empty rails only for a service without explicitly banning empty rails on a settlement offer.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer",
+            "body": {
+              "role": "settlement",
+              "rails": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-058",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Operations",
+      "quote": "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "Operations row says 'Include status and reconciliation' without naming exact string tokens or stating whether offer.check rejects omissions.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-059",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"extra\":\"nope\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-060",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"],\"network\":\"mainnet\"}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-061",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-062",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"sequence\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-063",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"\\u0073equence\":1}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-064",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-065",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-066",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"\\u0069ssuer\":\"demo:\\u0073ervice\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https:\\/\\/service.example\\/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service",
+            "endpoint": "https://service.example/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-067",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-068",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-069",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"cap\\tname\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-070",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\\n\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-071",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\\u0000a\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-072",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"termsv1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-073",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"café\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-074",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:​service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-075",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"﻿temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-076",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1‮2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-077",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo a\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-078",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-😀\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-079",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"rail​id\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-080",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNCé\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-081",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-082",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\\u0000\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-083",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"op​1\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-084",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:é\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-085",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"a\",\"role\":\"service\",\"capability\":\"b\",\"release\":\"c\",\"audience\":\"d\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"e\",\"proof\":\"f\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-086",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"role\":\"service\",\"capability\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"release\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"audience\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"proof\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-087",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-088",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-089",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"asset_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"exponent\":2,\"proof_policy\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"finality\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"operations\":[\"status\",\"reconcile\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"allowed_issuers\":[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-090",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-091",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Identifiers are 1–256 printable non-space ASCII characters.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-092",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sequence and expiry",
+      "quote": "Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":0,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-093",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sequence and expiry",
+      "quote": "Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":-1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-094",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":9007199254740991,\"expires\":9007199254740991,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "sequence": 9007199254740991,
+            "expires": 9007199254740991
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-095",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":9007199254740992,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-096",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":9007199254740992,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-097",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":-1,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-098",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Sequence and expiry",
+      "quote": "Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":0,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "Expiry is an unsigned integer in Unix seconds, leaving open whether expires: 0 is accepted as valid syntax or refused as non-positive.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer",
+            "body": {
+              "expires": 0
+            }
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFF-099",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1.5,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-100",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1.0,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md rejects floats without stating whether integer-valued float syntax like 1.0 is rejected lexically or accepted as integer 1.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer",
+            "body": {
+              "sequence": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-101",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":1e3,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md rejects floats without stating whether exponent notation like 1e3 is rejected lexically or accepted as integer 1000.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer",
+            "body": {
+              "expires": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-102",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6.0,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md rejects floats without stating whether 6.0 in exponent is rejected lexically or accepted as integer 6.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-103",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":\"1\",\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-104",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":\"2000000000\",\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-105",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":\"6\",\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-106",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sponsorship",
+      "quote": "Explicit Boolean.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":0,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-107",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sponsorship",
+      "quote": "Explicit Boolean.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":1,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-108",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sponsorship",
+      "quote": "Explicit Boolean.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":\"false\",\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-109",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":true,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-110",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Counters use safe unsigned JSON integers.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":true,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-111",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:JPY\",\"exponent\":false,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-112",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"fiat:JPY\",\"exponent\":0,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-113",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"asset:ETH\",\"exponent\":18,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-114",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"asset:ETH\",\"exponent\":19,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-115",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"asset:ETH\",\"exponent\":-1,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-116",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":8,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-117",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Exponent is 0–18, exactly 6 for KNC-GENESIS.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":0,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-118",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"rail-0\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-1\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-2\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-3\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-4\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-5\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-6\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-7\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-8\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-9\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-10\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-11\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-12\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-13\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-14\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-15\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-119",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"rail-0\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-1\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-2\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-3\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-4\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-5\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-6\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-7\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-8\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-9\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-10\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-11\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-12\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-13\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-14\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-15\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"rail-16\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-120",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"op-0\",\"op-1\",\"op-2\",\"op-3\",\"op-4\",\"op-5\",\"op-6\",\"op-7\",\"op-8\",\"op-9\",\"op-10\",\"op-11\",\"op-12\",\"op-13\",\"op-14\",\"op-15\",\"op-16\",\"op-17\",\"op-18\",\"op-19\",\"op-20\",\"op-21\",\"op-22\",\"op-23\",\"op-24\",\"op-25\",\"op-26\",\"op-27\",\"op-28\",\"op-29\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-121",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"op-0\",\"op-1\",\"op-2\",\"op-3\",\"op-4\",\"op-5\",\"op-6\",\"op-7\",\"op-8\",\"op-9\",\"op-10\",\"op-11\",\"op-12\",\"op-13\",\"op-14\",\"op-15\",\"op-16\",\"op-17\",\"op-18\",\"op-19\",\"op-20\",\"op-21\",\"op-22\",\"op-23\",\"op-24\",\"op-25\",\"op-26\",\"op-27\",\"op-28\",\"op-29\",\"op-30\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-122",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settle-0\",\"demo:settle-1\",\"demo:settle-2\",\"demo:settle-3\",\"demo:settle-4\",\"demo:settle-5\",\"demo:settle-6\",\"demo:settle-7\",\"demo:settle-8\",\"demo:settle-9\",\"demo:settle-10\",\"demo:settle-11\",\"demo:settle-12\",\"demo:settle-13\",\"demo:settle-14\",\"demo:settle-15\",\"demo:settle-16\",\"demo:settle-17\",\"demo:settle-18\",\"demo:settle-19\",\"demo:settle-20\",\"demo:settle-21\",\"demo:settle-22\",\"demo:settle-23\",\"demo:settle-24\",\"demo:settle-25\",\"demo:settle-26\",\"demo:settle-27\",\"demo:settle-28\",\"demo:settle-29\",\"demo:settle-30\",\"demo:settle-31\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-123",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settle-0\",\"demo:settle-1\",\"demo:settle-2\",\"demo:settle-3\",\"demo:settle-4\",\"demo:settle-5\",\"demo:settle-6\",\"demo:settle-7\",\"demo:settle-8\",\"demo:settle-9\",\"demo:settle-10\",\"demo:settle-11\",\"demo:settle-12\",\"demo:settle-13\",\"demo:settle-14\",\"demo:settle-15\",\"demo:settle-16\",\"demo:settle-17\",\"demo:settle-18\",\"demo:settle-19\",\"demo:settle-20\",\"demo:settle-21\",\"demo:settle-22\",\"demo:settle-23\",\"demo:settle-24\",\"demo:settle-25\",\"demo:settle-26\",\"demo:settle-27\",\"demo:settle-28\",\"demo:settle-29\",\"demo:settle-30\",\"demo:settle-31\",\"demo:settle-32\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-124",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md requires at most 16 unique rail tuples without stating whether duplicate rail entries are refused or deduplicated.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-125",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\"],\"allowed_issuers\":[\"demo:settlement\"]},{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md does not specify whether rail uniqueness is keyed by the 5-tuple (rail, asset, exponent, proof_policy, finality) or the full rail object.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-126",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\",\"status\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md specifies at most 32 distinct identifiers per operation list without stating whether duplicate list elements are refused or allowed.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-127",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\",\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md specifies at most 32 distinct identifiers per issuer list without stating whether duplicate list elements are refused or allowed.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-128",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:8443/v1/examine\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-129",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer"
+        }
+      }
+    },
+    {
+      "id": "OFF-130",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api?v=1\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md requires an HTTPS locator without stating whether query strings are permitted in endpoint URLs.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFF-131",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api#frag\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "PROFILE.md requires an HTTPS locator without stating whether URL fragments are permitted in endpoint URLs.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-132",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, table row Transport, endpoint and effect",
+      "quote": "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"HTTPS://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "RFC 3986 URL schemes are case-insensitive, while a literal prefix check rejects uppercase HTTPS.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFF-133",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/café\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "open": "RFC 3986 URIs disallow raw non-ASCII characters, while IRI-lenient URL parsers accept UTF-8 paths.",
+      "allow": [
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        },
+        {
+          "status": "ok",
+          "value": {
+            "kind": "offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OFF-134",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"http://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-135",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"wss://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-136",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"ftp://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-137",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"/api/v1\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-138",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-139",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https:///nohost\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-140",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://user:pass@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-141",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://user@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-142",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://:pass@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-143",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-144",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/a b\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-145",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, paragraph after table",
+      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/​\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-146",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, table row Sequence and expiry",
+      "quote": "Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":0,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-147",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":1,\"withdrawn\":true}"
+      },
+      "open": "Tombstone text asks for 'a higher sequence', leaving open whether stateless offer.check accepts sequence 1 or requires sequence >= 2.",
+      "allow": [
+        {
+          "status": "ok",
+          "value": {
+            "kind": "withdrawal",
+            "body": {
+              "sequence": 1,
+              "withdrawn": true
+            }
+          }
+        },
+        {
+          "status": "refused",
+          "class": [
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFF-148",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":false}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-149",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":\"true\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-150",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"expires\":2000000000}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-151",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"endpoint\":\"https://service.example/api\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-152",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"release\":\"v1\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-153",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"extra\":1}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-154",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-155",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-156",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-157",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-158",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-159",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "id": "OFF-160",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"withdrawn\":true}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED",
+          "UNSUPPORTED"
+        ]
+      }
+    }
+  ]
+}

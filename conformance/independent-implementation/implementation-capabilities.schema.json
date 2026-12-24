@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wwaa.example/schemas/implementation-capabilities.schema.json",
+  "title": "WWAA Implementation Capabilities",
+  "description": "Capability declaration returned by the capabilities operation in INTERFACE.md. Open string lists allow new profiles, languages, roles and operations.",
+  "type": "object",
+  "required": [
+    "schema",
+    "implementation",
+    "interface",
+    "profiles",
+    "auth_profiles",
+    "operations",
+    "limits"
+  ],
+  "properties": {
+    "schema": {
+      "const": "WWAA-IMPL-CAPABILITIES/0.1"
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "version", "source_available"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "vendor": { "type": ["string", "null"] },
+        "language": { "type": ["string", "null"] },
+        "runtime": { "type": ["string", "null"] },
+        "source_available": { "type": "boolean" },
+        "source_reference": { "type": ["string", "null"] }
+      }
+    },
+    "interface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profiles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "auth_profiles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "operations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "roles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "query_requirements": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}
