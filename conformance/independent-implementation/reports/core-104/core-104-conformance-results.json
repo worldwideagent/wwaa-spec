@@ -6,7 +6,7 @@
   "repository": "https://github.com/worldwideagent/wwaa-spec",
   "starting_commit": "8ca5682532209a8e01df421c9897cc2ad97d373a",
   "main_merged": "703755c2ab14f1f88b860fb66d530f550f443388",
-  "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+  "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
   "note": "The commit before the one that adds this file and the reports"
  },
  "sdk": {
@@ -150,7 +150,7 @@
    "id": "CROSS-EXAM",
    "title": "Both programs, all four directions",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
    "command": "python3 -B conformance/independent-implementation/runners/run.py --impl wwaa-sdk=… --impl wwap-go=… --signer all --expect-open 0",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
@@ -167,11 +167,11 @@
    ]
   },
   {
-   "id": "GENERATED-1601",
+   "id": "GENERATED-1801",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1601 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1801 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -188,11 +188,11 @@
    ]
   },
   {
-   "id": "GENERATED-1602",
+   "id": "GENERATED-1802",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1602 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1802 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -209,11 +209,11 @@
    ]
   },
   {
-   "id": "GENERATED-1603",
+   "id": "GENERATED-1803",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1603 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1803 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -230,11 +230,11 @@
    ]
   },
   {
-   "id": "GENERATED-1604",
+   "id": "GENERATED-1804",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1604 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1804 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -251,11 +251,11 @@
    ]
   },
   {
-   "id": "GENERATED-1605",
+   "id": "GENERATED-1805",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1605 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1805 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -272,11 +272,11 @@
    ]
   },
   {
-   "id": "GENERATED-1606",
+   "id": "GENERATED-1806",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1606 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1806 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -293,11 +293,11 @@
    ]
   },
   {
-   "id": "GENERATED-1607",
+   "id": "GENERATED-1807",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1607 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1807 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -314,11 +314,11 @@
    ]
   },
   {
-   "id": "GENERATED-1608",
+   "id": "GENERATED-1808",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1608 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1808 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -335,11 +335,11 @@
    ]
   },
   {
-   "id": "GENERATED-1609",
+   "id": "GENERATED-1809",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1609 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1809 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -356,11 +356,11 @@
    ]
   },
   {
-   "id": "GENERATED-1610",
+   "id": "GENERATED-1810",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1610 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1810 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -377,11 +377,11 @@
    ]
   },
   {
-   "id": "GENERATED-1611",
+   "id": "GENERATED-1811",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1611 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1811 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -398,11 +398,11 @@
    ]
   },
   {
-   "id": "GENERATED-1612",
+   "id": "GENERATED-1812",
    "title": "Generated inputs without expected answers",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1612 --count 5000",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1812 --count 5000",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
     "python": "3.12",
@@ -422,7 +422,7 @@
    "id": "SPEC-FAST",
    "title": "Checks of the specification, with CORE-101 to CORE-105 and the reading copy",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
    "command": "python -B composition/check.py fast",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
@@ -435,7 +435,7 @@
     "passed": 102,
     "failed": 0
    },
-   "output_digest": "sha256:626d0950f7dd7aedfa56aa9b23c55130f5da1a2eda7917e12b012786e848aac7",
+   "output_digest": "sha256:a406d6544264feaf01d8f2996c5f08cbd8b6aeabc7851368a00c98da2646cad3",
    "output_end": [
     "Published manuscript trace: {\"decisions\": 226, \"direct_links\": 89, \"family_only\": 924, \"fixture_only\": 7, \"requirement_candidates\": 1013, \"unlinked_including_fixtures\": 931}",
     "Checked 28 boundaries and 401 links. Inventory checks do not qualify products.",
@@ -461,7 +461,7 @@
    "id": "SPEC-SERVICES",
    "title": "Reading copy matches its sources",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
    "command": "python -B composition/build_reliance.py --services --check && python -B composition/publish_review.py --check",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
@@ -482,7 +482,7 @@
    "id": "SPEC-EDITION",
    "title": "Checks of the published edition",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
    "command": "The first three steps of ci/composition.yml that need no product checkout",
    "environment": {
     "system": "macOS 15.8.1, x86-64",
@@ -504,7 +504,7 @@
    "id": "COMPOSITION-SDK",
    "title": "Checks of CORE-101 to CORE-103 with the SDK: standing, downstream, exchange, scenarios, removed rules, priority, controls",
    "repository": "https://github.com/worldwideagent/wwaa-spec",
-   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "commit": "05738921bcb390a8c645e0868fe74fc68c38522a",
    "command": "python -B composition/test_standing_sdk.py, test_downstream.py, downstream/test_exchange.py, test_scenarios.py --memory, scenario_controls.py, coverage/test_priority.py, coverage/controls.py, each with --sdk PATH_OF_THE_SDK",
    "environment": {
     "system": "macOS 15.8.1, x86-64",

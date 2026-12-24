@@ -21,8 +21,8 @@
   }
  ],
  "specification": {
-  "revision": "284933d10296b2a22f3f12a295d45aa904fb4fee",
-  "digest": "sha256:ee80e8d8bcc7998a07ae525df66e85148340ae89cb411c073d65dab2d6db26c8",
+  "revision": "05738921bcb390a8c645e0868fe74fc68c38522a",
+  "digest": "sha256:6b5ec0b2cc5191148cc3ba11b631aefc293a7e742803fc12bfca82f5ce08e2f3",
   "profile": "WWAP-SERVICE/0.1",
   "negotiated_profile": "EXAM-ED25519/0.1"
  },

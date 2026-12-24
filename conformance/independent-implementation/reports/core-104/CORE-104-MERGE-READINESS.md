@@ -1,6 +1,6 @@
 # Merge readiness of CORE-104 and CORE-105
 
-**State of 24 December 2026 · Review candidate · Nothing here is merged, released or activated**
+**State of 24 December 2026 · Merged into `main` as a proposal and as experimental code · Nothing here is released or activated**
 
 ## Recommendation
 
@@ -22,7 +22,7 @@ A merge does not activate anything. The profile stays a proposal, KNC gets no ne
 | Text at the start | [`wwaa-spec` 8ca5682](https://github.com/worldwideagent/wwaa-spec/tree/8ca5682532209a8e01df421c9897cc2ad97d373a), branch `review/core-104-service-discovery` |
 | SDK at the start | [`wwaa` bf867c8](https://github.com/worldwideagent/wwaa/tree/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c), branch `review/core-104-service-discovery` |
 | Main branches brought in by merge | `wwaa-spec` `703755c`, `wwaa` `4536b6e`. They contain CORE-101 to CORE-103 |
-| Result | `wwaa-spec` branch [`integration/core-104-independent-conformance`](https://github.com/worldwideagent/wwaa-spec/tree/integration/core-104-independent-conformance) · `wwaa` [`763f9ca`](https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54) on the branch of the same name |
+| Result | `wwaa-spec` [`a1d8f8e`](https://github.com/worldwideagent/wwaa-spec/tree/a1d8f8e36e1c87e0cfcaa1a8a62dcd5f4fbcb3b7) and `wwaa` [`66ce7d6`](https://github.com/worldwideagent/wwaa/tree/66ce7d6b3b2667365584c875c47296d1d3df1057), both merged into `main` on 24 December 2026 as proposal and experimental code. The numbers below come from a run after the merge, with the same programs ([`763f9ca`](https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54)) and corrected links in the text |
 | OpenStay | `wwaa-poc` `63d24e6`. Not changed by this work |
 
 The review branches of the start stay as they are. The history of both integration branches contains them.
@@ -133,15 +133,15 @@ All nine areas (standing, memory, discovery, interoperability, payment, commerce
 
 ## For the maintainers
 
-- This work does not touch `docs/v5.6.3`. When it is merged, `reconciliation.csv` needs these rows. The pull requests give the numbers:
+- This work does not touch `docs/v5.6.3`. Its `reconciliation.csv` does not have these rows yet:
 
 ```csv
-wwaa-spec,integration/core-104-independent-conformance,8ca5682532209a8e01df421c9897cc2ad97d373a,703755c2ab14f1f88b860fb66d530f550f443388,NUMBER,"CORE-104 corrected, CORE-105, examination suite and reports",wwaa integration/core-104-independent-conformance,none,replaces review/core-104-service-discovery,enters main as a proposal
-wwaa,integration/core-104-independent-conformance,bf867c81294f541ebd15d1507a0dda5fe8ea7c7c,4536b6e55bbb68708eede58f4a6040ca6dfe6c9e,NUMBER,Service SDK for the corrected CORE-104 and an independent Go implementation,none,none,replaces review/core-104-service-discovery,enters main as experimental code
+wwaa-spec,integration/core-104-independent-conformance,8ca5682532209a8e01df421c9897cc2ad97d373a,703755c2ab14f1f88b860fb66d530f550f443388,4,"CORE-104 corrected, CORE-105, examination suite and reports",wwaa integration/core-104-independent-conformance,none,replaces review/core-104-service-discovery,entered main as a proposal
+wwaa,integration/core-104-independent-conformance,bf867c81294f541ebd15d1507a0dda5fe8ea7c7c,4536b6e55bbb68708eede58f4a6040ca6dfe6c9e,6,Service SDK for the corrected CORE-104 and an independent Go implementation,none,none,replaces review/core-104-service-discovery,entered main as experimental code
 ```
 
 - The workflow [independent-implementation.yml](../../../../ci/independent-implementation.yml) is a template, like the others in `ci/`. It names the SDK revision of this result.
-- Merge the SDK first, then the specification. The links from the specification to the SDK name a commit that has to be reachable.
+- The SDK was merged first, then the specification, since the specification links to a commit of the SDK. A later change that names a new SDK commit needs the same order.
 
 ## Next steps, in this order
 

@@ -112,7 +112,7 @@ The cases of an area compare a report with a published example. They test the co
 | Discovery | `payment.examine` with effect `observe`. The adapter has its own offer |
 | Privacy | Payer, payee and references are sensitive. They never belong in a catalog. |
 | Recovery | Ask for the original payment after a lost reply. Never pay again because the answer is unknown. |
-| Work with a native library | `@x402/core` 2.35.0 encoded, decoded and matched one synthetic requirement and payload in the [probe of the SDK](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/examples/x402). No facilitator, no signature check, no funds. |
+| Work with a native library | `@x402/core` 2.35.0 encoded, decoded and matched one synthetic requirement and payload in the [probe of the SDK](https://github.com/worldwideagent/wwaa/tree/main/examples/x402). No facilitator, no signature check, no funds. |
 | Still missing | Verification on a live rail, a rule for finality, access to a ledger that the payee does not control. |
 
 ## Commerce and booking
