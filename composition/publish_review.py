@@ -26,8 +26,7 @@ edition.TITLE = "WWAA / CORE-104 and CORE-105 review candidate over v5.6.3"
 edition.GROUP = "Review candidate / CORE-104 and CORE-105"
 edition.HEADER = "WWAA   /   Review candidate"
 edition.KEYWORDS = "WWAA, CORE-104, CORE-105, WWAP-SERVICE, review candidate"
-edition.BLOB = ("https://github.com/worldwideagent/wwaa-spec/blob/"
-                "integration/core-104-independent-conformance/")
+edition.BLOB = ("https://github.com/worldwideagent/wwaa-spec/blob/main/")
 
 
 class Review(edition.Edition):

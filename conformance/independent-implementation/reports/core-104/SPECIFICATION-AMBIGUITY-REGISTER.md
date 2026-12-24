@@ -2,7 +2,7 @@
 
 Two outside builders had to write a program from the text of CORE-104 alone, as it was at commit `8ca5682532209a8e01df421c9897cc2ad97d373a`. Wherever the text did not decide what a program has to do, they wrote an entry. This register shows every entry and what became of it.
 
-The [full entries](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/implementations/go/AMBIGUITIES.md) hold, for each number, the exact sentence with file and line, what stays undefined, the possible readings, the effect between two programs, the provisional choice and the clarification asked for. They were written before any comparison. The Python program was not used to answer any of them. Where the corrected text follows the Python program, the reason is stated in the column "Decision".
+The [full entries](https://github.com/worldwideagent/wwaa/blob/main/implementations/go/AMBIGUITIES.md) hold, for each number, the exact sentence with file and line, what stays undefined, the possible readings, the effect between two programs, the provisional choice and the clarification asked for. They were written before any comparison. The Python program was not used to answer any of them. Where the corrected text follows the Python program, the reason is stated in the column "Decision".
 
 Result: 39 entries. 33 are settled by an exact rule in the text. 6 are settled by saying who decides, because this profile does not own the question (AMB-003, 010, 021, 026, 031, 033). None is open for version 0.1. Section 5 of the [profile](../../../../docs/proposals/service-discovery/PROFILE.md) lists what a later version could do better.
 

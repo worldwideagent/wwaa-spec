@@ -7,7 +7,7 @@
   "language": "Go",
   "runtime": "go1.27.1",
   "source_available": true,
-  "source_reference": "https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go"
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/e36f40d/implementations/go"
  },
  "compared_against": [
   {

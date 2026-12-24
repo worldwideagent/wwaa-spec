@@ -76,6 +76,7 @@ The public v5.6 PDF and Markdown come from the same edited manuscript. The PDF i
 The specification stands on its own. Nobody needs the software below to implement it.
 
 - [worldwideagent/wwaa](https://github.com/worldwideagent/wwaa): a Python SDK by the specification's publisher.
+- [worldwideagent/wwaa-node](https://github.com/worldwideagent/wwaa-node): an experimental Go program by the specification's publisher. It runs one node of a peer-to-peer mesh for public records. It takes part in test meshes only.
 
 - [worldwideagent/wwaa-poc](https://github.com/worldwideagent/wwaa-poc): a working concept of an implementation, written by the specification's publisher. It shows one potential application built on the protocol, OpenStay, an Airbnb-style rental app. It is not a reference implementation; its [`LIMITATIONS_AND_RECONCILIATION.md`](https://github.com/worldwideagent/wwaa-poc/blob/main/LIMITATIONS_AND_RECONCILIATION.md) lists where it departs from this specification.
 

@@ -1,6 +1,6 @@
 # The independent Go implementation
 
-**State of 24 December 2026 · Source: [implementations/go](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go) · Standard library only**
+**State of 24 December 2026 · Source: [implementations/go](https://github.com/worldwideagent/wwaa/tree/main/implementations/go) · Standard library only**
 
 **Question.** Can somebody build WWAP-SERVICE/0.1 from the published text alone? **Answer: yes for the basic exchange, with 39 places where the text had to be guessed at.** The first version signed and read every record that the Python SDK signed, and found the same candidates in all 104 searches that both supported. The guesses are in the [register of ambiguities](SPECIFICATION-AMBIGUITY-REGISTER.md). The text now answers each one.
 
@@ -22,7 +22,7 @@
 | Seventh version | After the eighth reader. An agent got the changed sentences about what a successor can miss and what follows from them in words, and no new case. Two more sessions made the form of requests exact and added tests |
 | History | Each version is a commit of its own |
 
-The complete record, with the tasks, the digests and the checks of the sandbox, is in the [clean-room folder](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go/cleanroom). The declarations of the [first](declarations/go.json) and the [present](declarations/go-corrected.json) version state each dimension of independence.
+The complete record, with the tasks, the digests and the checks of the sandbox, is in the [clean-room folder](https://github.com/worldwideagent/wwaa/tree/main/implementations/go/cleanroom). The declarations of the [first](declarations/go.json) and the [present](declarations/go-corrected.json) version state each dimension of independence.
 
 ## What it covers
 
