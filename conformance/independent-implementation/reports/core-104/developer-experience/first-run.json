@@ -1,0 +1,1860 @@
+{
+ "schema": "WWAA-DEVELOPER-EXAMINATION/0.1",
+ "examined": "https://github.com/worldwideagent/wwaa at bf867c81294f541ebd15d1507a0dda5fe8ea7c7c, installed package",
+ "work_started": "2026-12-23T17:34:46-06:00",
+ "work_completed": "2026-12-23T17:56:40-06:00",
+ "note": "Shortened copy of the first examination. Nothing was run again and no result was changed.",
+ "runs": [
+  {
+   "id": 1,
+   "label": "initial clock and attempted client CLI",
+   "command": [
+    "date '+%Y-%m-%dT%H:%M:%S%z'",
+    "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_client --help"
+   ],
+   "started": "2026-12-23T17:34:46-06:00",
+   "exit_code": 1,
+   "stdout": "2026-12-23T17:34:46-0600\n",
+   "stderr": "/work/py/bin/python3.12: No module named wwaa_client.__main__; 'wwaa_client' is a package and cannot be directly executed\n"
+  },
+  {
+   "id": 2,
+   "label": "guide vertical list and help",
+   "command": [
+    "date '+%Y-%m-%dT%H:%M:%S%z'",
+    "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.verticals list",
+    "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.verticals --help"
+   ],
+   "started": "2026-12-23T17:35:05-06:00",
+   "exit_code": 0,
+   "stdout": "Listed standing, memory, discovery, interop, payment, commerce, science, enterprise, and economics with their capabilities and synthetic cases. Help lists list, demo, examine, and init.",
+   "stderr": ""
+  },
+  {
+   "id": 3,
+   "label": "service starter help",
+   "command": [
+    "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.service_starter --help"
+   ],
+   "exit_code": 0,
+   "stdout": "usage: service_starter.py [-h] {init,check} ...",
+   "stderr": ""
+  },
+  {
+   "id": 4,
+   "label": "refund desk baseline, unbounded pytest config search",
+   "command": [
+    "PYTHONPATH=refunddesk py/bin/python3.12 -B -m pytest -q refunddesk/test_desk.py"
+   ],
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "PermissionError: [Errno 1] Operation not permitted: '/…'"
+  },
+  {
+   "id": 5,
+   "label": "result-runner invocation error before baseline test",
+   "command": [
+    "py/bin/python3.12 -B integration/dxrun.py 'refund desk baseline with bounded config' --env PYTHONPATH=refunddesk -- py/bin/python3.12 -B -m pytest -q --confcutdir=refunddesk refunddesk/test_desk.py"
+   ],
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "FileNotFoundError: [Errno 2] No such file or directory: '--env'. No test process started. The runner argument parser was corrected."
+  },
+  {
+   "id": 6,
+   "label": "result-runner invocation error before kit generation",
+   "command": [
+    "py/bin/python3.12 -B integration/dxrun.py 'generate standing refund desk kit' --env PYTHONPATH=site -- py/bin/python3.12 -B -m wwaa_core.verticals init standing integration/refunddesk"
+   ],
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "FileNotFoundError: [Errno 2] No such file or directory: '--env'. No generator process started. The runner argument parser was corrected."
+  },
+  {
+   "id": 7,
+   "label": "refund desk baseline with bounded config",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--confcutdir=refunddesk",
+    "refunddesk/test_desk.py"
+   ],
+   "env": [
+    "PYTHONPATH=refunddesk"
+   ],
+   "started": "2026-12-23T17:36:31-06:00",
+   "duration_seconds": 0.874,
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/work/py/lib/python3.12/site-packages/pytest/__main__.py\", line 9, in <module>\n    raise SystemExit(_console_main())\n                     ^^^^^^^^^^^^^^^\n  File \"/work/py/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 286, in _console_m … [2582 more characters]",
+   "error": null
+  },
+  {
+   "id": 8,
+   "label": "generate standing refund desk kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "standing",
+    "integration/refunddesk"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:36:32-06:00",
+   "duration_seconds": 0.344,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/refunddesk\",\n  \"slug\": \"standing\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 9,
+   "label": "check unmodified standing kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/refunddesk"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:36:47-06:00",
+   "duration_seconds": 0.288,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069007, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"standing.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"temporal-standing.examine\", \"issuer\": \"demo:service\", \"state\": \"T … [256 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 10,
+   "label": "run unmodified standing integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/refunddesk/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:36:47-06:00",
+   "duration_seconds": 0.226,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069007,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"standing.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [681 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 11,
+   "label": "refund desk baseline from application directory",
+   "command": [
+    "../py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--confcutdir=.",
+    "test_desk.py"
+   ],
+   "env": [
+    "PYTHONPATH=."
+   ],
+   "started": "2026-12-23T17:36:59-06:00",
+   "duration_seconds": 0.701,
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/work/py/lib/python3.12/site-packages/pytest/__main__.py\", line 9, in <module>\n    raise SystemExit(_console_main())\n                     ^^^^^^^^^^^^^^^\n  File \"/work/py/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 286, in _console_m … [2582 more characters]",
+   "error": null
+  },
+  {
+   "id": 12,
+   "label": "guide vertical synthetic demonstrations",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "demo"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:37:31-06:00",
+   "duration_seconds": 0.973,
+   "exit_code": 0,
+   "stdout": "{\n  \"schema\": \"WWAA-VERTICAL-EXAMPLE/0.1\",\n  \"mode\": \"synthetic_only\",\n  \"results\": {\n    \"standing\": {\n      \"discovery\": {\n        \"profile\": \"WWAP-SERVICE/0.1\",\n        \"offline_ready\": true,\n        \"active\": 3,\n        \"now\": 1900000000,\n        \"offers\": [\n          {\n            \"file\": \"adapter.json\",\n            \"role\": \"adapter\",\n            \"capability\": \"standing.translate\",\n           … [14219 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 13,
+   "label": "guide service evidence demonstration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_demo"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:37:32-06:00",
+   "duration_seconds": 1.111,
+   "exit_code": 0,
+   "stdout": "{\n  \"mode\": \"synthetic_offline\",\n  \"origins\": [\n    \"https://offers.example\",\n    \"https://clearing.example\"\n  ],\n  \"principal_micro\": 100000000,\n  \"fee_micro\": 100,\n  \"examiner_service\": \"demo:peer\",\n  \"stages\": {\n    \"trial\": {\n      \"rank\": [\n        \"demo:service\",\n        \"demo:peer\"\n      ],\n      \"candidates\": [\n        {\n          \"issuer\": \"demo:service\",\n          \"role\": \"service\",\n     … [6367 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 14,
+   "label": "refund desk baseline with local pytest config",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "integration/pytest.ini",
+    "refunddesk/test_desk.py"
+   ],
+   "env": [
+    "PYTHONPATH=refunddesk"
+   ],
+   "started": "2026-12-23T17:38:38-06:00",
+   "duration_seconds": 2.171,
+   "exit_code": 0,
+   "stdout": "...                                                                      [100%]\n3 passed in 1.20s\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 15,
+   "label": "public evidence API help",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-c",
+    "import wwaa_core.service_evidence as e; help(e)"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:38:40-06:00",
+   "duration_seconds": 0.179,
+   "exit_code": 0,
+   "stdout": "Help on module wwaa_core.service_evidence in wwaa_core:\n\nNAME\n    wwaa_core.service_evidence - Local service evidence projection for the CORE-104 review.\n\nDESCRIPTION\n    Only pass complete, caller-verified histories for a pinned observer and policy\n    scope (including tenant, purpose, predicate, cohort and observation window).\n    The caller authenticates owners, admits actual uses and their act … [9741 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 16,
+   "label": "list public service API names",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-c",
+    "import wwaa_core.services as s; print([n for n in dir(s) if not n.startswith(\"_\")])"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:39:21-06:00",
+   "duration_seconds": 0.236,
+   "exit_code": 0,
+   "stdout": "['BASE', 'DOMAIN', 'Directory', 'FIELDS', 'KEY', 'LIMIT', 'Match', 'PROFILE', 'RAIL', 'ROLES', 'Search', 'Subject', 'Track', 'annotations', 'asdict', 'assess', 'canonical_bytes', 'checked', 'dataclass', 'digest', 'publish', 'signed', 'strict_loads', 'urlsplit', 'validate', 'withdraw']\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 17,
+   "label": "public validation and binding API help",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-c",
+    "import wwaa_core.services as s; help(s.validate); help(s.digest); help(s.Match); help(s.Search)"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:39:28-06:00",
+   "duration_seconds": 0.185,
+   "exit_code": 0,
+   "stdout": "Help on function validate in module wwaa_core.services:\n\nvalidate(body: 'dict') -> 'dict'\n    Validate the unsigned body, reject unknown semantics and freeze a copy.\n\nHelp on function digest in module wwaa_core.canonical:\n\ndigest(tag: str, obj) -> str\n\nHelp on class Match in module wwaa_core.services:\n\nclass Match(builtins.object)\n |  Match(provider: 'Subject', settler: 'Subject | None', offer_id: … [3114 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 18,
+   "label": "check adapted refund desk kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/refunddesk"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:41:03-06:00",
+   "duration_seconds": 0.161,
+   "exit_code": 1,
+   "stdout": "{\"offline_ready\": false, \"error\": \"terms.json: invalid advertisement (unsupported or missing profile)\"}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 19,
+   "label": "check adapted refund desk kit after moving terms",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/refunddesk"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:41:17-06:00",
+   "duration_seconds": 0.138,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 2, \"now\": 1798069277, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"standing.translate\", \"issuer\": \"synthetic:refund-adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": []}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"temporal-standing.examine\", \"issuer\": \"synthetic:refund-desk\", \"state\" … [77 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 20,
+   "label": "run adapted refund desk integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/refunddesk/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:41:25-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 2,\n  \"now\": 1798069286,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"standing.translate\",\n      \"issuer\": \"synthetic:refund-adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": []\n    },\n    {\n      \"file\": \"service.json\",\n      \"role\": \"service\",\n     … [464 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 21,
+   "label": "refund desk end-to-end integration tests",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "integration/pytest.ini",
+    "integration/test_refunddesk.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:41:26-06:00",
+   "duration_seconds": 1.738,
+   "exit_code": 0,
+   "stdout": ".........                                                                [100%]\n9 passed in 1.01s\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 22,
+   "label": "generate standing vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "standing",
+    "integration/verticals/standing"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:20-06:00",
+   "duration_seconds": 0.153,
+   "exit_code": 1,
+   "stdout": "{\"error\": \"[Errno 2] No such file or directory: 'integration/verticals/standing'\"}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 23,
+   "label": "generate standing vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "standing",
+    "integration/verticals/standing"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:29-06:00",
+   "duration_seconds": 0.24,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/standing\",\n  \"slug\": \"standing\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 24,
+   "label": "check unmodified standing vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/standing"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:30-06:00",
+   "duration_seconds": 0.139,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069350, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"standing.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"temporal-standing.examine\", \"issuer\": \"demo:service\", \"state\": \"T … [256 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 25,
+   "label": "run unmodified standing vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/standing/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:30-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069350,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"standing.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [681 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 26,
+   "label": "generate memory vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "memory",
+    "integration/verticals/memory"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:30-06:00",
+   "duration_seconds": 0.203,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/memory\",\n  \"slug\": \"memory\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 27,
+   "label": "check unmodified memory vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/memory"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:31-06:00",
+   "duration_seconds": 0.136,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069351, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"memory.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"memory.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 28,
+   "label": "run unmodified memory vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/memory/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:31-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069351,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"memory.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"rol … [670 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 29,
+   "label": "generate discovery vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "discovery",
+    "integration/verticals/discovery"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:31-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/discovery\",\n  \"slug\": \"discovery\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 30,
+   "label": "check unmodified discovery vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/discovery"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:31-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069351, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"discovery.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"registry.resolve\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 31,
+   "label": "run unmodified discovery vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/discovery/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:31-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069352,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"discovery.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [673 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 32,
+   "label": "generate interop vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "interop",
+    "integration/verticals/interop"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:32-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/interop\",\n  \"slug\": \"interop\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 33,
+   "label": "check unmodified interop vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/interop"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:32-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069352, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"interop.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"message.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 34,
+   "label": "run unmodified interop vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/interop/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:32-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069352,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"interop.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [670 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 35,
+   "label": "generate payment vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "payment",
+    "integration/verticals/payment"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:32-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/payment\",\n  \"slug\": \"payment\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 36,
+   "label": "check unmodified payment vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/payment"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:32-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069353, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"payment.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"payment.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 37,
+   "label": "run unmodified payment vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/payment/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:33-06:00",
+   "duration_seconds": 0.12,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069353,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"payment.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [670 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 38,
+   "label": "generate commerce vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "commerce",
+    "integration/verticals/commerce"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:33-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/commerce\",\n  \"slug\": \"commerce\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 39,
+   "label": "check unmodified commerce vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/commerce"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:33-06:00",
+   "duration_seconds": 0.123,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069353, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"commerce.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"commerce.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\",  … [249 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 40,
+   "label": "run unmodified commerce vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/commerce/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:33-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069353,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"commerce.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [674 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 41,
+   "label": "generate science vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "science",
+    "integration/verticals/science"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:33-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/science\",\n  \"slug\": \"science\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 42,
+   "label": "check unmodified science vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/science"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:34-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069354, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"science.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"science.revalidate\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 43,
+   "label": "run unmodified science vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/science/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:34-06:00",
+   "duration_seconds": 0.124,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069354,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"science.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [673 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 44,
+   "label": "generate enterprise vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "enterprise",
+    "integration/verticals/enterprise"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:34-06:00",
+   "duration_seconds": 0.203,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/enterprise\",\n  \"slug\": \"enterprise\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 45,
+   "label": "check unmodified enterprise vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/enterprise"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:34-06:00",
+   "duration_seconds": 0.125,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069354, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"enterprise.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"enterprise.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 46,
+   "label": "run unmodified enterprise vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/enterprise/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:35-06:00",
+   "duration_seconds": 0.123,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069355,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"enterprise.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n       … [676 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 47,
+   "label": "generate economics vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.verticals",
+    "init",
+    "economics",
+    "integration/verticals/economics"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:35-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\n  \"created\": \"integration/verticals/economics\",\n  \"slug\": \"economics\",\n  \"checklist\": \"examination/checklist.json\"\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 48,
+   "label": "check unmodified economics vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/economics"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:35-06:00",
+   "duration_seconds": 0.129,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069355, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"economics.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"economics.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 49,
+   "label": "run unmodified economics vertical integration",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/economics/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:42:35-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069355,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"economics.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [676 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 50,
+   "label": "author vertical-specific native mappers and records",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/adapt_verticals.py"
+   ],
+   "env": [],
+   "started": "2026-12-23T17:44:30-06:00",
+   "duration_seconds": 0.073,
+   "exit_code": 0,
+   "stdout": "{\n  \"adapted\": [\n    \"standing\",\n    \"memory\",\n    \"discovery\",\n    \"interop\",\n    \"payment\",\n    \"commerce\",\n    \"science\",\n    \"enterprise\",\n    \"economics\"\n  ],\n  \"native_records\": 27\n}\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 51,
+   "label": "check adapted standing vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/standing"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:13-06:00",
+   "duration_seconds": 0.136,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069513, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"standing.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"temporal-standing.examine\", \"issuer\": \"demo:service\", \"state\": \"T … [256 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 52,
+   "label": "run adapted standing vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/standing/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:13-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069513,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"standing.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [2000 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 53,
+   "label": "check adapted memory vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/memory"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:13-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069513, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"memory.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"memory.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 54,
+   "label": "run adapted memory vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/memory/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:13-06:00",
+   "duration_seconds": 0.125,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069513,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"memory.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"rol … [1835 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 55,
+   "label": "check adapted discovery vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/discovery"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:13-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069513, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"discovery.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"registry.resolve\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 56,
+   "label": "run adapted discovery vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/discovery/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.124,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069514,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"discovery.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [1816 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 57,
+   "label": "check adapted interop vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/interop"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069514, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"interop.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"message.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 58,
+   "label": "run adapted interop vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/interop/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.124,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069514,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"interop.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1798 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 59,
+   "label": "check adapted payment vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/payment"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069514, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"payment.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"payment.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 60,
+   "label": "run adapted payment vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/payment/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069514,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"payment.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1906 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 61,
+   "label": "check adapted commerce vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/commerce"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:14-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069515, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"commerce.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"commerce.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\",  … [249 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 62,
+   "label": "run adapted commerce vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/commerce/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:15-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069515,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"commerce.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [1859 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 63,
+   "label": "check adapted science vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/science"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:15-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069515, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"science.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"science.revalidate\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 64,
+   "label": "run adapted science vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/science/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:15-06:00",
+   "duration_seconds": 0.121,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069515,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"science.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1775 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 65,
+   "label": "check adapted enterprise vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/enterprise"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:15-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069515, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"enterprise.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"enterprise.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 66,
+   "label": "run adapted enterprise vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/enterprise/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:15-06:00",
+   "duration_seconds": 0.127,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069516,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"enterprise.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n       … [1807 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 67,
+   "label": "check adapted economics vertical kit",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/economics"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:16-06:00",
+   "duration_seconds": 0.119,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798069516, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"economics.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"economics.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 68,
+   "label": "run adapted economics vertical integration with three native controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/economics/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:16-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798069516,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"economics.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [1857 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 69,
+   "label": "all vertical CLI correct contradicting incomplete controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/examine_cli.py"
+   ],
+   "env": [],
+   "started": "2026-12-23T17:45:16-06:00",
+   "duration_seconds": 0.067,
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/integration/examine_cli.py\", line 54, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/integration/examine_cli.py\", line 22, in main\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_rem … [209 more characters]",
+   "error": null
+  },
+  {
+   "id": 70,
+   "label": "all vertical CLI correct contradicting incomplete controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/examine_cli.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:45:24-06:00",
+   "duration_seconds": 3.149,
+   "exit_code": 0,
+   "stdout": "{\"command\": [\"/work/py/bin/python3.12\", \"-B\", \"-m\", \"wwaa_core.verticals\", \"examine\", \"standing\"], \"slug\": \"standing\", \"case\": \"correct\", \"exit_code\": 0, \"stdout\": {\"status\": \"MATCH\", \"missing\": [], \"contradicted\": [], \"slug\": \"standing\", \"mode\": \"comparison_only\", \"independently_verified\": false}, \"stderr\": \"\"}\n{\"command\": [\"/work/py/bin/python3.12\", \"-B\", \"-m\", \"wwaa_core.verticals\", \"examine\",  … [8638 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 71,
+   "label": "six newcomer mistake probes",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/mistakes.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:46:21-06:00",
+   "duration_seconds": 0.229,
+   "exit_code": 0,
+   "stdout": "{\n  \"extra_field\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"missing or unknown offer fields\"\n    },\n    \"inspect_folder\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"service.json: invalid advertisement (missing or unknown offer fields)\"\n    }\n  },\n  \"wrong_exponent\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"wrong exponent\"\n    … [4744 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 72,
+   "label": "six newcomer mistake probes with evidence reset check",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/mistakes.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:48:50-06:00",
+   "duration_seconds": 0.198,
+   "exit_code": 0,
+   "stdout": "{\n  \"extra_field\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"missing or unknown offer fields\"\n    },\n    \"inspect_folder\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"service.json: invalid advertisement (missing or unknown offer fields)\"\n    }\n  },\n  \"wrong_exponent\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"wrong exponent\"\n    … [4847 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 73,
+   "label": "newcomer mistake regression tests",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "integration/pytest.ini",
+    "integration/test_mistakes.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:48:50-06:00",
+   "duration_seconds": 1.56,
+   "exit_code": 0,
+   "stdout": "......                                                                   [100%]\n6 passed in 0.85s\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 74,
+   "label": "terms-only successor evidence reset probe on free offers",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/mistakes.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:49:29-06:00",
+   "duration_seconds": 0.242,
+   "exit_code": 0,
+   "stdout": "{\n  \"extra_field\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"missing or unknown offer fields\"\n    },\n    \"inspect_folder\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"service.json: invalid advertisement (missing or unknown offer fields)\"\n    }\n  },\n  \"wrong_exponent\": {\n    \"validate\": {\n      \"error_type\": \"ValueError\",\n      \"message\": \"wrong exponent\"\n    … [4974 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 75,
+   "label": "final application and integration test suite",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-c",
+    "integration/pytest.ini",
+    "refunddesk/test_desk.py",
+    "integration/test_refunddesk.py",
+    "integration/test_mistakes.py"
+   ],
+   "env": [
+    "PYTHONPATH=site:refunddesk"
+   ],
+   "started": "2026-12-23T17:56:01-06:00",
+   "duration_seconds": 1.902,
+   "exit_code": 0,
+   "stdout": "..................                                                       [100%]\n18 passed in 1.08s\n",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 76,
+   "label": "final check standing",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/standing"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:03-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070163, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"standing.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"temporal-standing.examine\", \"issuer\": \"demo:service\", \"state\": \"T … [256 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 77,
+   "label": "final native controls standing",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/standing/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:03-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070163,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"standing.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [2000 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 78,
+   "label": "final check memory",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/memory"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:03-06:00",
+   "duration_seconds": 0.189,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070163, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"memory.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"memory.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 79,
+   "label": "final native controls memory",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/memory/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:03-06:00",
+   "duration_seconds": 0.153,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070163,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"memory.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"rol … [1835 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 80,
+   "label": "final check discovery",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/discovery"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:04-06:00",
+   "duration_seconds": 0.167,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070164, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"discovery.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"registry.resolve\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 81,
+   "label": "final native controls discovery",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/discovery/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:04-06:00",
+   "duration_seconds": 0.142,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070164,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"discovery.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [1816 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 82,
+   "label": "final check interop",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/interop"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:04-06:00",
+   "duration_seconds": 0.122,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070164, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"interop.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"message.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 83,
+   "label": "final native controls interop",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/interop/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:04-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070164,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"interop.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1798 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 84,
+   "label": "final check payment",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/payment"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:05-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070165, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"payment.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"payment.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \"spo … [245 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 85,
+   "label": "final native controls payment",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/payment/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:05-06:00",
+   "duration_seconds": 0.137,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070165,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"payment.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1906 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 86,
+   "label": "final check commerce",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/commerce"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:05-06:00",
+   "duration_seconds": 0.13,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070165, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"commerce.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"commerce.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\",  … [249 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 87,
+   "label": "final native controls commerce",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/commerce/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:05-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070165,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"commerce.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"r … [1859 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 88,
+   "label": "final check science",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/science"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:05-06:00",
+   "duration_seconds": 0.125,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070165, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"science.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"science.revalidate\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\", \" … [248 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 89,
+   "label": "final native controls science",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/science/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:06-06:00",
+   "duration_seconds": 0.128,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070166,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"science.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \"ro … [1775 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 90,
+   "label": "final check enterprise",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/enterprise"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:06-06:00",
+   "duration_seconds": 0.126,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070166, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"enterprise.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"enterprise.examine\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 91,
+   "label": "final native controls enterprise",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/enterprise/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:06-06:00",
+   "duration_seconds": 0.125,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070166,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"enterprise.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n       … [1807 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 92,
+   "label": "final check economics",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-m",
+    "wwaa_core.service_starter",
+    "check",
+    "integration/verticals/economics"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:06-06:00",
+   "duration_seconds": 0.123,
+   "exit_code": 0,
+   "stdout": "{\"profile\": \"WWAP-SERVICE/0.1\", \"offline_ready\": true, \"active\": 3, \"now\": 1798070166, \"offers\": [{\"file\": \"adapter.json\", \"role\": \"adapter\", \"capability\": \"economics.translate\", \"issuer\": \"demo:adapter\", \"state\": \"TRIAL\", \"sponsored\": false, \"settlers\": [\"demo:settlement\"]}, {\"file\": \"service.json\", \"role\": \"service\", \"capability\": \"economics.reconcile\", \"issuer\": \"demo:service\", \"state\": \"TRIAL\" … [251 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 93,
+   "label": "final native controls economics",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/verticals/economics/integration.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:06-06:00",
+   "duration_seconds": 0.131,
+   "exit_code": 0,
+   "stdout": "{\n  \"profile\": \"WWAP-SERVICE/0.1\",\n  \"offline_ready\": true,\n  \"active\": 3,\n  \"now\": 1798070166,\n  \"offers\": [\n    {\n      \"file\": \"adapter.json\",\n      \"role\": \"adapter\",\n      \"capability\": \"economics.translate\",\n      \"issuer\": \"demo:adapter\",\n      \"state\": \"TRIAL\",\n      \"sponsored\": false,\n      \"settlers\": [\n        \"demo:settlement\"\n      ]\n    },\n    {\n      \"file\": \"service.json\",\n      \" … [1857 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 94,
+   "label": "final 27 vertical CLI controls",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "integration/examine_cli.py"
+   ],
+   "env": [
+    "PYTHONPATH=site"
+   ],
+   "started": "2026-12-23T17:56:07-06:00",
+   "duration_seconds": 3.256,
+   "exit_code": 0,
+   "stdout": "{\"command\": [\"/work/py/bin/python3.12\", \"-B\", \"-m\", \"wwaa_core.verticals\", \"examine\", \"standing\"], \"slug\": \"standing\", \"case\": \"correct\", \"exit_code\": 0, \"stdout\": {\"status\": \"MATCH\", \"missing\": [], \"contradicted\": [], \"slug\": \"standing\", \"mode\": \"comparison_only\", \"independently_verified\": false}, \"stderr\": \"\"}\n{\"command\": [\"/work/py/bin/python3.12\", \"-B\", \"-m\", \"wwaa_core.verticals\", \"examine\",  … [8638 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 95,
+   "label": "validate result ledger and list nonzero exploratory runs",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-c",
+    "import json; d=json.load(open(\"dx-results.json\")); print(\"runs\",len(d[\"runs\"])); print(\"unique_ids\",len({r[\"id\"] for r in d[\"runs\"]})); print(\"nonzero\",[(r[\"id\"],r[\"label\"],r[\"exit_code\"]) for r in d[\"runs\"] if r[\"exit_code\"]]); print(\"final\",d[\"runs\"][-1][\"label\"],d[\"runs\"][-1][\"exit_code\"])"
+   ],
+   "env": [],
+   "started": "2026-12-23T17:56:40-06:00",
+   "duration_seconds": 0.042,
+   "exit_code": 0,
+   "stdout": "runs 94\nunique_ids 94\nnonzero [(1, 'initial clock and attempted client CLI', 1), (4, 'refund desk baseline, unbounded pytest config search', 1), (5, 'result-runner invocation error before baseline test', 1), (6, 'result-runner invocation error before kit generation', 1), (7, 'refund desk baseline with bounded config', 1), (11, 'refund desk baseline from application directory', 1), (18, 'check adap … [179 more characters]",
+   "stderr": "",
+   "error": null
+  },
+  {
+   "id": 96,
+   "label": "final deliverable and JSON validation",
+   "command": [
+    "py/bin/python3.12",
+    "-B",
+    "-c",
+    "import json,pathlib; d=json.load(open(\"dx-results.json\")); assert len(d[\"runs\"])==95; assert all(pathlib.Path(p).is_file() for p in (\"DX-REPORT.md\",\"VERTICALS.md\",\"PATCHES.md\",\"dx-results.json\")); assert len(list(pathlib.Path(\"integration/verticals\").glob(\"*/native/*.json\")))==27; assert all(r[\"exit_code\"]==0 for r in d[\"runs\"] if r[\"label\"].startswith(\"final \")); print(\"deliverables valid; 27 nat … [36 more characters]"
+   ],
+   "env": [],
+   "started": "2026-12-23T17:58:23-06:00",
+   "duration_seconds": 0.051,
+   "exit_code": 0,
+   "stdout": "deliverables valid; 27 native records; all final runs passed\n",
+   "stderr": "",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "CAN-001",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": " { \"b\" : 1 , \"a\" : 2 } "
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a322c2262223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-002",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"z\":[3,1,2],\"a\":{\"d\":true,\"c\":false,\"b\":null}}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a7b2262223a6e756c6c2c2263223a66616c73652c2264223a747275657d2c227a223a5b332c312c325d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-003",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\ue000\":1,\"\\ud800\\udc00\":2}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b22f0908080223a322c22ee8080223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-004",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\ufb33\":1,\"\\ud83d\\ude00\":2,\"a\":3,\"\\u00e9\":4}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a332c22c3a9223a342c22f09f9880223a322c22efacb3223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-005",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"s\":\"\\u0041\\/\\b\\f\\n\\r\\t\\u0000\\u000B\\u001F\\u00e9\\ud83d\\ude00\\\"\\\\\"}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2273223a22412f5c625c665c6e5c725c745c75303030305c75303030625c7530303166c3a9f09f98805c225c5c227d"
+        }
+      }
+    },
+    {
+      "id": "CAN-006",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"\\u0062\":1,\"a\":2}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a322c2262223a317d"
+        }
+      }
+    },
+    {
+      "id": "CAN-007",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"arr\":[],\"obj\":{}}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b22617272223a5b5d2c226f626a223a7b7d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-008",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"max\":9007199254740991,\"zero\":0}"
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b226d6178223a393030373139393235343734303939312c227a65726f223a307d"
+        }
+      }
+    },
+    {
+      "id": "CAN-009",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":9007199254740992}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-010",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1.0}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-011",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1e3}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-012",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":1.5}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-013",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":-0}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-014",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,\"a\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-015",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,\"\\u0061\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-016",
+      "kind": "negative",
+      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
+      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"s\":\"\\ud800\"}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-017",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1,}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-018",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-019",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":NaN}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-020",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":1} {\"b\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-021",
+      "kind": "negative",
+      "clause": "INTERFACE.md, Operations (canonical)",
+      "quote": "`raw`: JSON text whose numbers follow the number rule of the profile",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":-1}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-009"
+    },
+    {
+      "id": "CAN-022",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"x\":1,\"x\":2}}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-023",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":01}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-024",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":+1}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-025",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b315d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d"
+        }
+      }
+    },
+    {
+      "id": "CAN-026",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-027",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d"
+        }
+      }
+    },
+    {
+      "id": "CAN-028",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-029",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a317d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-030",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-031",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-032",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-033",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[1]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b315d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-034",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":1}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-035",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "bytes": "7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b7b2261223a5b5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d5d7d"
+        }
+      }
+    },
+    {
+      "id": "CAN-036",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{\"a\":[{}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-037",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "﻿{\"a\":1}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    }
+  ]
+}

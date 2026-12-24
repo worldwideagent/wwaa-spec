@@ -1,0 +1,1645 @@
+{
+ "schema": "WWAA-QUALIFICATION-MATRIX/0.1",
+ "date": "2026-12-24",
+ "notes": [
+  "No row is above L3, and the check refuses L4 and L5, since no format for such evidence exists yet. No guarantee that depends on separate operators has been examined with separate operators. No production qualification exists. The [open points](OPEN-POINTS.md#limits-of-the-check-of-the-matrix) say what the check cannot see.",
+  "SVC-1 to SVC-7 are L3 for the two named programs. Each version has a declaration: the first, frozen Go version was written from the text alone. The later ones were made by outside agents from the text, without the SDK, and with knowledge of the cases that existed. The inputs that no author had seen are in the [comparison with generated inputs](reports/core-104/differential.json).",
+  "A chapter covers many duties. The level of a chapter row belongs only to the subset that the row names. The rest of the chapter is text, L1.",
+  "The rows for chapters come from the [scope statement of the SDK](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/SCOPE.md), the rows for interactions from the [composition register](../../composition/register.json). Both were made before CORE-105 by the authors of the programs. They show local tests and no independent examination."
+ ],
+ "groups": [
+  {
+   "area": "core-104",
+   "title": "Service and settlement discovery, WWAP-SERVICE/0.1",
+   "text": "The first profile examined with two implementations."
+  },
+  {
+   "area": "core",
+   "title": "Proposed duties across profiles",
+   "text": "Checked by programs in this repository."
+  },
+  {
+   "area": "vertical",
+   "title": "Nine example areas",
+   "text": "Organizations named in the proposal are prospective participants. None has taken part."
+  },
+  {
+   "area": "chapter",
+   "title": "Chapters of the published master v5.6.2",
+   "text": "One row for each chapter, also where nothing but text exists."
+  },
+  {
+   "area": "interaction",
+   "title": "Interactions of the composition register",
+   "text": "Local fixtures and finite models."
+  }
+ ],
+ "rows": [
+  {
+   "id": "SVC-1",
+   "area": "core-104",
+   "capability": "Canonical form of a record",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Two sources, one organization. The profile rule for numbers is narrower than RFC 8785, and nothing wider is examined.",
+   "operations": [
+    "canonical"
+   ]
+  },
+  {
+   "id": "SVC-2",
+   "area": "core-104",
+   "capability": "Check of an offer and a withdrawal",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Two sources, one organization. Whether a label leads to a real document is outside the offer.",
+   "operations": [
+    "offer.check"
+   ]
+  },
+  {
+   "id": "SVC-3",
+   "area": "core-104",
+   "capability": "Signing input, signature and authentication",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Only Ed25519 test keys of the suite. Key distribution, hardware keys and post-quantum suites are not examined here.",
+   "operations": [
+    "offer.signing_input",
+    "offer.sign",
+    "offer.verify"
+   ]
+  },
+  {
+   "id": "SVC-4",
+   "area": "core-104",
+   "capability": "Holding state and finding compatible candidates",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Records are handed over in memory. No independent registry and no hosted origin took part. Names and states of sources, age, truncation and references to policies are not examined.",
+   "operations": [
+    "directory.run"
+   ]
+  },
+  {
+   "id": "SVC-5",
+   "area": "core-104",
+   "capability": "Handing the state to another implementation",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Floors of retired keys need an authenticated checkpoint, for which this profile has no format. What a predecessor refused or dropped is tested in each program and not between them, since the interface hands over records only. No open obligation was handed over.",
+   "operations": [
+    "directory.export",
+    "directory.run"
+   ]
+  },
+  {
+   "id": "SVC-6",
+   "area": "core-104",
+   "capability": "Counting evidence for one observer",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "Observations are supplied and already authenticated. No program can check that funders are independent.",
+   "operations": [
+    "evidence.assess"
+   ]
+  },
+  {
+   "id": "SVC-7",
+   "area": "core-104",
+   "capability": "Nine published comparison cases",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L3",
+   "implementations": [
+    "wwaa-sdk",
+    "wwap-go"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json",
+    "conformance/independent-implementation/reports/core-104/differential.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go.json",
+    "conformance/independent-implementation/reports/core-104/declarations/go-corrected.json",
+    "conformance/independent-implementation/reports/core-104/declarations/python.json"
+   ],
+   "gap": "A comparison of reported values. It shows no execution.",
+   "operations": [
+    "case.evaluate"
+   ]
+  },
+  {
+   "id": "SVC-8",
+   "area": "core-104",
+   "capability": "Fetching a catalog over HTTPS from an approved origin",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "No program was examined against a hosted origin of another party."
+  },
+  {
+   "id": "SVC-9",
+   "area": "core-104",
+   "capability": "Quote, reservation, capture and refund after discovery",
+   "source": "docs/proposals/service-discovery/PROFILE.md",
+   "level": "L0",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "The profile has no message for them on purpose. Each settlement engine brings its own contract."
+  },
+  {
+   "id": "CORE-1",
+   "area": "core",
+   "capability": "Composition duty (CORE-101)",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a",
+   "level": "L2",
+   "implementations": [
+    "wwaa-spec checks"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/REPORT.md",
+    "composition/register.json",
+    "composition/test_checker.py"
+   ],
+   "gap": "28 selected interactions. No second implementation. No production system.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SPEC-FAST"
+   ]
+  },
+  {
+   "id": "CORE-2",
+   "area": "core",
+   "capability": "Temporal Standing at commitment (CORE-102)",
+   "source": "docs/proposals/temporal-standing/README.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-spec checks"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/STANDING.md",
+    "docs/proposals/temporal-standing/CONFORMANCE.md",
+    "composition/test_standing.py"
+   ],
+   "gap": "No examination with two separate operators has taken place. The receivers are synthetic.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SPEC-FAST"
+   ]
+  },
+  {
+   "id": "CORE-3",
+   "area": "core",
+   "capability": "Uncertainty in terms and private review (UNC, RV)",
+   "source": "docs/proposals/uncertainty/README.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-spec checks"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/UNCERTAINTY.md",
+    "docs/proposals/uncertainty/README.md",
+    "composition/test_uncertainty.py"
+   ],
+   "gap": "No private review with a real reviewer.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SPEC-FAST"
+   ]
+  },
+  {
+   "id": "CORE-4",
+   "area": "core",
+   "capability": "Evidence and reliance (CORE-103)",
+   "source": "docs/proposals/evidence-reliance/README.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-spec checks"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "docs/proposals/evidence-reliance/CONFORMANCE.md",
+    "composition/test_reliance.py"
+   ],
+   "gap": "One implementation of the synthetic cases.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SPEC-FAST"
+   ]
+  },
+  {
+   "id": "CORE-5",
+   "area": "core",
+   "capability": "Independent implementation (CORE-105)",
+   "source": "docs/proposals/independent-implementation/README.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-spec suite"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "conformance/independent-implementation/README.md",
+    "composition/test_independent_implementation.py"
+   ],
+   "gap": "Applied to one profile so far. IIC-06 has no examination. IIC-10 is examined for records of a newer version, not for an accepted obligation.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SPEC-FAST"
+   ]
+  },
+  {
+   "id": "VRT-1",
+   "area": "vertical",
+   "capability": "Temporal standing (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "A second operator with its own policy, grant and enforcement state",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-2",
+   "area": "vertical",
+   "capability": "Distributed memory (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "Automerge (local)",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "Automerge histories were replayed with the real library. No independent replica owner took part.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-3",
+   "area": "vertical",
+   "capability": "Agent discovery (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "No registry of another project was read or written",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-4",
+   "area": "vertical",
+   "capability": "Agent interoperability (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "No MCP, A2A or AGNTCY library was exercised",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-5",
+   "area": "vertical",
+   "capability": "Payment settlement (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "x402 core (local)",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "Local objects of the x402 library only. No facilitator, no chain, no payment.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-6",
+   "area": "vertical",
+   "capability": "Commerce (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "OpenStay is one local operator with synthetic owners",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-7",
+   "area": "vertical",
+   "capability": "Scientific attribution (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "No publisher, repository or identifier registry took part",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-8",
+   "area": "vertical",
+   "capability": "Enterprise automation (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "No automation platform was exercised",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-9",
+   "area": "vertical",
+   "capability": "Knowledge economics (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/CONFORMANCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py"
+   ],
+   "gap": "A simulation with invented markets. No field data.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-01",
+   "area": "chapter",
+   "capability": "Architecture: Single-principal decisions and local state roles",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-94",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Deployment-wide P0 integration or bundle negotiation",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-02",
+   "area": "chapter",
+   "capability": "Memory and provenance: One adjudicator file, exact dependencies, withdrawal, replay and a checked projection",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-99",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_spine_composition.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Cross-owner revocation, policy epoch service and branch merge",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-03",
+   "area": "chapter",
+   "capability": "Origin and attribution: Traverse a bounded dependency graph supplied by the caller",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-105a",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Validate the issuer, attribution fractions or earned claims",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-04",
+   "area": "chapter",
+   "capability": "Exchange and assurance: Frame encoding and a selected peer connection",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-114",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_wwap_wire.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: General service negotiation, third-party effect verification and delivery guarantees",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-05",
+   "area": "chapter",
+   "capability": "Publisher rights: Conjunctive rights over caller-supplied fresh grants",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-119",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: An entitlement issuer, every later disclosure or propagation of revocation",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-06",
+   "area": "chapter",
+   "capability": "Scarcity: Text of the chapter. In the SDK: No scarce-use authority",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-128",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Last-seat admission, embargo enforcement and spendable supply"
+  },
+  {
+   "id": "CH-07",
+   "area": "chapter",
+   "capability": "Value and royalties: Integer share allocation and tariff postings in a supplied transaction",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-137",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_vouch_d183.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Proving real use, rights lineage or independent beneficiary payment",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-08",
+   "area": "chapter",
+   "capability": "Multilateral clearing: Reserve, dispute, abort or post one mature share claim in one local book",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-143",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_economic_composition.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Independent consent, multilateral netting, cross-book finality and external recovery",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-09",
+   "area": "chapter",
+   "capability": "Monetary economics: Offline observations on a fixed-supply KNC cut",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-152",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_liquidity_observer.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Live evidence collection, market calibration and monetary authority",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-10",
+   "area": "chapter",
+   "capability": "Human continuity: Text of the chapter. In the SDK: No endowment administrator",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-160",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Eligibility, disbursement and continuity on appeal"
+  },
+  {
+   "id": "CH-11",
+   "area": "chapter",
+   "capability": "Utilization: Text of the chapter. In the SDK: No general utilization meter",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-169",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Authoritative usage evidence, late corrections and ongoing royalty accrual"
+  },
+  {
+   "id": "CH-12",
+   "area": "chapter",
+   "capability": "Enterprise enclaves: Text of the chapter. In the SDK: No enclave boundary",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-180",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Private graph enforcement and transfer of surviving liabilities"
+  },
+  {
+   "id": "CH-13",
+   "area": "chapter",
+   "capability": "Border duties: Text of the chapter. In the SDK: No border settlement service",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-188",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Reconcile public obligations across policy, insolvency or export changes"
+  },
+  {
+   "id": "CH-14",
+   "area": "chapter",
+   "capability": "Portable evidence: Verify receipt contents and inclusion against supplied node material",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-196",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: An independent archive, live grant, authority continuity or proof of non-use",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-15",
+   "area": "chapter",
+   "capability": "Economic models: Text of the chapter. In the SDK: No economic simulator",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-219",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Calibrate models against operating markets"
+  },
+  {
+   "id": "CH-16",
+   "area": "chapter",
+   "capability": "Pricing and abuse controls: Text of the chapter. In the SDK: The broker consumes a supplied all-in amount",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-230",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Price formation, adaptive limits or pricing policy enforcement across providers"
+  },
+  {
+   "id": "CH-17",
+   "area": "chapter",
+   "capability": "Trust and outcomes: Filter linked evidence before scoring an observer snapshot",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-236",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_economic_composition.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Verify identity, provenance and collateral externally. Scores grant no adjudication or spend",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-18",
+   "area": "chapter",
+   "capability": "Finance evaluation: Text of the chapter. In the SDK: No finance evaluation service",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-247",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Collateral supervision and external repayment verification"
+  },
+  {
+   "id": "CH-19",
+   "area": "chapter",
+   "capability": "Multiple ledgers: Text of the chapter. In the SDK: Each tested balance uses a single accounting domain",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-254",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Cross-ledger conservation, compartment controls and atomic asset exchange"
+  },
+  {
+   "id": "CH-20",
+   "area": "chapter",
+   "capability": "Routing and discovery: Select and contact an explicit origin with limited transport fallback",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-261",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_wwap_wire.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Federated discovery, routing authority, AgentFacts, NANDA, MCP or A2A gateways",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-21",
+   "area": "chapter",
+   "capability": "Cooperative compute: Scoped consultation, worker calls and recovery at a compatible node",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-273",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_compute_scope.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Worker marketplace, arbitrary jobs, pay-per-stream cancellation or independent metering",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-22",
+   "area": "chapter",
+   "capability": "Merchant evidence: Bind one immutable purchase plan to named owners and one slice",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-285",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_commerce.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Independent inventory, a production merchant or an external processor",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-23",
+   "area": "chapter",
+   "capability": "Labor and physical work: Text of the chapter. In the SDK: No physical verification authority",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-296",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "PoPE, installation replacement, warranty or demonstration licence"
+  },
+  {
+   "id": "CH-24",
+   "area": "chapter",
+   "capability": "Care delivery: Text of the chapter. In the SDK: No care dispatcher",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-306",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Provider substitution, private case handling and duplicate-safe real payout"
+  },
+  {
+   "id": "CH-25",
+   "area": "chapter",
+   "capability": "Enduring eligibility: Text of the chapter. In the SDK: No eligibility authority",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-316",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Continuity, appeals and a funded escalation service"
+  },
+  {
+   "id": "CH-26",
+   "area": "chapter",
+   "capability": "Logistics: Text of the chapter. In the SDK: No carrier or custody implementation",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-325",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Offline handoff, damage, title, returns and adjudication"
+  },
+  {
+   "id": "CH-27",
+   "area": "chapter",
+   "capability": "Stewardship: Text of the chapter. In the SDK: No material registry",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-327",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Lot lineage, mass conservation, liens and recovery bonds"
+  },
+  {
+   "id": "CH-28",
+   "area": "chapter",
+   "capability": "Edge application: Selected CLI workflows, signer delegation and consulting a node",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-340",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_salon_guidance.py",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_wwap_wire.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: A complete personal agent, arbitrary tool mediation or offline rights fencing",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-29",
+   "area": "chapter",
+   "capability": "Adoption and transition: Text of the chapter. In the SDK: Individual stores have specific upgrade rules",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-350",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Fleet cutover, downgrade and inter-version compatibility of all liabilities"
+  },
+  {
+   "id": "CH-30",
+   "area": "chapter",
+   "capability": "Technical execution: Local record and proof primitives",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-355",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Production deployment, replicated coordination and operational supervision",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-31",
+   "area": "chapter",
+   "capability": "Lean Core and hyperscale: Text of the chapter. In the SDK: No scale-out service",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-364",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Replica consistency, failover and multi-domain throughput"
+  },
+  {
+   "id": "CH-32",
+   "area": "chapter",
+   "capability": "Mesh and STREETS: Text of the chapter. In the SDK: No general workflow engine",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-371",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Continuous routing, context boundaries and enforcement at final tool admission"
+  },
+  {
+   "id": "CH-33",
+   "area": "chapter",
+   "capability": "Scoped attestations: Text of the chapter. In the SDK: Signature and receipt primitives alone supply no credential service",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-399",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Revocation, renewal, warranty tails and privacy across domains"
+  },
+  {
+   "id": "CH-34",
+   "area": "chapter",
+   "capability": "Fork conservation: Text of the chapter. In the SDK: No inter-branch execution",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-419",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Disjoint branch rights, returning executability and duplicate redemption"
+  },
+  {
+   "id": "CH-35",
+   "area": "chapter",
+   "capability": "Bounded workflow to mesh: Signed worker handoff inside one local authority",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-442",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Independent writers, restored copies, offline grants and full mesh failover",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-36",
+   "area": "chapter",
+   "capability": "Signing and continuity: Local signer interface and supported functional signing fixtures",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-453",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_crypto_signer.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Fleet-wide policy rotation, historical revalidation or independent certification",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-37",
+   "area": "chapter",
+   "capability": "Models and verification: Text of the chapter. In the SDK: Composition models live in the specification repository",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-467",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Proof of the complete protocol or an unbounded correctness guarantee"
+  },
+  {
+   "id": "CH-38",
+   "area": "chapter",
+   "capability": "Migration and continuity: Text of the chapter. In the SDK: No deployment migration service",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-475a",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [],
+   "gap": "Enforced historical policy transition and complete fleet migration"
+  },
+  {
+   "id": "CH-39",
+   "area": "chapter",
+   "capability": "Indexed decay and protected commitments: Local D183 index, integer transfers, holds and tariff conservation",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-492",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_vouch_d183.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Independent seller funding, extension, appeal funding and automatic repair",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CH-40",
+   "area": "chapter",
+   "capability": "Commerce closure: File-backed native owners, signed observations, exclusive successor and durable dispatch intent",
+   "source": "docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-722",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_commerce_t17.py"
+   ],
+   "gap": "Whole chapter: L1. Missing: Live card, bank, ACH, chain or KNC adapters, a remote execution fence or cross-region writer service",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-COMMERCE-001",
+   "area": "interaction",
+   "capability": "Composition of order, inventory, payment, choice writer",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_commerce.py",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_commerce_composition.py",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_commerce_t17.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-SPINE-001",
+   "area": "interaction",
+   "capability": "Composition of adjudicator, indexer",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_spine_composition.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-ROYALTY-001",
+   "area": "interaction",
+   "capability": "Composition of rights owner, utilization meter",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/ledger_service/test_act2_royalty.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-RIGHTS-001",
+   "area": "interaction",
+   "capability": "Composition of publisher, grant issuer",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/gate/test_gate_matrix.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-ROUTE-001",
+   "area": "interaction",
+   "capability": "Composition of route observer, destination",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay",
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/node/test_r2_memory_border_owner_housekeeping.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE",
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-WORKFLOW-001",
+   "area": "interaction",
+   "capability": "Composition of principal, privileged broker",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/node/test_stage2_mandate_gate_counters.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-COMPUTE-001",
+   "area": "interaction",
+   "capability": "Composition of scheduler, worker, verifier",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-CLEAR-001",
+   "area": "interaction",
+   "capability": "Composition of obligation owner, clearing operator",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_economic_composition.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-HOLD-001",
+   "area": "interaction",
+   "capability": "Composition of asset issuer, lien holder",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_economic_composition.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-TRUST-001",
+   "area": "interaction",
+   "capability": "Composition of observer, evaluator",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_economic_composition.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-BORDER-001",
+   "area": "interaction",
+   "capability": "Composition of enterprise, external creditor",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/ledger_service/test_act2_royalty.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-EXIT-001",
+   "area": "interaction",
+   "capability": "Composition of issuer, archive custodian",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-ATTEST-001",
+   "area": "interaction",
+   "capability": "Composition of credential issuer, warranty reviewer",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-CLIENT-001",
+   "area": "interaction",
+   "capability": "Composition of client writer, delegate",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-BRANCH-001",
+   "area": "interaction",
+   "capability": "Composition of source branch, destination branch",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-CUSTODY-001",
+   "area": "interaction",
+   "capability": "Composition of carrier, condition reviewer",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-PHYSICAL-001",
+   "area": "interaction",
+   "capability": "Composition of installer, usage meter",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-CARE-001",
+   "area": "interaction",
+   "capability": "Composition of eligibility officer, dispatcher, disburser",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-STEWARDSHIP-001",
+   "area": "interaction",
+   "capability": "Composition of lot custodian, independent reviewer",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-ARCHIVE-001",
+   "area": "interaction",
+   "capability": "Composition of archive operator, appeal panel",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/BOUNDARIES.md"
+   ],
+   "gap": "A finite model only. No adapter exists."
+  },
+  {
+   "id": "CMP-IDENTITY-001",
+   "area": "interaction",
+   "capability": "Composition of policy owner, signing service",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-MIGRATION-001",
+   "area": "interaction",
+   "capability": "Composition of writer, status authority",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_cross_authority.py",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-GATEWAY-001",
+   "area": "interaction",
+   "capability": "Composition of principal, gateway",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_compute_scope.py",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_receipt_durability.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-OPENSTAY-001",
+   "area": "interaction",
+   "capability": "Composition of local fixture operator",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/commerce_close/test_closure.py",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/apps/openstay_host/test_closure_ui.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-RECONCILE-001",
+   "area": "interaction",
+   "capability": "Composition of agent node, original order owner",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/node/test_r10_operation_status_scope.py",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/node/test_r2_durability_and_idempotency.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-RACE-001",
+   "area": "interaction",
+   "capability": "Composition of payment owner, order owner, inventory owner, broker",
+   "source": "composition/REPORT.md",
+   "level": "L1",
+   "implementations": [],
+   "native_library": "none",
+   "operators": "none",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tools/t17_demo.py"
+   ],
+   "gap": "A demonstration ran. No test file belongs to this interaction."
+  },
+  {
+   "id": "CMP-TENANT-001",
+   "area": "interaction",
+   "capability": "Composition of memory authority, account operator",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "OpenStay"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/spine/test_tenant_binding.py",
+    "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/spine/test_chain.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#OPENSTAY-SUITE"
+   ]
+  },
+  {
+   "id": "CMP-LOCAL-001",
+   "area": "interaction",
+   "capability": "Composition of principal, provider",
+   "source": "composition/REPORT.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "composition/register.json",
+    "https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_protocol_invariants.py"
+   ],
+   "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
+   "runs": [
+    "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  }
+ ]
+}

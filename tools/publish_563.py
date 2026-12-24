@@ -46,6 +46,10 @@ NAVY, TEAL, INK, PALE = "#13253b", "#087779", "#203b51", "#e6f4f1"
 REG, BOLD = "Helvetica", "Helvetica-Bold"
 TITLE = "WWAA Master Specification v5.6.3 / Proposed integration edition"
 GROUP = "Proposed v5.6.3 / Read this edition"
+HEADER = "WWAA   /   Proposed v5.6.3"
+KEYWORDS = "WWAA, CORE-101, CORE-102, CORE-103"
+BLOB = "https://github.com/worldwideagent/wwaa-spec/blob/main/"
+FOLIOS = 815
 PAGE = re.compile(r'^<a id="page-(\d+[a-z]*)"></a>$', re.M)
 ID = re.compile(r'<a id="([^"]+)">')
 URL = re.compile(r'\]\(([^()\s]+)\)')
@@ -285,8 +289,8 @@ class Edition:
         self.old = PdfReader(BytesIO(data["pdf"]))
         self.master = data["md"].decode()
         self.original = self.old.page_labels
-        require(PAGE.findall(self.master) == self.original and len(set(self.original)) == len(self.original) == 815,
-                "Expected the same 815 distinct PDF and Markdown folios")
+        require(PAGE.findall(self.master) == self.original and len(set(self.original)) == len(self.original) == FOLIOS,
+                f"Expected the same {FOLIOS} distinct PDF and Markdown folios")
         self.books, self.after, self.new = {}, defaultdict(list), {}
         taken = set(self.original)
         for after, name in INSERTS:
@@ -326,8 +330,7 @@ class Edition:
         if path == Path(str(BASE)+".md") or path.name == "WWAA-CORE-103-review.md":
             return "#page-"+self.original[0] if pdf else "#"+(key or "review-index")
         require(path.is_relative_to(ROOT) and path.is_file(), f"Missing public file: {url}")
-        base = "https://github.com/worldwideagent/wwaa-spec/blob/main/"
-        return (base+relative(path, ROOT) if pdf else relative(path)) + sep + key
+        return (BLOB+relative(path, ROOT) if pdf else relative(path)) + sep + key
 
     def insert_md(self, book):
         first = book.pages[0].label
@@ -415,7 +418,7 @@ def render(ed):
                     c.rect(x, y-1.9, right-x, .4, fill=1, stroke=0)
             c.setFillColor(HexColor(TEAL))
             c.setFont(BOLD, 9)
-            c.drawString(LEFT, H-34, "WWAA   /   Proposed v5.6.3")
+            c.drawString(LEFT, H-34, HEADER)
             c.drawRightString(W-LEFT, H-34, b.title)
             c.drawString(LEFT, 33, f"Folio {label}")
             c.setFillColor(HexColor(INK))
@@ -453,7 +456,7 @@ def build_pdf(ed, path):
             writer.add_annotation(ed.index[label], annotation)
     writer.add_metadata({"/Title": TITLE, "/Author": "WWAA specification contributors",
                          "/CreationDate": "D:20261223120000Z", "/ModDate": "D:20261223120000Z",
-                         "/Subject": GROUP, "/Keywords": "WWAA, CORE-101, CORE-102, CORE-103"})
+                         "/Subject": GROUP, "/Keywords": KEYWORDS})
     writer.write(path)
     writer.close()
     return links
@@ -510,7 +513,7 @@ def check_layout(page, leaf, number, total):
     text = flat(page.extract_text(visitor_text=visit))
     require(len(boxes) == len(leaf.runs)+4, f"Unexpected text count on {leaf.label}")
     body = flat("".join(run[2] for run in leaf.runs))
-    require(text.startswith(body+"WWAA/Proposedv5.6.3") and
+    require(text.startswith(body+flat(HEADER)) and
             text.endswith(f"Folio{leaf.label}Physicalpage{number}of{total}"), f"Text mismatch on {leaf.label}")
     return len(boxes), text[:len(body)]
 
@@ -570,7 +573,7 @@ def verify_pdf(ed, path, links):
                 extracted[key] += body[offset:end]
                 offset = end
         verify_words(book, extracted)
-    print(f"PDF: 815 retained, {len(ed.new)} new, {len(pdf.pages)} pages, "
+    print(f"PDF: {FOLIOS} retained, {len(ed.new)} new, {len(pdf.pages)} pages, "
           f"{sum(map(len, refs))} links, {boxes} text boxes")
 
 

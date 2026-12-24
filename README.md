@@ -14,6 +14,10 @@ Everything in this section is a proposal for review. None of it is part of a pub
 
 **Evidence and reliance.** [Proposed CORE-103](docs/proposals/evidence-reliance/README.md) asks what the next participant can conclude, which assumptions it accepts and what happens if the evidence runs out. See the [28 interactions](docs/proposals/evidence-reliance/MATRIX.md), [paired histories](docs/proposals/evidence-reliance/CONFORMANCE.md), [research](docs/proposals/evidence-reliance/RESEARCH.md) and [combined review copy](docs/proposals/evidence-reliance/WWAA-CORE-103-review.md).
 
+**Discover services and recognize useful work.** [Proposed CORE-104](docs/proposals/service-discovery/README.md) connects service and settlement discovery to verified contributions and to evidence that each observer judges for itself. See the [profile](docs/proposals/service-discovery/PROFILE.md) and [nine areas](docs/proposals/service-discovery/CONFORMANCE.md).
+
+**Two implementations before one claim.** [Proposed CORE-105](docs/proposals/independent-implementation/README.md) says what has to be examined before anybody calls a feature interoperable. [Examine your own program](conformance/independent-implementation/README.md) in any language, read the [first examination in Python and Go](conformance/independent-implementation/reports/core-104/README.md) and the [qualification matrix](conformance/independent-implementation/QUALIFICATION-MATRIX.md). The [combined review copy](docs/proposals/service-discovery/WWAA-CORE-104-review.md) ([PDF](docs/proposals/service-discovery/WWAA-CORE-104-review.pdf)) holds both on top of v5.6.3.
+
 **Temporal Standing.** [Tim Zlomke’s contribution and proposed CORE-102](docs/proposals/temporal-standing/README.md) describe when a receiver may act on an earlier grant. See the [conformance histories](docs/proposals/temporal-standing/CONFORMANCE.md) and [SDK observations and impact review](composition/STANDING.md).
 
 The review combines the [historical v5.6.1 composition proposal](docs/v5.6.1/README.md), the v5.6.2 economic review and [ten proposed reconciliation requirements](research/partition-reconciliation/PROPOSAL.md). It proposes how parties can select settlement engines, retain recourse through an outage and switch providers without creating competing authority. Published editions and live behavior remain unchanged.
@@ -72,6 +76,7 @@ The public v5.6 PDF and Markdown come from the same edited manuscript. The PDF i
 The specification stands on its own. Nobody needs the software below to implement it.
 
 - [worldwideagent/wwaa](https://github.com/worldwideagent/wwaa): a Python SDK by the specification's publisher.
+- [worldwideagent/wwaa-node](https://github.com/worldwideagent/wwaa-node): an experimental Go program by the specification's publisher. It runs one node of a peer-to-peer mesh for public records. It takes part in test meshes only.
 
 - [worldwideagent/wwaa-poc](https://github.com/worldwideagent/wwaa-poc): a working concept of an implementation, written by the specification's publisher. It shows one potential application built on the protocol, OpenStay, an Airbnb-style rental app. It is not a reference implementation; its [`LIMITATIONS_AND_RECONCILIATION.md`](https://github.com/worldwideagent/wwaa-poc/blob/main/LIMITATIONS_AND_RECONCILIATION.md) lists where it departs from this specification.
 

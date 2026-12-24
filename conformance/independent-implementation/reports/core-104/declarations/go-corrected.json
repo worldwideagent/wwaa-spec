@@ -1,0 +1,101 @@
+{
+ "schema": "WWAA-INDEPENDENCE-DECLARATION/0.1",
+ "subject_implementation": {
+  "name": "wwap-go",
+  "version": "corrected",
+  "vendor": "WWAA",
+  "language": "Go",
+  "runtime": "go1.27.1",
+  "source_available": true,
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/implementations/go"
+ },
+ "compared_against": [
+  {
+   "name": "wwaa-sdk",
+   "version": "5.6.2",
+   "vendor": "WWAA",
+   "language": "Python",
+   "runtime": "CPython 3.12",
+   "source_available": true,
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/wwaa_core"
+  }
+ ],
+ "specification": {
+  "revision": "05738921bcb390a8c645e0868fe74fc68c38522a",
+  "digest": "sha256:6b5ec0b2cc5191148cc3ba11b631aefc293a7e742803fc12bfca82f5ce08e2f3",
+  "profile": "WWAP-SERVICE/0.1",
+  "negotiated_profile": "EXAM-ED25519/0.1"
+ },
+ "dimensions": {
+  "source": {
+   "status": "demonstrated",
+   "reason": "Outside coding agents corrected the first version in closed folders with the text, the interface, earlier cases and lists of faults. None of them had the SDK or its source"
+  },
+  "language": {
+   "status": "demonstrated",
+   "reason": "Go and Python."
+  },
+  "runtime": {
+   "status": "demonstrated",
+   "reason": "A compiled Go binary and CPython."
+  },
+  "library": {
+   "status": "demonstrated",
+   "reason": "No shared protocol, JSON or cryptographic code. The Go program uses only its standard library. The Python program uses the packages of the SDK. Both implement the same public standards."
+  },
+  "test_author": {
+   "status": "partial",
+   "reason": "A third coding agent wrote the cases from the text and saw neither program. The examiner is the same person who commissioned the programs."
+  },
+  "organization": {
+   "status": "not_demonstrated",
+   "reason": "One person commissioned the text, both programs and the examination."
+  },
+  "infrastructure": {
+   "status": "not_demonstrated",
+   "reason": "Both programs ran on one computer."
+  },
+  "administration": {
+   "status": "not_demonstrated",
+   "reason": "One examiner started both programs and held all test keys."
+  },
+  "evidence_custody": {
+   "status": "not_demonstrated",
+   "reason": "All records are synthetic and lay in one place."
+  },
+  "economic": {
+   "status": "not_demonstrated",
+   "reason": "Both programs were made for the same project."
+  }
+ },
+ "shared_dependencies": [
+  "Published vectors of the profile, which both programs read",
+  "The commissioning person and the examination computer",
+  "Coding agents are language models. Their training data may contain public texts of this project",
+  "The examiner knows both programs and wrote the tasks of the later versions. The tasks name sentences of the text and faults, and quote no code of the SDK"
+ ],
+ "independent_phase": {
+  "started_at": "2026-12-23T23:31:40Z",
+  "first_result_preserved": true,
+  "first_result_reference": "conformance/independent-implementation/reports/core-104/first-examination/README.md",
+  "consulted_other_implementation": false,
+  "later_corrections": [
+   "Second version (commit ab0d0dd of the SDK repository). Another coding agent corrected the program against the corrected text, with the 437 cases of that time. A file with the answers of both programs from the first comparison lay in its folder. Its log shows that it saw the name in a listing and never opened the file. It had no access to the SDK",
+   "Third version (commit bba6a40). Another agent, with the text after the first generated inputs, without that file, without the 53 cases that followed and without any generated input. It had no access to the SDK",
+   "Fourth version. Again an agent with the changed text, without the 81 newer cases and without any generated input. It saw the work of the earlier builders and had no access to the SDK. Another agent then corrected the handover of state from the text, under the same conditions",
+   "Fifth version, after the second reader of the final review. An agent with the changed text, the list of faults in the Go program and the 521 cases of that time, without the 56 cases that followed. Another agent then corrected it in two steps from the text: what a contested record says, unsigned bodies, conflicts after a restart, and a handover that lost a key without saying so. It did not have the four cases that followed. Neither had access to the SDK",
+   "Sixth version, after two more readers. An agent with the changed text, the list of faults that the readers had found in the Go program and the 584 cases of that time, without the 235 cases that followed and without any generated input. Four more sessions then corrected it from sentences that had become exact since: how the values of a need are checked, which signatures go through a restart, which refusal comes first, and when the gap of a missing record ends. None had access to the SDK"
+  ]
+ },
+ "declarant": {
+  "name": "Examiner of CORE-104",
+  "organization": null,
+  "declared_at": "2026-12-24"
+ },
+ "limits": [
+  "Covers the version of the published result. The declaration of the first version is in go.json",
+  "The authors of this version knew the cases that existed at their time. The first version is the evidence that the text alone is enough to start",
+  "No claim of organizational or operator independence",
+  "The digest is the one that runners/run.py writes into a result, over every text that sets a rule"
+ ]
+}

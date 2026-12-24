@@ -1,0 +1,165 @@
+{
+ "schema": "WWAA-DEVELOPER-EXAMINATION/0.1",
+ "examined": "https://github.com/worldwideagent/wwaa at 313f3ca, installed package",
+ "note": "Results as the outside developer wrote them. Only folder names of the computer were shortened.",
+ "started": "Wed Dec 23 19:08:14 CST 2026",
+ "first_working_result": {
+  "time": "Wed Dec 23 19:09:56 CST 2026",
+  "command": "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.service_starter check ./kits/standing --now 1900000000",
+  "exit": 0,
+  "output": "offline_ready true, active 3, all TRIAL, implementation_verified false, terms_resolved false, independently_verified false"
+ },
+ "desk_tests_green": "Wed Dec 23 19:19:01 CST 2026",
+ "steps": [
+  {
+   "time": "Wed Dec 23 19:08:14 CST 2026",
+   "command": "date && ls",
+   "exit": 0,
+   "output": "workspace has protocol, py, refunddesk, SERVICES.md, site. No integration yet."
+  },
+  {
+   "time": "between 19:08:14 and 19:09:03 CST",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.verticals list",
+   "exit": 0,
+   "output": "nine starters: standing, memory, discovery, interop, payment, commerce, science, enterprise, economics"
+  },
+  {
+   "time": "Wed Dec 23 19:09:03 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.verticals init standing ./kits/standing",
+   "exit": 0,
+   "output": "created kits/standing with examination/checklist.json"
+  },
+  {
+   "time": "Wed Dec 23 19:09:56 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B -m wwaa_core.service_starter check ./kits/standing --now 1900000000",
+   "exit": 0,
+   "output": "offline_ready true, active 3, TRIAL routes to demo:settlement"
+  },
+  {
+   "time": "Wed Dec 23 19:09:56 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B ./kits/standing/integration.py",
+   "exit": 0,
+   "output": "native_controls correct MATCH, contradicting CONTRADICTION reason, incomplete INCONCLUSIVE reason"
+  },
+  {
+   "time": "Wed Dec 23 19:10:14 CST 2026",
+   "command": "publish(refund.report offer, one-argument signer)",
+   "exit": 0,
+   "output": "signer receives b'WWAP-SERVICE/0.1\\x00' plus canonical body. Paired verify returns True only for that exact message."
+  },
+  {
+   "time": "between 19:10:14 and 19:12:43 CST",
+   "command": "Directory ingest, search, withdraw, release change",
+   "exit": 0,
+   "output": "no history is TRIAL. now==expires is EXPIRED_ONLY with 0 matches. withdraw is NOTHING_FOUND. a new release gets a new basis and the old Use row stays at useful 0."
+  },
+  {
+   "time": "Wed Dec 23 19:12:43 CST 2026",
+   "command": "verticals init for the other eight, and service_starter init ./integration",
+   "exit": 0,
+   "output": "kits for memory, discovery, interop, payment, commerce, science, enterprise, economics. integration created, paid_example false."
+  },
+  {
+   "time": "Wed Dec 23 19:13:20 CST 2026",
+   "command": "service_starter check of all nine, redirected to /tmp",
+   "exit": 1,
+   "output": "Operation not permitted writing /tmp. Re-ran into probes/."
+  },
+  {
+   "time": "Wed Dec 23 19:13:25 CST 2026",
+   "command": "service_starter check ./kits/<slug> --now 1900000000 for all nine, then each integration.py",
+   "exit": 0,
+   "output": "each check: offline_ready true, active 3, three false flags. each integration.py: MATCH, CONTRADICTION on the counterexample field, INCONCLUSIVE on that same field."
+  },
+  {
+   "time": "Wed Dec 23 19:14:39 CST 2026",
+   "command": "python -m wwaa_core.service_demo --help and -h",
+   "exit": 0,
+   "output": "both print the synthetic demo JSON. No usage text. The saved JSON does not contain the word replay."
+  },
+  {
+   "time": "Wed Dec 23 19:14:39 CST 2026",
+   "command": "python -m pytest -q tests/test_service.py tests/test_verticals.py",
+   "exit": 1,
+   "output": "PermissionError stat /outer/pyproject.toml while pytest walked parents."
+  },
+  {
+   "time": "Wed Dec 23 19:14:39 CST 2026",
+   "command": "compare checklist() to protocol/service-discovery/vectors.json",
+   "exit": 0,
+   "output": "canonical bytes equal for 9 profiles"
+  },
+  {
+   "time": "Wed Dec 23 19:14:57 CST 2026",
+   "command": "pytest -c probes/pytest.ini --rootdir probes -q tests/test_service.py tests/test_verticals.py",
+   "exit": 4,
+   "output": "ERROR: file or directory not found: tests/test_service.py"
+  },
+  {
+   "time": "Wed Dec 23 19:14:57 CST 2026",
+   "command": "directory.refresh(['https://refunddesk.example/wwap/manifest'], fetch)",
+   "exit": 1,
+   "output": "ValueError: expected bare HTTPS origin or endpoint without credentials. Traceback named site/wwaa_core/services.py lines 355, 106, 42. File was not opened."
+  },
+  {
+   "time": "Wed Dec 23 19:15:26 CST 2026",
+   "command": "directory.refresh(['https://refunddesk.example'], fetch) and evidence probes",
+   "exit": 0,
+   "output": "fetch called https://refunddesk.example/wwap/manifest. Evidence-expired row shows state EXPIRED. Terms change keeps release desk-1, changes basis, track stays 0. binding offline-only does not attach. two identical Use rows assess as useful 1. publish(kit.sign) raises TypeError: sign() missing 1 required positional argument: 'statement'. evaluate(standing, free-kit sample) raises unexpected observation fields."
+  },
+  {
+   "time": "Wed Dec 23 19:18:49 CST 2026",
+   "command": "write integration/service.json digests and remap nine map_native functions",
+   "exit": 0,
+   "output": "check ./integration --now 1900000000 exit 0, issuer shop:refund-desk, capability refund.report, TRIAL, terms_resolved false"
+  },
+  {
+   "time": "Wed Dec 23 19:19:01 CST 2026",
+   "command": "pytest -c probes/pytest.ini --rootdir refunddesk -q test_desk.py",
+   "exit": 0,
+   "output": "3 passed"
+  },
+  {
+   "time": "Wed Dec 23 19:19:01 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B -m pytest -c probes/pytest.ini --rootdir . -q integration/test_service.py",
+   "exit": 0,
+   "output": "8 passed: permitted refund, ceiling lowered after grant, unavailable policy, lost reply, withdrawn offer, expired offer, no history, changed release"
+  },
+  {
+   "time": "Wed Dec 23 19:19:01 CST 2026",
+   "command": "py/bin/python3.12 -B ./kits/<slug>/integration.py after shop field rename, all nine",
+   "exit": 0,
+   "output": "same MATCH / CONTRADICTION / INCONCLUSIVE as the shipped fixtures, now read through shop field names"
+  },
+  {
+   "time": "Wed Dec 23 19:20:13 CST 2026",
+   "command": "verticals examine standing on shipped contradicting and incomplete; sibling vectors path; verticals demo",
+   "exit": 0,
+   "output": "examine contradicting exit 2, incomplete exit 3. ../wwaa-spec/.../vectors.json FileNotFoundError exit 1. verticals demo exit 0, 9 slugs, 27 statuses."
+  },
+  {
+   "time": "Wed Dec 23 19:20:36 CST 2026",
+   "command": "service_starter check on newcomer mistake folders, and verticals examine",
+   "exit": 0,
+   "output": "extra field exit 1 missing or unknown offer fields. KNC exponent 2 exit 1 wrong exponent. terms rewritten with release v1 exit 0 offline_ready true, basis changed. service rail with no settlement file exit 1 no compatible active offer or settlement. rail price member exit 1 invalid settlement terms. top-level price exit 1 missing or unknown offer fields. examine shipped answer key exit 0 MATCH. examine shop names exit 1 unexpected observation fields. examine with expected key exit 1 unexpected observation fields: expected. effect execute exit 0 offline_ready true, search effect=execute MATCHED 1, effect=observe NOTHING_FOUND. paid query with no settler NOTHING_FOUND. stock standing integration.py had already returned MATCH."
+  },
+  {
+   "time": "Wed Dec 23 19:22:34 CST 2026",
+   "command": "check probes/mistakes/wrong-scale (asset SHOP-PENCE, exponent 0 on all three rails)",
+   "exit": 0,
+   "output": "offline_ready true, route rail [clearing, SHOP-PENCE, 0, book-v1, booked]"
+  },
+  {
+   "time": "Wed Dec 23 19:22:34 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B ./integration/integration.py",
+   "exit": 0,
+   "output": "offline_ready true, desk_refusal OVER_CEILING, desk_report postings [] count 0"
+  },
+  {
+   "time": "Wed Dec 23 19:24:46 CST 2026",
+   "command": "PYTHONPATH=site py/bin/python3.12 -B -m pytest -c probes/pytest.ini --rootdir . -q integration/test_service.py",
+   "exit": 0,
+   "output": "8 passed again after the integration.py desk hook"
+  }
+ ]
+}

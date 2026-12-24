@@ -1,0 +1,67 @@
+# CORE-105: two independent programs, all four directions. Template, see composition/CHECKS.md.
+name: Independent implementation
+on:
+  pull_request:
+  push:
+    branches: [main, "integration/**"]
+  schedule:
+    - cron: "47 4 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  examine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the suite, its reports and its claims without any implementation
+        run: python -B composition/test_independent_implementation.py
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa
+          # The revision that the published result names.
+          ref: 763f9cad61c68ddf4be802816b8e90039a9adf54
+          persist-credentials: false
+          path: sdk
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.1"
+          cache: false
+      - name: Build both programs
+        env:
+          GOPROXY: "off"
+          GOTOOLCHAIN: local
+        run: |
+          python -m pip install -e './sdk[test]'
+          cd sdk/implementations/go
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test -race ./...
+          go build -trimpath -o "$GITHUB_WORKSPACE/wwap-exam" ./cmd/wwap-exam
+      - name: Exchange records in all four directions
+        run: |
+          python -B conformance/independent-implementation/runners/run.py \
+            --impl wwaa-sdk="python -B sdk/implementations/python/wwap_exam.py" \
+            --impl wwap-go=./wwap-exam \
+            --signer all --expect-open 0 --out result.json
+          python -B conformance/independent-implementation/runners/check_schemas.py \
+            conformance/independent-implementation/examination-result.schema.json result.json
+      - name: Compare both programs on inputs that no author has seen
+        run: |
+          python -B conformance/independent-implementation/runners/differential.py \
+            --impl wwaa-sdk="python -B sdk/implementations/python/wwap_exam.py" \
+            --impl wwap-go=./wwap-exam \
+            --seed "$GITHUB_RUN_ID" --count 5000 --out differences.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: examination-${{ github.sha }}
+          path: |
+            result.json
+            differences.json
