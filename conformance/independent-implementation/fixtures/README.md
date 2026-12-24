@@ -34,7 +34,7 @@ Each entry in `cases` has:
 - `quote`: verbatim words from that cited file. `make.py` fails if any quote is not found verbatim.
 - `op`: operation name from [../INTERFACE.md](../INTERFACE.md).
 - `input`: JSON object sent as `input`. Raw JSON inputs are stored as text strings (`raw`) so duplicate keys, escapes, numbers and whitespace survive parsing.
-- `regression`: optional regression identifier (`XD-001` to `XD-005`) marking cases that cover confirmed differences between programs and the text.
+- `regression`: optional regression identifier (`XD-001` to `XD-029`) marking cases that cover confirmed differences between programs and the text.
 - `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`.
 - `open` and `allow`: used instead of `expect` only if the text still allows more than one reading. Currently 0 cases are open.
 

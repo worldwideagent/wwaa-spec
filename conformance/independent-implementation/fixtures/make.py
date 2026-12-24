@@ -531,7 +531,7 @@ def build_offer():
     q_ops = "Lists of distinct identifiers, at most 32 each. `operations` MUST contain `status` and `reconcile`. For a service or adapter it names the operations that a settler has to support, and `allowed_issuers` names at least one accepted settler. For a settlement offer it names the supported operations, and `allowed_issuers` is empty."
     q_size = "The canonical form of a record has at most 131072 bytes. A larger one MUST be refused."
     q_wd = "The body of a withdrawal has exactly the members `profile`, `issuer`, `role`, `capability`, `audience`, `sequence` and `withdrawn`, with the value `true`. It has no expiry. It is valid state even when the consumer never saw an earlier offer."
-    q_unsup = "Another version of this profile, or a requirement that the reader cannot check"
+    q_unsup = "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check"
 
     # --- Positive baselines (OFF-001..OFF-006) ---
     add("positive", cl_s2, q_rec,
@@ -933,6 +933,13 @@ def build_offer():
     add("negative", cl_s2, q_size, jcs_serialize(make_sized_offer(131073)),
         {"status": "refused", "class": ["MALFORMED"]})
 
+
+    # --- Cases from generated inputs: which class a profile value gets (XD-021). ---
+    for value, kind in [("", "MALFORMED"), ("WWAP-SERVICE/0.1 ", "MALFORMED"), ("a\u200bb", "MALFORMED"),
+                        ("WWAP-SERVICE/", "UNSUPPORTED"), ("WWAP-SERVICE/x", "UNSUPPORTED")]:
+        add("negative", cl_ref, "any other `profile` value that is a valid identifier",
+            raw_json(base_withdrawal(profile=value)), {"status": "refused", "class": [kind]}, regression="XD-021")
+
     return c
 
 
@@ -961,7 +968,7 @@ def build_signature():
     q_si = "The signing input is the ASCII value of `profile`, one zero byte, and the canonical form of the record without `signature`. There is no line end after it."
     q_auth = "A valid signature by a key that the authentication profile does not bind to this `issuer`, `role`, `capability` and `audience` does not authenticate the record."
     q_size = "The canonical form of a record has at most 131072 bytes. A larger one MUST be refused."
-    q_unsup = "Another version of this profile, or a requirement that the reader cannot check"
+    q_unsup = "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check"
     q_if_auth = "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`."
     q_if_hex = "the signature in lowercase hexadecimal (128 characters)."
 
@@ -1890,6 +1897,67 @@ def build_directory():
         expect={"status": "ok", "value": {"candidates": [], "complete": False}},
         regression="XD-004")
 
+
+    # --- Cases from generated inputs: which settlement record can hide a candidate (XD-015). ---
+    q_hide = "A settlement record can hide a candidate for a service or an adapter only when a usable offer meets the need and one of its rails fits the need and allows the settlement issuer."
+    set1_other = base_settlement(sequence=1, expires=EXP, terms="terms-other")
+    split = [{"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"},
+             {"ingest": sign_ref(set1_other, "settlement_a"), "source": "mirror-b"}]
+    paid_step = [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"}]
+
+    def hidden(steps, query, complete, candidates=()):
+        add("unresolved", cl_s3_6, q_hide, steps, query,
+            expect={"status": "ok", "value": {"candidates": list(candidates), "complete": complete}}, regression="XD-015")
+
+    hidden(split, base_query(), True)
+    hidden(split + paid_step, base_query(), False)
+    hidden(split + paid_step, base_query(asset_id="EUR"), True)
+    hidden(split + paid_step, base_query(terms="terms-nobody-offers"), True)
+    hidden(split + paid_step, base_query(paid="free"), True)
+    hidden(split + [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}], base_query(), True, [cand_free()])
+    sponsored = base_offer(sequence=1, expires=EXP, sponsored=True)
+    hidden(split + [{"ingest": sign_ref(sponsored, "service_a"), "source": "mirror-a"}], base_query(), True)
+    hidden(split + [{"ingest": sign_ref(sponsored, "service_a"), "source": "mirror-a"}], base_query(include_sponsored=True), False)
+    hidden(split, base_query(role="settlement", capability=set1["capability"]), False)
+
+    # `now` is the time that the reader uses. A program does not replace it by an earlier observation (XD-024).
+    add("positive", cl_if, "`now` is the time that the reader uses, after it has applied the rule for an uncertain clock.",
+        [{"now": EXP - 10}, {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}, {"now": EXP - 500}],
+        base_query(), expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}}, regression="XD-024")
+
+    # Whom a query accepts (XD-026).
+    q_nobody = "An empty list accepts nobody."
+    q_itself = "With the role `settlement`, `settlers` applies to the issuer of the offer itself."
+    both = paid_step + [{"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}]
+    only_settlement = base_query(role="settlement", capability=set1["capability"])
+
+    def accepts(kind, quote, steps, query, complete, candidates=()):
+        add(kind, cl_if, quote, steps, query,
+            expect={"status": "ok", "value": {"candidates": list(candidates), "complete": complete}}, regression="XD-026")
+
+    accepts("negative", q_nobody, [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}], base_query(issuers=[]), True)
+    accepts("negative", q_nobody, both, base_query(settlers=[]), True)
+    accepts("negative", q_nobody, both, {**only_settlement, "settlers": []}, True)
+    accepts("unresolved", q_itself, split, {**only_settlement, "settlers": ["demo:settlement-b"]}, True)
+    accepts("unresolved", q_itself, split, {**only_settlement, "settlers": [set1["issuer"]]}, False)
+
+    # A record above the size limit still takes part in the order of arrival (XD-028).
+    q_above = "an authentic record above the limit still takes part in the order of arrival below."
+    big = dict(make_sized_offer(131073), issuer=free1["issuer"], role=free1["role"], capability=free1["capability"],
+               audience=free1["audience"], sequence=2)
+    assert len(jcs_serialize(big).encode()) > 131072
+    first = {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}
+    add("negative", cl_upd, q_above, [first, {"ingest": presign_record(big, "service_a"), "source": "mirror-a"}], base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}}, regression="XD-028")
+    add("positive", cl_upd, q_above, [first, {"ingest": presign_record(big, "service_b"), "source": "mirror-a"}], base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}}, regression="XD-028")
+
+    # Two settlement offers of one settler are two candidates.
+    set1_second = base_settlement(sequence=1, expires=EXP, capability="settlement.second")
+    add("positive", cl_if, "Two settlement offers of one settler can give two entries that look the same here. Both are listed.",
+        both + [{"ingest": sign_ref(set1_second, "settlement_a"), "source": "mirror-a"}], base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_paid(), cand_paid()], "complete": True}})
+
     return c
 
 
@@ -2240,6 +2308,112 @@ def build_evidence():
          row(series="OTHER-SERIES", funding="other", funder="funder:2", net="50")],
         expect={"status": "ok", "value": [out_entry(useful=2, funders=1, net="30")]})
 
+
+    # --- 18. Cases from generated inputs. The expected numbers follow the part "Counting" of the profile. ---
+    cl_count = "PROFILE.md section 4, Counting"
+
+    def count(tag, quote, rows, *entries, kind="unresolved", now=NOW):
+        add(kind, cl_count, quote, rows, now=now, expect={"status": "ok", "value": list(entries)}, regression=tag)
+
+    def later(**over):
+        return row(**{"revision": "rev-2", "corrects": "rev-1", **over})
+
+    adapter = subj(issuer="demo:adapter", role="adapter")
+    second = subj(issuer="demo:service-b")
+    settler = subj(issuer="demo:settlement", role="settlement")
+
+    # Circles and parties (XD-016).
+    q_party = "A funder is not independent when it is the issuer of a subject in the unit, or when the rows show a circle."
+    q_leads = "When the payments in the series `KNC-GENESIS` lead from the issuer back to the funder, the support of that history counts for nobody."
+    q_any = "The last row of an intact history counts, every row of a broken one, also when it is disputed, sponsored or not final."
+    q_past = "A history that has expired no longer counts here, so an old purchase in the other direction does not cancel a current fee for ever."
+    count("XD-016", q_party, [row(funder="demo:service")], out_entry(useful=1), kind="negative")
+    count("XD-016", q_party, [row(funder="demo:settlement"), row(subject=settler, funder=None, net="0")],
+          out_entry(useful=1), out_entry(useful=1, subject=settler), kind="negative")
+    back = dict(subject=second, unit="unit-2", funder="demo:service")
+    first = row(funder="demo:service-b")
+    count("XD-016", q_leads, [first, row(**back)], out_entry(useful=1), out_entry(useful=1, subject=second), kind="negative")
+    third = subj(issuer="demo:service-c")
+    count("XD-016", q_leads, [first, row(**{**back, "funder": "demo:service-c"}), row(subject=third, unit="unit-3", funder="demo:service")],
+          out_entry(useful=1), out_entry(useful=1, subject=second), out_entry(useful=1, subject=third), kind="negative")
+    for mark in [{"funding": "sponsored"}, {"final": False}, {"payment_disputed": True}, {"mature": NOW + 1}]:
+        count("XD-016", q_any, [first, row(**back, **mark)], out_entry(useful=1), out_entry(useful=1, subject=second), kind="negative")
+    count("XD-016", q_any, [first, row(**back, disputed=True)], out_entry(useful=1), out_entry(unknown=1, subject=second))
+    count("XD-016", q_any, [first, row(**back, corrects="rev-missing")], out_entry(useful=1), out_entry(unknown=1, subject=second))
+    count("XD-016", q_past, [first, row(**back, expires=NOW)],
+          out_entry(useful=1, funders=1, net="30"), out_entry(expired=1, subject=second), kind="positive")
+    count("XD-016", q_any, [first, row(**back), row(**{**back, "revision": "rev-2", "corrects": "rev-1", "net": "0"})],
+          out_entry(useful=1, funders=1, net="30"), out_entry(useful=1, subject=second), kind="positive")
+    count("XD-016", "A circle through another series, through a party outside the rows or with a part that has expired stays invisible to this rule.",
+          [first, row(**back, series="EUR")], out_entry(useful=1, funders=1, net="30"), out_entry(useful=1, subject=second), kind="positive")
+
+    # What a correction may change (XD-017).
+    q_must = "It MUST NOT change the funder or the class of funding, raise the amount, set an earlier observation or maturity, or set a later expiry."
+    q_may = "A correction may change the outcome, the marks for independence, dispute and finality, lower the amount, set an earlier expiry, and set a later observation or maturity."
+    for change in [{"funder": "funder:2"}, {"net": "31"}, {"observed": NOW - 501}, {"mature": NOW - 101}, {"expires": NOW + 501}]:
+        count("XD-017", q_must, [row(), later(**change)], out_entry(unknown=1))
+    count("XD-017", q_must, [row(funding="sponsored"), later()], out_entry(unknown=1))
+    count("XD-017", q_may, [row(), later(net="20", expires=NOW + 400, observed=NOW - 400, mature=NOW - 50)],
+          out_entry(useful=1, funders=1, net="20"), kind="positive")
+    count("XD-017", q_may, [row(outcome="adverse", independent=False, disputed=True, payment_disputed=True, final=False), later()],
+          out_entry(useful=1, funders=1, net="30"), kind="positive")
+
+    # One subject for each role of a unit, and what a broken history does to the unit (XD-018).
+    q_two = "Two subjects in one role of one unit contradict each other, since one of them delivered it."
+    q_name = "A name that the history does not hold is an unknown revision, also when another unit uses the same name."
+    q_open_money = "No role of that unit has independent paid support. The supported work of another role stays."
+    count("XD-018", q_two, [row(), row(subject=second, net="0")], out_entry(unknown=1), out_entry(unknown=1, subject=second))
+    count("XD-018", q_two, [row(), row(subject=subj(basis="basis-2"))], out_entry(unknown=1), out_entry(unknown=1, subject=subj(basis="basis-2")))
+    count("XD-018", q_name, [row(), later(unit="unit-2")], out_entry(useful=1, unknown=1, funders=1, net="30"))
+    count("XD-018", q_open_money, [row(), later(subject=adapter, net="0")], out_entry(useful=1), out_entry(unknown=1, subject=adapter))
+
+    # Expired and broken (XD-019).
+    q_gone = "When every row of a broken history has expired, it counts as expired, since it makes no present claim."
+    count("XD-019", q_gone, [row(corrects="rev-missing", expires=NOW)], out_entry(expired=1))
+    count("XD-019", q_gone, [row(corrects="rev-missing", expires=NOW), row(revision="rev-3", corrects="rev-missing")], out_entry(unknown=1))
+    count("XD-019", q_gone, [row(), row(subject=adapter, corrects="rev-missing", expires=NOW, net="0")],
+          out_entry(useful=1, funders=1, net="30"), out_entry(expired=1, subject=adapter))
+
+    # Which fees of a unit count (XD-020).
+    q_fee = "The last row of an intact history decides, any row of a broken one. An expired fee is still a fee."
+    fee = dict(subject=adapter, funder="funder:2")
+    count("XD-020", q_fee, [row(), row(**fee, net="5"), later(**fee, net="0")],
+          out_entry(useful=1, funders=1, net="30"), out_entry(useful=1, subject=adapter), kind="positive")
+    count("XD-020", q_fee, [row(), row(**fee, net="5", expires=NOW)], out_entry(useful=1), out_entry(expired=1, subject=adapter), kind="negative")
+    count("XD-020", q_fee, [row(), row(**fee, net="5", expires=NOW, corrects="rev-missing")],
+          out_entry(useful=1), out_entry(expired=1, subject=adapter), kind="negative")
+
+    # Rows from after the time of the assessment (XD-022).
+    q_upto = "It uses the rows of that observer and scope that were observed up to that time."
+    count("XD-022", q_upto, [row(observed=NOW + 1, mature=NOW + 1)], kind="negative")
+    count("XD-022", q_upto, [row(), later(observed=NOW + 1, mature=NOW + 1, net="0")], out_entry(useful=1, funders=1, net="30"), kind="positive")
+    count("XD-022", q_upto, [row(observed=NOW, mature=NOW)], out_entry(useful=1, funders=1, net="30"), kind="positive")
+
+    # A revision needs a name (XD-023).
+    for change in [{"revision": None}, {"revision": ""}, {"corrects": "a b"}, {"corrects": 1}]:
+        add("negative", cl_if, "identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null`",
+            [row(**change)], expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-023")
+
+    # A name from another unit or role leaves the other history alone (XD-025).
+    q_names = "A name that the history does not hold is an unknown revision, also when another unit uses the same name."
+    count("XD-025", q_names, [row(), row(subject=second, unit="unit-2", revision="rev-9", corrects="rev-1", funder="funder:2")],
+          out_entry(useful=1, funders=1, net="30"), out_entry(unknown=1, subject=second))
+    count("XD-025", q_names, [row(corrects="rev-2"), row(subject=second, unit="unit-2", revision="rev-2", corrects="rev-1", funder="funder:2")],
+          out_entry(unknown=1), out_entry(unknown=1, subject=second))
+    q_stays = "Whoever took part in a unit stays a party of it, also when that part has expired."
+    count("XD-025", q_stays, [row(funder=adapter["issuer"]), row(subject=adapter, funder=None, funding="free", net="0", expires=NOW)],
+          out_entry(useful=1), out_entry(expired=1, subject=adapter), kind="negative")
+    q_every = "The last row of an intact history counts, every row of a broken one"
+    count("XD-025", q_every, [row(funder=second["issuer"]),
+                              row(subject=second, unit="unit-2", funder="demo:service", corrects="rev-missing", expires=NOW),
+                              row(subject=second, unit="unit-2", revision="rev-3", funder="funder:2", corrects="rev-missing")],
+          out_entry(useful=1), out_entry(unknown=1, subject=second), kind="negative")
+
+    # The amount is decimal text (XD-027).
+    for net in (True, 1, None, "030", "+30", " 30", "-0", "30.0"):
+        add("negative", cl_if, "decimal text, 0 to 9007199254740991, without sign, space or leading zero. Another JSON type is malformed",
+            [row(net=net)], expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-027")
+
     return c
 
 
@@ -2355,6 +2529,13 @@ def build_cases():
     stand_big["ceiling_at_commit"] = 9007199254740992
     add("negative", cl_conf, q_type, "standing", stand_big,
         expect={"status": "refused", "class": ["MALFORMED"]})
+
+    # Text that holds only a space is text, and it differs (XD-029).
+    stand_space = dict(vectors["standing"]["examples"]["MATCH"])
+    stand_space["reason"] = " "
+    add("negative", cl_conf, q_contra, "standing", stand_space,
+        expect={"status": "ok", "value": {"result": "CONTRADICTION"}},
+        regression="XD-029")
 
     return c
 
@@ -2498,6 +2679,29 @@ def write_fixture(filename, cases, extra=None):
         fh.write("\n")
 
 
+# Cases that hold a confirmed difference between two programs. The report names each XD number.
+DISCREPANCIES = {
+    "XD-006": "OFF-021 OFF-154",
+    "XD-007": "DIR-014 DIR-075 DIR-076",
+    "XD-008": "OFF-130",
+    "XD-009": "CAN-009 CAN-010 CAN-011 CAN-012 CAN-013 CAN-021 OFF-179",
+    "XD-010": "CAS-028 CAS-029 CAS-030 CAS-031 CAS-033",
+    "XD-011": "EVD-046",
+    "XD-012": "OFF-183 SIG-053",
+    "XD-013": "EVD-012 EVD-013 EVD-014 EVD-040 EVD-041 EVD-042 EVD-045",
+    "XD-014": "CAS-035",
+}
+
+
+def tag(files):
+    cases = {item["id"]: item for _, group, _ in files for item in group}
+    for number, names in DISCREPANCIES.items():
+        for name in names.split():
+            if "regression" in cases[name]:
+                raise ValueError(f"{name} has two discrepancies")
+            cases[name]["regression"] = number
+
+
 def main():
     global HERE
     if sys.argv[1:] == ["--check"]:
@@ -2525,6 +2729,7 @@ def build():
         ("evidence.json", build_evidence(), None),
         ("cases.json", build_cases(), None),
     ]
+    tag(files)
     basis_doc = build_basis()
     quote_count = verify_all(files, basis_doc)
 

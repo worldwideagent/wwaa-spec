@@ -654,7 +654,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-010"
     },
     {
       "id": "CAS-029",
@@ -679,7 +680,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-010"
     },
     {
       "id": "CAS-030",
@@ -704,7 +706,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-010"
     },
     {
       "id": "CAS-031",
@@ -729,7 +732,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-010"
     },
     {
       "id": "CAS-032",
@@ -779,7 +783,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-010"
     },
     {
       "id": "CAS-034",
@@ -822,7 +827,8 @@
         "class": [
           "UNSUPPORTED"
         ]
-      }
+      },
+      "regression": "XD-014"
     },
     {
       "id": "CAS-036",
@@ -922,6 +928,32 @@
         "class": [
           "MALFORMED"
         ]
+      }
+    },
+    {
+      "id": "CAS-040",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": " ",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "regression": "XD-029",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
       }
     }
   ]

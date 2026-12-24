@@ -286,7 +286,7 @@
       "id": "OFF-017",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "Another version of this profile, or a requirement that the reader cannot check",
+      "quote": "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -302,7 +302,7 @@
       "id": "OFF-018",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "Another version of this profile, or a requirement that the reader cannot check",
+      "quote": "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-OTHER/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -318,7 +318,7 @@
       "id": "OFF-019",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "Another version of this profile, or a requirement that the reader cannot check",
+      "quote": "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
@@ -360,7 +360,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-006"
     },
     {
       "id": "OFF-022",
@@ -2122,7 +2123,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-008"
     },
     {
       "id": "OFF-131",
@@ -2514,7 +2516,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-006"
     },
     {
       "id": "OFF-155",
@@ -2935,7 +2938,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-009"
     },
     {
       "id": "OFF-180",
@@ -2998,6 +3002,92 @@
         "status": "refused",
         "class": [
           "MALFORMED"
+        ]
+      },
+      "regression": "XD-012"
+    },
+    {
+      "id": "OFF-184",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "any other `profile` value that is a valid identifier",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "regression": "XD-021",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-185",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "any other `profile` value that is a valid identifier",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1 \",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "regression": "XD-021",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-186",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "any other `profile` value that is a valid identifier",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"a​b\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "regression": "XD-021",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-187",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "any other `profile` value that is a valid identifier",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "regression": "XD-021",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-188",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "any other `profile` value that is a valid identifier",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/x\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}"
+      },
+      "regression": "XD-021",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
         ]
       }
     }

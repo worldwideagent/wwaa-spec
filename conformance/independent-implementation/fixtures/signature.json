@@ -54,7 +54,7 @@
       "id": "SIG-004",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "Another version of this profile, or a requirement that the reader cannot check",
+      "quote": "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check",
       "op": "offer.signing_input",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.2\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2806,7 +2806,8 @@
         "class": [
           "MALFORMED"
         ]
-      }
+      },
+      "regression": "XD-012"
     },
     {
       "id": "SIG-054",

@@ -62,3 +62,33 @@ All case quotes in `fixtures/*.json` were updated to verbatim words from the cor
 | `XD-003` | A payment that is not yet mature hides the useful result of the work | `EVD-019` |
 | `XD-004` | A signed record of a later profile version does not suppress the older offer | `DIR-070`, `DIR-071`, `DIR-088` |
 | `XD-005` | A contradiction hidden behind a missing fact | `CAS-034`, `CAS-036` |
+
+## Cases from generated inputs
+
+Both programs passed the 437 cases above and then got inputs that no author had seen. Each cause of a difference is settled in the text and has cases since. No earlier case changed. Two quoted sentences grew longer (`UNSUPPORTED`, `OFF-017` to `OFF-019`).
+
+| Difference | Cases | Subject |
+| --- | --- | --- |
+| XD-015 | `DIR-089` to `DIR-097` (9) | Which settlement record can hide a candidate |
+| XD-016 | `EVD-050` to `EVD-062` (13) | Parties of a sale and circles of payments |
+| XD-017 | `EVD-063` to `EVD-070` (8) | What a correction may change |
+| XD-018 | `EVD-071` to `EVD-074` (4) | One subject for each role, names of revisions, money of a unit with a broken history |
+| XD-019 | `EVD-075` to `EVD-077` (3) | Broken and expired |
+| XD-020 | `EVD-078` to `EVD-080` (3) | Which fees of a unit count |
+| XD-021 | `OFF-184` to `OFF-188` (5) | Class of a foreign or malformed `profile` value |
+| XD-022 | `EVD-081` to `EVD-083` (3) | Rows from after the time of the assessment |
+| XD-023 | `EVD-084` to `EVD-087` (4) | A revision without a name |
+| XD-024 | `DIR-098` | The time that the reader uses |
+
+## Cases from the next inputs and from the final review
+
+No earlier case changed.
+
+| Difference | Cases | Subject |
+| --- | --- | --- |
+| XD-025 | `EVD-088` to `EVD-091` (4) | Names of revisions from another unit or role, expired parties, broken history with one expired row |
+| XD-026 | `DIR-099` to `DIR-103` (5) | Empty lists of acceptable parties, settlement operators in a search for settlement offers |
+| XD-027 | `EVD-092` to `EVD-099` (8) | The form of an amount |
+| XD-028 | `DIR-104`, `DIR-105` | An authentic record above the size limit |
+| XD-029 | `CAS-040` | Text with only a space |
+| none | `DIR-106` | Two settlement offers of one settler |

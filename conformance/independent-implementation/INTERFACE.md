@@ -42,11 +42,11 @@ An issuer without an entry, another role, another audience or another key is `UN
 
 ### `directory.run`
 
-`steps` run in order: `{"ingest": "<record text>", "source": "mirror-a"}` gives one signed record from a source, `{"restart": true}` ends the process state and continues from what was saved, `{"now": 1900000100}` sets the clock. A refused record does not end the run.
+`steps` run in order: `{"ingest": "<record text>", "source": "mirror-a"}` gives one signed record from a source, `{"restart": true}` ends the process state and continues from what was saved, `{"now": 1900000100}` sets the clock. `now` is the time that the reader uses, after it has applied the rule for an uncertain clock. A refused record does not end the run.
 
-`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). A requirement your program cannot check makes the answer `unsupported`. Never ignore it.
+`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). `issuers` and `settlers` list the only acceptable ones. An empty list accepts nobody. With the role `settlement`, `settlers` applies to the issuer of the offer itself. A requirement your program cannot check makes the answer `unsupported`. Never ignore it.
 
-`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query. An expired or withdrawn record does not make it false. A candidate is one offer with one of its rails, for a paid service or adapter joined with one settlement offer. With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`. `sponsored` is true when one of the joined offers is sponsored. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing.
+`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query. An expired or withdrawn record does not make it false. A candidate is one offer with one of its rails, for a paid service or adapter joined with one settlement offer. With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`. `sponsored` is true when one of the joined offers is sponsored. Two settlement offers of one settler can give two entries that look the same here. Both are listed. Inside, a program keeps the exact records apart, since section 3 of the profile demands them before a commitment. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing. It does not examine what the profile asks of a whole search: names and states of sources, age, truncation, reasons and references to policies. `directory.export` has no field for a refused key or a dropped signature, so the suite does not examine how a successor learns of them.
 
 ### `evidence.assess`
 
@@ -58,16 +58,16 @@ Each row is one observation that the observer already authenticated:
 | `observer`, `scope` | for whom the row counts |
 | `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
 | `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null` |
-| `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. |
+| `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. A row observed after `now` is not used. |
 | `outcome` | `useful`, `adverse` or `unknown` |
 | `independent` | the outcome was checked independently |
 | `disputed`, `payment_disputed` | booleans |
 | `funding` | `independent_knc`, `sponsored`, `related`, `free` or `other` |
 | `funder` | effective funder or `null` |
-| `net` | retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991 |
+| `net` | retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991, without sign, space or leading zero. Another JSON type is malformed |
 | `final` | the payment is final |
 
-The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support. The sum `net` can exceed the range of one row and stays exact. A row that is disputed or not independent counts as `unknown`, also when it says `adverse`. A unit whose history does not form one chain counts as `unknown` once and does not end the operation. Two fees on one unit give no paid support, since the rows cannot express a partition.
+The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support. The sum `net` can exceed the range of one row and stays exact. A row that is disputed or not independent counts as `unknown`, also when it says `adverse`. A unit whose history does not form one chain counts as `unknown` once and does not end the operation. The part “Counting” in section 4 of the profile gives the exact rules for corrections, circles, expired histories and several subjects. Two fees on one unit give no paid support, since the rows cannot express a partition.
 
 ## Taking part with a new language
 
