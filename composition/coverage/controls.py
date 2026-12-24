@@ -22,7 +22,7 @@ def main():
         ("evaluation", broker.Broker, "decide", "rights.add(intent.action)", "pass"),
         ("no_implicit", broker.Broker, "decide", "not rights <= mandate.rights", "False"),
         ("root_policy", broker, "check_rights", "elif not required <=", "elif node != root and not required <="),
-        ("all_export", broker, "check_rights", "pending.extend((dep, False) for dep in edges)", "pending.extend((dep, False) for dep in edges[:1])"),
+        ("all_export", broker, "check_rights", "pending.extend((dep, False) for dep in named)", "pending.extend((dep, False) for dep in named[:1])"),
         ("incomplete", broker, "check_rights", 'grant.get("complete") is not True', "False"),
         ("missing_rights", broker.Broker, "decide", "if rights or intent.source_revision:", "if rights:"),
         ("revocation", broker, "check_rights", 'grant = graph.get(node)', 'grant = dict(graph.get(node), revoked=False)'),

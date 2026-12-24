@@ -26,4 +26,4 @@ v5.6.3 adds text and changes no older page. Three decision anchors that appeared
 
 ## Differences in reading
 
-[Findings and corrections](../../composition/REVIEW-2026-12-23.md) lists each sentence that was corrected during the review, with its reason. The folder of each proposal keeps the text alone. The [review copy of CORE-103](../proposals/evidence-reliance/WWAA-CORE-103-review.md) remains as the record of that branch.
+[Findings and corrections](../../composition/REVIEW-2026-12-23.md) lists each sentence that was corrected during the review, with its reason. Three duties of CORE-103 that its branch wrote in lower case are a MUST here: where a disclosure budget applies, an owner counts the overlapping disclosures that it knows of (ER-07). When an adequate challenge is impossible, it withholds the affected automatic adverse decision (ER-07). After a correction it reassesses its own dependent uses at the next consequential step (ER-08). The folder of each proposal keeps the text alone. The [review copy of CORE-103](../proposals/evidence-reliance/WWAA-CORE-103-review.md) remains as the record of that branch.

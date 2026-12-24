@@ -265,7 +265,7 @@ The classes are those of the [uncertainty contract](#page-39b).
 | --- | --- | --- |
 | CORE-102 | Invariant, for every implementation that claims CORE-101 | Which predicates are material and which sources count: agreement |
 | TS-01 | Invariant, for every implementation that claims CORE-101 | How long evidence is valid: agreement |
-| TS-02 | Invariant, for every implementation that claims CORE-101 | What to do while standing is unresolved: agreement |
+| TS-02 | Invariant, for every implementation that claims CORE-101 | Who recovers, the next step and any deadline: agreement. The hold stays |
 
 <a id="page-37h"></a>
 
