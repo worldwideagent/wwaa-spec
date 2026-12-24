@@ -61,6 +61,22 @@ Retain [EigenVouch admission and exposure limits](../../v5.6.2/wwaa-master-speci
 
 On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence. Preserve the prior basis and original liabilities under lawful retention. A refunded fee may remove funded support while independent evidence of useful work survives. A finding that the work never occurred removes both. A changed release or controller needs demonstrated continuity for any carryover. Support portable scoped records, challenge, local replay and a switch to another provider without transferring permissions. A correction to reputation alone MUST NOT seize collateral or extinguish an earned payable.
 
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](../uncertainty/README.md). Whoever neither publishes, searches, credits nor pays under this proposal is bound by none of it.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-104 | Invariant, for whoever publishes or uses an offer under this contract | Whether to publish, search or accept KNC at all: agreement |
+| SD-01 | Invariant, for the issuer of an offer | Fields and signatures: profile |
+| SD-02 | Invariant, for whoever reports a match | The required predicates and the sources: the local policy of the reader |
+| SD-03 | Invariant: unknown never shows as failed, and paid placement stays visible | A path for newcomers, its budget and its bounds: agreement. No order of results is a rule |
+| SD-04 | Invariant, before a commitment and for the owner of each effect | Terms, limits, custody of evidence and fallback: agreement |
+| SD-05 | Invariant, for whoever records use or credits a contributor | Whether and how much a contributor earns: agreement |
+| SD-06 | Invariant, for an observer that relies on a finding | Weights, thresholds and windows: the local policy of the observer |
+| SD-07 | Profile, for an observer that admits KNC as evidence | No money, no global score, no permission and no fee follows from support: invariant |
+| SD-08 | Invariant, for observers that hold the affected evidence | Retention within the law and the route of a challenge: agreement |
+
 ## An integrator's example
 
 Tim Zlomke's Temporal Standing work and the [proposed WWAA–MCAI examination](https://github.com/worldwideagent/wwaa-spec/tree/36a109c4443510b8275c0baf1ed7506b93366453/docs/proposals/mcai-exchange) motivate this design. In a possible deployment a contracted examiner detects that the still-valid grant no longer covers a refund. A separate reader verifies the reason and the absence of postings through retry. The examiner can earn credit for a correct refusal. A translator can separately earn credit for faithfully preserving the evidence. The refund principal belongs to neither. A funded examination fee can count once after it becomes final. A later change to that fee does not rewrite the determination.

@@ -1,0 +1,141 @@
+requirement|kind|file::test|what the test shows
+ATT-023|sdk|sdk/tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay|The same outcomes give different scores under different observer and domain scopes.
+BDR-006|model|test_uncertainty.py::test_the_same_rule_divides_every_unit_once|Each tested split allocates the funded amount exactly once.
+BDR-007|sdk|test_priority.py::test_missing_rights_before_funding|Missing evidence for a required revision blocks booking before funds move.
+BDR-008|process|sdk/tests/test_liquidity_book.py::test_liq_t08_competing_writers_and_crash_recovery|After a crash two writers compete for one balance and only one succeeds.
+BDR-010|process|test_downstream.py::test_10_changed_scope_rejected_even_on_replay|Changing the principal on a signed replay fails at the receiver.
+BDR-011|sdk|sdk/tests/test_commerce.py::test_CLS_T16_unavailable_authority|A missed review deadline cannot release the missing payment owner's exposure.
+BDR-015|sdk|sdk/tests/test_liquidity_book.py::test_liq_t05_offline_bond_lien_is_one_slice|Mirrored lots count once and overlapping claims are rejected.
+BDR-016|sdk|test_priority.py::test_all_export_inputs|Either input can independently block redistribution.
+BDR-020|sdk|test_priority.py::test_asset_mismatch|Local points cannot draw on a budget in another asset.
+CARE-019|sdk|exercise_products.py::assisted|Replaying a provider acknowledgement leaves one payment after a dropped reply.
+CLI-001|process|sdk/tests/test_crypto_signer.py::test_real_signer_subprocess|The separate signer serves the hot role and refuses cold signing.
+CLI-003|process|poc/tests/protocol/signer/test_isolated_signer.py::test_refuses_raw_bytes_noncanonical_json_and_wrong_sockets|Untyped proposal bytes yield a refusal without a signature.
+CLI-005|process|poc/tests/protocol/signer/test_round4_gated_send.py::test_round4_chain_rooted_in_caller_supplied_key_refused|A caller supplied root cannot authorize a mandate chain.
+CLI-006|process|poc/tests/protocol/signer/test_round4_gated_send.py::test_round4_ledger_audience_must_match_genesis_issuer|The signing service refuses an unapproved ledger recipient and signs for the approved one.
+CLI-007|sdk|sdk/tests/test_protocol_invariants.py::test_mandate_scope_conjunction_and_budget_race|Racing requests cannot jointly exceed the remaining budget.
+CLI-008|process|poc/tests/protocol/owner_console/test_round5_approval_binding.py::test_round5_swapped_binding_payload_and_account_refused_by_cold_device|The device refuses approval reused for a different payload or account.
+CLI-009|sdk|sdk/tests/test_wwap_wire.py::test_cli_origin_flags_and_safe_emission|The client removes a terminal escape from remote output.
+CLI-013|sdk|sdk/tests/test_commerce.py::test_CLS_T12_signature_authority_binding_and_versions|The broker rejects a signed receipt naming different terms.
+CLI-014|model|../research/partition-reconciliation/challenges/test_ec_replay.py::test_catalog_is_not_accepted_grant|New catalog actions cannot authorize use under older terms.
+CLI-018|sdk|sdk/tests/test_cross_authority.py::test_cmp_migration_001_reconcile_new_obligations_and_pin_old_terms|Migration rejects stale state and retains pending operations, holds and original terms.
+CLI-019|sdk|sdk/tests/test_cross_authority.py::test_cmp_client_001_resolve_offline_use_before_transfer|An unresolved offline purchase prevents replacement during client transfer.
+CLR-001|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_maturity_consent_rollback_and_abort|The book rejects a claim in a different share asset.
+CLR-002|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_two_operators_cannot_prepare_same_source|Competing prepares cannot both reserve one source slice.
+CLR-003|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_maturity_consent_rollback_and_abort|Missing authorization prevents preparation even for a mature claim.
+CLR-007|sdk|test_priority.py::test_changed_clearing_terms|A changed term cannot commit a prepared claim.
+CLR-008|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_prepared_exclusion_dispute_and_restart|A prepared slice survives restart and excludes a competing reservation.
+CLR-010|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_prepared_exclusion_dispute_and_restart|Repeating the resolved commit after restart pays the creditor once.
+CLS-001|sdk|test_priority.py::test_unsupported_owner_role|An unsupported owner role prevents creation of the purchase plan.
+CLS-002|sdk|sdk/tests/test_commerce.py::test_CLS_T06_closed_child_set_and_omissions|Replacement waits for the registered child and every other declared owner.
+CLS-003|sdk|sdk/tests/test_commerce.py::test_CLS_T04_lookup_cannot_execute|A status lookup leaves the order pending until execution.
+CLS-005|process|test_downstream.py::test_07_process_death_before_commit|A receiver crash leaves the job outstanding and funds unavailable.
+CLS-006|process|test_downstream.py::test_04_unknown_then_authorized_retry|The worker holds an unresolved request until authorized to retry the identical command.
+CLS-007|process|test_downstream.py::test_09_concurrent_delivery_aliases|Concurrent command aliases yield one inventory allocation and identical receipts.
+CLS-008|process|test_downstream.py::test_05_fence_beats_leased_copy|Closing first prevents a delayed allocation for the same owner slot.
+CLS-009|process|test_downstream.py::test_06_commit_beats_fence|A later close returns the existing allocation receipt without releasing exposure.
+CLS-010|process|test_downstream.py::test_05_fence_beats_leased_copy|The owner checks its terminal record before executing a previously leased action.
+CLS-011|sdk|sdk/tests/test_commerce.py::test_CLS_T06_closed_child_set_and_omissions|The owner rejects a child added after closure.
+CLS-012|process|test_downstream.py::test_16_restored_queue_cannot_outlive_owner_fence|A restored queue cannot allocate through a retained owner refusal.
+CLS-013|sdk|sdk/tests/test_commerce_t17.py::test_CLS_T17_B_capture_pending_remedy_and_final_refund|A pending remedy blocks replacement until the original payment owner confirms reversal.
+CLS-014|process|test_downstream.py::test_08_process_death_after_commit_before_reply|A receiver crash after commit leaves the original exposure charged.
+CLS-015|sdk|test_indexed_composition.py::test_dispute_beyond_cover_does_not_release_a_partial_refund|A late partial refund records the breach and leaves backing and lien held.
+CLS-017|sdk|sdk/tests/test_commerce.py::test_CLS_T08_lost_closure_receipt_restart|Replaying closure after restart leaves one return in the adjustment journal.
+CLS-018|sdk|sdk/tests/test_commerce.py::test_CLS_T11_competing_successors_and_offline_writer|Competing successors yield one reservation after need and writer checks.
+CLS-019|sdk|sdk/tests/test_commerce.py::test_CLS_T13_partial_and_stale_migration|A truncated encrypted transfer fails authentication.
+CLS-020|sdk|sdk/tests/test_commerce.py::test_CLS_T13_partial_and_stale_migration|A stale import cannot resume execution and a current transfer fences the old writer.
+CLS-021|sdk|sdk/tests/test_commerce.py::test_CLS_T14_conflicting_terminal_evidence|Contradictory terminal receipts survive in review and block replacement.
+CLS-022|sdk|sdk/tests/test_commerce.py::test_CLS_T16_unavailable_authority|A missing payment answer triggers overdue review while exposure remains reserved.
+CLS-023|model|../research/partition-reconciliation/model/test_reconcile.py::test_unrecognized_ruling_changes_nothing_in_the_book|An unrecognized ruling cannot change the book.
+CLS-025|sdk|sdk/tests/test_commerce.py::test_CLS_T12_signature_authority_binding_and_versions|A freshly signed receipt with the wrong quote or owner set fails.
+CLS-026|sdk|sdk/tests/test_commerce.py::test_CLS_T12_signature_authority_binding_and_versions|The broker rejects invalid signatures and signed role changes.
+CLS-027|sdk|sdk/tests/test_commerce.py::test_CLS_T06_closed_child_set_and_omissions|Closure omitting a required child cannot support replacement.
+CLS-028|sdk|sdk/tests/test_commerce_composition.py::test_authenticated_unknown_remedy_is_preserved_and_blocks_choice|An authenticated unknown remedy goes to review and blocks the choice.
+CLS-029|sdk|sdk/tests/test_commerce.py::test_CLS_T14_conflicting_terminal_evidence|Conflicting evidence preserves both observations without another adjustment.
+CMS-018|sdk|sdk/tests/test_liquidity_sales.py::test_LIQ_T03_subsidy_lineage|Missing funding ancestry remains visible and prevents independent classification.
+COM-006|process|test_downstream.py::test_14_worker_reply_lost_before_broker_observes_it|A lost acknowledgement keeps the reservation and suppresses a second send.
+CORE-01|process|poc/tests/protocol/signer/test_round4_gated_send.py::test_round4_ledger_audience_must_match_genesis_issuer|The signer refuses the wrong audience even after a positive gate result.
+CORE-02|sdk|sdk/tests/test_protocol_invariants.py::test_spine_quarantine_and_promotion|External evidence does not become state until the correct local authority promotes it.
+CORE-03|sdk|sdk/tests/test_spine_composition.py::test_spine_dependency_retraction|Stale projections become uncertain and withdrawal history records affected dependents.
+CORE-04|process|test_downstream.py::test_10_changed_scope_rejected_even_on_replay|A signed replay with a changed action digest fails before another allocation.
+CORE-05|model|test_reliance.py::test_identical_views_with_opposite_answers|Missing observations leave the answer unresolved across opposite underlying histories.
+CORE-06|process|poc/tests/protocol/node/test_stage2_mandate_gate_counters.py::test_workflow_approval_fallback_and_scoped_retry|Expanding discovery to private data fails before signing or delivery.
+CORE-07|process|sdk/tests/test_liquidity_book.py::test_liq_t08_competing_writers_and_crash_recovery|Recovery distinguishes committed holds from interrupted writes and permits only one funded reservation.
+CORE-08|model|../research/partition-reconciliation/challenges/test_ec_replay.py::test_prospective_revocation|Revocation blocks later use without deleting earned units.
+CORE-09|process|test_downstream.py::test_08_process_death_after_commit_before_reply|After a lost reply, retry returns the committed result with one allocation.
+CORE-100|sdk|sdk/tests/test_commerce.py::test_CLS_T11_competing_successors_and_offline_writer|Two concurrent replacements cannot both claim the generation.
+CORE-11|sdk|sdk/tests/test_liquidity_sales.py::test_LIQ_T02_same_activity|Auxiliary records do not inflate the measured service count.
+CORE-12|process|test_downstream.py::test_17_restored_sender_cannot_assume_its_lease|The restored sender cannot dispatch with an obsolete lease.
+CORE-13|sdk|test_priority.py::test_no_implicit_redistribution|An export action cannot supply missing redistribution rights.
+CORE-14|sdk|sdk/tests/test_commerce_t17.py::test_CLS_T17_A_void_withheld_until_both_claims_fail|Payment uncertainty blocks even free replacement after the other owners close.
+CORE-15|sdk|test_priority.py::test_incomplete_egress|Incomplete rights evidence blocks the export reservation.
+CORE-16|sdk|sdk/tests/test_cross_authority.py::test_cmp_exit_001_public_export_preserves_only_the_authorized_view|The public export omits resident data and salt while preserving inclusion evidence.
+CORE-18|sdk|sdk/tests/test_cross_authority.py::test_cmp_migration_001_reconcile_new_obligations_and_pin_old_terms|Accepted terms survive migration alongside pending obligations.
+CORE-20|sdk|sdk/tests/test_economic_composition.py::test_HOLD_tariff_after_decay_preserves_integer_residue_and_replay|Retrying settlement preserves the royalty split and changing terms fails.
+CORE-38|sdk|exercise_products.py::exit_case|Transferring approved history leaves an outstanding payment due.
+CORE-45|process|poc/tests/protocol/signer/test_round4_gated_send.py::test_round4_amount_above_intent_limit_from_record_refused|The signer rejects a hold exceeding the authorized amount.
+CORE-47|model|test_uncertainty.py::test_prior_consent_or_explicit_amendment|Changing the selected provider needs all required parties to amend.
+CORE-74|sdk|sdk/tests/test_cross_authority.py::test_cmp_exit_001_public_export_preserves_only_the_authorized_view|An unauthorized opening cannot replace the redacted export.
+CORE-85|sdk|sdk/tests/test_vouch_d183.py::test_random_self_holds_cannot_shelter_shares|Self holds preserve the original shares while their live value decays.
+CORE-86|sdk|sdk/tests/test_liquidity_book.py::test_liq_t07_fixed_arithmetic_and_clock|Private and endowment numerators still sum to supply after transfer.
+CORE-89|sdk|sdk/tests/test_commerce.py::test_CLS_T15_exhausted_funding_preserves_claims|The same seller lien cannot secure a second purchase.
+CORE-90|sdk|sdk/tests/test_protocol_invariants.py::test_mandate_scope_conjunction_and_budget_race|Only one contender can reserve the remaining two units.
+CORE-95|sdk|sdk/tests/test_commerce_composition.py::test_outbox_loses_funding_before_signature|Funding loss before signing leaves no signed command.
+CORE-96|process|test_downstream.py::test_14_worker_reply_lost_before_broker_observes_it|A lost worker reply keeps exposure reserved until reconciliation.
+CORE-97|process|test_downstream.py::test_05_fence_beats_leased_copy|An unused closure blocks the leased copy and later retries.
+CORE-98|process|test_downstream.py::test_05_fence_beats_leased_copy|Two local closures cannot release exposure until the inventory owner closes.
+CORE-99|sdk|sdk/tests/test_commerce.py::test_CLS_T08_lost_closure_receipt_restart|Receipt replay after restart returns the reservation once.
+CRY-005|process|poc/tests/protocol/signer/test_isolated_signer.py::test_refuses_raw_bytes_noncanonical_json_and_wrong_sockets|The signer rejects oversized frames and noncanonical requests.
+CRY-010|process|poc/tests/protocol/signer/test_isolated_signer.py::test_refuses_raw_bytes_noncanonical_json_and_wrong_sockets|A request on the wrong role socket fails.
+CRY-026|process|poc/tests/protocol/ledger_service/test_policy_gate_clock_routes.py::test_policy_update_cas_and_old_epoch_envelope_refused|A stale policy update fails and old epoch commands leave the ledger unchanged.
+CRY-033|model|test_uncertainty.py::test_identity_recovery_blocks_stale_writer_and_cross_tenant_handoff_or_book|A stale writer epoch cannot reserve funds after recovery.
+DSP-006|model|test_uncertainty.py::test_refiling_shares_cost_and_deadline|A second hold cannot exceed the shared cap and expiry preserves pending exposure.
+DSP-008|model|test_review_policy.py::test_historical_receipt_disclosure_fails_closed_on_unresolved_or_restricted_authority|Unresolved or restricted access blocks historical receipt disclosure.
+DSP-010|model|test_review_policy.py::test_aliases_conflicts_and_shared_inference|Shared operators or conflicts prevent formation of an independent panel.
+DSP-011|model|test_review_policy.py::test_frozen_pool_and_case|The case refuses a roster changed after freezing or selected after randomness.
+DSP-013|model|test_review_policy.py::test_no_duplicate_vote_lower_denominator_or_vote_over_missing_fact|Repeated votes and invalid openings cannot satisfy the threshold.
+DSP-015|model|test_uncertainty.py::test_no_party_can_use_up_the_appeal_of_another|One party cannot spend another party's appeal allowance.
+DSP-016|model|../research/partition-reconciliation/model/test_reconcile.py::test_panel_independence_and_deleted_evidence|A shared control group across panels forces reselection or escalation.
+DSP-018|sdk|exercise_products.py::installed|Repeating the remedy operation pays the claimant once.
+FLW-007|process|poc/tests/protocol/node/test_stage2_mandate_gate_counters.py::test_workflow_approval_fallback_and_scoped_retry|Approval for discovery cannot be reused for a payment.
+FLW-009|process|poc/tests/protocol/signer/test_round4_gated_send.py::test_round4_evidence_intent_naming_another_record_refused|The signer rejects an intent bound to another record.
+FLW-010|process|test_downstream.py::test_03_material_change_after_lease|The receiver checks current permission after the sender leases work.
+HLD-005|sdk|sdk/tests/test_vouch_d183.py::test_random_self_holds_cannot_shelter_shares|The reserved buyer shares cover principal at the tested horizon.
+HLD-006|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|Too few seller shares prevent reservation.
+HLD-008|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|Loss of the lien during signing blocks dispatch.
+HLD-009|sdk|sdk/tests/test_economic_composition.py::test_HOLD_funded_execution_and_exact_d183_return|Duplicate settlement and cancellation return recorded results and consume each lot once.
+HLD-013|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|The broker reserves the full eight units including carry for six protected units.
+HLD-014|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|A second reservation cannot reuse the same funding lots.
+HLD-020|sdk|sdk/tests/test_commerce.py::test_CLS_T15_exhausted_funding_preserves_claims|Exhausted coverage preserves exposure after the final reply.
+IBC-011|model|../research/partition-reconciliation/model/test_reconcile.py::test_unavailable_owner_and_duplicate_recovery|A transport acknowledgement alone cannot mark the reserved amount paid.
+IBC-012|model|../research/partition-reconciliation/model/test_reconcile.py::test_unavailable_owner_and_duplicate_recovery|An unresolved transfer cannot be redirected into clearing.
+IBC-016|model|../research/partition-reconciliation/model/test_reconcile.py::test_unavailable_owner_and_duplicate_recovery|Repeated finality resolves the same obligation only once.
+IBC-021|model|../research/partition-reconciliation/model/test_reconcile.py::test_only_consensual_recognized_netting|Changing asset, consent, maturity or recognition prevents bilateral netting.
+IBC-022|model|../research/partition-reconciliation/model/test_reconcile.py::test_two_rails_two_clients_all_orders|Reserving a claim on one rail blocks a second rail.
+IDX-002|sdk|sdk/tests/test_vouch_d183.py::test_random_self_holds_cannot_shelter_shares|Holding shares cannot shelter a balance from decay.
+IDX-006|sdk|sdk/tests/test_vouch_d183.py::test_vectors_and_initial_supply|Exact coefficient and index vectors detect a changed schedule.
+IDX-007|sdk|sdk/tests/test_liquidity_book.py::test_liq_t07_fixed_arithmetic_and_clock|Splitting tick replay preserves the exact final index.
+IDX-009|sdk|sdk/tests/test_liquidity_book.py::test_liq_t07_fixed_arithmetic_and_clock|Losing one numerator unit is measured before display rounding.
+IDX-010|sdk|test_priority.py::test_display_dust_stays_private|Splitting balances creates display dust without increasing the endowment by that dust.
+IDX-015|sdk|sdk/tests/test_economic_composition.py::test_HOLD_funded_execution_and_exact_d183_return|The seller receives enough shares to cover six units after decay.
+IDX-016|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|Reusing encumbered backing after restart fails.
+IDX-019|sdk|sdk/tests/test_liquidity_book.py::test_liq_t07_fixed_arithmetic_and_clock|The largest supported product succeeds and the next integer fails.
+IDX-022|sdk|test_priority.py::test_clock_rollback_blocks_posting|A backward clock blocks posting without consuming the operation.
+LAB-008|sdk|exercise_products.py::installed|A replacement blocks old use while the earlier signed installation record remains verifiable.
+MOD-006|model|../research/partition-reconciliation/graph/test_replay.py::test_cycles_unsupported_changes_and_gaps|A cyclic allocation graph cannot produce a split.
+MOD-007|sdk|sdk/tests/test_economic_composition.py::test_HOLD_tariff_after_decay_preserves_integer_residue_and_replay|Integer tariff allocation conserves the payout including the audit remainder.
+MOD-008|model|../research/partition-reconciliation/graph/test_replay.py::test_randomized_diamond_reconvergence_and_rounding|Reconverging allocation paths preserve the original per-use total.
+NET-011|sdk|sdk/tests/test_liquidity_sales.py::test_LIQ_T03_subsidy_lineage|A relayed subsidy remains excluded from independent turnover.
+NET-018|process|poc/tests/protocol/ledger_service/test_policy_gate_clock_routes.py::test_policy_update_cas_and_old_epoch_envelope_refused|The ledger rejects an earlier epoch after a signed update.
+RGT-004|sdk|test_priority.py::test_evaluation_is_separate_from_training|Evaluation rights alone cannot authorize training.
+RGT-007|sdk|sdk/tests/test_protocol_invariants.py::test_dependency_graph|One dependency lacking read permission denies the entire request.
+RGT-010|sdk|test_priority.py::test_root_policy_even_with_permissive_inputs|Permissive inputs cannot override the root's own restriction.
+RGT-012|sdk|sdk/tests/test_protocol_invariants.py::test_dependency_graph|Missing inputs and cycles return indeterminate while an explicit denial blocks use.
+RGT-013|sdk|test_priority.py::test_revocation_before_dispatch|Revocation after reservation stops dispatch until permission is established again.
+RGT-014|model|../research/partition-reconciliation/challenges/test_ec_replay.py::test_catalog_is_not_accepted_grant|A replacement offer cannot expand the accepted grant.
+RGT-020|sdk|sdk/tests/test_protocol_invariants.py::test_rights_bound_allows_shared_node_but_denies_malformed_status|Shared dependencies fit the traversal limit and malformed status blocks approval.
+SIG-005|sdk|sdk/tests/test_compute_scope.py::test_live_request_rechecks_scope_after_certificate_cache_hit|A changed cost or task fails the delegated audience check.
+SIG-006|sdk|sdk/tests/test_compute_scope.py::test_live_request_rechecks_scope_after_certificate_cache_hit|Cached verification cannot bypass a newer policy epoch.
+SYS-016|sdk|sdk/tests/test_liquidity_sales.py::test_LIQ_T03_subsidy_lineage|Sponsored sales do not count as independent demand.
+TRU-002|sdk|sdk/tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay|Changing observer or domain changes eligible outcomes without changing balances.
+TRU-004|sdk|sdk/tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay|Aliasing an existing origin cannot add influence.

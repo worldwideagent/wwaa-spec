@@ -52,15 +52,23 @@ An [examination result](../../../conformance/independent-implementation/examinat
 
 A change to a profile MUST be examined against an independent implementation of the previous version wherever both are allowed to meet. The examination covers negotiation, an unknown optional extension, an unknown mandatory extension, a refused downgrade and an obligation accepted under the older version. A new version MUST NOT reinterpret an accepted obligation.
 
-## Who is bound
+## Who each clause binds
 
-| Clause | Binds | Does not bind |
+The classes are those of the [uncertainty contract](../uncertainty/README.md). Every clause here binds a claim or a text. None of them binds a participant that makes no claim: taking part never requires an examination, and a private deployment owes nobody a report.
+
+| Clause | Class | Part with a different class |
 | --- | --- | --- |
-| CORE-105, IIC-09 | Whoever publishes a claim of conformance, interoperability or qualification | A participant that makes no such claim. Taking part never requires an examination. |
-| IIC-01, IIC-04, IIC-07, IIC-10 | The editors of a profile and of its changes | An implementer who finds a gap. A gap in the text is not their fault. |
-| IIC-02, IIC-03, IIC-08 | Whoever claims independent interoperability | A single private deployment |
-| IIC-05 | Whoever reports an integration path as usable | A protocol text without an SDK |
-| IIC-06 | Whoever claims a guarantee across operators | A synthetic examination that says it is one |
+| CORE-105 | Only for a claim of conformance, interoperability or qualification | Which capabilities, environments and thresholds are examined: agreement |
+| IIC-01 | Invariant, for the editors of a profile | An implementer who finds a gap has no duty. A gap in the text is not their fault |
+| IIC-02 | Only for a claim of independence | Which dimensions a buyer or a partner asks for: agreement |
+| IIC-03 | Only for a claim of interoperability | Which optional roles are examined: agreement |
+| IIC-04 | Only for a claim of interoperability | Names for the classes of refusal: profile |
+| IIC-05 | Only for whoever reports an SDK or a guide as usable | None |
+| IIC-06 | Only for a claim about separate operators | None |
+| IIC-07 | Profile, wherever a profile keeps state | No refusal gets weaker and no exposure is released: invariant |
+| IIC-08 | Only for a claim of interoperability | An unknown outcome never becomes a permission or a payment: invariant under CORE-101 |
+| IIC-09 | Only for a published result | Publishing source code: never required |
+| IIC-10 | Invariant, for the editors of a change to a profile | How long both versions may meet: agreement |
 
 ## Dimensions of independence
 

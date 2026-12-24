@@ -23,9 +23,9 @@ The [matrix](UNCERTAINTY.md) gives one example per registered interaction. The [
 | --- | --- |
 | [Authority and version negotiation](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-39a) | Refine CORE-101. Keep CORE-09 recovery, old profiles and existing receipt vocabulary. Preserve the signed terms while checking mutable conditions. See [EC-04](../challenges/04-license-change.md). |
 | [SPINE and withdrawals](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-102a) and [partition reconciliation](../research/partition-reconciliation/PROPOSAL.md) | Retain evidence available at the historical frontier. Reconsider current promotion, forwarding, model use and disclosure separately. A merged history cannot elect a writer. Treat uncertain cutover or remote order as a gap. |
-| [Commerce closure](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-735a), [border](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-177) and replacement | A failed local predicate does not fence the original slot. Keep reservation, payment, order and descendants independent. Even after closure, require current need, standing, funding and exclusive choice at successor dispatch. |
+| [Commerce closure](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-735a), [border](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-192) and replacement | A failed local predicate does not fence the original slot. Keep reservation, payment, order and descendants independent. Even after closure, require current need, standing, funding and exclusive choice at successor dispatch. |
 | [Work and capacity](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-279a), [care](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-335a) and physical effects | Reassignment defeats a stale worker's new act. Preserve payment earned before reassignment. Check replacement providers independently and continue authorized assistance under separate backing. |
-| [Clearing](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-233a) and [economic observation](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37b) | Recheck permission to release funds. Preserve beneficiaries and accrued claims under the pinned policy. No change to Epoch-0, supply, rates, oracle authority or allocation. The [existing rounding disagreement](INTEGRATION.md) still prevents automatic interchange. |
+| [Clearing](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-178a) and [economic observation](../docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37b) | Recheck permission to release funds. Preserve beneficiaries and accrued claims under the pinned policy. No change to Epoch-0, supply, rates, oracle authority or allocation. The [existing rounding disagreement](INTEGRATION.md) still prevents automatic interchange. |
 | [Evidence and panel review](../docs/proposals/uncertainty/REVIEW.md), [export and substitution](../docs/proposals/uncertainty/README.md) | Distinguish an authorized remedy, a reviewer's eligibility to see private evidence and power to enforce a decision. Re-evaluate disclosure on new release. Preserve scoped appeals. A panel cannot confer missing owner finality. |
 
 ## What the SDK actually demonstrates
@@ -46,7 +46,7 @@ The [SDK experiment](test_standing_sdk.py) uses a temporary order database, unch
 | Exception after tentative writes | Raising a refusal rolls back both writes. A later eligible retry commits once. |
 | Two intentionally faulty callbacks | Omitting the check commits a prohibited booking. Returning false without writing can leave a signed success with no booking. The tests pass by reproducing both failures. |
 
-**SDK integration consequence.** The [documented callback](https://github.com/worldwideagent/wwaa/blob/7dd2e9cc4989a974c050456dc452c5e6e566fde5/COMMERCE.md#L22) must raise to veto the transaction. Its return value is ignored. The application must keep the decision, business update and executable work within its enforceable boundary. A rolled-back attempt can still be pending. Compare the separate [terminal fence regression](https://github.com/worldwideagent/wwaa/blob/7dd2e9cc4989a974c050456dc452c5e6e566fde5/tests/test_commerce.py#L142-L156). The fixture's local refusal labels have no wire meaning. Check disclosure separately before returning a stored result to a caller.
+**SDK integration consequence.** The [documented callback](https://github.com/worldwideagent/wwaa/blob/7dd2e9cc4989a974c050456dc452c5e6e566fde5/COMMERCE.md#L22) must raise to veto the transaction at both reviewed revisions. Its return value is ignored there. [wwaa pull request 3](https://github.com/worldwideagent/wwaa/pull/3) proposes that returning False also vetoes and rolls back. The two checks named after this behavior accept either outcome, but never a refusal that leaves a success behind. The application must keep the decision, business update and executable work within its enforceable boundary. A rolled-back attempt can still be pending. Compare the separate [terminal fence regression](https://github.com/worldwideagent/wwaa/blob/7dd2e9cc4989a974c050456dc452c5e6e566fde5/tests/test_commerce.py#L142-L156). The fixture's local refusal labels have no wire meaning. Check disclosure separately before returning a stored result to a caller.
 
 ## OpenStay and external limits
 
@@ -60,7 +60,7 @@ The following results are from the Temporal Standing review. The suites overlap.
 
 | Scope | Result and limit |
 | --- | --- |
-| Proposed rule | 18 model histories and 36 observations passed. Ten local receiver checks passed separately at each SDK revision. Two are negative controls. |
+| Proposed rule | 18 model histories and 36 observations passed. Ten local receiver checks passed separately at each SDK revision. Two are negative controls. The [integration review](REVIEW-2026-12-23.md) later added three histories (TS-T19 to TS-T21) for 21 histories and 43 observations. |
 | Pinned composition | Input inventory and seven recorded journey outputs matched. All 74 observer checks, including 12 liquidity scenarios, and the 27 SDK checks in verify20 passed. The Docker step was unavailable. |
 | Full SDK suites | 301 passed on the evidence pin and 319 on main. Each run had one failure in the real signer subprocess because this host denied Unix-domain socket creation. |
 | OpenStay | 145 native gate and commerce closure tests passed. The three T17 demonstrations passed. Of seven additional named interoperability cases, the rights case passed and six could not start the cold-device fixture under the same socket restriction. |
@@ -77,7 +77,7 @@ python -B composition/test_standing.py
 python -B composition/test_standing.py --trace /path/to/observations.json
 ```
 
-The portable suite checks 18 histories at 36 observation points, all 27 three-valued input combinations for the example eligibility rule, and rejection of faulty traces. The model simulates order and gaps. Trace equality checks observations only. Preserve independently inspected boundary evidence alongside any report.
+The portable suite checks 21 histories at 43 observation points, all 27 three-valued input combinations for the example eligibility rule, and rejection of faulty traces. The model simulates order and gaps. Trace equality checks observations only. Preserve independently inspected boundary evidence alongside any report.
 
 Run the following separately against a trusted SDK checkout with its test dependencies, including pytest, cryptography and rfc8785. The updated command runs twelve checks. Historical mode reproduces the previous false-success behavior. Use the veto mode for the proposed fix. Its module paths must resolve to that checkout.
 

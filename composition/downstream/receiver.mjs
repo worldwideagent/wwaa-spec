@@ -11,8 +11,8 @@ const profile = 'WWAP-COMMERCE-CLOSE/1.0';
 const { plan, guest, access } = JSON.parse(readFileSync('enrollment.json'));
 const owner = plan.owners.find(o => o.role === 'INVENTORY');
 if (owner.epoch !== 1 || owner.parent || plan.owners.some(o => o.parent)) throw Error('unsupported plan');
-const db = new DatabaseSync('inventory.db');
-db.exec(`PRAGMA synchronous=FULL;
+const db = new DatabaseSync(process.env.INVENTORY_DB || 'inventory.db');
+db.exec(`PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;
   CREATE TABLE IF NOT EXISTS room(state TEXT, revision INTEGER);
   INSERT INTO room SELECT 'OPEN',1 WHERE NOT EXISTS (SELECT 1 FROM room);
   CREATE TABLE IF NOT EXISTS allocated(action TEXT, slot TEXT, revision INTEGER);
@@ -160,4 +160,4 @@ createInterface({input: process.stdin}).on('line', line => {
     throw Error('unknown operator input');
   }
   say(readRoom());
-}).on('close', () => server.close());
+}).on('close', () => server.close(() => db.close()));

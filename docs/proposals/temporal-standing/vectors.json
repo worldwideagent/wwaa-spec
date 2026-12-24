@@ -90,5 +90,20 @@
     "id": "TS-T18", "case": "Established alternative satisfies eligibility despite denial of the primary",
     "steps": ["PRIMARY_DENIED", "BACKUP_GRANTED", "TRY"],
     "expect": [["PRESERVED", "COMMIT", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T19", "case": "A historical receipt survives a later authorized reversal, while current status names the reversal",
+    "steps": ["TRY", "LOSE_ACK", "REVERSE", "RESTART", "TRY", "STATUS"],
+    "expect": [["PRESERVED", "COMMIT", 1, 1, 0], [null, "RECOVER", 1, 1, 0], [null, "REPORT_REVERSED", 1, 1, 0]]
+  },
+  {
+    "id": "TS-T20", "case": "Standing alone cannot override an exclusive choice already held by another operation",
+    "steps": ["CHOICE_HELD", "TRY", "RESTART", "TRY"],
+    "expect": [["PRESERVED", "BLOCK_OTHER", 0, 0, 0], ["PRESERVED", "BLOCK_OTHER", 0, 0, 0]]
+  },
+  {
+    "id": "TS-T21", "case": "An unrevoked grant cannot outlive the authority of the delegate who passed it on",
+    "steps": ["DELEGATOR_GAP", "TRY", "DELEGATOR_DENIED", "TRY"],
+    "expect": [["UNRESOLVED", "HOLD", 0, 0, 0], ["DEFEATED", "REFUSE", 0, 0, 0]]
   }
 ]

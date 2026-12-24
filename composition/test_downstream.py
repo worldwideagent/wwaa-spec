@@ -392,9 +392,55 @@ def run(sdk):
                 self.assertEqual(self.check_inventory(0), 0)
                 self.assertEqual(self.rig.b.remaining, 2)
 
+        def die_between_handoff_and_send(self):
+            """TS-Q18. Kill the worker after its durable handoff. Return an older queue copy."""
+            self.admit()
+            copy = sqlite3.connect(self.up / "snapshot.db")
+            self.addCleanup(copy.close)
+            self.db.backup(copy)
+            proc = subprocess.Popen([sys.executable, "-B", str(LAB / "worker.py")], cwd=self.up,
+                                    text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                proc.stdin.write(json.dumps(dict(access=self.access, port=self.port, action=self.p.cid,
+                                                 writer=self.current_writer, pause=True)) + "\n")
+                proc.stdin.flush()
+                self.assertEqual(line(proc), "LEASED")
+                proc.kill()
+                proc.wait(timeout=5)
+            finally:
+                stop(proc)
+            # IN_FLIGHT looks the same as after a lost reply. Only the owner can tell.
+            self.assertEqual(self.phase(), ("IN_FLIGHT", 1))
+            self.assertFalse(self.worker()["sent"])
+            self.assertEqual(self.check_inventory(0), 0)
+            self.observe(self.rpc(), "PENDING")
+            self.assertEqual(self.rig.b.remaining, 2)
+            return copy
+
+        def test_18a_killed_before_send_then_one_effect(self):
+            copy = self.die_between_handoff_and_send()
+            item = self.observe(self.rpc(self.cmd), "EFFECT_FINAL")
+            self.assertEqual(self.phase(), ("ACKED", 1))
+            copy.backup(self.db)  # a restored copy still shows the job as never sent
+            self.assertEqual(self.phase(), ("READY", 0))
+            self.assertEqual(self.delivery("EFFECT_FINAL"), item)
+            self.assertEqual(self.check_inventory(1), 1)
+            self.assertEqual(self.rig.b.remaining, 2)
+
+        def test_18b_killed_before_send_and_room_closed(self):
+            copy = self.die_between_handoff_and_send()
+            self.operator("CLOSED")
+            self.observe(self.rpc(self.cmd), "PENDING")
+            self.assertEqual(self.check_inventory(0), 0)
+            fence = self.observe(self.rpc(self.rig.close()), "FENCED_UNUSED")
+            copy.backup(self.db)
+            self.operator("OPEN")
+            self.assertEqual(self.delivery("FENCED_UNUSED"), fence)
+            self.assertEqual(self.check_inventory(0), 1)
+
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(Downstream)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    return result.wasSuccessful() and result.testsRun == 17 and not result.skipped
+    return result.wasSuccessful() and result.testsRun == 19 and not result.skipped
 
 
 if __name__ == "__main__":

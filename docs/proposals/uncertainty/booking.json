@@ -18,6 +18,8 @@
   "review_start": 100,
   "review_end": 110,
   "review_cost_cap": 3,
+  "appeal_end": 120,
+  "appeal_cost_cap": 2,
   "temporary_hold_cap": 4,
   "loss_cap": 10,
   "funded_cover": 6,

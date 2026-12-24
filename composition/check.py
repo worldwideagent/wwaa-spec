@@ -116,7 +116,7 @@ def manifests():
         == "cace9f3ebca8540fa39cb3a7e0a468af460f862dee28d5e023082ffed86b0ab3",
         "historical composition review changed",
     )
-    for base in (BASE, parent, TIP):
+    for base in (BASE, parent, TIP, SPEC / "docs/v5.6.3"):
         for line in (base / "SHA256SUMS").read_text().splitlines():
             checksum, name = line.split("  ", 1)
             file = (base / name).resolve()
@@ -282,6 +282,17 @@ def assert_inputs(expected, observed):
     require(expected == observed, "unreviewed handoff, revision, source, dependency or test change")
 
 
+def workflow_text(root):
+    """The template and, once a maintainer has activated it, its identical copy."""
+    template, active = root / "ci/composition.yml", root / ".github/workflows/composition.yml"
+    require(template.is_file(), "missing composition workflow")
+    require(
+        not active.exists() or active.read_bytes() == template.read_bytes(),
+        "the active workflow differs from its reviewed template",
+    )
+    return template.read_text()
+
+
 def check_workflow(text, commits):
     """Recognize the reviewed workflow shape without a YAML dependency.
 
@@ -340,7 +351,7 @@ def _check_job(lines, commits, *, peer):
     # Separate experimental SDK checkout, never a substitute for the evidence pin.
     require(any(step[0].startswith("uses: actions/checkout@") and {
         "  repository: worldwideagent/wwaa", "  path: sdk-evidence",
-        "  ref: ca11e61d372b3a9f3337def87033251ab40537f6",
+        "  ref: 121f14a8abc4cf52886f5b2ebbbf782be919dbc6",
     } <= set(step) for step in always), "missing strict SDK revision")
     require(any(step[0].startswith("uses: actions/setup-node@") and '  node-version: "24"' in step
                 for step in always), "missing receiver runtime")
@@ -350,14 +361,26 @@ def _check_job(lines, commits, *, peer):
         f"git diff --exit-code {PUBLISHED} HEAD -- docs/v5.3 docs/v5.6 docs/v5.6.2",
         "python -B composition/check.py fast",
         "python -B docs/v5.6.2/verify.py --parent docs/v5.6.1",
-        "python -B research/partition-reconciliation/verify.py --wire",
+        "python -B tools/registers_563.py --check",
+        "python -B tools/test_publish_563.py",
+        "python -B tools/publish_563.py --check",
+        "if python -B composition/check.py release > release.log 2>&1; then exit 1; fi",
+        "grep '^ValueError: No production evidence for CMP-' release.log",
+        "python -B research/partition-reconciliation/verify.py --wire --benchmark",
         "python -B tools/challenge_examples.py",
         "python -B composition/compare_allocation.py --sdk sdk --poc poc",
         "python -B composition/test_standing_sdk.py --sdk sdk --false-hook historical",
         "python -B composition/test_downstream.py --sdk sdk",
+        "python -B composition/test_indexed_composition.py --sdk sdk",
         "python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto",
         "python -B composition/test_downstream.py --sdk sdk-evidence",
-        "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py)",
+        "python -B composition/downstream/test_exchange.py --sdk sdk-evidence",
+        "python -B composition/test_scenarios.py --sdk sdk-evidence --memory",
+        "python -B composition/scenario_controls.py --sdk sdk-evidence",
+        "python -B composition/coverage/coverage.py --check --sdk sdk-evidence --poc poc",
+        "python -B composition/coverage/test_priority.py --sdk sdk-evidence",
+        "python -B composition/coverage/controls.py --sdk sdk-evidence",
+        "(cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py tests/test_commerce_standing.py tests/test_commerce_composition.py tests/test_protocol_invariants.py)",
         "python -B replay.py",
         "python -B settlement_lab.py",
         "python -B policy_lab.py",
@@ -410,11 +433,7 @@ def artifacts():
     )
     require(not MODEL_ONLY & PROGRAMS, "model promoted without adapter review")
     require(MODEL_ONLY <= {r["interaction_id"][4:-4] for r in rows}, "missing model-only interaction")
-    workflows = [SPEC / "ci/composition.yml", SPEC / ".github/workflows/composition.yml"]
-    require(any(path.is_file() for path in workflows), "missing composition workflow")
-    for path in workflows:
-        if path.is_file():
-            check_workflow(path.read_text(), evidence["commits"])
+    check_workflow(workflow_text(SPEC), evidence["commits"])
     validate(rows, evidence, candidate, data["identifiers"])
     controls(rows, evidence, candidate, data["identifiers"])
     changes = review(baseline, candidate)
@@ -536,6 +555,8 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/test_standing.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/test_reliance_withdrawal.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_pairs.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/coverage/coverage.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/test_service_discovery.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--services", "--check")

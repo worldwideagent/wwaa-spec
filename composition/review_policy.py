@@ -29,6 +29,7 @@ class Draw:
     round_id: int
     evidence_cut: str
     policy: str
+    randomness: str  # identifies the public random value that ordered the roster
     ranked: tuple
     verified: bool
     frozen_before_randomness: bool
@@ -37,7 +38,8 @@ class Draw:
 def select(d, previous=()):
     """Example diversity requirements. No attempt to infer controllers from keys."""
     check(d.verified is True and d.frozen_before_randomness is True and count(d.round_id)
-          and d.round_id in (1, 2) and name(d.case) and name(d.policy) and name(d.evidence_cut),
+          and d.round_id in (1, 2) and name(d.case) and name(d.policy) and name(d.evidence_cut)
+          and name(d.randomness),
           "unverified draw")
     check(type(d.ranked) is tuple and all(isinstance(c, Candidate) and name(c.seat)
           for c in d.ranked) and len({c.seat for c in d.ranked}) == len(d.ranked),
@@ -75,12 +77,17 @@ class Review:
     def __init__(self, case, policy):
         self.case, self.policy = case, policy
         self.rounds = {}
+        self.closed = set()  # rounds whose ballot has ended
 
     def freeze(self, d):
         check(d.case == self.case and d.policy == self.policy, "scope")
         if d.round_id in self.rounds:
             check(d == self.rounds[d.round_id][0], "no redraw")
             return self.rounds[d.round_id][1]
+        if d.round_id == 2:
+            # Otherwise a party could know the appeal panel before the first result.
+            check(1 in self.closed, "first round still open")
+            check(d.randomness != self.rounds[1][0].randomness, "appeal needs a fresh draw")
         prior = self.rounds.get(1, (None, ()))[1]
         panel = select(d, prior)
         self.rounds[d.round_id] = (d, panel)
@@ -92,6 +99,8 @@ class Review:
         check(count(d.round_id) and d.round_id in self.rounds, "unselected")
         pinned, panel = self.rounds[d.round_id]
         check(pinned == d, "different draw")
+        if closed is True:
+            self.closed.add(d.round_id)
         if not panel or closed is not True or admissible is not True or coverage is not True:
             return "INCONCLUSIVE"
         ballots = {c.seat: set() for c in panel}

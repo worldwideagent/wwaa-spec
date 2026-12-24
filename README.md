@@ -6,17 +6,23 @@ WWAA is a proposed architecture for AI agents that their owners control and that
 
 ## Integration review
 
-**Discover services and recognize useful work.** [Proposed CORE-104](docs/proposals/service-discovery/README.md) connects service and settlement discovery to verified contributions and observer-relative evidence. Explore the [integration profile](docs/proposals/service-discovery/PROFILE.md), [nine verticals](docs/proposals/service-discovery/CONFORMANCE.md), [combined review Markdown](docs/proposals/service-discovery/WWAA-CORE-104-review.md) and [companion SDK templates](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md).
+Everything in this section is a proposal for review. None of it is part of a published edition.
 
-[Start with the audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
+**Read it in one piece:** the [proposed integration edition v5.6.3](docs/v5.6.3/README.md) joins all of it with the master specification. Three shared rules lead it: [CORE-101](docs/v5.6.2/wwaa-master-specification-v5.6.2.md#page-37a) on composition, CORE-102 on standing and CORE-103 on evidence. [One page explains them together](docs/v5.6.3/sources/charter.md).
+
+[Review of the whole candidate](composition/REVIEW-2026-12-23.md) · [Integration audit](composition/INTEGRATION.md) · [Participant choice and unexpected failures](docs/proposals/uncertainty/README.md) · [Private evidence and independent panels](docs/proposals/uncertainty/REVIEW.md) · [28 interaction decisions](composition/UNCERTAINTY.md) · [Partition research and replay](research/partition-reconciliation/README.md)
 
 **Evidence and reliance.** [Proposed CORE-103](docs/proposals/evidence-reliance/README.md) asks what the next participant can conclude, which assumptions it accepts and what happens if the evidence runs out. See the [28 interactions](docs/proposals/evidence-reliance/MATRIX.md), [paired histories](docs/proposals/evidence-reliance/CONFORMANCE.md), [research](docs/proposals/evidence-reliance/RESEARCH.md) and [combined review copy](docs/proposals/evidence-reliance/WWAA-CORE-103-review.md).
 
-**Temporal Standing.** [Tim Zlomke’s contribution and proposed CORE-102](docs/proposals/temporal-standing/README.md) define when a receiver may act on an earlier grant. See the [conformance histories](docs/proposals/temporal-standing/CONFORMANCE.md) and [SDK observations and impact review](composition/STANDING.md).
+**Discover services and recognize useful work.** [Proposed CORE-104](docs/proposals/service-discovery/README.md) connects service and settlement discovery to verified contributions and to evidence that each observer judges for itself. See the [profile](docs/proposals/service-discovery/PROFILE.md) and [nine areas](docs/proposals/service-discovery/CONFORMANCE.md).
+
+**Two implementations before one claim.** [Proposed CORE-105](docs/proposals/independent-implementation/README.md) says what has to be examined before anybody calls a feature interoperable. [Examine your own program](conformance/independent-implementation/README.md) in any language, read the [first examination in Python and Go](conformance/independent-implementation/reports/core-104/README.md) and the [qualification matrix](conformance/independent-implementation/QUALIFICATION-MATRIX.md). The [combined review copy](docs/proposals/service-discovery/WWAA-CORE-104-review.md) ([PDF](docs/proposals/service-discovery/WWAA-CORE-104-review.pdf)) holds both on top of v5.6.3.
+
+**Temporal Standing.** [Tim Zlomke’s contribution and proposed CORE-102](docs/proposals/temporal-standing/README.md) describe when a receiver may act on an earlier grant. See the [conformance histories](docs/proposals/temporal-standing/CONFORMANCE.md) and [SDK observations and impact review](composition/STANDING.md).
 
 The review combines the [historical v5.6.1 composition proposal](docs/v5.6.1/README.md), the v5.6.2 economic review and [ten proposed reconciliation requirements](research/partition-reconciliation/PROPOSAL.md). It proposes how parties can select settlement engines, retain recourse through an outage and switch providers without creating competing authority. Published editions and live behavior remain unchanged.
 
-**After handoff.** [Executable queues and receiver evidence](composition/DOWNSTREAM.md) extends the review to a second implementation. The [two-operator trial](composition/downstream/EXCHANGE.md) can be run with a separate inventory operator.
+**After handoff.** [Executable queues and receiver evidence](composition/DOWNSTREAM.md) extends the review to a second implementation. The [two-operator trial](composition/downstream/EXCHANGE.md) can be run with a separate inventory operator. No external operator has run it yet.
 
 ## WWAA Open Engineering Challenges
 
@@ -26,6 +32,15 @@ includes a small offline example, a failure case and a question for independent
 implementers. These are invitations to test the draft, not new requirements.
 
 ## Versions
+
+### Proposed v5.6.3 integration edition
+
+The [865-page master PDF](docs/v5.6.3/wwaa-master-specification-v5.6.3.pdf)
+and [complete Markdown](docs/v5.6.3/wwaa-master-specification-v5.6.3.md)
+keep every page of v5.6.2 and add 50 pages with the reviewed proposals.
+It is not ratified. See [what is new](docs/v5.6.3/CHANGES.md),
+the [requirements register](docs/v5.6.3/requirements.csv)
+and [how to rebuild it](docs/v5.6.3/BUILD.md).
 
 ### Proposed v5.6.2 economic review
 
@@ -58,6 +73,10 @@ The public v5.6 PDF and Markdown come from the same edited manuscript. The PDF i
 
 ## Implementations
 
+The specification stands on its own. Nobody needs the software below to implement it.
+
+- [worldwideagent/wwaa](https://github.com/worldwideagent/wwaa): a Python SDK by the specification's publisher.
+
 - [worldwideagent/wwaa-poc](https://github.com/worldwideagent/wwaa-poc): a working concept of an implementation, written by the specification's publisher. It shows one potential application built on the protocol, OpenStay, an Airbnb-style rental app. It is not a reference implementation; its [`LIMITATIONS_AND_RECONCILIATION.md`](https://github.com/worldwideagent/wwaa-poc/blob/main/LIMITATIONS_AND_RECONCILIATION.md) lists where it departs from this specification.
 
 ## Licence
@@ -76,9 +95,9 @@ Copyright © 2026 ryade76, publishing as The Higher Intelligence Agency.
 
 **Third-party material.** Works that the specification cites or quotes, listed in its reference register, remain under their owners' terms. These licences cover the publisher's own material.
 
-These terms apply to the v5.3 PDF wherever a copy is obtained, including the copy on the publisher's website.
+These terms apply to the published v5.3 and v5.6 PDFs wherever a copy is obtained, including the copy on the publisher's website.
 
-**Suggested attribution:** *WWAA Master Specification v5.3, Engineering Draft 0.1, © 2026 ryade76, publishing as The Higher Intelligence Agency, <https://github.com/worldwideagent/wwaa-spec>, licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>).* If you adapt the text, say what you changed.
+**Suggested attribution:** *WWAA Master Specification v5.6, Engineering Draft 0.1, © 2026 ryade76, publishing as The Higher Intelligence Agency, <https://github.com/worldwideagent/wwaa-spec>, licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>).* Name the version that you use. If you adapt the text, say what you changed.
 
 ## Contributing
 
