@@ -13,7 +13,7 @@ Anybody can run this, add a program, add a case and publish a result. Nobody has
 | Path | Content |
 | --- | --- |
 | [INTERFACE.md](INTERFACE.md) | The interface of an examined program: one JSON object per line on standard input and output |
-| [fixtures/](fixtures/README.md) | 584 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
+| [fixtures/](fixtures/README.md) | Cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
 | [runners/run.py](runners/run.py) | The examination. Python 3.9 or later, standard library only |
 | [runners/differential.py](runners/differential.py) | Gives several programs the same generated inputs and reports where they differ |
 | [runners/selftest.py](runners/selftest.py) | Shows with small faulty programs that the examination notices faults |
@@ -51,10 +51,10 @@ The [SDK repository](https://github.com/worldwideagent/wwaa) holds both programs
 | `--expect-open N` | Fail when more than `N` cases have no single answer in the text |
 | `--timeout SECONDS` | Limit for one question, 5 seconds by default |
 | `--out FILE` | Write the result as [JSON](examination-result.schema.json) |
-| `--revision NAME` | Name the examined text in the result, for example by its commit. The result also holds a digest of the text |
+| `--revision NAME` | Name the examined text in the result, for example by its commit. The result also holds a digest of the normative texts and a digest of the runner programs |
 | `--declaration NAME=FILE` | Name the [declaration of independence](independence-declaration.schema.json) of a program in the result |
 
-The exit code is 0 when nothing failed, no hand-over failed and no two programs differ. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.
+The exit code is 0 when nothing failed, no hand-over failed, no two programs differed on status, refusal class or value, and every examined program and direction passed at least one case. Requests carry neutral names (`r-1`, `r-2`, ...) so a program cannot infer the case or direction from the request id. During hand-over, the successor is checked both on the exported records alone and after replaying the original `ingest` records. Cases with a `trust` step are not handed over and are counted separately as `not_examined`. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.
 
 ## Inputs that nobody has seen
 

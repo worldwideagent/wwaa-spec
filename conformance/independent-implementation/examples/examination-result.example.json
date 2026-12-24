@@ -3,8 +3,9 @@
   "examiner": {
     "name": "independent-examiner",
     "tool": "conformance/independent-implementation/runners/run.py",
-    "tool_version": "0.1",
-    "run_at": "2026-12-23T18:00:00Z"
+    "tool_version": "0.3",
+    "tool_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "run_at": "2026-12-24T10:00:00Z"
   },
   "specification": {
     "revision": "WWAA v5.6.2 + CORE-104 review 2026-12-23",
@@ -70,6 +71,9 @@
     "handover_pass": 0,
     "handover_fail": 0,
     "handover_unsupported": 0,
+    "handover_not_examined": 0,
+    "programs_without_pass": [],
+    "directions_without_pass": [],
     "exit_code": 0
   },
   "directions": [
@@ -82,7 +86,8 @@
       "open": 0,
       "handover_pass": 0,
       "handover_fail": 0,
-      "handover_unsupported": 0
+      "handover_unsupported": 0,
+      "handover_not_examined": 0
     },
     {
       "signer": "acme-wwap-engine",
@@ -93,7 +98,8 @@
       "open": 0,
       "handover_pass": 0,
       "handover_fail": 0,
-      "handover_unsupported": 0
+      "handover_unsupported": 0,
+      "handover_not_examined": 0
     }
   ],
   "results": [
@@ -108,7 +114,7 @@
       "outcome": "pass",
       "open_chosen": null,
       "response": {
-        "id": "CAN-001",
+        "id": "r-2",
         "status": "ok",
         "value": { "bytes": "7b2261223a322c2262223a317d" }
       },

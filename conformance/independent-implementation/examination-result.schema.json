@@ -26,11 +26,12 @@
     },
     "examiner": {
       "type": "object",
-      "required": ["name", "tool", "tool_version", "run_at"],
+      "required": ["name", "tool", "tool_version", "tool_digest", "run_at"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "tool": { "type": "string", "minLength": 1 },
         "tool_version": { "type": "string", "minLength": 1 },
+        "tool_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
         "run_at": { "type": "string", "minLength": 1 }
       }
     },
@@ -148,6 +149,15 @@
         "handover_pass": { "type": "integer", "minimum": 0 },
         "handover_fail": { "type": "integer", "minimum": 0 },
         "handover_unsupported": { "type": "integer", "minimum": 0 },
+        "handover_not_examined": { "type": "integer", "minimum": 0 },
+        "programs_without_pass": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "directions_without_pass": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "exit_code": { "type": "integer", "minimum": 0 }
       }
     },
@@ -175,7 +185,8 @@
           "open": { "type": "integer", "minimum": 0 },
           "handover_pass": { "type": "integer", "minimum": 0 },
           "handover_fail": { "type": "integer", "minimum": 0 },
-          "handover_unsupported": { "type": "integer", "minimum": 0 }
+          "handover_unsupported": { "type": "integer", "minimum": 0 },
+          "handover_not_examined": { "type": "integer", "minimum": 0 }
         }
       }
     },
@@ -225,7 +236,7 @@
           "signer": { "type": ["string", "null"] },
           "from_impl": { "type": "string", "minLength": 1 },
           "to_impl": { "type": "string", "minLength": 1 },
-          "outcome": { "enum": ["pass", "fail", "unsupported", "skipped"] },
+          "outcome": { "enum": ["pass", "fail", "unsupported", "skipped", "not_examined"] },
           "detail": { "type": "string" }
         }
       }

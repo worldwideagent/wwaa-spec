@@ -113,3 +113,55 @@ No earlier case changed its answer. One quoted sentence grew longer (`EVD-050` a
 | XD-040 | `SIG-061` to `SIG-063` (3) | A signature that is no signature. From the third reader |
 
 With the fixed order of the classes, 17 older cases that accepted several classes accept one now: `SIG-004`, `SIG-013`, `SIG-039`, `SIG-040`, `SIG-048`, `SIG-049`, `OFF-014` to `OFF-016`, `OFF-059` to `OFF-061`, `OFF-150` to `OFF-153` and `OFF-160`. Both programs had given exactly this class before.
+
+## Cases and runner changes after the next review
+
+No existing case ID changed. Four existing cases had empty object expectations replaced by interface checks, and 54 existing cases had their quoted sentences updated to match the tightened specification text.
+
+### 1. Changed existing cases
+
+| Case(s) | Change | Reason |
+| --- | --- | --- |
+| `SIG-005`, `SIG-006` | `expect.value` changed from `{}` to `{"record": {"$type": "nonempty_str"}}` | Require a nonempty string in `record` instead of accepting any object |
+| `DIR-066` | `expect.value` changed from `{}` to `{"records": {"$type": "list_of_nonempty_str", "min_items": 1}}` | Require a nonempty list of nonempty strings in `records` |
+| `DIR-087` | `expect.value` changed from `{}` to `{"records": {"$type": "list_of_nonempty_str", "min_items": 2}}` | Require at least two nonempty strings for an exported conflict |
+| `CAN-014`, `CAN-015`, `CAN-017` to `CAN-020`, `CAN-022`, `OFF-062` to `OFF-065`, `OFF-181`, `SIG-041`, `SIG-051` | Quote updated to the expanded reading-rules sentence in `PROFILE.md` section 2 | Expected outcomes unchanged |
+| `OFF-128` to `OFF-132`, `OFF-134` to `OFF-145`, `OFF-170` to `OFF-176` | Quote updated to the exact endpoint rule in `PROFILE.md` section 2 (AMB-049) | Expected outcomes unchanged |
+| `SIG-043` to `SIG-046` | Quote updated in `INTERFACE.md` to include `another capability` | Expected outcomes unchanged |
+| `SIG-059`, `SIG-060` | Quote updated to the tightened step 1 refusal rule in `PROFILE.md` section 3 | Expected outcomes unchanged |
+| `DIR-026`, `DIR-073` | Quote updated in `PROFILE.md` section 2 (`readable and authentic`) | Expected outcomes unchanged |
+| `DIR-065` | Quote updated in `INTERFACE.md` (added `UNSUPPORTED` sentence) | Expected outcome unchanged |
+| `DIR-099` to `DIR-101` | Quote updated in `INTERFACE.md` (`An empty list of these accepts nobody.`) | Expected outcomes unchanged |
+| `DIR-123` to `DIR-125` | Quote updated in `PROFILE.md` section 2 (added held record without accepted signature) | Expected outcomes unchanged |
+| `DIR-087` | Quote updated in `PROFILE.md` section 2 (every kept signature is handed over) | Expected outcome unchanged |
+| `CAS-035` | Clause and quote updated to `CONFORMANCE.md`, Comparison rule (`A name that is not in the list of cases MUST be refused as unsupported.`) | Expected outcome unchanged |
+
+### 2. New cases
+
+| Tag | Cases | Subject |
+| --- | --- | --- |
+| `XD-041` | `OFF-189` to `OFF-193`, `SIG-064` to `SIG-068`, `DIR-132` to `DIR-135` | 1048576-byte vs 1048577-byte record text limit (using `$pad` and `pad_bytes`) for offers and withdrawals in `offer.check`, `offer.verify` and `directory.run` |
+| `XD-042` | `SIG-069` to `SIG-076`, `DIR-136` to `DIR-141` | Signed higher-sequence records with numbers outside the rule (this version and nested in `WWAP-SERVICE/0.2`) refused as `MALFORMED` and suppressing nothing; `WWAP-SERVICE/0.2` with `null` in an unknown member read and suppressing |
+| `XD-043` | `DIR-142` to `DIR-146` | Key retirement on a held withdrawal with and without restart, replayed older offer, re-signing with an accepted key and superseding with a higher sequence |
+| `XD-044` | `DIR-147` to `DIR-150` | Held conflict with both keys retired, before and after restart, ended by an authentic higher sequence |
+| `XD-045` | `OFF-194` to `OFF-229` | Endpoint rules for host characters, IPv6 brackets and zones, port digits and leading zeros, and path characters and `%` hex pairs |
+| `XD-046` | `EVD-139` to `EVD-171` | `censored` outcome counting as `unknown`, and malformed values, missing members and extra members for every row field in `evidence.assess` |
+| `XD-047` | `EVD-172` to `EVD-178`, `CAS-041` to `CAS-048` | Rows and facts passed as `raw` with `-0`, fractions, duplicate members, lone surrogate escapes and trailing data, plus unknown case name |
+| `XD-048` | `DIR-151` to `DIR-190` | Need validation (32 vs 33 list entries, duplicates, unknown effect/role/paid, bad identifiers, empty `operations`, independent member rules) and the closed list of unmeetable needs beside a conflict |
+| `XD-049` | `CAN-025` to `CAN-037`, `OFF-230`, `SIG-077` to `SIG-079`, `DIR-191` to `DIR-193`, `EVD-179`, `CAS-049` | 64 vs 65 levels of array, object and mixed nesting (nonempty and empty innermost), and byte order mark at the start |
+| `XD-050` | `DIR-222`, `DIR-223` | Eight signatures over one record, all their keys retired, a restart, then one key accepted again: the offer is found, since every kept signature goes through a restart |
+| `XD-051` | `DIR-220`, `DIR-221`, `CAS-050`, `CAS-051` | Which refusal comes first: a malformed value in a need before a requirement that no reader can check, and an unknown case name before an object that is absent or cannot be read |
+| none, AMB-051 | `SIG-080` to `SIG-093`, `DIR-194` to `DIR-204` | Versioned `profile` values (`WWAP-SERVICE/2`, `/00.1`, `/0.1.0`) vs non-version values (`/0.2-draft`, `/.1`, `/1.`, `/1..2`, empty, lowercase, foreign profile with and without kept members) |
+| none | `SIG-094` to `SIG-099`, `DIR-205` to `DIR-219` | `capabilities` in `trust`; query options `exponent`, `proof_policy` and `finality`; more than eight signatures followed by retiring keys |
+
+### 3. Runner and schema changes
+
+- Request ids are neutral (`r-1`, `r-2`, ...) with no case, program or direction name; results still record `case_id`, `impl` and `signer`.
+- Handover runs both the plain export check and replay of original `ingest` steps so a dropped withdrawal or suppressing record is caught.
+- A run fails when any program or active direction passes zero cases (`programs_without_pass`, `directions_without_pass`).
+- `compare_two_responses` compares refusal classes for `refused` and `unresolved` answers (removed duplicate check in `differential.py`).
+- `specification_digest()` covers all six normative files with repository-relative paths, and `runner_digest()` covers `runners/*.py` in `examiner.tool_digest` (enforced by `examination-result.schema.json`, `check_schemas.py` and `matrix.py`).
+- Cases with a `trust` step skip handover and record `not_examined` (`handover_not_examined`), never `pass`.
+- Added `$pad` and `pad_bytes` for exact UTF-8 byte padding without storing 1 MiB strings in fixtures, and trimmed long strings out of result reports.
+- Extended `differential.py` with the new endpoint, row, raw JSON, need, `trust`-retirement, `capabilities`, `profile`, bad-number, deep-nesting and size-limit forms.
+

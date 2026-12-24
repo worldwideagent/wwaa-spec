@@ -11627,6 +11627,1867 @@
           "MALFORMED"
         ]
       }
+    },
+    {
+      "id": "EVD-139",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`useful`, `adverse`, `unknown` or `censored`. A censored outcome counts as unknown",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "censored",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-140",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`useful`, `adverse`, `unknown` or `censored`. A censored outcome counts as unknown",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-1",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "censored",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-141",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`useful`, `adverse`, `unknown` or `censored`. A censored outcome counts as unknown",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001000,
+            "outcome": "censored",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 1,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-142",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "oracle",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-143",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-144",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-145",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1é",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-146",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-147",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1",
+              "extra": "x"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-148",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-149",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-150",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scopeé",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-151",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth 1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-152",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op 1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-153",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit 1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-154",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-155",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev 1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-156",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": "revé",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-157",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": -1,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-158",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 9007199254740992,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-159",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": true,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-160",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": -1,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-161",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 9007199254740992,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-162",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "failed",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-163",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": "true",
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-164",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": 0,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-165",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": 1,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-166",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "grant",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-167",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-168",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder 1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-169",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": null
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-170",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true,
+            "extra": "nope"
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-171",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30"
+          }
+        ]
+      },
+      "regression": "XD-046",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-172",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`observer`, `scope`, `now`, and `rows` or `raw`: JSON text of the rows",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1900000500,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-173",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":-0,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-174",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1900000500.0,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-175",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1.5,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-176",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1900000500,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true,\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-177",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"\\ud800\",\"corrects\":null,\"observed\":1900000500,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-178",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1900000500,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}] []"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-179",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "raw": "﻿[{\"subject\":{\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"basis\":\"basis-1\"},\"observer\":\"obs:a\",\"scope\":\"scope:1\",\"authority\":\"auth:1\",\"operation\":\"op-1\",\"unit\":\"unit-1\",\"series\":\"KNC-GENESIS\",\"revision\":\"rev-1\",\"corrects\":null,\"observed\":1900000500,\"mature\":1900000900,\"expires\":1900001500,\"outcome\":\"useful\",\"independent\":true,\"disputed\":false,\"payment_disputed\":false,\"funding\":\"independent_knc\",\"funder\":\"funder:1\",\"net\":\"30\",\"final\":true}]"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     }
   ]
 }

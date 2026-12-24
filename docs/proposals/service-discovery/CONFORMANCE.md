@@ -4,7 +4,7 @@
 
 Start with a capability, the final writer and one observable consequence. Reuse the participant's current software. Bind evidence fields to their actual sources before testing. The examples in [vectors.json](vectors.json) are portable across languages. Each case includes a complete observation, a one-field counterexample and a missing fact. They exercise comparison logic. They cannot establish how an operator obtained its observations, and they do not examine the clauses SD-01 to SD-08. The [language-neutral suite](../../../conformance/independent-implementation/README.md) does that for the parts a program can show.
 
-**Comparison rule.** The inputs are the name of the case and a JSON object with observations. (AMB-029)
+**Comparison rule.** The inputs are the name of the case and a JSON object with observations. The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds. (AMB-029)
 
 - Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `"800"` is not 800. An empty text is malformed.
 - A field that is absent or `null` is missing. It is never zero, false or empty.

@@ -815,8 +815,8 @@
     {
       "id": "CAS-035",
       "kind": "negative",
-      "clause": "INTERFACE.md, case.evaluate",
-      "quote": "`slug`, `facts` for one of the nine published cases",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
       "op": "case.evaluate",
       "input": {
         "slug": "unknown-case",
@@ -954,6 +954,203 @@
         "value": {
           "result": "CONTRADICTION"
         }
+      }
+    },
+    {
+      "id": "CAS-041",
+      "kind": "positive",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-042",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":-0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-043",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800.0,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-044",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800.5,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-045",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-046",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"\\ud800\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-047",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0} {}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-048",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case",
+        "raw": "{}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-049",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "﻿{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-050",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case"
+      },
+      "regression": "XD-051",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-051",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case",
+        "raw": "{} {}"
+      },
+      "regression": "XD-051",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
       }
     }
   ]

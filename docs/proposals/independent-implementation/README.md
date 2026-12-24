@@ -46,7 +46,7 @@ Agreement on syntax is not enough. An examination MUST compare what each impleme
 
 ### IIC-09 / Anyone can repeat it
 
-An [examination result](../../../conformance/independent-implementation/examination-result.schema.json) MUST identify the implementations with versions, the specification revision, the negotiated profile, the environment, the inputs, the outputs, the skipped and unsupported cases, the limits and the examiner. Expected outcomes MUST cite the clause that requires them. The output of one implementation MUST NOT serve as the expected outcome for another. Proprietary programs MAY be examined as a black box. Participation MUST NOT depend on publishing source code.
+An [examination result](../../../conformance/independent-implementation/examination-result.schema.json) MUST identify the implementations with versions, the specification revision, the negotiated profile, the environment, the inputs, the outputs, the skipped and unsupported cases, the limits and the examiner. Expected outcomes MUST cite the clause that requires them. Published cases can be copied into a program as a list of answers, and no public suite can exclude that. A claim of L3 therefore also needs a comparison with newly generated inputs after the last change of either program, and the result names their start values. The output of one implementation MUST NOT serve as the expected outcome for another. Proprietary programs MAY be examined as a black box. Participation MUST NOT depend on publishing source code.
 
 ### IIC-10 / Old and new versions meet
 
@@ -98,7 +98,7 @@ A level applies to one capability of one profile, at one version, for named impl
 | L0 concept | A described use of existing rules | "conceptually compatible" |
 | L1 documented | Text, schema or mapping that another party can read and check | "documented" |
 | L2 synthetic | Positive, negative and unresolved cases pass in at least one implementation | "synthetic conformance in implementation X" |
-| L3 independent interoperability | IIC-01 to IIC-04, IIC-08 and IIC-09 hold for two implementations with demonstrated source independence, in every direction the profile defines. No open discrepancy P0 or P1. | "interoperates between X and Y for capability C" |
+| L3 independent interoperability | IIC-01 to IIC-04, IIC-08 and IIC-09 hold for two implementations with demonstrated source independence, in every direction the profile defines. The programs also agree on newly generated inputs. No open discrepancy P0 or P1. | "interoperates between X and Y for capability C" |
 | L4 independent operators | IIC-06 end to end, with separate keys, records and business state | "examined between operators A and B" |
 | L5 production | Operational evidence over a stated period, with incidents, recovery and limits | "production evidence for the stated scope" |
 
@@ -131,6 +131,15 @@ Neither side is right by age. The cause is one of: a fault in the first implemen
 | P1 | Two conforming programs cannot work together on a mandatory capability, false evidence, missing enforcement, economic manipulation or a contradiction in the text |
 | P2 | An ambiguity, an incomplete recovery, a portability gap or a serious usability problem |
 | P3 | Documentation, maintenance or wording |
+
+## Open points
+
+Nothing here is decided. Each point needs a decision of whoever maintains the standard, and no program or suite can make it.
+
+| Point | Today |
+| --- | --- |
+| Who decides that a contradiction is reproducible, that a text is corrected or that a feature is promoted | This proposal names the conditions and no office. The [public matrix](../../../conformance/independent-implementation/QUALIFICATION-MATRIX.md) is kept in one repository. Any party can publish its own with the same schemas. |
+| Whether a program still counts as independent in source after corrections that a comparison caused | The first version and its results stay published. The declaration of a corrected version says what its author saw. |
 
 ## Limits
 

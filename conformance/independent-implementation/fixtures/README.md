@@ -34,9 +34,9 @@ Each entry in `cases` has:
 - `quote`: verbatim words from that cited file. `make.py` fails if any quote is not found verbatim.
 - `op`: operation name from [../INTERFACE.md](../INTERFACE.md).
 - `input`: JSON object sent as `input`. Raw JSON inputs are stored as text strings (`raw`) so duplicate keys, escapes, numbers and whitespace survive parsing.
-- `regression`: optional regression identifier (`XD-001` to `XD-040`) marking cases that cover confirmed differences between programs and the text.
-- `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`.
-- `open` and `allow`: used instead of `expect` only if the text still allows more than one reading. Currently 0 cases are open.
+- `regression`: optional regression identifier (`XD-001` to `XD-051`) marking cases that cover confirmed differences between programs and the text.
+- `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`. Structural matchers inside `expect.value` (`{"$type": "nonempty_str"}` and `{"$type": "list_of_nonempty_str", "min_items": N}`) check nonempty strings and lists of nonempty strings.
+- `open` and `allow`: used instead of `expect` when the text permits more than one outcome. No case does that today.
 
 `expect.value` is compared as a subset: every named member must match, and extra members may exist. For `directory.run` `candidates` and `evidence.assess` output lists, element order is ignored. Booleans never equal integers (`true != 1`, `false != 0`).
 
@@ -88,6 +88,9 @@ Supported `patch` operations:
 | `reformat` | none | Reorder top-level keys and add indentation whitespace without changing semantics. |
 | `replace_raw` | `old`, `new` | Replace the first occurrence of `old` with `new` in the raw JSON string. |
 | `append_raw` | `suffix` | Append `suffix` to the end of the raw JSON string. |
+| `pad_bytes` | `bytes` | Insert ASCII spaces after the first `{` until the UTF-8 encoding reaches exactly `bytes` bytes. |
+
+Unsigned long-text fixtures use `{"$pad": {"text": "<json>", "bytes": N}}`, which the runner expands in the same way so no 1 MiB text is stored in a fixture file.
 
 A few negative and version-suppression cases (`DIR-019` with `transport: "QUIC"`, `DIR-070`, `DIR-071` and `DIR-088` with `WWAP-SERVICE/0.2`, and `SIG-053` with 131073 canonical bytes) contain signed records that a strict `WWAP-SERVICE/0.1` `offer.sign` refuses to sign. Those records are pre-signed in [make.py](make.py) using RFC 8032 Ed25519 arithmetic in the Python standard library, self-checked on every run against all four RFC 8032 vectors in [KEYS.json](KEYS.json).
 

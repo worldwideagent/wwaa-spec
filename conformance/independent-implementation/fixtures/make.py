@@ -192,6 +192,72 @@ def presign_record(body, key="service_a"):
     return jcs_serialize(rec)
 
 
+def jcs_careless(val):
+    """RFC 8785 key order while allowing floats and out-of-range integers (for XD-042)."""
+    if val is None:
+        return "null"
+    if val is True:
+        return "true"
+    if val is False:
+        return "false"
+    if isinstance(val, int):
+        return str(val)
+    if isinstance(val, float):
+        return json.dumps(val)
+    if isinstance(val, str):
+        return jcs_str(val)
+    if isinstance(val, list):
+        return "[" + ",".join(jcs_careless(x) for x in val) + "]"
+    if isinstance(val, dict):
+        items = sorted(val.items(), key=lambda kv: kv[0].encode("utf-16-be"))
+        return "{" + ",".join(jcs_str(k) + ":" + jcs_careless(v) for k, v in items) + "}"
+    raise TypeError("Unsupported type for careless JCS helper: %r" % (type(val),))
+
+
+def presign_careless(body, key="service_a", raw_replace=None):
+    """Pre-sign over the text a careless program would sign, optionally substituting raw text."""
+    sig_in = (body["profile"] + "\x00").encode("ascii") + jcs_careless(body).encode("utf-8")
+    _, sig = ed25519_sign(KEYS[key]["seed"], sig_in)
+    rec = dict(body)
+    rec["signature"] = sig
+    out = jcs_careless(rec)
+    if raw_replace is not None:
+        old, new = raw_replace
+        assert old in out, f"raw_replace target not found: {old!r}"
+        out = out.replace(old, new, 1)
+    return out
+
+
+def pad_ref(text, target_bytes):
+    return {"$pad": {"text": text if isinstance(text, str) else raw_json(text), "bytes": target_bytes}}
+
+
+def nest_arrays(depth, empty=False):
+    inner = "" if empty else "1"
+    return "[" * depth + inner + "]" * depth
+
+
+def nest_objects(depth, empty=False):
+    inner = "{}" if empty else '{"a":1}'
+    return '{"a":' * (depth - 1) + inner + "}" * (depth - 1)
+
+
+def nest_mixed(depth, empty=False):
+    parts, closers = [], []
+    for level in range(depth - 1):
+        if level % 2 == 0:
+            parts.append('{"a":')
+            closers.append("}")
+        else:
+            parts.append("[")
+            closers.append("]")
+    if (depth - 1) % 2 == 0:
+        inner = "{}" if empty else '{"a":1}'
+    else:
+        inner = "[]" if empty else "[1]"
+    return "".join(parts) + inner + "".join(reversed(closers))
+
+
 def raw_json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
@@ -402,7 +468,7 @@ def build_canonical():
     cl_ij = "wwaa-master-specification-v5.6.2.md ref [160]"
     q_ij = "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering."
     cl_can = "PROFILE.md section 2, Canonical form and signature"
-    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    q_can = "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused."
     cl_num = "PROFILE.md section 2, Fields (Every number)"
     q_num = "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused."
     cl_if_can = "INTERFACE.md, Operations (canonical)"
@@ -497,6 +563,22 @@ def build_canonical():
     add("negative", cl_num, q_num, '{"n":+1}',
         {"status": "refused", "class": ["MALFORMED"]})
 
+    # --- XD-049: Nesting 64 vs 65 levels (arrays, objects, mixed, nonempty and empty) and BOM ---
+    q_nest = q_can + " The outermost object is the first level."
+    for builder in (nest_arrays, nest_objects, nest_mixed):
+        for empty in (False, True):
+            raw64 = builder(64, empty=empty)
+            add("positive", cl_can, q_nest, raw64,
+                {"status": "ok", "value": {"bytes": raw64.encode("utf-8").hex()}},
+                regression="XD-049")
+            raw65 = builder(65, empty=empty)
+            add("negative", cl_can, q_nest, raw65,
+                {"status": "refused", "class": ["MALFORMED"]},
+                regression="XD-049")
+    add("negative", cl_can, q_can, '\ufeff{"a":1}',
+        {"status": "refused", "class": ["MALFORMED"]},
+        regression="XD-049")
+
     return c
 
 
@@ -521,7 +603,7 @@ def build_offer():
     cl_ref = "PROFILE.md section 3, Classes of refusal"
 
     q_rec = "A record is one JSON object: the body below and exactly one more member, `signature`, a nonempty string."
-    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    q_can = "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused."
     q_intact = "White space, member order and escapes can change on the way and carry no meaning."
     q_req = "Every member shown in the example is required. There are no defaults. `null` is never allowed. A body, a withdrawal and a rail with a member that this profile does not name MUST be refused."
     q_id = "An identifier: 1 to 256 characters, each from U+0021 to U+007E. Comparison is by exact bytes. There is no normalization."
@@ -530,7 +612,7 @@ def build_offer():
     q_rel = "A label that already is a digest, written `sha256:` and 64 lowercase hexadecimal digits, needs no separate mapping."
     q_tr = "The transport is `MCP`, `A2A` or `HTTPS`, an adapter choice over an authorized HTTPS endpoint."
     q_eff = "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`."
-    q_ep = "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path."
+    q_ep = "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it."
     q_seq = "At least 1. The next record for the same (issuer, role, capability, audience) has any higher number."
     q_exp_t = "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value."
     q_spon = "`true` or `false`."
@@ -949,6 +1031,77 @@ def build_offer():
         add("negative", cl_ref, "any other `profile` value that is a valid identifier",
             raw_json(base_withdrawal(profile=value)), {"status": "refused", "class": [kind]}, regression="XD-021")
 
+    # --- XD-041: 1 MiB text limit (1048576 vs 1048577 bytes) for offer and withdrawal in offer.check ---
+    q_text_limit = "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile."
+    add("positive", cl_s2, q_text_limit, pad_ref(base_offer(), 1048576),
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service", "sequence": 1}}},
+        regression="XD-041")
+    add("negative", cl_s2, q_text_limit, pad_ref(base_offer(), 1048577),
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+    add("positive", cl_s2, q_text_limit, pad_ref(base_withdrawal(), 1048576),
+        {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 2, "withdrawn": True}}},
+        regression="XD-041")
+    add("negative", cl_s2, q_text_limit, pad_ref(base_withdrawal(), 1048577),
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+    add("negative", cl_ref,
+        "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
+        pad_ref(base_offer(profile="WWAP-OTHER/0.1"), 1048577),
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+
+    # --- XD-045: Endpoint rules for host, IPv6, port and path on both sides of each limit ---
+    good_endpoints = [
+        "https://A-z_0.9.example/api",
+        "https://192.0.2.1/api",
+        "https://a_b-c.example",
+        "https://[::1]/api",
+        "https://[2001:db8::1]:8443/api",
+        "https://[2001:db8:0:0:0:0:2:1]",
+        "https://[::ffff:192.0.2.1]/api",
+        "https://service.example/",
+        "https://service.example/%00%af%AF%90",
+        "https://service.example/a!b~c$d/e",
+    ]
+    for url in good_endpoints:
+        add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint=url)),
+            {"status": "ok", "value": {"kind": "offer", "body": {"endpoint": url}}},
+            regression="XD-045")
+
+    bad_endpoints = [
+        "https://a!b.example/api",
+        "https://a~b.example/api",
+        "https://a$b.example/api",
+        "https://a,b.example/api",
+        "https://a:b.example/api",
+        "https://[fe80::1%25eth0]/api",
+        "https://[fe80::1%eth0]/api",
+        "https://[::1/api",
+        "https://::1]/api",
+        "https://[]/api",
+        "https://[not::ipv6::addr]/api",
+        "https://[::1]extra/api",
+        "https://service.example:/api",
+        "https://service.example:08/api",
+        "https://service.example:0443/api",
+        "https://service.example:+443/api",
+        "https://service.example:-1/api",
+        "https://service.example:443a/api",
+        "https://[::1]:0443/api",
+        "https://service.example/@me",
+        "https://service.example/a\\b",
+        "https://service.example/%",
+        "https://service.example/%2",
+        "https://service.example/%2g",
+        "https://service.example/%G0",
+        "https://service.example/a%20b%",
+    ]
+    for url in bad_endpoints:
+        add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint=url)),
+            {"status": "refused", "class": ["MALFORMED"]}, regression="XD-045")
+
+    # --- XD-049: Byte order mark at start of unsigned offer ---
+    add("negative", cl_can, q_can, "\ufeff" + raw_json(base_offer()),
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-049")
+
     return c
 
 
@@ -972,13 +1125,13 @@ def build_signature():
     cl_if_ops = "INTERFACE.md, Operations"
 
     q_rec = "A record is one JSON object: the body below and exactly one more member, `signature`, a nonempty string."
-    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    q_can = "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused."
     q_intact = "A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning."
     q_si = "The signing input is the ASCII value of `profile`, one zero byte, and the canonical form of the record without `signature`. There is no line end after it."
     q_auth = "A valid signature by a key that the authentication profile does not bind to this `issuer`, `role`, `capability` and `audience` does not authenticate the record."
     q_size = "The canonical form of a record has at most 131072 bytes. A larger one MUST be refused."
     q_unsup = "Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check"
-    q_if_auth = "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`."
+    q_if_auth = "An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`."
     q_if_hex = "the signature in lowercase hexadecimal (128 characters)."
 
     # --- offer.signing_input known exact bytes ---
@@ -1001,10 +1154,10 @@ def build_signature():
     # --- offer.sign round-trip checks ---
     add("positive", cl_sig, q_si, "offer.sign",
         {"raw": raw_json(std_offer), "secret_key": KEYS["service_a"]["seed"]},
-        {"status": "ok", "value": {}})
+        {"status": "ok", "value": {"record": {"$type": "nonempty_str"}}})
     add("positive", cl_sig, q_si, "offer.sign",
         {"raw": raw_json(std_wd), "secret_key": KEYS["service_a"]["seed"]},
-        {"status": "ok", "value": {}})
+        {"status": "ok", "value": {"record": {"$type": "nonempty_str"}}})
     add("negative", cl_if_ops, "`secret_key`: 32-byte seed as hex", "offer.sign",
         {"raw": raw_json(std_offer), "secret_key": "deadbeef"},
         {"status": "refused", "class": ["MALFORMED"]})
@@ -1190,7 +1343,7 @@ def build_signature():
           presign_record(body_131073 | {"profile": "WWAP-SERVICE/0.2"}, "service_a"), "UNSUPPORTED")
     first("`UNSUPPORTED`: its `profile` value names no version of this profile, so its signing input is unknown.",
           jcs_serialize(base_offer() | {"profile": "WWAP-OTHER/0.1"} | broken_sig), "UNSUPPORTED")
-    q_kept = "`MALFORMED`: it is not readable, or a member that every version keeps is missing or malformed."
+    q_kept = "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else."
     first(q_kept, jcs_serialize(base_offer() | {"sequence": 0} | broken_sig), "MALFORMED")
     first(q_kept, presign_record({k: v for k, v in json.loads(unknown).items() if k != "signature"} | {"sequence": None}, "service_a"), "MALFORMED")
 
@@ -1199,6 +1352,138 @@ def build_signature():
         add("negative", cl_if, "Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`.", "offer.verify",
             {"record": jcs_serialize(base_offer() | {"signature": text}), "trust": trust_std},
             {"status": "refused", "class": ["UNAUTHENTIC"]}, regression="XD-040")
+
+    # --- XD-041: 1 MiB text limit (1048576 vs 1048577 bytes) in offer.verify ---
+    q_text_limit = "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile."
+    add("positive", cl_s2, q_text_limit, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048576}]), "trust": trust_std},
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service", "sequence": 1}}},
+        regression="XD-041")
+    add("negative", cl_s2, q_text_limit, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048577}]), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+    add("positive", cl_s2, q_text_limit, "offer.verify",
+        {"record": sign_ref(std_wd, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048576}]), "trust": trust_std},
+        {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 2, "withdrawn": True}}},
+        regression="XD-041")
+    add("negative", cl_s2, q_text_limit, "offer.verify",
+        {"record": sign_ref(std_wd, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048577}]), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+    add("negative", cl_ref, q_kept, "offer.verify",
+        {"record": pad_ref(jcs_serialize(base_offer(profile="WWAP-OTHER/0.1") | broken_sig), 1048577), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-041")
+
+    # --- XD-042: Signed records with numbers outside the rule (this version & later version, nested) and null in later version ---
+    q_read_all = q_can + " The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read."
+    q_v2_null = "A later version can have other members and can allow `null` in them."
+    v2_base = {"profile": "WWAP-SERVICE/0.2", **{k: base_offer()[k] for k in KEY_MEMBERS}, "sequence": 2}
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(base_offer(sequence=2, expires=-1), "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(base_offer(sequence=2, expires=2000000000), "service_a",
+                                    raw_replace=('"expires":2000000000', '"expires":2000000000.0')),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(base_offer(sequence=2, expires=9007199254740992), "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(v2_base | {"extra": 1.5}, "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(v2_base | {"extra": -1}, "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(v2_base | {"extra": {"nested": [1, 1.5]}}, "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_careless(v2_base | {"extra": {"nested": 0}}, "service_a",
+                                    raw_replace=('"nested":0', '"nested":-0')),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-042")
+    add("negative", "PROFILE.md section 2, Updates and withdrawal", q_v2_null, "offer.verify",
+        {"record": presign_record(v2_base | {"extra": None}, "service_a"), "trust": trust_std},
+        {"status": "refused", "class": ["UNSUPPORTED"]}, regression="XD-042")
+
+    # --- XD-049: BOM and 64/65-level nesting in signed records ---
+    add("negative", cl_sig, q_can, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "replace_raw", "old": "{", "new": "\ufeff{"}]),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-049")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_record(v2_base | {"extra": json.loads(nest_arrays(63, empty=True))}, "service_a"),
+         "trust": trust_std},
+        {"status": "refused", "class": ["UNSUPPORTED"]}, regression="XD-049")
+    add("negative", cl_sig, q_read_all, "offer.verify",
+        {"record": presign_record(v2_base | {"extra": json.loads(nest_arrays(64, empty=True))}, "service_a"),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression="XD-049")
+
+    # --- AMB-051: Which profile value names a version (offer.verify) ---
+    q_prof_ver = "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version."
+    cl_upd = "PROFILE.md section 2, Updates and withdrawal"
+    for ver in ("WWAP-SERVICE/2", "WWAP-SERVICE/00.1", "WWAP-SERVICE/0.1.0"):
+        body_v = v2_base | {"profile": ver}
+        # Authentic other version -> step 4 UNSUPPORTED
+        add("negative", cl_upd, q_prof_ver, "offer.verify",
+            {"record": presign_record(body_v, "service_a"), "trust": trust_std},
+            {"status": "refused", "class": ["UNSUPPORTED"]}, regression=None)
+        # Broken signature on another version -> step 3 UNAUTHENTIC (proves it was recognized as a version)
+        add("negative", cl_upd, q_prof_ver, "offer.verify",
+            {"record": jcs_serialize(body_v | broken_sig), "trust": trust_std},
+            {"status": "refused", "class": ["UNAUTHENTIC"]}, regression=None)
+    for non_ver in ("WWAP-SERVICE/0.2-draft", "WWAP-SERVICE/.1", "WWAP-SERVICE/1.", "WWAP-SERVICE/1..2", "wwap-service/0.1"):
+        body_nv = v2_base | {"profile": non_ver}
+        # Names no version -> step 2 UNSUPPORTED even with a broken signature
+        add("negative", cl_upd, q_prof_ver, "offer.verify",
+            {"record": jcs_serialize(body_nv | broken_sig), "trust": trust_std},
+            {"status": "refused", "class": ["UNSUPPORTED"]}, regression=None)
+    # Empty profile -> step 1 MALFORMED
+    add("negative", cl_ref, q_kept, "offer.verify",
+        {"record": jcs_serialize(v2_base | {"profile": ""} | broken_sig), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression=None)
+    # Another profile without the kept members -> step 1 MALFORMED ("This comes first, also when profile names something else.")
+    add("negative", cl_ref, q_kept, "offer.verify",
+        {"record": jcs_serialize({"profile": "WWAP-OTHER/0.1", "other": 1} | broken_sig), "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]}, regression=None)
+    # Another profile with kept members, without 0.1-only offer members -> step 2 UNSUPPORTED
+    add("negative", cl_ref, "`UNSUPPORTED`: its `profile` value names no version of this profile, so its signing input is unknown.", "offer.verify",
+        {"record": jcs_serialize(v2_base | {"profile": "WWAP-OTHER/0.1", "other": 1} | broken_sig), "trust": trust_std},
+        {"status": "refused", "class": ["UNSUPPORTED"]}, regression=None)
+
+    # --- Untagged: capabilities member in trust ---
+    q_trust_cap = "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`."
+    add("positive", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": ["temporal-standing.examine"]}]},
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}})
+    add("positive", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": ["other.cap", "temporal-standing.examine"]}]},
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}})
+    add("negative", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": ["other.cap"]}]},
+        {"status": "refused", "class": ["UNAUTHENTIC"]})
+    add("negative", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": []}]},
+        {"status": "refused", "class": ["UNAUTHENTIC"]})
+    add("positive", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_wd, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": ["temporal-standing.examine"]}]},
+        {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 2, "withdrawn": True}}})
+    add("negative", cl_if, q_trust_cap, "offer.verify",
+        {"record": sign_ref(std_wd, "service_a"),
+         "trust": [{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"],
+                    "audiences": ["demo"], "capabilities": ["other.cap"]}]},
+        {"status": "refused", "class": ["UNAUTHENTIC"]})
 
     rfc_vectors = [
         {
@@ -1289,7 +1574,7 @@ def build_directory():
     q_intact = "A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning."
     q_exp = "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value."
     q_seq_rot = "At least 1. The next record for the same (issuer, role, capability, audience) has any higher number. A change of key does not restart it."
-    q_unauth = "It has to be readable as JSON and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything."
+    q_unauth = "It has to be readable and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything."
     q_stale = "A lower sequence than the held one is stale. Nothing changes."
     q_same = "The same sequence and the same canonical body is the same record. Several valid signatures over it count once."
     q_conflict = "The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives."
@@ -1302,7 +1587,7 @@ def build_directory():
     q_spon = "A candidate that joins two offers is sponsored when one of them is."
     q_comp = "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query."
     q_settle_q = "With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`."
-    q_uncheck = "A requirement your program cannot check makes the answer `unsupported`. Never ignore it."
+    q_uncheck = "A requirement your program cannot check makes the answer `unsupported`. In the words of the profile the result is then unresolved, with the class `UNSUPPORTED`. Never ignore it."
 
     svc1 = base_offer(sequence=1, expires=EXP)
     set1 = base_settlement(sequence=1, expires=EXP)
@@ -1731,7 +2016,7 @@ def build_directory():
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"},
          {"ingest": sign_ref(wd2, "service_a"), "source": "m"}],
         None, op="directory.export",
-        expect={"status": "ok", "value": {}})
+        expect={"status": "ok", "value": {"records": {"$type": "list_of_nonempty_str", "min_items": 1}}})
 
     # --- 14. New cases for settled points, corrected rules and regressions (DIR-067..DIR-088) ---
     # DIR-067 (OP-14 second case): unsponsored service + sponsored settler with include_sponsored: true.
@@ -1914,11 +2199,11 @@ def build_directory():
 
     # DIR-087: directory.export preserves conflict state.
     add("positive", "PROFILE.md section 2, Handing over to another implementation",
-        "It consists of the held signed records: for each key the latest record with its accepted signatures, or the conflicting records.",
+        "It consists of the held signed records: for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records.",
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"}],
         None, op="directory.export",
-        expect={"status": "ok", "value": {}})
+        expect={"status": "ok", "value": {"records": {"$type": "list_of_nonempty_str", "min_items": 2}}})
 
     # DIR-088 (XD-004): WWAP-SERVICE/0.2 suppression survives restart and blocks stale seq 1 replay.
     add("unresolved", cl_upd, q_restart,
@@ -1959,7 +2244,7 @@ def build_directory():
         base_query(), expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}}, regression="XD-024")
 
     # Whom a query accepts (XD-026).
-    q_nobody = "An empty list accepts nobody."
+    q_nobody = "An empty list of these accepts nobody."
     q_itself = "With the role `settlement`, `settlers` applies to the issuer of the offer itself."
     both = paid_step + [{"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}]
     only_settlement = base_query(role="settlement", capability=set1["capability"])
@@ -2026,7 +2311,7 @@ def build_directory():
     answer("XD-033", q_none, contested, base_query(paid="free", operations=[]), False)
 
     # What a predecessor dropped concerns one key (XD-034).
-    q_drop = "A dropped signature can hide only the record of its own key, and only while no signature over that record is accepted."
+    q_drop = "A dropped signature, or a held record without an accepted signature, can hide only the record of its own key, and only while no signature over that record is accepted."
     q_end = "A higher sequence of the key ends that."
     nine = nine_keys()
     witnessed = base_offer(issuer="demo:witnessed", sequence=1, expires=EXP, rails=[])
@@ -2056,6 +2341,277 @@ def build_directory():
     answer("XD-039", q_says, paid_step + elsewhere, base_query(asset_id="EUR"), True)
     answer("XD-039", q_says, contested, base_query(release="v3"), False)
     answer("XD-039", q_says, contested, base_query(terms="other-terms"), False)
+
+    # --- XD-041: 1 MiB text limit (1048576 vs 1048577 bytes) in directory.run ---
+    q_text_limit = "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile."
+    cl_s2 = "PROFILE.md section 2"
+    answer("XD-041", q_text_limit,
+           [{"ingest": sign_ref(free1, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048576}]), "source": "mirror-a"}],
+           base_query(), True, cand_free(), kind="positive", clause=cl_s2)
+    answer("XD-041", q_text_limit,
+           [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+            {"ingest": sign_ref(free2, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048577}]), "source": "mirror-b"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_s2)
+    answer("XD-041", q_text_limit,
+           [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+            {"ingest": sign_ref(wd2, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048576}]), "source": "mirror-b"}],
+           base_query(), True, kind="positive", clause=cl_s2)
+    answer("XD-041", q_text_limit,
+           [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+            {"ingest": sign_ref(wd2, "service_a", patch=[{"op": "pad_bytes", "bytes": 1048577}]), "source": "mirror-b"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_s2)
+
+    # --- XD-042: Signed higher sequence with bad number does not suppress; v0.2 with null suppresses ---
+    q_read_all = "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read."
+    q_v2_null = "A later version can have other members and can allow `null` in them."
+    cl_can = "PROFILE.md section 2, Canonical form and signature"
+    v2_base = {"profile": "WWAP-SERVICE/0.2", **{k: free1[k] for k in KEY_MEMBERS}, "sequence": 2}
+    answer("XD-042", q_read_all,
+           [first, {"ingest": presign_careless(base_offer(sequence=2, expires=-1, rails=[]), "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+    answer("XD-042", q_read_all,
+           [first, {"ingest": presign_careless(base_offer(sequence=2, expires=EXP, rails=[]), "service_a",
+                                               raw_replace=(f'"expires":{EXP}', f'"expires":{EXP}.0')), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+    answer("XD-042", q_read_all,
+           [first, {"ingest": presign_careless(v2_base | {"extra": 1.5}, "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+    answer("XD-042", q_read_all,
+           [first, {"ingest": presign_careless(v2_base | {"extra": {"nested": [1, -1]}}, "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+    answer("XD-042", q_v2_null,
+           [first, {"ingest": presign_record(v2_base | {"extra": None}, "service_a"), "source": "m"}],
+           base_query(), False, kind="unresolved", clause=cl_upd)
+    answer("XD-042", q_v2_null,
+           [first, {"ingest": presign_record(v2_base | {"extra": {"nested": None}}, "service_a"), "source": "m"}],
+           base_query(), False, kind="unresolved", clause=cl_upd)
+
+    # --- XD-043: Withdrawal signed with key 2, key 2 retired, with and without restart, then re-signed and superseded ---
+    cl_ho = "PROFILE.md section 2, Handing over to another implementation"
+    q_retire = "A record without an accepted signature, for example since its key was retired, stays held. It offers nothing. Its sequence and its body still count in steps 2 to 4 above."
+    q_replace_sig = "An accepted signature then takes the place of one that is no longer accepted."
+    trust_svc_only_a = [
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service", "adapter"], "audiences": ["demo"]},
+    ]
+    retire_step = {"trust": trust_svc_only_a}
+    wd2_k2 = {"ingest": sign_ref(wd2, "other_a"), "source": "mirror-b"}
+    wd2_k1 = {"ingest": sign_ref(wd2, "service_a"), "source": "mirror-c"}
+    free3_k1 = {"ingest": sign_ref(svc3, "service_a"), "source": "mirror-c"}
+    # With restart, then seq 1 arrives again -> no candidate, incomplete
+    answer("XD-043", q_retire, [first, wd2_k2, retire_step, {"restart": True}, first],
+           base_query(), False, kind="unresolved", clause=cl_ho, trust=trust_two_keys)
+    # Without restart, then seq 1 arrives again -> no candidate. The reader still knows what the record said
+    answer("XD-043", "The reader has checked this record and knows what it said, so this alone makes no answer incomplete.",
+           [first, wd2_k2, retire_step, first], base_query(), True, kind="negative", clause=cl_upd, trust=trust_two_keys)
+    # Does not taint another key's completeness
+    answer("XD-043", q_drop, [first, wd2_k2, retire_step, {"restart": True}, first],
+           base_query(issuers=["demo:service-b"]), True, kind="positive", clause=cl_ho, trust=trust_two_keys)
+    # Then withdrawal again with an accepted signature -> no candidate, complete
+    answer("XD-043", q_replace_sig, [first, wd2_k2, retire_step, {"restart": True}, first, wd2_k1],
+           base_query(), True, kind="positive", clause=cl_upd, trust=trust_two_keys)
+    # And an authentic higher offer -> candidate seq 3, complete
+    answer("XD-043", q_end, [first, wd2_k2, retire_step, {"restart": True}, first, free3_k1],
+           base_query(), True, cand_free(seq=3, release="v3"), kind="positive", clause=cl_ho, trust=trust_two_keys)
+
+    # --- XD-044: Conflict whose two keys are both retired, before and after restart, then ended by higher sequence ---
+    q_conf_ret = "A held conflict stays one when the keys of its records are retired later."
+    q_conf_ho = "A conflict that the predecessor held stays a conflict until an authentic higher sequence arrives, also when the successor accepts only one of its records or none."
+    trust_three_keys = [
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service", "adapter"], "audiences": ["demo"]},
+        {"issuer": "demo:service", "public_key": PUB_OTHER_A, "roles": ["service", "adapter"], "audiences": ["demo"]},
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_B, "roles": ["service", "adapter"], "audiences": ["demo"]},
+    ]
+    trust_third_only = [
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_B, "roles": ["service", "adapter"], "audiences": ["demo"]},
+    ]
+    free1_alt = base_offer(sequence=1, release="v1-alt", expires=EXP, rails=[])
+    conf_two_keys = [
+        {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+        {"ingest": sign_ref(free1_alt, "other_a"), "source": "mirror-b"},
+    ]
+    retire_both = {"trust": trust_third_only}
+    free2_k3 = {"ingest": sign_ref(free2, "service_b"), "source": "mirror-c"}
+    answer("XD-044", q_conf_ret, conf_two_keys + [retire_both],
+           base_query(), False, kind="unresolved", clause=cl_upd, trust=trust_three_keys)
+    answer("XD-044", q_conf_ho, conf_two_keys + [retire_both, {"restart": True}],
+           base_query(), False, kind="unresolved", clause=cl_ho, trust=trust_three_keys)
+    answer("XD-044", q_conf_ho, conf_two_keys + [retire_both, {"restart": True}, free2_k3],
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause=cl_ho, trust=trust_three_keys)
+    answer("XD-044", q_conf_ret, conf_two_keys + [retire_both, free2_k3],
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause=cl_upd, trust=trust_three_keys)
+
+    # --- XD-048: Needs validation and closed list of unmeetable needs beside a conflict ---
+    q_need_rule = "Each value by itself follows the rule for its member in section 2. Whether an offer can have two of them together is no question of the form. Each of its lists holds distinct identifiers, at most 32. An empty list of operations asks for nothing. A need that breaks such a rule is malformed, whatever else it asks for."
+    q_closed_list = "Such needs are exactly these: a settlement service for free, a free service or adapter together with an asset, a rail, another identifying member of a rail, an operation or a settlement operator, and an empty list of acceptable issuers or settlement operators. For every other need the reader assumes that an offer could meet it."
+    ops32_q = ["status", "reconcile"] + [f"op-{i}" for i in range(30)]
+    ops33_q = ["status", "reconcile"] + [f"op-{i}" for i in range(31)]
+    iss32_q = ["demo:service"] + [f"demo:svc-{i}" for i in range(31)]
+    iss33_q = ["demo:service"] + [f"demo:svc-{i}" for i in range(32)]
+    set32_q = ["demo:settlement"] + [f"demo:set-{i}" for i in range(31)]
+    set33_q = ["demo:settlement"] + [f"demo:set-{i}" for i in range(32)]
+
+    # 32 vs 33 entries in operations, issuers, settlers
+    answer("XD-048", q_need_rule, pair_steps, base_query(operations=ops32_q), True, kind="positive", clause=cl_s3_1)
+    add("negative", cl_s3_1, q_need_rule, pair_steps, base_query(operations=ops33_q),
+        expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-048")
+    answer("XD-048", q_need_rule, free_step, base_query(issuers=iss32_q), True, cand_free(), kind="positive", clause=cl_s3_1)
+    add("negative", cl_s3_1, q_need_rule, free_step, base_query(issuers=iss33_q),
+        expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-048")
+    answer("XD-048", q_need_rule, pair_steps, base_query(settlers=set32_q), True, cand_paid(), kind="positive", clause=cl_s3_1)
+    add("negative", cl_s3_1, q_need_rule, pair_steps, base_query(settlers=set33_q),
+        expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-048")
+
+    # Duplicates, bad effect/role/paid/exponent, invalid identifiers
+    for bad_q in (
+        base_query(operations=["status", "status"]),
+        base_query(issuers=["demo:service", "demo:service"]),
+        base_query(settlers=["demo:settlement", "demo:settlement"]),
+        base_query(effect="delete"),
+        base_query(role="oracle"),
+        base_query(paid="maybe"),
+        base_query(exponent=19),
+        base_query(exponent=-1),
+        base_query(capability=""),
+        base_query(audience="demo aud"),
+        base_query(terms="t\u00e9rms"),
+        base_query(proof="p" * 257),
+        base_query(issuers=[""]),
+        base_query(operations=["a b"]),
+    ):
+        add("negative", cl_s3_1, q_need_rule, free_step, bad_q,
+            expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-048")
+
+    # Empty list of operations asks for nothing (matches free and paid offers)
+    answer("XD-048", q_need_rule, free_step, base_query(operations=[]), True, cand_free(), kind="positive", clause=cl_s3_1)
+    answer("XD-048", q_need_rule, pair_steps, base_query(operations=[]), True, cand_paid(), kind="positive", clause=cl_s3_1)
+    answer("XD-048", q_need_rule, free_step, base_query(paid="free", operations=[]), True, cand_free(), kind="positive", clause=cl_s3_1)
+
+    # Closed list of unmeetable needs beside a conflict (including exponent, proof_policy, finality, adapter)
+    adap_contested = [{"ingest": sign_ref(base_offer(role="adapter", sequence=1, expires=EXP, release=r, rails=[]), "service_a"), "source": s}
+                      for r, s in (("a1", "mirror-a"), ("a2", "mirror-b"))]
+    for impossible in (
+        {"paid": "free", "exponent": 6},
+        {"paid": "free", "proof_policy": "book-v1"},
+        {"paid": "free", "finality": "booked"},
+        {"paid": "free", "asset_id": "KNC-GENESIS"},
+        {"paid": "free", "rail_id": "clearing"},
+        {"paid": "free", "operations": ["refund"]},
+        {"paid": "free", "settlers": ["demo:settlement"]},
+        {"issuers": []},
+        {"settlers": []},
+    ):
+        answer("XD-048", q_closed_list, contested, base_query(**impossible), True)
+    for impossible_adap in (
+        {"role": "adapter", "paid": "free", "exponent": 6},
+        {"role": "adapter", "paid": "free", "proof_policy": "book-v1"},
+        {"role": "adapter", "paid": "free", "finality": "booked"},
+    ):
+        answer("XD-048", q_closed_list, adap_contested, base_query(**impossible_adap), True)
+    answer("XD-048", q_closed_list, split, {**only_settlement, "paid": "free"}, True)
+    # Any other need beside a conflict -> reader assumes an offer could meet it -> complete: False
+    answer("XD-048", q_closed_list, contested, base_query(paid="paid", exponent=6, proof_policy="book-v1", finality="booked"), False)
+    answer("XD-048", q_closed_list, contested, base_query(effect="execute"), False)
+    answer("XD-048", q_need_rule, contested, base_query(effect="settle"), False, clause=cl_s3_1)
+    answer("XD-048", q_need_rule, contested, base_query(asset_id="KNC-GENESIS", exponent=2), False, clause=cl_s3_1)
+
+    # --- XD-049: Nesting 64 vs 65 and BOM in directory.run ---
+    answer("XD-049", q_read_all,
+           [first, {"ingest": presign_record(v2_base | {"extra": json.loads(nest_arrays(63, empty=True))}, "service_a"), "source": "m"}],
+           base_query(), False, kind="unresolved", clause=cl_can)
+    answer("XD-049", q_read_all,
+           [first, {"ingest": presign_record(v2_base | {"extra": json.loads(nest_arrays(64, empty=True))}, "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+    answer("XD-049", q_read_all,
+           [first, {"ingest": sign_ref(wd2, "service_a", patch=[{"op": "replace_raw", "old": "{", "new": "\ufeff{"}]), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_can)
+
+    # --- AMB-051: Which profile value names a version (as successor of a held offer) ---
+    q_prof_ver = "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version."
+    for ver in ("WWAP-SERVICE/2", "WWAP-SERVICE/00.1", "WWAP-SERVICE/0.1.0"):
+        answer(None, q_prof_ver,
+               [first, {"ingest": presign_record(v2_base | {"profile": ver}, "service_a"), "source": "m"}],
+               base_query(), False, kind="unresolved", clause=cl_upd)
+    for non_ver in ("WWAP-SERVICE/0.2-draft", "WWAP-SERVICE/.1", "WWAP-SERVICE/1.", "WWAP-SERVICE/1..2", "", "wwap-service/0.1"):
+        answer(None, q_prof_ver,
+               [first, {"ingest": presign_record(v2_base | {"profile": non_ver}, "service_a"), "source": "m"}],
+               base_query(), True, cand_free(), kind="negative", clause=cl_upd)
+    answer(None, q_prof_ver,
+           [first, {"ingest": presign_record({"profile": "WWAP-OTHER/0.1", "other": 1}, "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_upd)
+    answer(None, q_prof_ver,
+           [first, {"ingest": presign_record(v2_base | {"profile": "WWAP-OTHER/0.1", "other": 1}, "service_a"), "source": "m"}],
+           base_query(), True, cand_free(), kind="negative", clause=cl_upd)
+
+    # --- Untagged: capabilities in trust (directory.run) ---
+    q_trust_cap = "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`."
+    trust_cap_split = [
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"], "audiences": ["demo"],
+         "capabilities": ["temporal-standing.examine"]},
+        {"issuer": "demo:service", "public_key": PUB_OTHER_A, "roles": ["service"], "audiences": ["demo"],
+         "capabilities": ["other.cap"]},
+    ]
+    answer(None, q_trust_cap, [first, wd2_k2], base_query(), True, cand_free(),
+           kind="positive", clause="INTERFACE.md, The authentication profile of the suite", trust=trust_cap_split)
+    answer(None, q_trust_cap, [first], base_query(), True,
+           kind="negative", clause="INTERFACE.md, The authentication profile of the suite",
+           trust=[{"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"], "audiences": ["demo"],
+                   "capabilities": ["other.cap"]}])
+
+    # --- Untagged: query options exponent, proof_policy, finality ---
+    q_qopts = "`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `exponent`, `proof_policy`, `finality`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both)."
+    rail_knc_svc = base_rail(rail_id="clearing", asset_id="KNC-GENESIS", exponent=6, proof_policy="book-v1", finality="booked")
+    rail_usd_svc = base_rail(rail_id="x402", asset_id="fiat:USD", exponent=2, proof_policy="receipt-v1", finality="final")
+    svc_two = base_offer(rails=[rail_knc_svc, rail_usd_svc])
+    two_rail_steps = [
+        {"ingest": sign_ref(svc_two, "service_a"), "source": "m"},
+        {"ingest": sign_ref(set_two, "settlement_a"), "source": "m"},
+    ]
+    cand_knc = cand_paid(rail={"rail_id": "clearing", "asset_id": "KNC-GENESIS", "exponent": 6, "proof_policy": "book-v1", "finality": "booked"})
+    cand_usd = cand_paid(rail={"rail_id": "x402", "asset_id": "fiat:USD", "exponent": 2, "proof_policy": "receipt-v1", "finality": "final"})
+    answer(None, q_qopts, two_rail_steps, base_query(exponent=6), True, cand_knc, kind="positive", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(exponent=2), True, cand_usd, kind="positive", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(exponent=8), True, kind="negative", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(proof_policy="receipt-v1"), True, cand_usd, kind="positive", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(proof_policy="absent-pp"), True, kind="negative", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(finality="final"), True, cand_usd, kind="positive", clause=cl_if)
+    answer(None, q_qopts, two_rail_steps, base_query(finality="absent-fin"), True, kind="negative", clause=cl_if)
+    # Free offer never matches exponent, proof_policy or finality
+    answer(None, q_qopts, free_step, base_query(exponent=6), True, kind="negative", clause=cl_if)
+    answer(None, q_qopts, free_step, base_query(proof_policy="book-v1"), True, kind="negative", clause=cl_if)
+    answer(None, q_qopts, free_step, base_query(finality="booked"), True, kind="negative", clause=cl_if)
+    # Direct settlement query with exponent, proof_policy, finality
+    answer(None, q_qopts, [{"ingest": sign_ref(set_two, "settlement_a"), "source": "m"}],
+           {**only_settlement, "exponent": 2, "proof_policy": "receipt-v1", "finality": "final"},
+           True, cand_paid(issuer="demo:settlement", release="s1", settler=None, sseq=None,
+                           rail={"rail_id": "x402", "asset_id": "fiat:USD", "exponent": 2, "proof_policy": "receipt-v1", "finality": "final"}),
+           kind="positive", clause=cl_if)
+
+    # --- Untagged: >8 signatures and retirement of all that a reader may have kept (two permitted outcomes) ---
+    q_nine_limit = "A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. When it dropped a signature and accepts none of those it kept, its answer is incomplete."
+    trust_only_ninth = TRUST + [{"issuer": "demo:witnessed", "public_key": nine[8][1], "roles": ["service"], "audiences": ["demo"]}]
+    trust_first_and_ninth = TRUST + [
+        {"issuer": "demo:witnessed", "public_key": nine[0][1], "roles": ["service"], "audiences": ["demo"]},
+        {"issuer": "demo:witnessed", "public_key": nine[8][1], "roles": ["service"], "audiences": ["demo"]},
+    ]
+    # Open case: 9 signatures ingested, then first 8 keys retired (leaving only the 9th key).
+    # A reader that kept all 9 returns the candidate with complete: true; one that kept the first 8 and dropped the 9th returns [] with complete: false.
+    answer(None, q_nine_limit, ninefold + [{"trust": trust_only_ninth}, ninefold[8]], own, True, held,
+           kind="positive", clause=cl_upd, trust=many)
+    # Retiring 7 of 9 keys leaves 2 trusted keys; keeping at least 8 of 9 guarantees at least 1 remains -> settled positive
+    answer(None, q_nine_limit, ninefold + [{"trust": trust_first_and_ninth}], own, True, held,
+           kind="positive", clause=cl_upd, trust=many)
+
+    # --- XD-051: A malformed value comes before a requirement that no reader can check ---
+    for wrong in ({"effect": "delete"}, {"operations": ["status", "status"]}):
+        add("negative", cl_s3_1, q_need_rule, pair_steps, base_query(scope="internal", **wrong),
+            expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-051")
+
+    # --- XD-050: Every kept signature goes through a restart, also when none is accepted at that moment ---
+    q_kept = "for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records."
+    for index in (0, 7):
+        one_back = TRUST + [{"issuer": "demo:witnessed", "public_key": nine[index][1], "roles": ["service"], "audiences": ["demo"]}]
+        answer("XD-050", q_kept, ninefold[:8] + [{"trust": TRUST}, {"restart": True}, {"trust": one_back}], own, True, held,
+               kind="positive", clause=cl_ho, trust=many)
 
     return c
 
@@ -2577,6 +3133,89 @@ def build_evidence():
         add("negative", cl_if, "An observer that misses one of them holds the amount and passes no row. An empty one is `MALFORMED`.",
             [row(), row(**{member: ""})], expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-038")
 
+    # --- XD-046: Row values not named by the interface for each member, and censored outcome ---
+    q_row_rule = "It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:"
+    q_censored = "`useful`, `adverse`, `unknown` or `censored`. A censored outcome counts as unknown"
+    add("unresolved", cl_if, q_censored, [row(outcome="censored", net="50")],
+        expect={"status": "ok", "value": [out_entry(unknown=1, funders=0, net="0")]}, regression="XD-046")
+    add("unresolved", cl_if, q_censored, [row(outcome="useful", net="50"), later(outcome="censored", net="50")],
+        expect={"status": "ok", "value": [out_entry(unknown=1, funders=0, net="0")]}, regression="XD-046")
+    add("negative", cl_if, q_censored, [row(outcome="censored", expires=NOW)],
+        expect={"status": "ok", "value": [out_entry(expired=1, funders=0, net="0")]}, regression="XD-046")
+
+    bad_rows = [
+        row(subject=subj(role="oracle")),
+        row(subject=subj(issuer="demo service")),
+        row(subject=subj(capability="")),
+        row(subject=subj(release="v1\u00e9")),
+        row(subject=subj(basis="b" * 257)),
+        row(subject=subj() | {"extra": "x"}),
+        row(subject={k: v for k, v in subj().items() if k != "basis"}),
+        row(observer="obs a"),
+        row(scope="scope\u00e9"),
+        row(authority="auth 1"),
+        row(operation="op 1"),
+        row(unit="unit 1"),
+        row(series="KNC GENESIS"),
+        row(revision="rev 1"),
+        row(corrects="rev\u00e9"),
+        row(observed=-1),
+        row(observed=9007199254740992),
+        row(observed=True),
+        row(mature=-1),
+        row(expires=9007199254740992),
+        row(outcome="failed"),
+        row(independent="true"),
+        row(disputed=0),
+        row(payment_disputed=1),
+        row(funding="grant"),
+        row(funder=""),
+        row(funder="funder 1"),
+        row(final=None),
+        row() | {"extra": "nope"},
+        {k: v for k, v in row().items() if k != "final"},
+    ]
+    for bad_r in bad_rows:
+        add("negative", cl_if, q_row_rule, [bad_r],
+            expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-046")
+
+    # --- XD-047 & XD-049: Rows as raw JSON text (-0, fraction, duplicate member, lone surrogate, trailing, BOM) ---
+    q_evd_raw = "`observer`, `scope`, `now`, and `rows` or `raw`: JSON text of the rows"
+    q_read_evd = "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused."
+    cl_read = "PROFILE.md section 2, Canonical form and signature"
+
+    def add_raw(kind, clause, quote, raw_text, expect, regression):
+        nonlocal n
+        n += 1
+        c.append(case(f"EVD-{n:03d}", kind, clause, quote, "evidence.assess",
+                      {"observer": "obs:a", "scope": "scope:1", "now": NOW, "raw": raw_text},
+                      expect, regression=regression))
+
+    base_rows_raw = raw_json([row()])
+    add_raw("positive", cl_if, q_evd_raw, base_rows_raw,
+            {"status": "ok", "value": [out_entry(useful=1, funders=1, net="30")]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw.replace(f'"observed":{NOW - 500}', '"observed":-0'),
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw.replace(f'"observed":{NOW - 500}', f'"observed":{NOW - 500}.0'),
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw.replace(f'"observed":{NOW - 500}', '"observed":1.5'),
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw.replace('"final":true', '"final":true,"final":true'),
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw.replace('"rev-1"', '"\\ud800"'),
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            base_rows_raw + " []",
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw("negative", cl_read, q_read_evd,
+            "\ufeff" + base_rows_raw,
+            {"status": "refused", "class": ["MALFORMED"]}, "XD-049")
+
     return c
 
 
@@ -2662,8 +3301,8 @@ def build_cases():
         regression="XD-005")
 
     # CAS-035 (OP-26 settled): unknown slug refused as UNSUPPORTED.
-    add("negative", "INTERFACE.md, case.evaluate",
-        "`slug`, `facts` for one of the nine published cases",
+    add("negative", cl_conf,
+        "A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
         "unknown-case", {},
         expect={"status": "refused", "class": ["UNSUPPORTED"]})
 
@@ -2699,6 +3338,48 @@ def build_cases():
     add("negative", cl_conf, q_contra, "standing", stand_space,
         expect={"status": "ok", "value": {"result": "CONTRADICTION"}},
         regression="XD-029")
+
+    # --- XD-047 & XD-049: Facts as raw JSON text (-0, fraction, duplicate member, lone surrogate, trailing, BOM) and unknown case name ---
+    q_cas_read = "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds."
+
+    def add_raw_case(kind, clause, quote, slug, raw_text, expect, regression):
+        nonlocal n
+        n += 1
+        c.append(case(f"CAS-{n:03d}", kind, clause, quote, "case.evaluate",
+                      {"slug": slug, "raw": raw_text}, expect, regression=regression))
+
+    stand_raw = raw_json(vectors["standing"]["examples"]["MATCH"])
+    add_raw_case("positive", cl_conf, q_cas_read, "standing", stand_raw,
+                 {"status": "ok", "value": {"result": "MATCH"}}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw.replace('"postings_at_commit":0', '"postings_at_commit":-0'),
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw.replace('"ceiling_at_commit":800', '"ceiling_at_commit":800.0'),
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw.replace('"ceiling_at_commit":800', '"ceiling_at_commit":800.5'),
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw.replace('"grant_live":true', '"grant_live":true,"grant_live":true'),
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw.replace('"OVER_CEILING"', '"\\ud800"'),
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 stand_raw + " {}",
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "no-such-case", "{}",
+                 {"status": "refused", "class": ["UNSUPPORTED"]}, "XD-047")
+    add_raw_case("negative", cl_conf, q_cas_read, "standing",
+                 "\ufeff" + stand_raw,
+                 {"status": "refused", "class": ["MALFORMED"]}, "XD-049")
+    # --- XD-051: An unknown name comes first, also without an object or with one that cannot be read ---
+    n += 1
+    c.append(case(f"CAS-{n:03d}", "negative", cl_conf, q_cas_read, "case.evaluate", {"slug": "no-such-case"},
+                  {"status": "refused", "class": ["UNSUPPORTED"]}, regression="XD-051"))
+    add_raw_case("negative", cl_conf, q_cas_read, "no-such-case", "{} {}",
+                 {"status": "refused", "class": ["UNSUPPORTED"]}, "XD-051")
 
     return c
 

@@ -137,6 +137,10 @@ class IndependentImplementation(unittest.TestCase):
         for bad in ({"results": [r for r in result["results"] if r["signer"] != "wwap-go"]},
                     {"results": [r | {"signer": None} for r in result["results"]]}, {"results": some + chosen},
                     {"summary": result["summary"] | {"exit_code": 1}}, {"summary": result["summary"] | {"disagreements": 1}},
+                    {"summary": result["summary"] | {"programs_without_pass": ["wwap-go"]}},
+                    {"summary": result["summary"] | {"directions_without_pass": ["wwaa-sdk -> wwap-go"]}},
+                    {"examiner": {k: v for k, v in result["examiner"].items() if k != "tool_digest"}},
+                    {"examiner": result["examiner"] | {"tool_digest": "sha256:" + "0" * 64}},
                     {"inputs": {"fixtures": [f | {"sha256": "0" * 64} for f in result["inputs"]["fixtures"]]}},
                     *({"specification": result["specification"] | {key: "other"}} for key in result["specification"]),
                     {"implementations": [i | {"version": "9.9"} for i in result["implementations"]]}, {"schema": "other"},
@@ -147,6 +151,7 @@ class IndependentImplementation(unittest.TestCase):
                     *({"implementations": [i | {"capabilities": i["capabilities"] | {key: []}} for i in result["implementations"]]}
                       for key in ("profiles", "auth_profiles", "operations")),
                     {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]},
+                    {"handovers": [h | {"outcome": "not_examined"} for h in result["handovers"]]},
                     {"handovers": [h | {"signer": None} for h in result["handovers"]]}):
             with self.subTest(list(bad)), self.assertRaises(ValueError):
                 planted(result | bad, go, python)
@@ -177,7 +182,8 @@ class IndependentImplementation(unittest.TestCase):
             data = (SUITE / "fixtures" / item["file"]).read_bytes()
             self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest(), item["file"])
         self.assertEqual({r["case_id"] for r in result["results"]}, set(cases()))
-        self.assertEqual({r["outcome"] for r in result["results"] + result["handovers"]}, {"pass"})
+        self.assertEqual({r["outcome"] for r in result["results"]}, {"pass"})
+        self.assertLessEqual({h["outcome"] for h in result["handovers"]}, {"pass", "not_examined"})
         self.assertEqual(result["summary"]["exit_code"], 0)
 
     def test_each_discrepancy_has_a_case(self):

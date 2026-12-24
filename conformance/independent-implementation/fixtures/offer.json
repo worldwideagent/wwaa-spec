@@ -1008,7 +1008,7 @@
       "id": "OFF-062",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"sequence\":2}"
@@ -1024,7 +1024,7 @@
       "id": "OFF-063",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}],\"\\u0073equence\":1}"
@@ -1040,7 +1040,7 @@
       "id": "OFF-064",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -1056,7 +1056,7 @@
       "id": "OFF-065",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true,\"withdrawn\":true}"
@@ -2075,7 +2075,7 @@
       "id": "OFF-128",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:8443/v1/examine\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2091,7 +2091,7 @@
       "id": "OFF-129",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2107,7 +2107,7 @@
       "id": "OFF-130",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api?v=1\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2124,7 +2124,7 @@
       "id": "OFF-131",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api#frag\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2140,7 +2140,7 @@
       "id": "OFF-132",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"HTTPS://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2172,7 +2172,7 @@
       "id": "OFF-134",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"http://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2188,7 +2188,7 @@
       "id": "OFF-135",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"wss://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2204,7 +2204,7 @@
       "id": "OFF-136",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"ftp://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2220,7 +2220,7 @@
       "id": "OFF-137",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"/api/v1\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2236,7 +2236,7 @@
       "id": "OFF-138",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2252,7 +2252,7 @@
       "id": "OFF-139",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https:///nohost\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2268,7 +2268,7 @@
       "id": "OFF-140",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://user:pass@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2284,7 +2284,7 @@
       "id": "OFF-141",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://user@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2300,7 +2300,7 @@
       "id": "OFF-142",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://:pass@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2316,7 +2316,7 @@
       "id": "OFF-143",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://@service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2332,7 +2332,7 @@
       "id": "OFF-144",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/a b\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2348,7 +2348,7 @@
       "id": "OFF-145",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/​\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2773,7 +2773,7 @@
       "id": "OFF-170",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:1/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2789,7 +2789,7 @@
       "id": "OFF-171",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:65535/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2805,7 +2805,7 @@
       "id": "OFF-172",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api%20v1\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2821,7 +2821,7 @@
       "id": "OFF-173",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example\\\\api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2837,7 +2837,7 @@
       "id": "OFF-174",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service%2eexample/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2853,7 +2853,7 @@
       "id": "OFF-175",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:0/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2869,7 +2869,7 @@
       "id": "OFF-176",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Fields",
-      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path.",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:65536/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
@@ -2950,7 +2950,7 @@
       "id": "OFF-181",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.check",
       "input": {
         "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]} {}"
@@ -3077,6 +3077,783 @@
         "status": "refused",
         "class": [
           "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-189",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.check",
+      "input": {
+        "raw": {
+          "$pad": {
+            "text": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "bytes": 1048576
+          }
+        }
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service",
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-190",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.check",
+      "input": {
+        "raw": {
+          "$pad": {
+            "text": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "bytes": 1048577
+          }
+        }
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-191",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.check",
+      "input": {
+        "raw": {
+          "$pad": {
+            "text": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "bytes": 1048576
+          }
+        }
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "withdrawal",
+          "body": {
+            "sequence": 2,
+            "withdrawn": true
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-192",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.check",
+      "input": {
+        "raw": {
+          "$pad": {
+            "text": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "bytes": 1048577
+          }
+        }
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-193",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
+      "op": "offer.check",
+      "input": {
+        "raw": {
+          "$pad": {
+            "text": "{\"profile\":\"WWAP-OTHER/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "bytes": 1048577
+          }
+        }
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-194",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://A-z_0.9.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://A-z_0.9.example/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-195",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://192.0.2.1/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://192.0.2.1/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-196",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a_b-c.example\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://a_b-c.example"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-197",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[::1]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://[::1]/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-198",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[2001:db8::1]:8443/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://[2001:db8::1]:8443/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-199",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[2001:db8:0:0:0:0:2:1]\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://[2001:db8:0:0:0:0:2:1]"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-200",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[::ffff:192.0.2.1]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://[::ffff:192.0.2.1]/api"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-201",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://service.example/"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-202",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/%00%af%AF%90\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://service.example/%00%af%AF%90"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-203",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/a!b~c$d/e\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "endpoint": "https://service.example/a!b~c$d/e"
+          }
+        }
+      }
+    },
+    {
+      "id": "OFF-204",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a!b.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-205",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a~b.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-206",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a$b.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-207",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a,b.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-208",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://a:b.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-209",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[fe80::1%25eth0]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-210",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[fe80::1%eth0]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-211",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[::1/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-212",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://::1]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-213",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-214",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[not::ipv6::addr]/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-215",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[::1]extra/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-216",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-217",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:08/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-218",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:0443/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-219",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:+443/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-220",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:-1/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-221",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example:443a/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-222",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://[::1]:0443/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-223",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/@me\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-224",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/a\\\\b\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-225",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/%\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-226",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/%2\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-227",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/%2g\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-228",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/%G0\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-229",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields",
+      "quote": "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port, and optionally a path that begins with `/`. The host consists of letters, digits, `.`, `-` and `_`, or it is an IPv6 address in square brackets without a zone. The port is a number from 1 to 65535, written with digits only and without a leading zero. The path contains none of the characters `@`, `?`, `#` and `\\`, and two hexadecimal digits follow each `%` in it.",
+      "op": "offer.check",
+      "input": {
+        "raw": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/a%20b%\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-045",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "OFF-230",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "offer.check",
+      "input": {
+        "raw": "﻿{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
         ]
       }
     }

@@ -2,6 +2,7 @@
 """Validate suite JSON Schema 2020-12 files and examples using Python stdlib only."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -69,6 +70,8 @@ def validate(instance, schema, root_schema=None, path="$"):
     if isinstance(instance, str):
         if "minLength" in schema and len(instance) < schema["minLength"]:
             errors.append(f"{path}: string length {len(instance)} < minLength {schema['minLength']}")
+        if "pattern" in schema and re.search(schema["pattern"], instance) is None:
+            errors.append(f"{path}: string {instance!r} does not match pattern {schema['pattern']!r}")
 
     if isinstance(instance, (int, float)) and not isinstance(instance, bool):
         if "minimum" in schema and instance < schema["minimum"]:
@@ -124,17 +127,24 @@ def main():
         else:
             print(f"OK   {example_path.name} matches {schema_path.name}")
 
-    # Negative sanity check on the checker itself: missing required key and invalid enum must fail.
+    # Negative sanity check on the checker itself: missing required key, invalid enum, and missing tool_digest must fail.
     ind_schema = json.loads((SUITE_DIR / "independence-declaration.schema.json").read_text(encoding="utf-8"))
     bad_ind = json.loads((SUITE_DIR / "examples" / "independence-declaration.example.json").read_text(encoding="utf-8"))
     bad_ind["dimensions"]["source"]["status"] = "invalid_status"
     del bad_ind["limits"]
     neg_errs = validate(bad_ind, ind_schema)
-    if len(neg_errs) < 2:
+    res_schema = json.loads((SUITE_DIR / "examination-result.schema.json").read_text(encoding="utf-8"))
+    bad_res = json.loads((SUITE_DIR / "examples" / "examination-result.example.json").read_text(encoding="utf-8"))
+    del bad_res["examiner"]["tool_digest"]
+    res_errs = validate(bad_res, res_schema)
+    bad_res2 = json.loads((SUITE_DIR / "examples" / "examination-result.example.json").read_text(encoding="utf-8"))
+    bad_res2["examiner"]["tool_digest"] = "not-a-digest"
+    res_errs2 = validate(bad_res2, res_schema)
+    if len(neg_errs) < 2 or not res_errs or not res_errs2:
         failed = True
-        print("FAIL checker negative self-test did not catch missing required field and bad enum")
+        print("FAIL checker negative self-test did not catch planted schema errors")
     else:
-        print(f"OK   checker negative self-test caught {len(neg_errs)} planted schema errors")
+        print(f"OK   checker negative self-test caught {len(neg_errs) + len(res_errs) + len(res_errs2)} planted schema errors")
 
     # Optional extra file passed on CLI: check_schemas.py <schema.json> <instance.json>
     if len(sys.argv) == 3:

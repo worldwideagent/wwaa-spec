@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fixtures"))
 from make import jcs_serialize, nine_keys, ed25519_sign, signing_input_bytes  # noqa: E402
-from run import ImplProcess, compare_two_responses, parse_impl_arg  # noqa: E402
+from run import ImplProcess, compare_two_responses, pad_after_brace, parse_impl_arg, trim_long  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 KEYS = json.loads((HERE / "fixtures/KEYS.json").read_text(encoding="utf-8"))["keys"]
@@ -29,25 +29,130 @@ WHO = {"demo:service": "service_a", "demo:settlement": "settlement_a",
 CAP, PAY = "temporal-standing.examine", "settlement.clearing"
 OPERATIONS = ["reserve", "status", "reconcile", "refund"]
 NOW = 1_900_000_000
-NINE = nine_keys()  # one signature more than a reader has to keep
+_NINE = None
+
+
+def get_nine():
+    global _NINE
+    if _NINE is None:
+        _NINE = nine_keys()  # one signature more than a reader has to keep
+    return _NINE
 START = ["SPEC_COMMONS_BOUNTY_POOL", "FOUNDER_CUSTODIAN_TREASURY", "worker_builtin_0", "worker_builtin_7", "worker_builtin_8",
          "HUMAN_CONTINUITY_ENDOWMENT", "UPSTREAM_SPEC_RIGHTS_POOL", "VERIFIER_AUDIT_POOL"]
 DIGESTS = ["sha256:" + c * 64 for c in "abA"]
 TEXTS = ["", " x", "x ", "x\t", "a b", "a" * 256, "a" * 257, "\u00e4", "\ud7ff", "a\u0000b", "\U0001f600", "null",
          "é", "a\u200bb", "a\u00a0", "\ufeffa", "x\n", 7, None, True, ["x"]]
 NUMBERS = [0, 1, 2, 18, 19, 2**53 - 1, 2**53, -1, True, None, "1", 1.5]
-URLS = ["https://a.example", "https://a.example/", "https://a.example:443/x", "https://a.example:0/x", "https://a.example:/x",
-        "https://a.example:65536/x", "https://a.example:99999", "http://a.example", "HTTPS://a.example", "https://",
-        "https:///x", "https://u@a.example", "https://a.example/x?y", "https://a.example/#z", "https://a.example/%41",
-        "https://a%2eexample/x", "https://a.example/\\x", "https://[::1]/x", "https://[::1", "https://a.example/ä",
-        "https://a.example/a b", "https://a.example/@x", "https://1.2.3.4/x", "https://a_b.example/x", "https://a..example/x",
-        "https://.example/x", "https://A.Example/x", "https://a.example:08/x", "https://a.example:+8/x", "https://-a.example/x"]
+URLS = [
+    "https://a.example", "https://a.example/", "https://a.example:443/x", "https://a.example:0/x", "https://a.example:/x",
+    "https://a.example:65536/x", "https://a.example:99999", "http://a.example", "HTTPS://a.example", "https://",
+    "https:///x", "https://u@a.example", "https://a.example/x?y", "https://a.example/#z", "https://a.example/%41",
+    "https://a%2eexample/x", "https://a.example/\\x", "https://[::1]/x", "https://[::1", "https://a.example/ä",
+    "https://a.example/a b", "https://a.example/@x", "https://1.2.3.4/x", "https://a_b.example/x", "https://a..example/x",
+    "https://.example/x", "https://A.Example/x", "https://a.example:08/x", "https://a.example:+8/x", "https://-a.example/x",
+    "https://a!b.example/x", "https://a~b.example/x", "https://a$b.example/x", "https://a,b.example/x",
+    "https://[2001:db8::1]:443/x", "https://[2001:db8::1]:0443/x", "https://[fe80::1%25eth0]/x",
+    "https://[fe80::1%eth0]/x", "https://[::ffff:192.0.2.1]/x", "https://[]/x", "https://[not-ipv6]/x",
+    "https://a.example:0443/x", "https://a.example:00/x", "https://a.example/%20", "https://a.example/%2f",
+    "https://a.example/%2F", "https://a.example/%", "https://a.example/%2", "https://a.example/%2g",
+    "https://a.example/%ZZ",
+]
+PROFILES = [
+    "WWAP-SERVICE/0.2", "WWAP-SERVICE/1", "WWAP-SERVICE/2", "WWAP-SERVICE/00.1", "WWAP-SERVICE/0.1.0",
+    "WWAP-SERVICE/0.2-draft", "WWAP-SERVICE/.1", "WWAP-SERVICE/1.", "WWAP-SERVICE/1..2",
+    "WWAP-SERVICE/", "WWAP-SERVICE/0.1 ", "wwap-service/0.1", "OTHER/0.1", "WWAP-SERVICE/0.10", "", None,
+]
 RAW = [  # changes to the JSON text itself: (old, new)
     ('"sequence": 1', '"sequence": 1.0'), ('"sequence": 1', '"sequence": 1e0'), ('"sequence": 1', '"sequence": 01'),
     ('"sequence": 1', '"sequence": -1'), ('"sequence": 1', '"sequence": 1, "sequence": 1'), ('"exponent": 2', '"exponent": -0'),
     ('"sponsored": false', '"sponsored": False'), ('"issuer"', '"\\u0069ssuer"'), ('"demo"', '"\\u0064emo"'),
     ('"demo"', '"\\ud800"'), ('"demo"', '"de\\/mo"'), ("}", "}\n"), ("{", " \t\r\n{"), ("{", "\ufeff{"), ("{", "[{"),
     ('"demo"', "'demo'"), ('"terms"', '"terms" '), (', "', ',\n\n"'), ('"demo"', '"de\tmo"'), ('"sequence": 1', '"sequence": 1E400')]
+
+
+def jcs_careless(val):
+    """Serialize JSON in RFC 8785 key order while permitting floats and out-of-range integers."""
+    if val is None:
+        return "null"
+    if val is True:
+        return "true"
+    if val is False:
+        return "false"
+    if isinstance(val, int):
+        return str(val)
+    if isinstance(val, float):
+        return json.dumps(val)
+    if isinstance(val, str):
+        return jcs_serialize(val)
+    if isinstance(val, list):
+        return "[" + ",".join(jcs_careless(x) for x in val) + "]"
+    if isinstance(val, dict):
+        items = sorted(val.items(), key=lambda kv: kv[0].encode("utf-16-be"))
+        return "{" + ",".join(jcs_serialize(k) + ":" + jcs_careless(v) for k, v in items) + "}"
+    raise TypeError(type(val))
+
+
+def nested_json(rng, depth=None):
+    """Generate nested arrays, objects or mixed containers around 64 levels."""
+    d = depth if depth is not None else rng.choice([63, 64, 65, 66])
+    shape = rng.choice(["array", "object", "mixed"])
+    empty = rng.random() < 0.5
+    if shape == "array":
+        inner = "" if empty else "1"
+        return "[" * d + inner + "]" * d
+    if shape == "object":
+        inner = "{}" if empty else '{"a":1}'
+        return '{"a":' * (d - 1) + inner + "}" * (d - 1)
+    parts = []
+    closers = []
+    for level in range(d - 1):
+        if level % 2 == 0:
+            parts.append('{"a":')
+            closers.append("}")
+        else:
+            parts.append("[")
+            closers.append("]")
+    if (d - 1) % 2 == 0:
+        inner = "{}" if empty else '{"a":1}'
+    else:
+        inner = "[]" if empty else "[1]"
+    return "".join(parts) + inner + "".join(reversed(closers))
+
+
+def maybe_pad_limit(rng, raw):
+    """Rarely pad a JSON object to around the 1 MiB record text limit."""
+    if rng.random() < 0.004 and "{" in raw and len(raw.encode("utf-8")) < 1048576:
+        return pad_after_brace(raw, rng.choice([1048576, 1048577]))
+    return raw
+
+
+def mutate_raw_text(rng, raw):
+    """Apply raw JSON text mutations (-0, fraction, duplicate member, lone surrogate, trailing, BOM)."""
+    kind = rng.randrange(7)
+    if kind == 0:
+        return raw.replace(":0", ":-0", 1) if ":0" in raw else raw.replace(": 0", ": -0", 1)
+    if kind == 1:
+        for tok in (":1", ": 1", ":800", ": 800"):
+            if tok in raw:
+                return raw.replace(tok, tok + ".5", 1)
+        return raw.replace("0", "0.0", 1)
+    if kind == 2:
+        idx = raw.rfind("}")
+        if idx > 0:
+            return raw[:idx] + ',"dup":1,"dup":2}' + raw[idx + 1:]
+        return raw
+    if kind == 3:
+        idx = raw.find('"')
+        if idx >= 0:
+            end = raw.find('"', idx + 1)
+            if end > idx:
+                return raw[:idx + 1] + "\\ud800" + raw[end:]
+        return raw
+    if kind == 4:
+        return raw + " {}"
+    if kind == 5:
+        return "\ufeff" + raw
+    return raw
 
 
 def offer(rng, issuer, sequence, wild=False):
@@ -83,12 +188,14 @@ def damage(rng, body):
     elif kind == 1:
         target[rng.choice(["extra", "signature", "withdrawn", "service_catalog"])] = rng.choice([True, False, "x", None])
     elif kind in (2, 3):
+        if "endpoint" in target and rng.random() < .35:
+            name = "endpoint"
         old = target[name]
         pool = URLS if name == "endpoint" else NUMBERS if type(old) is int else [True, False, None, 0, "false"] if type(old) is bool else \
             [[], None, ["status"], ["status", "status"], ["status", "reconcile", ""], old + old, {}, ["demo:settlement"]] if type(old) is list else TEXTS
         target[name] = rng.choice(pool)
     elif kind == 4:
-        target["profile"] = rng.choice(["WWAP-SERVICE/0.2", "WWAP-SERVICE/1", "WWAP-SERVICE/", "WWAP-SERVICE/0.1 ", "OTHER/0.1", "WWAP-SERVICE/0.10", None])
+        target["profile"] = rng.choice(PROFILES)
     elif kind == 5 and body.get("rails"):
         body["rails"] = body["rails"] * rng.choice([2, 17])
     else:
@@ -97,11 +204,13 @@ def damage(rng, body):
 
 
 def text(rng, body, wild):
+    if wild and rng.random() < .04:
+        return nested_json(rng)
     raw = json.dumps(body, ensure_ascii=rng.random() < .5)
     if wild and rng.random() < .4:
         old, new = rng.choice(RAW)
         raw = raw.replace(old, new, 1)
-    return raw
+    return maybe_pad_limit(rng, raw)
 
 
 def trust(rng):
@@ -109,7 +218,10 @@ def trust(rng):
     for issuer, key in WHO.items():
         if rng.random() < .97:
             roles = ["settlement"] if "settlement" in issuer else ["service", "adapter"]
-            out.append({"issuer": issuer, "public_key": KEYS[key]["public_key"], "roles": roles, "audiences": ["demo"]})
+            entry = {"issuer": issuer, "public_key": KEYS[key]["public_key"], "roles": roles, "audiences": ["demo"]}
+            if rng.random() < .2:
+                entry["capabilities"] = rng.choice([[CAP], [PAY], [CAP, PAY], ["other.cap"], []])
+            out.append(entry)
     return out
 
 
@@ -128,30 +240,80 @@ def signed(rng, body, programs, wild):
         record = record.replace(old.replace(": ", ":"), new.replace(": ", ":"), 1)
     if rng.random() < .2:
         record = json.dumps(json.loads(record), indent=1) if json_ok(record) else record
-    return record
+    return maybe_pad_limit(rng, record)
 
 
 def presigned(rng, body):
-    """A signature over a record that no program would sign: too large, damaged or of another version."""
-    if rng.random() < .3:
+    """A signature over a record that no program would sign: too large, damaged, bad numbers or another version."""
+    roll = rng.random()
+    if roll < .2:
         body = body | {"extra": "x" * 131072}
-    if rng.random() < .3:
-        body = body | {"profile": rng.choice(["WWAP-SERVICE/0.2", "WWAP-SERVICE/12.0", "WWAP-OTHER/0.1"])}
+    elif roll < .45:
+        prof = rng.choice([p for p in PROFILES if isinstance(p, str)])
+        body = body | {"profile": prof}
+        if rng.random() < .35:
+            body = body | {"extra": rng.choice([None, 1.5, -1, 2**53, {"nested": [1, 1.5]}, {"nested": None}])}
+        if rng.random() < .2:
+            body = {"profile": prof, "other": 1}
+    elif roll < .65:
+        bad_num = rng.choice([-1, 1.5, 2**53])
+        if "expires" in body:
+            body = body | {"expires": bad_num}
+        else:
+            body = body | {"sequence": bad_num}
+    elif roll < .72:
+        body = body | {"profile": "WWAP-SERVICE/0.2", "extra": json.loads(nested_json(rng, rng.choice([63, 64])))}
     seed = KEYS[WHO.get(str(body.get("issuer")), "service_a")]["seed"]
     try:
-        signature = ed25519_sign(seed, signing_input_bytes(body))[1]
-    except (KeyError, TypeError, ValueError, AttributeError):
+        prof_s = body["profile"]
+        if not isinstance(prof_s, str):
+            return None
+        raw_body = jcs_careless(body)
+        sig_in = (prof_s + "\x00").encode("ascii") + raw_body.encode("utf-8")
+        signature = ed25519_sign(seed, sig_in)[1]
+    except (KeyError, TypeError, ValueError, AttributeError, UnicodeEncodeError):
         return None
-    if rng.random() > .7:
+    if rng.random() > .75:
         signature = rng.choice(["00" * 64, "00", " ", "xyz", "", "SYNTHETIC-PLACEHOLDER", "\u00e9", signature.upper(), signature + " ", None, 1])
-    return jcs_serialize(body | {"signature": signature})
+    rec = jcs_careless(body | {"signature": signature})
+    if rng.random() < .15 and '"expires":' in rec:
+        rec = rec.replace('"expires":' + str(body.get("expires")), '"expires":-0', 1)
+    return maybe_pad_limit(rng, rec)
+
+
+def retire_steps(rng):
+    """Build a trust-step retirement scenario before and/or after restart, followed by an older record."""
+    issuer = "demo:service"
+    body1 = offer(rng, issuer, 1)
+    body1["role"] = "service"
+    body1["capability"] = CAP
+    body1["rails"] = []
+    body1["expires"] = NOW + 500
+    body1.pop("withdrawn", None)
+    if rng.random() < .6:
+        body2 = {"profile": "WWAP-SERVICE/0.1", "issuer": issuer, "role": "service",
+                 "capability": CAP, "audience": "demo", "sequence": 2, "withdrawn": True}
+    else:
+        body2 = body1 | {"sequence": 2, "release": "v2"}
+    rec1 = jcs_serialize(body1 | {"signature": ed25519_sign(KEYS["service_a"]["seed"], signing_input_bytes(body1))[1]})
+    rec2 = jcs_serialize(body2 | {"signature": ed25519_sign(KEYS["other_a"]["seed"], signing_input_bytes(body2))[1]})
+    entry_a = {"issuer": issuer, "public_key": KEYS["service_a"]["public_key"], "roles": ["service", "adapter"], "audiences": ["demo"]}
+    entry_b = {"issuer": issuer, "public_key": KEYS["other_a"]["public_key"], "roles": ["service", "adapter"], "audiences": ["demo"]}
+    steps = [{"ingest": rec1, "source": "a"}, {"ingest": rec2, "source": "b"}]
+    if rng.random() < .5:
+        steps.append({"restart": True})
+    steps.append({"trust": [entry_a]})
+    if rng.random() < .6:
+        steps.append({"restart": True})
+    steps.append({"ingest": rec1, "source": "a"})
+    return steps, [entry_a, entry_b]
 
 
 def witnessed(rng, programs):
     """One body with up to nine signatures, sometimes a newer one, and restarts."""
     body = offer(rng, "demo:service-b", rng.choice([1, 2]))
     steps = []
-    for seed, _ in rng.sample(NINE, rng.choice([2, 8, 9, 9])):
+    for seed, _ in rng.sample(get_nine(), rng.choice([2, 8, 9, 9])):
         ok, answer = rng.choice(programs).call("offer.sign", {"raw": json.dumps(body), "secret_key": seed})
         if ok and answer["status"] == "ok":
             steps.append({"ingest": answer["value"]["record"], "source": "a"})
@@ -185,23 +347,49 @@ def directory(rng, programs):
                 if rng.random() < .1:
                     steps.append(dict(steps[-1], source="b"))
     trusted = trust(rng)
+    if rng.random() < .12:
+        r_steps, r_trust = retire_steps(rng)
+        steps = r_steps + steps
+        trusted = trusted + r_trust
     if rng.random() < .06:
         place = rng.randrange(len(steps) + 1)
         steps[place:place] = witnessed(rng, programs)
         trusted += [{"issuer": "demo:service-b", "public_key": public, "roles": ["service", "adapter"], "audiences": ["demo"]}
-                    for _, public in NINE]
+                    for _, public in get_nine()]
+        if rng.random() < .4:
+            steps.append({"trust": trusted[:-8]})
     role = rng.choice(["service", "service", "service", "adapter", "settlement"])
+    if rng.random() < .04:
+        role = rng.choice(["oracle", "", "service "])
     query = {"role": role, "capability": PAY if role == "settlement" else CAP, "audience": rng.choice(["demo"] * 9 + ["other"])}
-    for name, values in {"effect": ["observe", "execute", "settle"], "terms": ["t1", "t2"], "proof": ["p1", "p2"], "release": ["v1", "v2"],
-                         "asset_id": ["KNC-GENESIS", "EUR"], "rail_id": ["clearing", "sepa"], "operations": [["refund"], ["reserve"], ["status"], ["reserve", "refund"], []],
-                         "issuers": [["demo:service"], ["demo:service-b", "demo:settlement"], []], "settlers": [["demo:settlement"], ["demo:settlement-b"], []],
-                         "include_sponsored": [True, True, False], "paid": ["free", "paid"]}.items():
+    ops32 = [f"op-{i}" for i in range(32)]
+    ops33 = [f"op-{i}" for i in range(33)]
+    iss32 = [f"demo:s-{i}" for i in range(32)]
+    iss33 = [f"demo:s-{i}" for i in range(33)]
+    for name, values in {
+        "effect": ["observe", "execute", "settle", "delete"],
+        "terms": ["t1", "t2", ""],
+        "proof": ["p1", "p2", "p 1"],
+        "release": ["v1", "v2"],
+        "asset_id": ["KNC-GENESIS", "EUR"],
+        "rail_id": ["clearing", "sepa"],
+        "exponent": [0, 2, 6, 18, 19, -1],
+        "proof_policy": ["book-v1", "book-v2", ""],
+        "finality": ["booked", "final", ""],
+        "operations": [["refund"], ["reserve"], ["status"], ["reserve", "refund"], ["status", "status"], [], ops32, ops33],
+        "issuers": [["demo:service"], ["demo:service-b", "demo:settlement"], ["demo:service", "demo:service"], [], iss32, iss33],
+        "settlers": [["demo:settlement"], ["demo:settlement-b"], ["demo:settlement", "demo:settlement"], [], iss32, iss33],
+        "include_sponsored": [True, True, False],
+        "paid": ["free", "paid", "maybe"],
+    }.items():
         if rng.random() < .15:
             query[name] = rng.choice(values)
+    if rng.random() < .03:
+        query["scope"] = "internal"
     return {"now": NOW, "trust": trusted, "steps": steps, "query": query}
 
 
-CHANGES = [{"net": "0"}, {"net": "1"}, {"net": "31"}, {"outcome": "adverse"}, {"outcome": "unknown"}, {"independent": False}, {"independent": True},
+CHANGES = [{"net": "0"}, {"net": "1"}, {"net": "31"}, {"outcome": "adverse"}, {"outcome": "unknown"}, {"outcome": "censored"}, {"independent": False}, {"independent": True},
            {"disputed": True}, {"disputed": False}, {"payment_disputed": True}, {"final": False}, {"final": True}, {"expires": NOW}, {"expires": NOW + 50},
            {"expires": NOW + 101}, {"observed": NOW - 100}, {"observed": NOW}, {"observed": NOW + 1}, {"mature": NOW - 50}, {"mature": NOW + 1},
            {"funder": "f1"}, {"funder": "demo:service"}, {"funding": "sponsored"}, {"funding": "independent_knc"}, {}]
@@ -234,7 +422,7 @@ def evidence(rng):
                    "operation": f"op{rng.randrange(3)}", "unit": f"u{rng.randrange(3)}", "series": rng.choice(["KNC-GENESIS"] * 5 + ["EUR"]),
                    "revision": "r1", "corrects": None}
         row.update(observed=NOW - rng.choice([1, 100, 100, 100, 100, 0, -1]), mature=NOW + rng.choice([-50, 0, 1]), expires=NOW + rng.choice([-1, 0, 1, 100, 100, 100]),
-                   outcome=rng.choice(["useful"] * 5 + ["adverse", "unknown"]), independent=rng.random() < .85, disputed=rng.random() < .1,
+                   outcome=rng.choice(["useful"] * 5 + ["adverse", "unknown", "censored"]), independent=rng.random() < .85, disputed=rng.random() < .1,
                    payment_disputed=rng.random() < .1, funding=funding, final=rng.random() < .85,
                    funder=None if funding == "free" else rng.choice(["f1", "f2", "f3", "demo:service", "demo:service-b", "demo:settlement", None]),
                    net="0" if funding == "free" else rng.choice(["0", "1", "30", "9007199254740991"]))
@@ -242,30 +430,49 @@ def evidence(rng):
             row["funder"] = rng.choice(START)
         if rng.random() < .02:
             row["subject"]["issuer"] = rng.choice(START)
-        if rng.random() < .02:
-            row[rng.choice(["authority", "operation", "unit", "series"])] = rng.choice(["", " u", "u" * 257, None])
+        if rng.random() < .03:
+            row[rng.choice(["authority", "operation", "unit", "series", "observer", "scope"])] = rng.choice(["", " u", "a b", "u\u00e9", "u" * 257, None])
+        if rng.random() < .03:
+            row["subject"]["role"] = rng.choice(["oracle", "relay", ""])
+        if rng.random() < .03:
+            row["subject"][rng.choice(["issuer", "capability", "release", "basis"])] = rng.choice(["", "a b", "x\u00e9"])
+        if rng.random() < .03:
+            row["funding"] = rng.choice(["grant", "knc", ""])
+        if rng.random() < .03:
+            row["extra"] = "unexpected"
         if rng.random() < .04:
             name = rng.choice(["net", "observed", "outcome", "disputed", "revision", "funder"])
-            row[name] = rng.choice(["-1", "01", "1.0", "9007199254740992", 1, None, True, "", "maybe"])
+            row[name] = rng.choice(["-1", "01", "1.0", "9007199254740992", 1, None, True, "", "maybe", "failed"])
         rows.append(row)
     if rng.random() < .15:  # names that identify a row anywhere, sometimes two rows with one of them
         for row in rows:
             for name in ("revision", "corrects"):
                 if row[name] is not None and rng.random() < .4:
                     row[name] = rng.choice(DIGESTS)
+    if rng.random() < .18:
+        raw_rows = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+        if rng.random() < .7:
+            raw_rows = mutate_raw_text(rng, raw_rows)
+        return {"observer": "o", "scope": "s", "now": NOW, "raw": raw_rows}
     return {"observer": "o", "scope": "s", "now": NOW, "rows": rows}
 
 
 def comparison(rng, slugs):
-    slug = rng.choice(list(slugs))
-    facts = dict(slugs[slug])
-    for name in rng.sample(sorted(facts), rng.randrange(0, 3)):
-        old = facts[name]
-        facts[name] = rng.choice([None, not old if type(old) is bool else old, 0, 1, "x", "", " ", [], [""], [old], True, False, "0", 2**53, -1])
-        if rng.random() < .2:
-            del facts[name]
+    slug = "unknown-case" if rng.random() < .05 else rng.choice(list(slugs))
+    facts = dict(slugs[slug]) if slug in slugs else {}
+    if facts:
+        for name in rng.sample(sorted(facts), rng.randrange(0, 3)):
+            old = facts[name]
+            facts[name] = rng.choice([None, not old if type(old) is bool else old, 0, 1, "x", "", " ", [], [""], [old], True, False, "0", 2**53, -1])
+            if rng.random() < .2:
+                del facts[name]
     if rng.random() < .05:
         facts["other"] = 1
+    if rng.random() < .22:
+        raw_facts = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
+        if rng.random() < .7:
+            raw_facts = mutate_raw_text(rng, raw_facts)
+        return {"slug": slug, "raw": raw_facts}
     return {"slug": slug, "facts": facts}
 
 
@@ -314,14 +521,12 @@ def main():
             problem = ""
             for _, other in got[1:]:
                 same, kind, _ = compare_two_responses(op, first, other)
-                if same and first["status"] != "ok" and first.get("class") != other.get("class"):
-                    same, kind = False, f"class {first.get('class')} and {other.get('class')}"
                 if not same:
                     problem = kind
         if problem:
             kinds[f"{op}: {problem}"] += 1
-            found.append({"number": number, "op": op, "kind": problem, "input": inp,
-                          "answers": {p.name: a if ok else {"error": a} for p, (ok, a) in zip(programs, got)}})
+            found.append({"number": number, "op": op, "kind": problem, "input": trim_long(inp),
+                          "answers": {p.name: trim_long(a) if ok else {"error": trim_long(a)} for p, (ok, a) in zip(programs, got)}})
             if kinds[f"{op}: {problem}"] <= args.show:
                 print(json.dumps(found[-1], ensure_ascii=True)[:4000])
     for p in programs:

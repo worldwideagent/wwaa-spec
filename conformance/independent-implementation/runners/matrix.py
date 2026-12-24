@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_schemas import validate  # noqa: E402
-from run import specification_digest  # noqa: E402
+from run import runner_digest, specification_digest  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
@@ -30,7 +30,8 @@ ROW = {"id", "area", "capability", "source", "level", "implementations", "native
 HOME = "https://github.com/worldwideagent/wwaa-spec"
 PINNED = re.compile(r"(https://github\.com/[\w.-]+/[\w.-]+)/blob/([0-9a-f]{40})/([^\s?#]+)(#\S+)?")
 PROFILE, AUTHENTICATION = "WWAP-SERVICE/0.1", "EXAM-ED25519/0.1"  # what this suite examines
-BAD = ("exit_code", "fail", "open", "unsupported", "skipped", "disagreements", "handover_fail", "handover_unsupported")
+BAD = ("exit_code", "fail", "open", "unsupported", "skipped", "disagreements", "handover_fail", "handover_unsupported",
+       "programs_without_pass", "directions_without_pass")
 TEST = re.compile(r"(test_\w+\.py|\w+_test\.go)")
 
 
@@ -74,11 +75,14 @@ def passed(data, path, row, wanted):
     text = data["specification"]
     require((text.get("digest"), text["profile"], text["auth_profile"]) == (specification_digest(), PROFILE, AUTHENTICATION),
             f"{name}: {path} belongs to another text or profile")
-    outcomes = {r["outcome"] for r in data["results"] + data["handovers"]}
-    require(not any(data["summary"].get(k) for k in BAD) and not data["disagreements"] and outcomes == {"pass"},
+    require(data["examiner"].get("tool_digest") == runner_digest(),
+            f"{name}: {path} belongs to another examination runner")
+    cases, digests = suite()
+    require(not any(data["summary"].get(k) for k in BAD) and not data["disagreements"]
+            and {r["outcome"] for r in data["results"]} == {"pass"}
+            and {h["outcome"] for h in data["handovers"]} <= {"pass", "not_examined"},
             f"{name}: {path} has failures, differences or open cases")
     require(data.get("qualification", {}).get("status") not in ("contested", "withdrawn"), f"{name}: {path} is contested or withdrawn")
-    cases, digests = suite()
     used = {f["file"]: f["sha256"] for f in data["inputs"]["fixtures"]}
     require(all(digests.get(f) == digest for f, digest in used.items()), f"{name}: {path} used other cases")
     names = {i["name"]: i for i in data["implementations"]}
@@ -111,9 +115,12 @@ def exchanged(data, row, wanted):
     kinds = {r["case_id"]: r["kind"] for r in data["results"]}
     for pair in ((a, b) for a in wanted for b in wanted if a != b):
         states = [h for h in data["handovers"] if (h["from_impl"], h["to_impl"]) == pair]
-        require({h["outcome"] for h in states} == {"pass"}, f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
-        require(wanted <= {h["signer"] for h in states}, f"{name}: the handovers from {pair[0]} to {pair[1]} miss a signer")
-        require({kinds[h["case_id"]] for h in states} >= {"positive", "negative"},
+        require(states and {h["outcome"] for h in states} <= {"pass", "not_examined"},
+                f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
+        done = [h for h in states if h["outcome"] == "pass"]
+        require(done, f"{name}: no handover from {pair[0]} to {pair[1]} passed")
+        require(wanted <= {h["signer"] for h in done}, f"{name}: the handovers from {pair[0]} to {pair[1]} miss a signer")
+        require({kinds[h["case_id"]] for h in done} >= {"positive", "negative"},
                 f"{name}: the handovers from {pair[0]} to {pair[1]} are of one kind only")
 
 

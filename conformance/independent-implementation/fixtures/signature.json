@@ -78,7 +78,11 @@
       },
       "expect": {
         "status": "ok",
-        "value": {}
+        "value": {
+          "record": {
+            "$type": "nonempty_str"
+          }
+        }
       }
     },
     {
@@ -93,7 +97,11 @@
       },
       "expect": {
         "status": "ok",
-        "value": {}
+        "value": {
+          "record": {
+            "$type": "nonempty_str"
+          }
+        }
       }
     },
     {
@@ -2028,7 +2036,7 @@
       "id": "SIG-041",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -2170,7 +2178,7 @@
       "id": "SIG-043",
       "kind": "negative",
       "clause": "INTERFACE.md, The authentication profile of the suite",
-      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "quote": "An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -2235,7 +2243,7 @@
       "id": "SIG-044",
       "kind": "negative",
       "clause": "INTERFACE.md, The authentication profile of the suite",
-      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "quote": "An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -2257,7 +2265,7 @@
       "id": "SIG-045",
       "kind": "negative",
       "clause": "INTERFACE.md, The authentication profile of the suite",
-      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "quote": "An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -2290,7 +2298,7 @@
       "id": "SIG-046",
       "kind": "negative",
       "clause": "INTERFACE.md, The authentication profile of the suite",
-      "quote": "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`.",
+      "quote": "An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -2605,7 +2613,7 @@
       "id": "SIG-051",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Canonical form and signature",
-      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
       "op": "offer.verify",
       "input": {
         "record": {
@@ -3065,7 +3073,7 @@
       "id": "SIG-059",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "`MALFORMED`: it is not readable, or a member that every version keeps is missing or malformed.",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
       "op": "offer.verify",
       "input": {
         "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":0,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
@@ -3126,7 +3134,7 @@
       "id": "SIG-060",
       "kind": "negative",
       "clause": "PROFILE.md section 3, Classes of refusal",
-      "quote": "`MALFORMED`: it is not readable, or a member that every version keeps is missing or malformed.",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
       "op": "offer.verify",
       "input": {
         "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":null,\"signature\":\"c25c3d8f822f7e3af29fe9ffed22975b93e4d0747ef48228f37553c241c71a2648fdc2c14c942c7459fae1c7c6fba71c447d1988002e6c115ee4ab894b3d1e07\"}",
@@ -3359,6 +3367,2116 @@
         ]
       },
       "regression": "XD-040",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-064",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "pad_bytes",
+                "bytes": 1048576
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service",
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-065",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "pad_bytes",
+                "bytes": 1048577
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-066",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "pad_bytes",
+                "bytes": 1048576
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "withdrawal",
+          "body": {
+            "sequence": 2,
+            "withdrawn": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-067",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "quote": "The text of a single record has at most 1048576 bytes as received. A longer one MUST be refused as malformed without being read, and it changes nothing. This limit holds in every version of this profile.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "pad_bytes",
+                "bytes": 1048577
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-068",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$pad": {
+            "text": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-OTHER/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "bytes": 1048577
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-041",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-069",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":-1,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"ad0579ba7ece6364b1df4ca6a36ae9c54684f63f5aab52238874c16d90b7c830646ed6c67471104ff72709277621b47294457439f29594916be1460fa9d7760e\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-070",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000.0,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"348889df2e622c11d8294239ace07b92bfa75bad07c8edec394f3dfc76d4a270b017fe87010761babf98c41f64779954db9437e96f79c5280d3cfdbb39b9a90b\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-071",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":9007199254740992,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"8181940bbc5f1af18dfda48937ccbc4abdc50d9b72011176f272f58008217a1c319f245840a6c433aa10ee6a192bf13a66b6017cdf2b0a9a33681ff91da0cb0e\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-072",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":1.5,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"fccaf4fec1016a57d5c4862dc6378d0c3b06e2bf590e85396558cf7019829ab3e50748f7867b32ee3dee18842d6a94ec22a5f872ba69b245ececdb66f6704404\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-073",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":-1,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"ad1a43fc227f986c02dfc6a2e5a901120259837bcea8af1143baf92465f60687031be6594b3ba9de3e798a1852ed9b4e778355a2eae467ddb2b4cec92b2c5b04\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-074",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":{\"nested\":[1,1.5]},\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"d7fa221ebd08e50190cc853f328fc2ebcff5d28fb619b8017ab8a897b25d643e4887ae8e42aef56a593bd6412aaa9642acdcdf89902280cd05ddf5d4b1d62101\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-075",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":{\"nested\":-0},\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"ea4193dacc65d7ff716ce825b0f9bb91d34e7510aa865af8e97ff1a6f2d5746f18c634c149533cc666da391a1e691002fdebb787d89bcfa9e95b7dae7d22a401\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-076",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A later version can have other members and can allow `null` in them.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":null,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"ec2845f8a34234bae56ed4c99bcd8e070ed16e71bc1572f848d258c88b75a1e802d979512f10469efb240cf874f63c58ed70dc87ebe134ca254cc0975966a20c\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-042",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-077",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a",
+            "patch": [
+              {
+                "op": "replace_raw",
+                "old": "{",
+                "new": "﻿{"
+              }
+            ]
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-078",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"bf476288ca7e6eb414e889d43d058d7e1cf81f180a0c9115b51b74b5984359b2ee8754d94295cbc20d3cf79d1ea7d549fee0d11453edb564a140bc7e544ec30b\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-079",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "A record is JSON in UTF-8. Text that is not valid UTF-8, a byte order mark at the start, an escape for one half of a surrogate pair, a duplicate member name at any depth, arrays and objects nested more than 64 deep, a number outside the rule below and trailing data MUST be refused. The outermost object is the first level. These rules for reading hold in every version of this profile. A record that breaks one of them cannot be read.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"extra\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"01a942b094be280be0a4e390bdc1f7ceda32905fbf0c25c1abb82eb4f191d2f1028b470b92fbbecb056ee00c197de2e588c09efb539e4c527173ea1a1baed401\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-080",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"7783626ee5348a8576f3c398f68a78b2ff7832b7d4b34db071bdca10bd8754dbe11df739d8a502c67def7b0df2ebf2a7fd72ff349908d117124fbdea433ca00e\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-081",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-082",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/00.1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"9c2c496b4220708bd1f6f3300ad17db74bd3067c9671f52f1792785562d0c3fe222d7419a8aa85c8107057306cb6b865a6303327dfc31c171dd3acb2d0415f02\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-083",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/00.1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-084",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1.0\",\"role\":\"service\",\"sequence\":2,\"signature\":\"6e2b09efde80ab7dd1b1537c11161a75aba83c0c2e5d2b5a82af3ddce0c4bf8fe60466eede75dc10aa83d4aea6197d241d792209bc77c6dd1602e1e8b453f10f\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-085",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1.0\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-086",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2-draft\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-087",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/.1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-088",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/1.\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-089",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/1..2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-090",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"wwap-service/0.1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-091",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"profile\":\"\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-092",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "`MALFORMED`: its text is longer than the limit or cannot be read, or a member that every version keeps is missing or malformed. This comes first, also when `profile` names something else.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"other\":1,\"profile\":\"WWAP-OTHER/0.1\",\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-093",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, Classes of refusal",
+      "quote": "`UNSUPPORTED`: its `profile` value names no version of this profile, so its signing input is unknown.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"issuer\":\"demo:service\",\"other\":1,\"profile\":\"WWAP-OTHER/0.1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-094",
+      "kind": "positive",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "temporal-standing.examine"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-095",
+      "kind": "positive",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "other.cap",
+              "temporal-standing.examine"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "offer",
+          "body": {
+            "issuer": "demo:service"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-096",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "other.cap"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-097",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": []
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-098",
+      "kind": "positive",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "temporal-standing.examine"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "kind": "withdrawal",
+          "body": {
+            "sequence": 2,
+            "withdrawn": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SIG-099",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": {
+          "$sign": {
+            "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+            "key": "service_a"
+          }
+        },
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "other.cap"
+            ]
+          }
+        ]
+      },
       "expect": {
         "status": "refused",
         "class": [

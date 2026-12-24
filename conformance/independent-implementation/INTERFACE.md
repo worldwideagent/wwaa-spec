@@ -4,6 +4,8 @@
 
 The [runner](runners/run.py) starts your program and talks to it over standard input and standard output. One JSON object per line in each direction, UTF-8, no network. Your program needs no SDK and no source release. A small adapter around an existing product is enough.
 
+The runner sends only requests that can be read under the rules of the profile. Where a case needs other text, the text stands as a JSON string in `raw` or `record`. A line can be 4 MiB long. The `id` is a name without meaning. A program returns it and concludes nothing from it.
+
 Request: `{"id": "case-1", "op": "offer.check", "input": {...}}`
 
 Answer: `{"id": "case-1", "status": "ok", "value": {...}}`
@@ -15,15 +17,15 @@ Answer: `{"id": "case-1", "status": "ok", "value": {...}}`
 | `unresolved` | The facts do not allow a decision | `class`, and `reason` in your own words |
 | `unsupported` | This program does not offer the operation or option | `reason` |
 
-`class` is one of `MALFORMED` (shape, type, limit, encoding), `UNSUPPORTED` (unknown profile, field or value that has to be understood), `UNAUTHENTIC`, `STALE` (older than what is held), `WITHDRAWN`, `EXPIRED`, `CONFLICT` (contradicting statements of one authority), `INCOMPATIBLE` (no match for a hard requirement), `INCOMPLETE` (a needed fact is missing). The program ends when its standard input closes. An unknown operation gets `unsupported`. Nothing may be written to standard output except answers.
+`class` is one of `MALFORMED` (shape, type, limit, encoding), `UNSUPPORTED` (unknown profile, field or value that has to be understood), `UNAUTHENTIC`, `STALE` (older than what is held), `WITHDRAWN`, `EXPIRED`, `CONFLICT` (contradicting statements of one authority), `INCOMPATIBLE` (no match for a hard requirement), `INCOMPLETE` (a needed fact is missing). The program ends when its standard input closes. An unknown operation gets `unsupported`. Nothing may be written to standard output except answers. A program checks the name of the operation, and for `case.evaluate` the name of the case, before anything else in the request.
 
 ## The authentication profile of the suite
 
-CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside the record. For the suite this is `EXAM-ED25519/0.1`: Ed25519 over the signing input of the profile, the signature in lowercase hexadecimal (128 characters). Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`. A program that stops reading at the limit of the profile, 1048576 bytes, answers a longer record with `unsupported`. `trust` lists who may sign for whom:
+CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside the record. For the suite this is `EXAM-ED25519/0.1`: Ed25519 over the signing input of the profile, the signature in lowercase hexadecimal (128 characters). Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`. `trust` lists who may sign for whom:
 
 `[{"issuer": "demo:a", "public_key": "<64 hex>", "roles": ["service"], "audiences": ["demo"]}]`
 
-An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`. All keys in the suite are public test values. Never use them elsewhere.
+An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`. All keys in the suite are public test values. Never use them elsewhere.
 
 ## Operations
 
@@ -37,20 +39,20 @@ An issuer without an entry, another role, another audience or another key is `UN
 | `offer.verify` | `record`: JSON text, `trust` | `kind`, `body` |
 | `directory.run` | `now`, `trust`, `steps`, `query` | `candidates`, `complete` |
 | `directory.export` | `now`, `trust`, `steps` | `records`: retained signed records as JSON text, everything that a successor needs |
-| `evidence.assess` | `observer`, `scope`, `now`, `rows` | one entry for each subject |
-| `case.evaluate` | `slug`, `facts` for one of the nine published cases | `result`: `MATCH`, `CONTRADICTION` or `INCONCLUSIVE` |
+| `evidence.assess` | `observer`, `scope`, `now`, and `rows` or `raw`: JSON text of the rows | one entry for each subject |
+| `case.evaluate` | `slug` of one of the nine published cases, and `facts` or `raw`: JSON text of the facts | `result`: `MATCH`, `CONTRADICTION` or `INCONCLUSIVE` |
 
 ### `directory.run`
 
-`steps` run in order: `{"ingest": "<record text>", "source": "mirror-a"}` gives one signed record from a source, `{"restart": true}` ends the process state and continues from what was saved, `{"now": 1900000100}` sets the clock. `now` is the time that the reader uses, after it has applied the rule for an uncertain clock. A refused record does not end the run.
+`steps` run in order: `{"ingest": "<record text>", "source": "mirror-a"}` gives one signed record from a source, `{"restart": true}` ends the process state and continues from what was saved, `{"now": 1900000100}` sets the clock, `{"trust": [...]}` replaces the list of `trust` from this step on, for example since a key was retired. `now` is the time that the reader uses, after it has applied the rule for an uncertain clock. A refused record does not end the run.
 
-`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). `issuers` and `settlers` list the only acceptable ones. An empty list accepts nobody. With the role `settlement`, `settlers` applies to the issuer of the offer itself. A requirement your program cannot check makes the answer `unsupported`. Never ignore it.
+`query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `exponent`, `proof_policy`, `finality`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). `issuers` and `settlers` list the only acceptable ones. An empty list of these accepts nobody. An empty list of `operations` asks for nothing. A query that breaks a rule of the profile for a need is `refused` with `MALFORMED`, also when it holds a requirement that your program cannot check. With the role `settlement`, `settlers` applies to the issuer of the offer itself. A requirement your program cannot check makes the answer `unsupported`. In the words of the profile the result is then unresolved, with the class `UNSUPPORTED`. Never ignore it.
 
-`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query. An expired or withdrawn record does not make it false. A candidate is one offer with one of its rails, for a paid service or adapter joined with one settlement offer. With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`. `sponsored` is true when one of the joined offers is sponsored. Two settlement offers of one settler can give two entries that look the same here. Both are listed. Inside, a program keeps the exact records apart, since section 3 of the profile demands them before a commitment. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing. It does not examine what the profile asks of a whole search: names and states of sources, age, truncation, reasons and references to policies. `directory.export` has no field for a refused key or a dropped signature, so the suite does not examine how a successor learns of them.
+`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. The list is never cut. A program that cannot return every candidate answers `unsupported`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query. An expired or withdrawn record does not make it false. A candidate is one offer with one of its rails, for a paid service or adapter joined with one settlement offer. With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`. `sponsored` is true when one of the joined offers is sponsored. Two settlement offers of one settler can give two entries that look the same here. Both are listed. Inside, a program keeps the exact records apart, since section 3 of the profile demands them before a commitment. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing. It does not examine what the profile asks of a whole search: names and states of sources, age, truncation, reasons and references to policies. `directory.export` has no field for a refused key or a dropped signature, so the suite does not examine how a successor learns of them. For the same reason the runner makes no handover from a case with a `trust` step.
 
 ### `evidence.assess`
 
-Each row is one observation that the observer already authenticated:
+Each row is one observation that the observer already authenticated. It has exactly the members of this table. Every text in it, except `net`, is an identifier under the rule of the profile, and every number follows the number rule. `role`, `outcome` and `funding` have no other values than those named. Everything else is `MALFORMED`:
 
 | Member | Meaning |
 | --- | --- |
@@ -59,7 +61,7 @@ Each row is one observation that the observer already authenticated:
 | `authority`, `operation`, `unit`, `series` | the economic unit, four identifiers. An observer that misses one of them holds the amount and passes no row. An empty one is `MALFORMED`. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
 | `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null`. An exact copy of a row is the same row. A name of the form `sha256:` with 64 lowercase hexadecimal digits identifies one row anywhere: a correction of it can lead to a row of another unit or role. When two different rows carry it, a correction of it leads nowhere. Every other name belongs to its unit and role |
 | `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. A row observed after `now` is not used. |
-| `outcome` | `useful`, `adverse` or `unknown` |
+| `outcome` | `useful`, `adverse`, `unknown` or `censored`. A censored outcome counts as unknown |
 | `independent` | the outcome was checked independently |
 | `disputed`, `payment_disputed` | booleans |
 | `funding` | `independent_knc`, `sponsored`, `related`, `free` or `other` |
@@ -68,6 +70,10 @@ Each row is one observation that the observer already authenticated:
 | `final` | the payment is final |
 
 The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support. The sum `net` can exceed the range of one row and stays exact. A row that is disputed or not independent counts as `unknown`, also when it says `adverse`. A unit whose history does not form one chain counts as `unknown` once and does not end the operation. The part “Counting” in section 4 of the profile gives the exact rules for corrections, circles, expired histories and several subjects. Two fees on one unit give no paid support, since the rows cannot express a partition.
+
+### `case.evaluate`
+
+The comparison rule in [CONFORMANCE.md](../../docs/proposals/service-discovery/CONFORMANCE.md) applies. The answer has no member for the missing fields that the rule asks to report, so the suite does not examine that report.
 
 ## Taking part with a new language
 

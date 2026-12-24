@@ -48,13 +48,26 @@ ALL_QUERY_OPTIONS = [
     "release",
     "asset_id",
     "rail_id",
+    "exponent",
+    "proof_policy",
+    "finality",
     "operations",
     "issuers",
     "settlers",
     "include_sponsored",
     "paid",
 ]
-TOOL_VERSION = "0.2"
+TOOL_VERSION = "0.3"
+LONG_TEXT_LIMIT = 4096
+REPO_ROOT = SUITE_DIR.parents[1]
+SPEC_FILES = (
+    "conformance/independent-implementation/INTERFACE.md",
+    "docs/proposals/independent-implementation/README.md",
+    "docs/proposals/service-discovery/CONFORMANCE.md",
+    "docs/proposals/service-discovery/PROFILE.md",
+    "docs/proposals/service-discovery/README.md",
+    "docs/proposals/service-discovery/vectors.json",
+)
 
 if str(RUNNER_DIR) not in sys.path:
     sys.path.insert(0, str(RUNNER_DIR))
@@ -67,14 +80,25 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def _digest_files(paths, root):
+    lines = "".join(f"{sha256_file(p)}  {p.relative_to(root).as_posix()}\n" for p in paths)
+    return "sha256:" + hashlib.sha256(lines.encode("ascii")).hexdigest()
+
+
 def specification_digest():
-    """One digest over the three texts of the profile, or None outside the repository."""
-    folder = SUITE_DIR.parents[1] / "docs" / "proposals" / "service-discovery"
-    texts = [folder / name for name in ("PROFILE.md", "README.md", "CONFORMANCE.md")]
+    """One digest over every text that sets a rule, or None outside the repository."""
+    texts = [REPO_ROOT / rel for rel in sorted(SPEC_FILES)]
     if not all(p.is_file() for p in texts):
         return None
-    lines = "".join(f"{sha256_file(p)}  {p.name}\n" for p in texts)
-    return "sha256:" + hashlib.sha256(lines.encode("ascii")).hexdigest()
+    return _digest_files(texts, REPO_ROOT)
+
+
+def runner_digest():
+    """One digest over the programs of the examination itself (runners/*.py)."""
+    programs = sorted(RUNNER_DIR.glob("*.py"))
+    if not programs:
+        return None
+    return _digest_files(programs, REPO_ROOT)
 
 
 class ImplProcess:
@@ -137,12 +161,12 @@ class ImplProcess:
                     pass
             self.proc = None
 
-    def call(self, op, inp=None, req_id=None):
+    def call(self, op, inp=None):
         """Send one request and return (ok_transport, response_or_error_str)."""
         if self.proc is None or self.proc.poll() is not None:
             self.start()
         self.req_counter += 1
-        rid = req_id if req_id is not None else f"r-{self.req_counter}"
+        rid = f"r-{self.req_counter}"
         payload = {"id": rid, "op": op}
         if inp is not None:
             payload["input"] = inp
@@ -204,6 +228,18 @@ def strict_eq(a, b):
 
 
 def subset_match(expected, actual, unordered_lists=False):
+    if isinstance(expected, dict) and "$type" in expected and set(expected.keys()) <= {"$type", "min_items"}:
+        kind = expected["$type"]
+        if kind == "nonempty_str":
+            return isinstance(actual, str) and len(actual) > 0
+        if kind == "list_of_nonempty_str":
+            min_items = expected.get("min_items", 0)
+            return (
+                isinstance(actual, list)
+                and len(actual) >= min_items
+                and all(isinstance(x, str) and len(x) > 0 for x in actual)
+            )
+        raise ValueError(f"Unknown $type matcher: {kind!r}")
     if isinstance(expected, bool) != isinstance(actual, bool):
         return False
     if isinstance(expected, dict):
@@ -305,6 +341,40 @@ def contains_sign(obj):
     return False
 
 
+def pad_after_brace(text, target_bytes):
+    idx = text.find("{")
+    if idx < 0:
+        raise ValueError("Cannot pad text without '{'")
+    cur = len(text.encode("utf-8"))
+    if cur > target_bytes:
+        raise ValueError(f"Text already {cur} bytes, exceeds target {target_bytes}")
+    return text[: idx + 1] + (" " * (target_bytes - cur)) + text[idx + 1 :]
+
+
+def trim_long(obj, limit=LONG_TEXT_LIMIT):
+    if isinstance(obj, str):
+        raw_len = len(obj.encode("utf-8"))
+        if raw_len > limit:
+            return f"{obj[:256]}... [truncated, {raw_len} bytes]"
+        return obj
+    if isinstance(obj, list):
+        return [trim_long(x, limit) for x in obj]
+    if isinstance(obj, dict):
+        return {k: trim_long(v, limit) for k, v in obj.items()}
+    return obj
+
+
+def resolve_pads(obj):
+    if isinstance(obj, dict):
+        if "$pad" in obj:
+            spec = obj["$pad"]
+            return pad_after_brace(spec["text"], spec["bytes"])
+        return {k: resolve_pads(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [resolve_pads(item) for item in obj]
+    return obj
+
+
 def apply_patches(record_text, patches):
     for p in patches:
         op = p["op"]
@@ -313,6 +383,9 @@ def apply_patches(record_text, patches):
             continue
         if op == "append_raw":
             record_text = record_text + p["suffix"]
+            continue
+        if op == "pad_bytes":
+            record_text = pad_after_brace(record_text, p["bytes"])
             continue
         obj = json.loads(record_text)
         if op == "set":
@@ -347,11 +420,14 @@ def apply_patches(record_text, patches):
 
 
 def resolve_signs(obj, signer_proc, keys, cache):
-    """Recursively replace {'$sign': ...} with signed JSON strings.
+    """Recursively replace {'$sign': ...} and {'$pad': ...} with JSON strings.
 
     Returns (ok, resolved_obj_or_error_reason, is_signer_refusal).
     """
     if isinstance(obj, dict):
+        if "$pad" in obj:
+            spec = obj["$pad"]
+            return True, pad_after_brace(spec["text"], spec["bytes"]), False
         if "$sign" in obj:
             spec = obj["$sign"]
             body = spec["body"]
@@ -416,6 +492,8 @@ def compare_two_responses(op, resp_a, resp_b):
     if sa != sb:
         return False, "status", f"status {sa!r} vs {sb!r}"
     if sa != "ok":
+        if sa in ("refused", "unresolved") and resp_a.get("class") != resp_b.get("class"):
+            return False, "class", f"class {resp_a.get('class')!r} vs {resp_b.get('class')!r}"
         return True, "", ""
 
     va, vb = resp_a.get("value"), resp_b.get("value")
@@ -471,6 +549,10 @@ def final_clock(now_init, steps):
     return cur
 
 
+def has_trust_step(steps):
+    return any(isinstance(st, dict) and "trust" in st for st in steps)
+
+
 # ---------------------------------------------------------------------------
 # Main runner logic
 # ---------------------------------------------------------------------------
@@ -512,7 +594,7 @@ def discover_signers(impls, keys, signer_arg):
             cap_ops = proc.capabilities["operations"]
         if cap_ops is not None and "offer.sign" not in cap_ops:
             continue
-        tok, resp = proc.call("offer.sign", {"raw": probe_body, "secret_key": seed}, req_id="probe-sign")
+        tok, resp = proc.call("offer.sign", {"raw": probe_body, "secret_key": seed})
         if tok and resp.get("status") == "ok":
             supported.append(proc)
 
@@ -578,13 +660,14 @@ def run_suite(args):
                 "handover_pass": 0,
                 "handover_fail": 0,
                 "handover_unsupported": 0,
+                "handover_not_examined": 0,
             }
         return dir_stats[key]
 
     # Query and validate capabilities from each implementation without crashing on bad answers.
     impl_records = []
     for p in impls:
-        tok, resp = p.call("capabilities", None, req_id="init-capabilities")
+        tok, resp = p.call("capabilities", None)
         cap_error = None
         if not tok:
             cap_error = f"capabilities transport error: {resp}"
@@ -696,14 +779,14 @@ def run_suite(args):
                             })
                         continue
                 else:
-                    resolved_inp = copy.deepcopy(case["input"])
+                    resolved_inp = resolve_pads(copy.deepcopy(case["input"]))
 
                 per_impl_resp = {}
                 per_impl_outcome = {}
 
                 for p in impls:
                     d = get_dir(sname, p.name)
-                    tok, resp = p.call(op, resolved_inp, req_id=f"{cid}:{sname or 'raw'}:{p.name}")
+                    tok, resp = p.call(op, resolved_inp)
                     if not tok:
                         d["fail"] += 1
                         per_impl_outcome[p.name] = "fail"
@@ -719,11 +802,12 @@ def run_suite(args):
                             "regression": case.get("regression"),
                             "open_chosen": None,
                             "response": None,
-                            "detail": resp,
+                            "detail": trim_long(resp),
                         })
                         continue
 
                     per_impl_resp[p.name] = resp
+                    safe_resp = trim_long(resp)
                     got_status = resp.get("status")
 
                     if is_open:
@@ -740,7 +824,7 @@ def run_suite(args):
                             if "class" in resp:
                                 chosen["class"] = resp["class"]
                             if "value" in resp:
-                                chosen["value"] = resp["value"]
+                                chosen["value"] = trim_long(resp["value"])
                             results.append({
                                 "case_id": cid,
                                 "file": case["_file"],
@@ -752,18 +836,19 @@ def run_suite(args):
                                 "outcome": "open",
                                 "regression": case.get("regression"),
                                 "open_chosen": chosen,
-                                "response": resp,
+                                "response": safe_resp,
                                 "detail": "",
                             })
                         elif got_status == "unsupported":
                             d["unsupported"] += 1
                             per_impl_outcome[p.name] = "unsupported"
                             _record_runtime_unsup(p.name, op, resolved_inp, runtime_unsup_ops, runtime_unsup_qopts)
+                            reason_txt = trim_long(str(resp.get("reason", "")))
                             unsupported_list.append({
                                 "impl": p.name,
                                 "case_id": cid,
                                 "op": op,
-                                "reason": str(resp.get("reason", "")),
+                                "reason": reason_txt,
                             })
                             results.append({
                                 "case_id": cid,
@@ -776,8 +861,8 @@ def run_suite(args):
                                 "outcome": "unsupported",
                                 "regression": case.get("regression"),
                                 "open_chosen": None,
-                                "response": resp,
-                                "detail": str(resp.get("reason", "")),
+                                "response": safe_resp,
+                                "detail": reason_txt,
                             })
                         else:
                             d["fail"] += 1
@@ -793,8 +878,8 @@ def run_suite(args):
                                 "outcome": "fail",
                                 "regression": case.get("regression"),
                                 "open_chosen": None,
-                                "response": resp,
-                                "detail": f"response did not match any allowed outcome for open case: {resp!r}",
+                                "response": safe_resp,
+                                "detail": trim_long(f"response did not match any allowed outcome for open case: {safe_resp!r}"),
                             })
                     else:
                         exp = case["expect"]
@@ -802,11 +887,12 @@ def run_suite(args):
                             d["unsupported"] += 1
                             per_impl_outcome[p.name] = "unsupported"
                             _record_runtime_unsup(p.name, op, resolved_inp, runtime_unsup_ops, runtime_unsup_qopts)
+                            reason_txt = trim_long(str(resp.get("reason", "")))
                             unsupported_list.append({
                                 "impl": p.name,
                                 "case_id": cid,
                                 "op": op,
-                                "reason": str(resp.get("reason", "")),
+                                "reason": reason_txt,
                             })
                             results.append({
                                 "case_id": cid,
@@ -819,8 +905,8 @@ def run_suite(args):
                                 "outcome": "unsupported",
                                 "regression": case.get("regression"),
                                 "open_chosen": None,
-                                "response": resp,
-                                "detail": str(resp.get("reason", "")),
+                                "response": safe_resp,
+                                "detail": reason_txt,
                             })
                         else:
                             ok_m, reason = match_outcome(resp, exp, op)
@@ -838,7 +924,7 @@ def run_suite(args):
                                     "outcome": "pass",
                                     "regression": case.get("regression"),
                                     "open_chosen": None,
-                                    "response": resp,
+                                    "response": safe_resp,
                                     "detail": "",
                                 })
                             else:
@@ -855,8 +941,8 @@ def run_suite(args):
                                     "outcome": "fail",
                                     "regression": case.get("regression"),
                                     "open_chosen": None,
-                                    "response": resp,
-                                    "detail": reason,
+                                    "response": safe_resp,
+                                    "detail": trim_long(reason),
                                 })
 
                 # Cross-implementation comparison for this (case, signer).
@@ -876,16 +962,32 @@ def run_suite(args):
                                 "kind": dkind,
                                 "open_case": is_open,
                                 "impls": {
-                                    base_name: base_resp,
-                                    other_name: per_impl_resp[other_name],
+                                    base_name: trim_long(base_resp),
+                                    other_name: trim_long(per_impl_resp[other_name]),
                                 },
-                                "detail": f"{base_name} vs {other_name}: {detail}",
+                                "detail": trim_long(f"{base_name} vs {other_name}: {detail}"),
                             })
 
                 # Directory handover for every directory.run case across pairs of implementations.
                 if op == "directory.run" and len(impls) >= 2:
                     exp_status = None if is_open else case["expect"].get("status")
-                    if exp_status == "unsupported":
+                    if exp_status in ("unsupported", "refused"):
+                        continue
+                    if has_trust_step(resolved_inp["steps"]):
+                        for from_p in impls:
+                            for to_p in impls:
+                                if to_p.name == from_p.name:
+                                    continue
+                                d_ho = get_dir(from_p.name, to_p.name)
+                                d_ho["handover_not_examined"] += 1
+                                handovers.append({
+                                    "case_id": cid,
+                                    "signer": sname,
+                                    "from_impl": from_p.name,
+                                    "to_impl": to_p.name,
+                                    "outcome": "not_examined",
+                                    "detail": "case has a trust step; directory.export has no member for retired keys or floors",
+                                })
                         continue
                     export_inp = {
                         "now": resolved_inp["now"],
@@ -893,13 +995,15 @@ def run_suite(args):
                         "steps": resolved_inp["steps"],
                     }
                     f_now = final_clock(resolved_inp["now"], resolved_inp["steps"])
+                    orig_ingests = [
+                        dict(st) for st in resolved_inp["steps"]
+                        if isinstance(st, dict) and "ingest" in st
+                    ]
                     exports = {}
                     for from_p in impls:
                         if per_impl_outcome.get(from_p.name) == "unsupported":
                             continue
-                        etok, eresp = from_p.call(
-                            "directory.export", export_inp, req_id=f"{cid}:{sname}:export:{from_p.name}"
-                        )
+                        etok, eresp = from_p.call("directory.export", export_inp)
                         exports[from_p.name] = (etok, eresp)
 
                     for from_p in impls:
@@ -919,7 +1023,7 @@ def run_suite(args):
                                     "from_impl": from_p.name,
                                     "to_impl": to_p.name,
                                     "outcome": "fail",
-                                    "detail": f"directory.export transport error: {eresp}",
+                                    "detail": trim_long(f"directory.export transport error: {eresp}"),
                                 })
                                 continue
                             if eresp.get("status") == "unsupported":
@@ -934,7 +1038,12 @@ def run_suite(args):
                                     "detail": f"{from_p.name} does not support directory.export",
                                 })
                                 continue
-                            if eresp.get("status") != "ok" or not isinstance(eresp.get("value"), dict) or not isinstance(eresp["value"].get("records"), list):
+                            if (
+                                eresp.get("status") != "ok"
+                                or not isinstance(eresp.get("value"), dict)
+                                or not isinstance(eresp["value"].get("records"), list)
+                                or not all(isinstance(r, str) and len(r) > 0 for r in eresp["value"]["records"])
+                            ):
                                 d_ho["handover_fail"] += 1
                                 handovers.append({
                                     "case_id": cid,
@@ -942,45 +1051,7 @@ def run_suite(args):
                                     "from_impl": from_p.name,
                                     "to_impl": to_p.name,
                                     "outcome": "fail",
-                                    "detail": f"invalid directory.export response: {eresp!r}",
-                                })
-                                continue
-
-                            exported_records = eresp["value"]["records"]
-                            ho_steps = [
-                                {"ingest": rec, "source": f"handover:{from_p.name}"}
-                                for rec in exported_records
-                            ]
-                            ho_inp = {
-                                "now": f_now,
-                                "trust": resolved_inp["trust"],
-                                "steps": ho_steps,
-                                "query": resolved_inp["query"],
-                            }
-                            htok, hresp = to_p.call(
-                                "directory.run", ho_inp, req_id=f"{cid}:{sname}:ho:{from_p.name}->{to_p.name}"
-                            )
-                            if not htok:
-                                d_ho["handover_fail"] += 1
-                                handovers.append({
-                                    "case_id": cid,
-                                    "signer": sname,
-                                    "from_impl": from_p.name,
-                                    "to_impl": to_p.name,
-                                    "outcome": "fail",
-                                    "detail": f"receiver transport error: {hresp}",
-                                })
-                                continue
-                            if hresp.get("status") == "unsupported":
-                                d_ho["handover_unsupported"] += 1
-                                _record_runtime_unsup(to_p.name, "directory.run", ho_inp, runtime_unsup_ops, runtime_unsup_qopts)
-                                handovers.append({
-                                    "case_id": cid,
-                                    "signer": sname,
-                                    "from_impl": from_p.name,
-                                    "to_impl": to_p.name,
-                                    "outcome": "unsupported",
-                                    "detail": f"{to_p.name} returned unsupported on handover",
+                                    "detail": trim_long(f"invalid directory.export response: {trim_long(eresp)!r}"),
                                 })
                                 continue
                             if src_resp is None or src_resp.get("status") != "ok":
@@ -995,8 +1066,55 @@ def run_suite(args):
                                 })
                                 continue
 
-                            agree_ho, _, detail_ho = compare_two_responses("directory.run", src_resp, hresp)
-                            if agree_ho:
+                            exported_records = eresp["value"]["records"]
+                            ho_steps = [
+                                {"ingest": rec, "source": f"handover:{from_p.name}"}
+                                for rec in exported_records
+                            ]
+
+                            # Check 1: plain handover without replay.
+                            # Check 2: replay each distinct original ingest on top of the export,
+                            # and all original ingests in original order.
+                            ho_checks = [("export", ho_steps)]
+                            seen_ingests = set()
+                            for st in orig_ingests:
+                                rec_text = st["ingest"]
+                                if rec_text not in seen_ingests:
+                                    seen_ingests.add(rec_text)
+                                    ho_checks.append(("replay-step", ho_steps + [st]))
+                            if len(orig_ingests) > 1:
+                                ho_checks.append(("replay-all", ho_steps + orig_ingests))
+
+                            ho_outcome = "pass"
+                            ho_detail = ""
+                            ho_fail_resp = None
+                            ho_fail_phase = ""
+                            for phase, steps_to_run in ho_checks:
+                                ho_inp = {
+                                    "now": f_now,
+                                    "trust": resolved_inp["trust"],
+                                    "steps": steps_to_run,
+                                    "query": resolved_inp["query"],
+                                }
+                                htok, hresp = to_p.call("directory.run", ho_inp)
+                                if not htok:
+                                    ho_outcome = "fail"
+                                    ho_detail = trim_long(f"receiver transport error ({phase}): {hresp}")
+                                    break
+                                if hresp.get("status") == "unsupported":
+                                    ho_outcome = "unsupported"
+                                    _record_runtime_unsup(to_p.name, "directory.run", ho_inp, runtime_unsup_ops, runtime_unsup_qopts)
+                                    ho_detail = f"{to_p.name} returned unsupported on handover ({phase})"
+                                    break
+                                agree_ho, _, detail_ho = compare_two_responses("directory.run", src_resp, hresp)
+                                if not agree_ho:
+                                    ho_outcome = "fail"
+                                    ho_detail = trim_long(f"{phase}: {detail_ho}")
+                                    ho_fail_resp = hresp
+                                    ho_fail_phase = phase
+                                    break
+
+                            if ho_outcome == "pass":
                                 d_ho["handover_pass"] += 1
                                 handovers.append({
                                     "case_id": cid,
@@ -1006,6 +1124,16 @@ def run_suite(args):
                                     "outcome": "pass",
                                     "detail": "",
                                 })
+                            elif ho_outcome == "unsupported":
+                                d_ho["handover_unsupported"] += 1
+                                handovers.append({
+                                    "case_id": cid,
+                                    "signer": sname,
+                                    "from_impl": from_p.name,
+                                    "to_impl": to_p.name,
+                                    "outcome": "unsupported",
+                                    "detail": ho_detail,
+                                })
                             else:
                                 d_ho["handover_fail"] += 1
                                 handovers.append({
@@ -1014,19 +1142,20 @@ def run_suite(args):
                                     "from_impl": from_p.name,
                                     "to_impl": to_p.name,
                                     "outcome": "fail",
-                                    "detail": detail_ho,
+                                    "detail": ho_detail,
                                 })
-                                disagreements.append({
-                                    "case_id": cid,
-                                    "signer": sname,
-                                    "kind": "handover",
-                                    "open_case": is_open,
-                                    "impls": {
-                                        f"{from_p.name} (direct)": src_resp,
-                                        f"{to_p.name} (from {from_p.name} export)": hresp,
-                                    },
-                                    "detail": f"handover {from_p.name} -> {to_p.name}: {detail_ho}",
-                                })
+                                if ho_fail_resp is not None:
+                                    disagreements.append({
+                                        "case_id": cid,
+                                        "signer": sname,
+                                        "kind": "handover",
+                                        "open_case": is_open,
+                                        "impls": {
+                                            f"{from_p.name} (direct)": trim_long(src_resp),
+                                            f"{to_p.name} (from {from_p.name} {ho_fail_phase})": trim_long(ho_fail_resp),
+                                        },
+                                        "detail": trim_long(f"handover {from_p.name} -> {to_p.name} ({ho_fail_phase}): {ho_detail}"),
+                                    })
     finally:
         for p in impls:
             p.close()
@@ -1065,14 +1194,38 @@ def run_suite(args):
     ho_pass = sum(1 for h in handovers if h["outcome"] == "pass")
     ho_fail = sum(1 for h in handovers if h["outcome"] == "fail")
     ho_unsup = sum(1 for h in handovers if h["outcome"] == "unsupported")
+    ho_not_examined = sum(1 for h in handovers if h["outcome"] == "not_examined")
     non_open_dis = sum(1 for d in disagreements if not d["open_case"])
     open_dis = sum(1 for d in disagreements if d["open_case"])
 
-    open_exceeded = args.expect_open is not None and open_cases > args.expect_open
-    exit_code = 0 if (total_fail == 0 and ho_fail == 0 and non_open_dis == 0 and not open_exceeded) else 1
-
     # Stable direction ordering.
     directions = [dir_stats[k] for k in sorted(dir_stats.keys(), key=lambda x: ("" if x[0] is None else x[0], x[1]))]
+
+    programs_without_pass = [
+        p.name for p in impls
+        if not any(r["impl"] == p.name and r["outcome"] == "pass" for r in results)
+    ]
+    directions_without_pass = []
+    for d in directions:
+        direct_total = d["pass"] + d["fail"] + d["unsupported"] + d["open"]
+        ho_total = d["handover_pass"] + d["handover_fail"] + d["handover_unsupported"]
+        if (
+            (d["pass"] + d["handover_pass"] == 0 and (direct_total > 0 or ho_total > 0))
+            or (direct_total > 0 and d["pass"] == 0)
+            or (ho_total > 0 and d["handover_pass"] == 0)
+        ):
+            s_lbl = d["signer"] if d["signer"] is not None else "(unsigned)"
+            directions_without_pass.append(f"{s_lbl} -> {d['consumer']}")
+
+    open_exceeded = args.expect_open is not None and open_cases > args.expect_open
+    nothing_examined = bool(programs_without_pass or directions_without_pass)
+    exit_code = 0 if (
+        total_fail == 0
+        and ho_fail == 0
+        and non_open_dis == 0
+        and not open_exceeded
+        and not nothing_examined
+    ) else 1
 
     report = {
         "schema": "WWAA-EXAM-RESULT/0.1",
@@ -1080,6 +1233,7 @@ def run_suite(args):
             "name": args.examiner,
             "tool": "conformance/independent-implementation/runners/run.py",
             "tool_version": TOOL_VERSION,
+            "tool_digest": runner_digest(),
             "run_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         },
         "specification": {
@@ -1115,6 +1269,9 @@ def run_suite(args):
             "handover_pass": ho_pass,
             "handover_fail": ho_fail,
             "handover_unsupported": ho_unsup,
+            "handover_not_examined": ho_not_examined,
+            "programs_without_pass": programs_without_pass,
+            "directions_without_pass": directions_without_pass,
             "exit_code": exit_code,
         },
         "directions": directions,
@@ -1156,7 +1313,7 @@ def _record_runtime_unsup(impl_name, op, resolved_inp, runtime_unsup_ops, runtim
 
 def print_summary(report):
     print("Directions:")
-    header = f"{'Signer/From':<14} {'Consumer/To':<14} {'Pass':>5} {'Fail':>5} {'Unsup':>5} {'Open':>5} {'HO-Ok':>5} {'HO-Fl':>5} {'HO-Un':>5}"
+    header = f"{'Signer/From':<14} {'Consumer/To':<14} {'Pass':>5} {'Fail':>5} {'Unsup':>5} {'Open':>5} {'HO-Ok':>5} {'HO-Fl':>5} {'HO-Un':>5} {'HO-NE':>5}"
     print(header)
     print("-" * len(header))
     for d in report["directions"]:
@@ -1164,7 +1321,8 @@ def print_summary(report):
         print(
             f"{s:<14} {d['consumer']:<14} "
             f"{d['pass']:>5} {d['fail']:>5} {d['unsupported']:>5} {d['open']:>5} "
-            f"{d['handover_pass']:>5} {d['handover_fail']:>5} {d['handover_unsupported']:>5}"
+            f"{d['handover_pass']:>5} {d['handover_fail']:>5} {d['handover_unsupported']:>5} "
+            f"{d.get('handover_not_examined', 0):>5}"
         )
 
     s = report["summary"]
@@ -1174,8 +1332,20 @@ def print_summary(report):
         f"unsupported={s['unsupported']} open={s['open']} (open_cases={s['open_cases']}) skipped={s['skipped']} "
         f"disagreements={s['disagreements']} (open={s['disagreements_open']}) "
         f"handover_pass={s['handover_pass']} handover_fail={s['handover_fail']} "
-        f"handover_unsupported={s['handover_unsupported']} exit={s['exit_code']}"
+        f"handover_unsupported={s['handover_unsupported']} "
+        f"handover_not_examined={s.get('handover_not_examined', 0)} exit={s['exit_code']}"
     )
+
+    if s.get("programs_without_pass"):
+        print(
+            "\nNothing examined: program(s) passed no case: "
+            + ", ".join(s["programs_without_pass"])
+        )
+    if s.get("directions_without_pass"):
+        print(
+            "\nNothing examined: direction(s) passed no case: "
+            + ", ".join(s["directions_without_pass"])
+        )
 
     expect_open = report["inputs"].get("expect_open")
     if expect_open is not None and s["open_cases"] > expect_open:
