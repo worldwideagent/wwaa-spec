@@ -9858,6 +9858,274 @@
           "complete": true
         }
       }
+    },
+    {
+      "id": "DIR-107",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "makes an answer incomplete when it could hide a candidate.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo",
+          "issuers": []
+        }
+      },
+      "regression": "XD-026",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-108",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "makes an answer incomplete when it could hide a candidate.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo",
+          "issuers": [
+            "demo:settlement-b"
+          ]
+        }
+      },
+      "regression": "XD-026",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-109",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "makes an answer incomplete when it could hide a candidate.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo",
+          "issuers": [
+            "demo:settlement"
+          ]
+        }
+      },
+      "regression": "XD-026",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@ Anybody can run this, add a program, add a case and publish a result. Nobody has
 | Path | Content |
 | --- | --- |
 | [INTERFACE.md](INTERFACE.md) | The interface of an examined program: one JSON object per line on standard input and output |
-| [fixtures/](fixtures/README.md) | 511 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
+| [fixtures/](fixtures/README.md) | 518 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
 | [runners/run.py](runners/run.py) | The examination. Python 3.9 or later, standard library only |
 | [runners/differential.py](runners/differential.py) | Gives several programs the same generated inputs and reports where they differ |
 | [runners/selftest.py](runners/selftest.py) | Shows with small faulty programs that the examination notices faults |
@@ -51,6 +51,7 @@ The [SDK repository](https://github.com/worldwideagent/wwaa) holds both programs
 | `--expect-open N` | Fail when more than `N` cases have no single answer in the text |
 | `--timeout SECONDS` | Limit for one question, 5 seconds by default |
 | `--out FILE` | Write the result as [JSON](examination-result.schema.json) |
+| `--declaration NAME=FILE` | Name the [declaration of independence](independence-declaration.schema.json) of a program in the result |
 
 The exit code is 0 when nothing failed, no hand-over failed and no two programs differ. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.
 

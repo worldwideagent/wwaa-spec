@@ -1958,6 +1958,12 @@ def build_directory():
         both + [{"ingest": sign_ref(set1_second, "settlement_a"), "source": "mirror-a"}], base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_paid(), cand_paid()], "complete": True}})
 
+    # A conflict of an issuer that the need does not accept hides nothing.
+    q_could = "makes an answer incomplete when it could hide a candidate."
+    for issuers, complete in ([], True), (["demo:settlement-b"], True), ([set1["issuer"]], False):
+        add("unresolved", cl_s3_6, q_could, split, {**only_settlement, "issuers": issuers},
+            expect={"status": "ok", "value": {"candidates": [], "complete": complete}}, regression="XD-026")
+
     return c
 
 
@@ -2413,6 +2419,17 @@ def build_evidence():
     for net in (True, 1, None, "030", "+30", " 30", "-0", "30.0"):
         add("negative", cl_if, "decimal text, 0 to 9007199254740991, without sign, space or leading zero. Another JSON type is malformed",
             [row(net=net)], expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-027")
+
+    # A row from a later time is not used, and its name does not catch a correction (XD-030).
+    q_time = "It uses the rows of that observer and scope that were observed up to that time."
+    tomorrow = row(funder="funder:2", observed=NOW + 1)
+    count("XD-030", q_time, [tomorrow, row(), later()], out_entry(useful=1, funders=1, net="30"))
+    count("XD-030", q_time, [later(), tomorrow, row()], out_entry(useful=1, funders=1, net="30"))
+
+    # Two different first rows with one name stay a contradiction when a correction follows.
+    q_one = "It is intact when exactly one row corrects nothing, every other row corrects the row before it, no row is corrected twice, and all rows name one subject."
+    count(None, q_one, [row(), row(funder="funder:2"), later()], out_entry(unknown=1))
+    count(None, q_one, [row(), row(), later()], out_entry(useful=1, funders=1, net="30"), kind="positive")
 
     return c
 

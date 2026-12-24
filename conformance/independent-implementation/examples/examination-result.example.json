@@ -14,7 +14,7 @@
   },
   "environment": {
     "os": "Darwin",
-    "arch": "arm64",
+    "arch": "x86_64",
     "python_version": "3.9.6",
     "notes": "Single-host stdio examination."
   },

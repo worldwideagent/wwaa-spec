@@ -631,7 +631,7 @@ def run_suite(args):
             "source_reference": cap_impl.get("source_reference") if isinstance(cap_impl.get("source_reference"), str) else None,
             "command": p.command,
             "capabilities": p.capabilities,
-            "independence_declaration": None,
+            "independence_declaration": dict(args.declaration).get(p.name),
             "untested_operations": [],
             "untested_query_options": None,
         })
@@ -1224,6 +1224,8 @@ def main():
     parser.add_argument("--out", default=None, help="Write JSON examination result to PATH.")
     parser.add_argument("--timeout", type=float, default=5.0, help="Per-request timeout in seconds (default: 5.0).")
     parser.add_argument("--fixtures", default=str(DEFAULT_FIXTURES_DIR), help="Fixtures directory path.")
+    parser.add_argument("--declaration", action="append", default=[], type=parse_impl_arg,
+                        help="Independence declaration as NAME=FILE or address, copied into the result (repeatable).")
     parser.add_argument("--examiner", default="local-examiner", help="Examiner identifier for result report.")
     parser.add_argument("--expect-open", type=int, default=None,
                         help="Fail if more than N open cases exist in the run.")

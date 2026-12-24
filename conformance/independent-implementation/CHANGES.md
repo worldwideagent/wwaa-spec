@@ -87,8 +87,10 @@ No earlier case changed.
 | Difference | Cases | Subject |
 | --- | --- | --- |
 | XD-025 | `EVD-088` to `EVD-091` (4) | Names of revisions from another unit or role, expired parties, broken history with one expired row |
-| XD-026 | `DIR-099` to `DIR-103` (5) | Empty lists of acceptable parties, settlement operators in a search for settlement offers |
+| XD-026 | `DIR-099` to `DIR-103`, `DIR-107` to `DIR-109` (8) | Empty lists of acceptable parties, settlement operators in a search for settlement offers |
 | XD-027 | `EVD-092` to `EVD-099` (8) | The form of an amount |
 | XD-028 | `DIR-104`, `DIR-105` | An authentic record above the size limit |
 | XD-029 | `CAS-040` | Text with only a space |
+| XD-030 | `EVD-100`, `EVD-101` (2) | A row from a later time with the name of a current row |
+| none | `EVD-102`, `EVD-103` (2) | Two first rows with one name, and a correction |
 | none | `DIR-106` | Two settlement offers of one settler |
