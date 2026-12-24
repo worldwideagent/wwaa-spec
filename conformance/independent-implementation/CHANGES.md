@@ -92,5 +92,6 @@ No earlier case changed.
 | XD-028 | `DIR-104`, `DIR-105` | An authentic record above the size limit |
 | XD-029 | `CAS-040` | Text with only a space |
 | XD-030 | `EVD-100`, `EVD-101` (2) | A row from a later time with the name of a current row |
+| XD-031 | `EVD-104` to `EVD-106` (3) | Two different rows of a history with one name |
 | none | `EVD-102`, `EVD-103` (2) | Two first rows with one name, and a correction |
 | none | `DIR-106` | Two settlement offers of one settler |

@@ -57,7 +57,7 @@ Each row is one observation that the observer already authenticated:
 | `subject` | `issuer`, `role`, `capability`, `release`, `basis` (reference of the evidentiary basis) |
 | `observer`, `scope` | for whom the row counts |
 | `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
-| `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null` |
+| `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null`. An exact copy of a row is the same row |
 | `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. A row observed after `now` is not used. |
 | `outcome` | `useful`, `adverse` or `unknown` |
 | `independent` | the outcome was checked independently |

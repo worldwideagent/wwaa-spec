@@ -2431,6 +2431,13 @@ def build_evidence():
     count(None, q_one, [row(), row(funder="funder:2"), later()], out_entry(unknown=1))
     count(None, q_one, [row(), row(), later()], out_entry(useful=1, funders=1, net="30"), kind="positive")
 
+    # A name belongs to one row of a history (XD-031).
+    q_name = "A name belongs to one row: when two different rows of a history carry it, a correction of that name leads nowhere and the history is broken."
+    again = later(revision="rev-1", net="20")
+    count("XD-031", q_name, [row(), again], out_entry(unknown=1))
+    count("XD-031", q_name, [row(), later(), later(revision="rev-1", corrects="rev-2", net="20")], out_entry(unknown=1))
+    count("XD-031", q_name, [row(), later(), later()], out_entry(useful=1, funders=1, net="30"), kind="positive")
+
     return c
 
 
