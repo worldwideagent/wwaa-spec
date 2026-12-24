@@ -1,0 +1,25 @@
+{
+ "document": "WWAP-LEDGER",
+ "document_version": 1,
+ "group": "quorums",
+ "about": "How many members can be lost before nobody can move money, and how many dishonest ones the numbers tolerate. places has the number of members behind each place. Without it every member has a place of its own.",
+ "cases": [
+  {"id": "3-of-4", "requirements": ["LDG-002"], "members": 4, "quorum": 3, "expect": {"can_be_lost": 1, "can_be_dishonest": 1, "places_lost": 1, "places_dishonest": 1}},
+  {"id": "4-of-4", "requirements": ["LDG-002"], "members": 4, "quorum": 4, "expect": {"can_be_lost": 0, "can_be_dishonest": 3, "places_lost": 0, "places_dishonest": 3}},
+  {"id": "4-of-5", "requirements": ["LDG-002"], "members": 5, "quorum": 4, "expect": {"can_be_lost": 1, "can_be_dishonest": 2, "places_lost": 1, "places_dishonest": 2}},
+  {"id": "5-of-7", "requirements": ["LDG-002"], "members": 7, "quorum": 5, "expect": {"can_be_lost": 2, "can_be_dishonest": 2, "places_lost": 2, "places_dishonest": 2}},
+  {"id": "4-of-7", "requirements": ["LDG-002"], "members": 7, "quorum": 4, "expect": {"can_be_lost": 3, "can_be_dishonest": 0, "places_lost": 3, "places_dishonest": 0}},
+  {"id": "7-of-10", "requirements": ["LDG-002"], "members": 10, "quorum": 7, "expect": {"can_be_lost": 3, "can_be_dishonest": 3, "places_lost": 3, "places_dishonest": 3}},
+  {"id": "9-of-13", "requirements": ["LDG-002"], "members": 13, "quorum": 9, "expect": {"can_be_lost": 4, "can_be_dishonest": 4, "places_lost": 4, "places_dishonest": 4}},
+  {"id": "three-at-one-place", "requirements": ["LDG-002"], "members": 7, "quorum": 5, "places": [3, 1, 1, 1, 1], "expect": {"can_be_lost": 2, "can_be_dishonest": 2, "places_lost": 0, "places_dishonest": 0}},
+  {"id": "two-places-with-two", "requirements": ["LDG-002"], "members": 7, "quorum": 5, "places": [1, 2, 1, 2, 1], "expect": {"can_be_lost": 2, "can_be_dishonest": 2, "places_lost": 1, "places_dishonest": 1}},
+  {"id": "quorum-of-all-and-a-place-with-two", "requirements": ["LDG-002"], "members": 5, "quorum": 5, "places": [2, 1, 1, 1], "expect": {"can_be_lost": 0, "can_be_dishonest": 4, "places_lost": 0, "places_dishonest": 3}},
+  {"id": "pairs", "requirements": ["LDG-002"], "members": 13, "quorum": 9, "places": [2, 2, 2, 2, 2, 2, 1], "expect": {"can_be_lost": 4, "can_be_dishonest": 4, "places_lost": 2, "places_dishonest": 2}},
+  {"id": "a-member-without-a-place", "requirements": ["LDG-002"], "members": 7, "quorum": 5, "places": [3, 1, 1, 1], "expect": {"error": "BINDING_MISMATCH"}},
+  {"id": "2-of-4", "requirements": ["LDG-002"], "members": 4, "quorum": 2, "expect": {"error": "MALFORMED"}},
+  {"id": "5-of-4", "requirements": ["LDG-002"], "members": 4, "quorum": 5, "expect": {"error": "MALFORMED"}},
+  {"id": "2-of-3", "requirements": ["LDG-002"], "members": 3, "quorum": 2, "expect": {"error": "MALFORMED"}},
+  {"id": "9-of-14", "requirements": ["LDG-002"], "members": 14, "quorum": 9, "expect": {"error": "MALFORMED"}},
+  {"id": "6-of-13", "requirements": ["LDG-002"], "members": 13, "quorum": 6, "expect": {"error": "MALFORMED"}}
+ ]
+}
