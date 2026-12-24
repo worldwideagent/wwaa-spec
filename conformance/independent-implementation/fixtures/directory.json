@@ -32976,6 +32976,112 @@
           "unreadable": false
         }
       }
+    },
+    {
+      "id": "DIR-329",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "A public key has 64 lowercase hexadecimal digits. Anything else is `MALFORMED`.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "D75A980182B10AB7D54BFED3C964073A0EE172F3DAA62325AF021A68F707511A",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-058",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "DIR-330",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "A public key has 64 lowercase hexadecimal digits. Anything else is `MALFORMED`.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "D75A980182B10AB7D54BFED3C964073A0EE172F3DAA62325AF021A68F707511A",
+                "roles": [
+                  "service",
+                  "adapter"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-058",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     }
   ]
 }

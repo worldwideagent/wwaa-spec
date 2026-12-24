@@ -46,6 +46,7 @@ Every point from OP-01 to OP-37 is settled by the corrected specification (`../.
 | OP-36 | `SIG-094` to `SIG-099`, `DIR-205`, `DIR-206` | `trust` entries may include `capabilities`; without it, a key may sign for all capabilities. A signature for an unlisted capability is `UNAUTHENTIC`. | `PROFILE.md` section 2, Canonical form and signature (AMB-003); `INTERFACE.md`, The authentication profile of the suite |
 | OP-37 | `DIR-224` to `DIR-291` | The successor state carries records, refused keys, dropped signatures, floors and unreadable records. Every usable directory case is handed over. A trust-changing case is compared with the predecessor after a restart and the same replay. | `PROFILE.md` section 2, Handing over to another implementation (AMB-046, AMB-053); `INTERFACE.md`, The state for a successor |
 | OP-38 | `DIR-222`, `DIR-223`, `DIR-231`, `DIR-238` to `DIR-241`, `DIR-292` to `DIR-328` | A signing key that is accepted later, again or with a wider scope leaves a gap for all answers until all sources were read again. A list that allows nothing new opens none. | `PROFILE.md` section 2, Updates and withdrawal and Handing over to another implementation (AMB-054); `INTERFACE.md`, `directory.run` |
+| OP-39 | `DIR-329`, `DIR-330` | A public key in an entry of `trust` has 64 lowercase hexadecimal digits, or the request is malformed. | `INTERFACE.md`, The authentication profile of the suite |
 
 ## Rules without a case
 

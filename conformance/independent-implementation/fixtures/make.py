@@ -2894,6 +2894,14 @@ def build_directory():
         add("unresolved" if refused else "positive", cl_if_state, q_refused_member, steps, None, op="directory.export", regression="XD-057",
             trust=only_a, expect={"status": "ok", "value": {"refused": refused, "dropped": [], "floors": [], "unreadable": False}})
 
+    # --- XD-058: the form of a public key ---
+    q_key_form = "A public key has 64 lowercase hexadecimal digits. Anything else is `MALFORMED`."
+    capital = [TRUST[0] | {"public_key": TRUST[0]["public_key"].upper()}]
+    assert capital[0]["public_key"] != TRUST[0]["public_key"]
+    for trust, steps in ((capital, [first]), (only_a, [first, {"trust": capital}])):
+        add("negative", "INTERFACE.md, The authentication profile of the suite", q_key_form, steps, base_query(),
+            trust=trust, expect=malformed, regression="XD-058")
+
     return c
 # ---------------------------------------------------------------------------
 def build_evidence():

@@ -204,3 +204,5 @@ The profile has a new rule (AMB-054). A reader refuses what a signing key signs 
 | `XD-057` | `DIR-292` to `DIR-328` | A withdrawal that was refused before its key was accepted, a key accepted again after a pause, a key that takes the place of another, a new issuer, a wider role, audience or capability, the end by reading all sources again, restarts, the state for a successor, and the changes that open no gap: a retired key, another order, a repeated entry and a split entry |
 
 `differential.py` makes such histories too.
+
+The interface fixes the form of a public key as well: 64 lowercase hexadecimal digits. One program took capital digits and the other refused them. `DIR-329` and `DIR-330` (`XD-058`) hold it.

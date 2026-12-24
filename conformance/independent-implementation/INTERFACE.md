@@ -25,7 +25,7 @@ CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside
 
 `[{"issuer": "demo:a", "public_key": "<64 hex>", "roles": ["service"], "audiences": ["demo"]}]`
 
-An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`. All keys in the suite are public test values. Never use them elsewhere.
+A public key has 64 lowercase hexadecimal digits. Anything else is `MALFORMED`. An entry can have a further member `capabilities`, a list of the capabilities that the key may sign for. Without it the key may sign for all. An issuer without an entry, another role, another audience, another capability or another key is `UNAUTHENTIC`. All keys in the suite are public test values. Never use them elsewhere.
 
 ## Operations
 
