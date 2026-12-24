@@ -1,0 +1,99 @@
+{
+ "schema": "WWAA-INDEPENDENCE-DECLARATION/0.1",
+ "subject_implementation": {
+  "name": "wwap-go",
+  "version": "first",
+  "vendor": "WWAA",
+  "language": "Go",
+  "runtime": "go1.27.1",
+  "source_available": true,
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go"
+ },
+ "compared_against": [
+  {
+   "name": "wwaa-sdk",
+   "version": "5.6.2",
+   "vendor": "WWAA",
+   "language": "Python",
+   "runtime": "CPython 3.12",
+   "source_available": true,
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/wwaa_core"
+  }
+ ],
+ "specification": {
+  "revision": "8ca5682532209a8e01df421c9897cc2ad97d373a",
+  "digest": "sha256:ed439051e577a9c9d8b2591d5cd1908754d5b28d8e60a9f10cfd9fd58b4c66da",
+  "profile": "WWAP-SERVICE/0.1",
+  "negotiated_profile": "EXAM-ED25519/0.1"
+ },
+ "dimensions": {
+  "source": {
+   "status": "demonstrated",
+   "reason": "Two outside coding agents wrote it one after the other in a closed folder that held only the specification. They had no access to the SDK, its tests, its results or the network."
+  },
+  "language": {
+   "status": "demonstrated",
+   "reason": "Go and Python."
+  },
+  "runtime": {
+   "status": "demonstrated",
+   "reason": "A compiled Go binary and CPython."
+  },
+  "library": {
+   "status": "demonstrated",
+   "reason": "No shared protocol, JSON or cryptographic code. The Go program uses only its standard library. The Python program uses the packages of the SDK. Both implement the same public standards."
+  },
+  "test_author": {
+   "status": "partial",
+   "reason": "A third coding agent wrote the cases from the text and saw neither program. The examiner is the same person who commissioned the programs."
+  },
+  "organization": {
+   "status": "not_demonstrated",
+   "reason": "One person commissioned the text, both programs and the examination."
+  },
+  "infrastructure": {
+   "status": "not_demonstrated",
+   "reason": "Both programs ran on one computer."
+  },
+  "administration": {
+   "status": "not_demonstrated",
+   "reason": "One examiner started both programs and held all test keys."
+  },
+  "evidence_custody": {
+   "status": "not_demonstrated",
+   "reason": "All records are synthetic and lay in one place."
+  },
+  "economic": {
+   "status": "not_demonstrated",
+   "reason": "Both programs were made for the same project."
+  }
+ },
+ "shared_dependencies": [
+  "Published vectors of the profile, which both programs read",
+  "The commissioning person and the examination computer",
+  "Coding agents are language models. Their training data may contain public texts of this project"
+ ],
+ "independent_phase": {
+  "started_at": "2026-12-23T23:31:40Z",
+  "first_result_preserved": true,
+  "first_result_reference": "conformance/independent-implementation/reports/core-104/first-examination/README.md",
+  "consulted_other_implementation": false,
+  "later_corrections": [
+   "The versions after this one have their own declaration, go-corrected.json. The entries here say how each was made",
+   "Second version (commit ab0d0dd of the SDK repository). Another coding agent corrected the program against the corrected text, with the 437 cases of that time. A file with the answers of both programs from the first comparison lay in its folder. Its log shows that it saw the name in a listing and never opened the file. It had no access to the SDK",
+   "Third version (commit bba6a40). Another agent, with the text after the first generated inputs, without that file, without the 53 cases that followed and without any generated input. It had no access to the SDK",
+   "Fourth version. Again an agent with the changed text, without the 81 newer cases and without any generated input. It saw the work of the earlier builders and had no access to the SDK. Another agent then corrected the handover of state from the text, under the same conditions",
+   "Fifth version, after the second reader of the final review. An agent with the changed text, the list of faults in the Go program and the 521 cases of that time, without the 56 cases that followed. It had no access to the SDK"
+  ]
+ },
+ "declarant": {
+  "name": "Examiner of CORE-104",
+  "organization": null,
+  "declared_at": "2026-12-23"
+ },
+ "limits": [
+  "Covers the version that was frozen before any comparison",
+  "The digest is that of the list of 34 files with their SHA-256 digests in implementations/go/cleanroom/specification.sha256 of the SDK repository",
+  "No claim of organizational or operator independence"
+ ]
+}

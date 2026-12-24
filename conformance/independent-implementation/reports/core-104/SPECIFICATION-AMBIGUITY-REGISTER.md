@@ -58,7 +58,48 @@ A third outside tool wrote the examination cases from the same text, again witho
 
 The builders and the author of the suite did not see each other's lists. 16 of the 26 points ask a question that the builders had asked too (OP-01 to OP-09, OP-11, OP-13, OP-16, OP-18, OP-23 to OP-25). Most of the others are details of the examination interface. That separate readers stumbled over the same places is good evidence that these were real gaps.
 
+## Points that generated inputs found
+
+After every case passed in both programs, both got the same generated inputs. No author had seen them. 86 of the first 1,500 answers differed. They lead back to ten [differences](CROSS-IMPLEMENTATION-DISCREPANCIES.md), and seven of those to a question that the text had left open and that neither the builders nor the author of the suite had asked:
+
+| Question | Decision | Reason | Settled in | Number |
+| --- | --- | --- | --- | --- |
+| Which settlement record can hide a candidate? | Only one that a usable and wanted offer allows on a fitting rail | “Could hide” has to be checkable. A warning that is always on warns nobody | P 3, step 6 | XD-015 |
+| Which rows show a circle, and who is a party of the sale? | Rule 6. A part that has expired no longer counts | The text excluded circular trades. Two readers have to exclude the same ones | P 4, Counting | XD-016 |
+| What may a correction change besides the unit and the subject? | It can take support away and never adds any | Otherwise a late row turns sponsored support into independent support | P 4, Counting | XD-017 |
+| Does a history belong to a unit, a role or a subject? | To one unit and one role | One unit has one deliverer in each role. The adapter keeps its credit when the service is in dispute | P 4, Counting | XD-018 |
+| Does a broken history stay unknown when it has expired? | It counts as expired | It makes no present claim | P 4, Counting | XD-019 |
+| What does the time of an assessment mean for later rows? | They are not used | An assessment of the past can be repeated | P 4, Counting | XD-022 |
+| Who deals with a clock that has gone back? | The reader, before it uses a time | The rule for an uncertain clock stood there already. A second one in the program answers twice | P 2, Expires | XD-024 |
+
+In XD-016 to XD-019 and XD-022 the decision agrees with what the Python program did. It was not taken from there: each reason stands in the table, and a third reader can check it without the program. In XD-015 the decision agrees with neither.
+
 ## What the register does not show
 
 - It holds the gaps that these readers noticed. A sentence that all of them read in the same wrong way does not appear here.
 - It covers CORE-104. The other chapters of the specification have not been read in this way. The [matrix](../../QUALIFICATION-MATRIX.md) shows that they stay at a lower level.
+
+The next version of the Go program followed the changed text without a look at the new cases. 51 of the 53 were right at the first attempt. The other two, and 35 differences in the next 6,000 generated inputs, led to more points. The author of that version had asked the first two as well, the author of the fourth version the last two:
+
+| Question | Decision | Reason | Settled in | Number |
+| --- | --- | --- | --- | --- |
+| AMB-040. What does a correction do that names a revision of another unit, and what reverses it? | A name counts only in its own history, so only that history is broken. A reference that identifies a row anywhere breaks both. Nothing reverses it | A name alone must not let one party spoil the history of another. No record for a reversal exists, so the text must not promise one | P 4, Private accounting and Counting, rule 1 | XD-025 |
+| AMB-041. Does somebody whose part in a unit has expired stay a party of it? | Yes | Who took part is a fact about the sale and no claim about the present. A payment in another sale is different, and expires | P 4, Counting, rule 6 | XD-025 |
+| What does an empty list of acceptable parties mean? | Nobody is acceptable | A limit that reads as no limit is dangerous | Interface, `directory.run` | XD-026 |
+| AMB-042. Which references identify a row anywhere? | The evidence store of the reader decides. In the examination it is a name with `sha256:` and 64 digits, and every other name is local | The profile defines no wire format for evidence rows, so it cannot list the forms of a reference | P 4, Counting, rule 1; P 5; I, evidence.assess | XD-036 |
+| May two different rows of one history carry the same revision name? | No. A correction of that name leads nowhere, and the history is broken | A reader could take either row. One generated input of 40,000 showed it | P 4, Counting, rule 1 | XD-031 |
+| Does a handover alone make an answer incomplete? | No. Only a statement of the predecessor does, about a refused key, a dropped signature or a missing checkpoint | The fourth version marked every answer after a handover. An answer that is always incomplete says nothing | P 2, Handing over | none, the runner hands over every state |
+
+The second reader of the [final review](FINAL-REVIEW.md) worked out examples by hand and found five more:
+
+| Question | Decision | Reason | Settled in | Number |
+| --- | --- | --- | --- | --- |
+| AMB-043. Are the accounts of the start allocation independent funders? | No. The profile names them | No customer earned this money. A reader cannot follow a rule that stands only in the code of one program | P 4, Accounts of the start | XD-037 |
+| AMB-044. Which class applies when several fit one record? | The first in a fixed order | A record that nobody can read or name cannot be authenticated. After that, authentication decides before any rule of a version, since a record that nobody signed says nothing about its version or its limits | P 3, Classes of refusal | XD-035 |
+| AMB-045. Is the empty answer complete when no offer can meet the need? | Yes | Nothing can hide what cannot exist | P 3, step 6 | XD-033 |
+| AMB-046. Which answers does a dropped signature or a refused key affect after a handover? | Those that it could change | A warning on every answer says nothing. A refused key is unknown, so it can change every answer | P 2, Handing over | XD-034 |
+| AMB-047. What becomes of a row that lacks a member of its economic unit? | The observer holds it and passes no row | A program must not invent a unit, and a count needs one | P 4, Private accounting; I, evidence.assess | XD-038 |
+| Does it matter what a contested settlement offer says? | No. The answer is incomplete whatever it says | Two statements contradict each other, and the next one can say something else. Found by generated inputs | P 3, step 6 | XD-039 |
+| Which class has a record that a reader stopped reading? | None. The reader says that it did not read it | A limit of the reader says nothing about the record | P 3, Limits; I, Authentication | U-05 of the [final review](FINAL-REVIEW.md) |
+
+A reviewer who read the text word by word found one more place where two rules had to be read together: an authentic record above the size limit is refused and still replaces the older one (XD-028). The text says so now.

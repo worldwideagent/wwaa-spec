@@ -47,7 +47,7 @@ class Review(edition.Edition):
                          for after, path in edition.INSERTS for b in [self.books[path]])
         return f"""# {edition.TITLE}
 
-**Review candidate of 23 December 2026. Not approved, not a release, no version of its own.**
+**Review candidate of 24 December 2026. Not approved, not a release, no version of its own.**
 
 This document shows the proposed integration edition v5.6.3 with CORE-104, its profile WWAP-SERVICE/0.1 and CORE-105 at the places where they would apply. The {len(self.original)} pages of v5.6.3 are unchanged and keep their folio numbers. New pages have a header that says review candidate. This page and the bookmark at the top lead to them.
 
