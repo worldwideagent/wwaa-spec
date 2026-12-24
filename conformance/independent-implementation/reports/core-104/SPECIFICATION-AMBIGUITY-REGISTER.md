@@ -100,6 +100,24 @@ The second reader of the [final review](FINAL-REVIEW.md) worked out examples by 
 | AMB-046. Which answers does a dropped signature or a refused key affect after a handover? | Those that it could change | A warning on every answer says nothing. A refused key is unknown, so it can change every answer | P 2, Handing over | XD-034 |
 | AMB-047. What becomes of a row that lacks a member of its economic unit? | The observer holds it and passes no row | A program must not invent a unit, and a count needs one | P 4, Private accounting; I, evidence.assess | XD-038 |
 | Does it matter what a contested settlement offer says? | No. The answer is incomplete whatever it says | Two statements contradict each other, and the next one can say something else. Found by generated inputs | P 3, step 6 | XD-039 |
-| Which class has a record that a reader stopped reading? | None. The reader says that it did not read it | A limit of the reader says nothing about the record | P 3, Limits; I, Authentication | U-05 of the [final review](FINAL-REVIEW.md) |
+| Which class has a record that a reader stopped reading? | Replaced by AMB-050 | The first answer was “none”. It let one reader see a withdrawal and another miss it | P 2, Fields | XD-041 |
+
+Two more readers examined the text and the programs before a merge, and a third one the corrections. Their findings and the questions that followed led to these decisions:
+
+| Question | Decision | Reason | Settled in | Number |
+| --- | --- | --- | --- | --- |
+| AMB-048. Which text can be read at all, and does that hold for a later version? | The rules for reading: UTF-8 without a byte order mark, whole surrogate pairs, no member twice, 64 levels, the number rule. They hold in every version | A reader has to write the canonical form before it can check a signature. A record that it cannot read changes nothing | P 2, Canonical form and signature | XD-042, XD-049 |
+| AMB-049. Which characters can a host have, and what may follow a `%`? | Letters, digits, `.`, `-` and `_`, or an IPv6 address in brackets. Two hexadecimal digits follow a `%` | Two languages read the same address differently. A program that checks one host and contacts another is a danger | P 2, Fields | XD-045 |
+| AMB-050. How long can one record be? | 1048576 bytes as received. A longer one is malformed | The limit has to be the same for everybody, or one reader misses a withdrawal that another one has | P 2, Fields | XD-041 |
+| AMB-051. Which `profile` value names a version? | Groups of digits with single dots after `WWAP-SERVICE/`. Equal means equal in every character | Only a named version can replace an older record | P 2, Updates and withdrawal | none, both programs had made the same guess |
+| AMB-052. What is a valid need? | Its values follow the rules of an offer, and its lists have at most 32 distinct entries. The needs that no offer can meet are a closed list | Two readers have to call the same empty answer complete | P 3, steps 1 and 6 | XD-048 |
+| Which refusal comes first for a need or a case that is wrong in two ways? | A malformed need is malformed, whatever else it asks for. An unknown case name is unsupported, whatever the object holds | Without the name nobody knows which facts belong to it | P 3, step 1; C, Comparison rule | XD-051 |
+| Does a conflict end when all its keys are retired? | No. Only an authentic higher sequence ends it | Otherwise a restart changes the answer | P 2, step 4; P 2, Handing over | XD-044 |
+| What becomes of a held record whose signature the successor does not accept? | It stays held and offers nothing. Its sequence is the floor | Otherwise a withdrawn offer comes back | P 2, Handing over | XD-043 |
+| Which signatures go through a restart? | All that the reader kept, also those that are no longer accepted | A key can be accepted again. Otherwise the answer depends on which signature came first | P 2, Handing over | XD-050 |
+| When does the gap end that a missing record leaves? | When that record or a newer one arrives. Reading all sources again does not end it if none of them has it | The successor knows that a newer record exists and not what it says | P 2, Handing over | W-02 of the [final review](FINAL-REVIEW.md) |
+| Does an adverse outcome count that nobody checked independently? | It counts as unknown | The interface said so. The rule belongs into the profile | P 4, Counting, rule 3 | none |
+
+What stays open stands in section 5 of the profile, in CORE-105 under “Open points” and in the [open points](../../OPEN-POINTS.md) of the examination.
 
 A reviewer who read the text word by word found one more place where two rules had to be read together: an authentic record above the size limit is refused and still replaces the older one (XD-028). The text says so now.

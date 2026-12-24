@@ -10,7 +10,7 @@ The names of projects say who could use such an integration. None of them was as
 
 | Area | Capability | Kit of the SDK | Cases passed by `wwaa-sdk` | Cases passed by `wwap-go` | Native library | Separate operator |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Standing and enforcement](#standing-and-enforcement) | `temporal-standing.examine` | generated, checked and adapted | 14 of 14 | 14 of 14 | none | none |
+| [Standing and enforcement](#standing-and-enforcement) | `temporal-standing.examine` | generated, checked and adapted | 22 of 22 | 22 of 22 | none | none |
 | [Shared memory](#shared-memory) | `memory.reconcile` | generated, checked and adapted | 3 of 3 | 3 of 3 | yes, synthetic data | none |
 | [Agent discovery](#agent-discovery) | `registry.resolve` | generated, checked and adapted | 3 of 3 | 3 of 3 | none | none |
 | [Agent interoperability](#agent-interoperability) | `message.examine` | generated, checked and adapted | 3 of 3 | 3 of 3 | none | none |

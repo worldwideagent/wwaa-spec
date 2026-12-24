@@ -1,8 +1,8 @@
 # Independent final review
 
-**State of 24 December 2026 · Four readers, one after the other · Each a new session that knew nothing of the earlier work**
+**State of 24 December 2026 · Seven readers · Each a new session that knew nothing of the earlier work**
 
-**Why.** The authors of a text read what they meant. So outside coding agents read the corrected result in new sessions, without the earlier tasks, notes or discussions. The first had the text, the suite and the Python program. The second had the Go program, the reports and the corrections that followed from the first. The third had everything after the second, with the earlier findings and without the answers to them. The fourth had only the last corrections and the findings of the third. All were asked to find mistakes, to work out answers by hand before asking a program, and to report “no finding” where there was none.
+**Why.** The authors of a text read what they meant. So outside coding agents read the corrected result in new sessions, without the earlier tasks, notes or discussions. The first had the text, the suite and the Python program. The second had the Go program, the reports and the corrections that followed from the first. The third had everything after the second, with the earlier findings and without the answers to them. The fourth had only the last corrections and the findings of the third. Before a merge, another session of this project had two more readers examine everything, one the text and one the programs, and checked their findings itself. The seventh read only the corrections that followed. All were asked to find mistakes, to work out answers by hand before asking a program, and to report “no finding” where there was none.
 
 ## First reader: text, suite and Python program
 
@@ -91,13 +91,54 @@ This one tried 25 false rows on the matrix check, asked both programs 41 questio
 | U-02 | P1 | A declaration that admits a look at the other program passed for L3 | Refused |
 | U-03 | P1 | A withdrawn result, one that names no cases, one with failed handovers or an untested operation, two declarations for one version, and a row without an operator passed | Refused. Its data shows five more rows of this kind that it did not list as findings. They are refused too: a comparison with differences or with other programs, a failed test beside a good result, handovers without a signer, and a program that does not offer the profile |
 | U-04 | P1 | A run whose own record names the file as failed, and a file that does not exist, passed for L2 | The record of a run names each test file. Two limits that remain are in the open points |
-| U-05 | P1 | A record of more than 1048576 bytes: malformed in Python, unauthentic in Go | The text allows a reader to stop there. It then has no class for the record. The Python adapter says so |
+| U-05 | P1 | A record of more than 1048576 bytes: malformed in Python, unauthentic in Go | Not corrected at that time. The text was made to allow both answers, and that hid the fault. See V-01 |
 | U-06 | P1 | The merge report said 21 chapters with a tested part. It is 19 | Corrected |
 | U-07 | P1 | The list of runs still said that one economic case stays open. It is three | Corrected |
 | U-08 | P3 | Three descriptions of earlier corrections said too much | Corrected |
 
-All false rows are tests now, and everything was examined again after these corrections. Nobody has read them after that. The third and the fourth reader both found new ways past the matrix check. A next one may find more. The check is a help for a reader of the evidence and does not replace one.
+All false rows are tests now, and everything was examined again after these corrections. The third and the fourth reader both found new ways past the matrix check. A next one may find more. The check is a help for a reader of the evidence and does not replace one.
+
+## Fifth and sixth reader: before a merge
+
+The fifth read the text word by word and tried to refute it. The sixth examined both programs with tests of its own. The session that had asked them repeated their tests and confirmed what stands here. Then this examination asked both programs more questions of the same kind and found V-11 and a part of V-10.
+
+| Finding | Severity | What | Correction |
+| --- | --- | --- | --- |
+| V-01 | P1 | One record of more than 1048576 bytes: a withdrawal for one program and nothing for the other. The answer called itself complete. The report had said that no P1 is open | One limit for everybody. `XD-041` |
+| V-02 | P1 | A program that loses every withdrawal in its export passed 498 of 500 handovers | The successor now gets the older records again and has to give the same answer |
+| V-03 | P1 | Two programs that support nothing passed the examination | It fails when a program or a direction passed nothing |
+| V-04 | P1 | The text says that an authentic record with a broken rule replaces the older one. Both programs refuse a wrong number before they check the signature | The number rule belongs to reading. `XD-042` |
+| V-05 | P1 | After a restart with a retired key, the Python program offered a withdrawn offer again | Corrected. `XD-043` |
+| V-06 | P1 | Two processes of the Go command on one store: the last one overwrites the withdrawal of the other | One lock from reading the store to writing it |
+| V-07 | P2 | The Go command said “saved” before the entry in the folder was on the disk | Corrected. Nobody has cut the power to test it |
+| V-08 | P2 | The Go store grew with each repeated delivery | An exact copy adds nothing |
+| V-09 | P2 | The Go program took `null` for an empty directory | Refused |
+| V-10 | P2 | Endpoints, rows and facts that one program accepted and the other refused | `XD-045`, `XD-046`, `XD-047`, `XD-049` |
+| V-11 | P2 | A malformed need ended the Python adapter without an answer | `XD-048` |
+| V-12 | P2 | A conflict whose keys are retired: complete before a restart, incomplete after it. The section about handing over contradicted itself | The section is new. `XD-044` |
+| V-13 | P2 | The text did not say which text can be read, which value names a version and which needs no offer can meet | AMB-048, AMB-051 and AMB-052 in the [register](SPECIFICATION-AMBIGUITY-REGISTER.md) |
+| V-14 | P2 | SD-07 demanded that a hidden common control is excluded. Nobody can do that from records | The declared policy of the observer decides, and a report names the limit |
+| V-15 | P2 | The digest covered three texts and not the interface, CORE-105 or the programs of the examination. The declaration of the Python program named an old commit as its source | Two digests, and the examined commit |
+| V-16 | P2 | Rules of the profile without a case | 235 cases are new. The rest is listed under “Rules without a case” in the [open points](../../OPEN-POINTS.md) |
+| V-17 | P2 | Nobody is named who may correct the text or promote a feature. A directory can leave something out without a trace. A newcomer has no first chance under the illustrative policy | Not settled. All three stand in the texts as open points |
+| V-18 | P3 | Names of requests told a program which case it had. Different classes of refusal passed as equal. Four cases accepted any answer | Corrected |
+| V-19 | P3 | A named pipe as input blocked the Go command. More than 128 candidates were called cut and were not | Corrected |
+
+The Go program was corrected by an agent in a new session that had the changed text, its own program and the findings about it. It had no Python program, no Python test and none of the new cases. New generated inputs then showed XD-050 and XD-051, and two more sessions corrected three points of the program from the changed sentences alone.
+
+## Seventh reader: the last corrections
+
+This reader had the changed text, both corrected programs, the differences to the state before and all new cases. It ran them all, wrote six small programs of its own and found no sentence that contradicts another one. It found four faults.
+
+| Finding | Severity | What | Correction |
+| --- | --- | --- | --- |
+| W-01 | P3 | An unknown case name with a request of the wrong form: unsupported for one program, malformed for the other | The interface says now that names are checked first |
+| W-02 | P1 | A successor knows that a newer record exists and does not have it. It reads all sources again, and none has it. The Go program then called its answer complete, the Python program did not. The text said that reading the sources again ends the gap | The reader wanted the Python program changed. The text and the Go program are corrected instead: the successor knows of a gap, so its answer stays incomplete until a record with that sequence or a higher one arrives |
+| W-03 | P2 | The adapter of the Python program returned 256 of 272 candidates and did not say so. The library itself marks such an answer as cut | The adapter answers `unsupported`, and the interface forbids a cut list |
+| W-04 | P3 | An unknown operation without an input: unsupported for one program, malformed for the other | As W-01 |
+
+The examination cannot see W-02 and W-03. The [open points](../../OPEN-POINTS.md) say why. Tests in both programs hold them. Nobody has read the corrections of these four findings again.
 
 ## What no reader could check
 
-The readers are language models that the same person started on the same computer. They are no second organization. The product behind the first reader had also made the architecture review and two versions of the Go program in other sessions, the product behind the second one the examination cases and the handover of state in the Go program. The products behind the third and the fourth were those of the first and the second, and both had worked on the fifth Go version. A shared blind spot of a product stays possible. None could see a real provider, a registry, a payment or a separate operator.
+The readers are language models that the same person started on the same computer. They are no second organization. The product behind the first reader had also made the architecture review and two versions of the Go program in other sessions, the product behind the second one the examination cases and the handover of state in the Go program. The products behind the third and the fourth were those of the first and the second, and both had worked on the fifth Go version. The fifth reader was the product of the second one, the sixth and the seventh that of the first. In other sessions of the last round, the product of the first one had corrected the Python program, and that of the second one the Go program and the examination. A shared blind spot of a product stays possible. None could see a real provider, a registry, a payment or a separate operator.

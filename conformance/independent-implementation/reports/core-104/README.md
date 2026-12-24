@@ -2,13 +2,13 @@
 
 **24 December 2026 · Two programs, one examiner, one computer · Synthetic records and public test keys**
 
-**Result.** Two programs that share no code agree on all 584 cases, in every direction of signing and reading, and on 60,000 generated inputs. Recommendation: [ready with documented limitations](CORE-104-MERGE-READINESS.md), as a proposal and experimental code. No second operator took part, and nothing is qualified for production.
+**Result.** Two programs that share no code agree on all 819 cases, in every direction of signing and reading, and on 60,000 generated inputs. Recommendation: [ready with documented limitations](CORE-104-MERGE-READINESS.md), as a proposal and experimental code. No second operator took part, and nothing is qualified for production.
 
 | Examination | Result |
 | --- | --- |
-| Python SDK, all tests | 649 passed, none failed, none skipped, with the test of a real signer in its own process |
+| Python SDK, all tests | 743 passed, none failed, none skipped, with the test of a real signer in its own process |
 | Go program | `go vet`, `go test` and `go test -race` without a finding |
-| Both programs, all four directions | 584 cases give 1510 right answers, none wrong, none unsupported, none open. Handovers of state between the programs: 500 right |
+| Both programs, all four directions | 819 cases give 2178 right answers, none wrong, none unsupported, none open. Handovers of state between the programs: 740 right |
 | Generated inputs | 60,000 in 12 runs with new seeds, no difference. The first run had 86 in 1,500 |
 | Specification | `composition/check.py fast` and the checks of the edition 5.6.3 pass. The release check refuses, as it has to: there is no production evidence |
 | Composition | 15 composed situations pass. The checks of CORE-101 to CORE-103 pass with the new SDK |

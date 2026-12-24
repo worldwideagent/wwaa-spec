@@ -7,7 +7,7 @@
   "language": "Python",
   "runtime": "CPython 3.12",
   "source_available": true,
-  "source_reference": "https://github.com/worldwideagent/wwaa/tree/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/wwaa_core"
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/79d3b79812157d882e747de30e286b8e56156c53/wwaa_core"
  },
  "compared_against": [
   {
@@ -26,12 +26,12 @@
    "language": "Go",
    "runtime": "go1.27.1",
    "source_available": true,
-   "source_reference": "https://github.com/worldwideagent/wwaa/tree/01b50f775d90c09c2d81d5a84faec3873b62cbf1/implementations/go"
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/79d3b79812157d882e747de30e286b8e56156c53/implementations/go"
   }
  ],
  "specification": {
-  "revision": "8674f89b2be5bf3249877e58f98cb26e69fcf4b4",
-  "digest": "sha256:6e3dd3fe60e049455e284c2a094a7fa1dae9db0ab61e2cbf39dbba0e9e13c9f3",
+  "revision": "a728f03bf184853d5b48504b3a3518dd117de4b6",
+  "digest": "sha256:8a4881d4b634f84791bc60143c6d7402a8cff7c2fed641542f57dc1888d01fe7",
   "profile": "WWAP-SERVICE/0.1",
   "negotiated_profile": "EXAM-ED25519/0.1"
  },
@@ -88,7 +88,7 @@
   "consulted_other_implementation": false,
   "later_corrections": [
    "The corrections of this review follow the corrected text and the examination cases",
-   "The examined state of the published result is commit 01b50f775d90c09c2d81d5a84faec3873b62cbf1 of the SDK repository. The program existed before, for the text at commit 8ca5682532209a8e01df421c9897cc2ad97d373a of the specification repository"
+   "The examined state is commit 79d3b79812157d882e747de30e286b8e56156c53 of the SDK repository. The program existed before this examination, at commit bf867c81294f541ebd15d1507a0dda5fe8ea7c7c, for the text at commit 8ca5682532209a8e01df421c9897cc2ad97d373a of the specification repository"
   ]
  },
  "declarant": {
@@ -99,6 +99,6 @@
  "limits": [
   "The authors of this program know what the text was meant to say. So it cannot show that the text is sufficient. Only the Go program can",
   "No claim of organizational or operator independence",
-  "The digest is the one that runners/run.py writes into a result, over the three texts of the profile"
+  "The digest is the one that runners/run.py writes into a result, over every text that sets a rule"
  ]
 }

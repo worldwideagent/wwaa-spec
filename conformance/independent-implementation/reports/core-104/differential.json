@@ -15,465 +15,491 @@
   "XD-027",
   "XD-030",
   "XD-031",
-  "XD-039"
+  "XD-039",
+  "XD-050",
+  "XD-051"
  ],
  "examined": "2026-12-24",
  "final": [
   {
    "answers_of_the_first_program": {
-    "canonical: ok": 278,
-    "canonical: refused": 73,
-    "case.evaluate: ok": 212,
-    "case.evaluate: refused": 174,
-    "directory.run: ok": 1184,
-    "evidence.assess: ok": 946,
-    "evidence.assess: refused": 209,
-    "offer.check: ok": 177,
-    "offer.check: refused": 755,
-    "offer.sign: ok": 71,
-    "offer.sign: refused": 307,
-    "offer.signing_input: ok": 92,
-    "offer.signing_input: refused": 290,
-    "offer.verify: ok": 76,
-    "offer.verify: refused": 156
-   },
-   "asked": {
-    "canonical": 351,
-    "case.evaluate": 386,
-    "directory.run": 1184,
-    "evidence.assess": 1155,
-    "offer.check": 932,
-    "offer.sign": 378,
-    "offer.signing_input": 382,
-    "offer.verify": 232
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1101
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 303,
+    "canonical: ok": 327,
     "canonical: refused": 81,
-    "case.evaluate: ok": 207,
-    "case.evaluate: refused": 150,
-    "directory.run: ok": 1175,
-    "evidence.assess: ok": 989,
-    "evidence.assess: refused": 184,
-    "offer.check: ok": 163,
+    "case.evaluate: ok": 166,
+    "case.evaluate: refused": 205,
+    "directory.run: ok": 601,
+    "directory.run: refused": 495,
+    "directory.run: unsupported": 22,
+    "evidence.assess: ok": 588,
+    "evidence.assess: refused": 590,
+    "offer.check: ok": 158,
     "offer.check: refused": 764,
-    "offer.sign: ok": 71,
-    "offer.sign: refused": 310,
-    "offer.signing_input: ok": 83,
-    "offer.signing_input: refused": 316,
-    "offer.verify: ok": 64,
-    "offer.verify: refused": 140
+    "offer.sign: ok": 81,
+    "offer.sign: refused": 327,
+    "offer.signing_input: ok": 80,
+    "offer.signing_input: refused": 299,
+    "offer.verify: ok": 66,
+    "offer.verify: refused": 150
    },
    "asked": {
-    "canonical": 384,
-    "case.evaluate": 357,
-    "directory.run": 1175,
-    "evidence.assess": 1173,
-    "offer.check": 927,
-    "offer.sign": 381,
-    "offer.signing_input": 399,
-    "offer.verify": 204
+    "canonical": 408,
+    "case.evaluate": 371,
+    "directory.run": 1118,
+    "evidence.assess": 1178,
+    "offer.check": 922,
+    "offer.sign": 408,
+    "offer.signing_input": 379,
+    "offer.verify": 216
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1102
+   "seed": 1401
   },
   {
    "answers_of_the_first_program": {
-    "canonical: ok": 340,
-    "canonical: refused": 74,
-    "case.evaluate: ok": 187,
-    "case.evaluate: refused": 169,
-    "directory.run: ok": 1136,
-    "evidence.assess: ok": 996,
-    "evidence.assess: refused": 194,
-    "offer.check: ok": 173,
-    "offer.check: refused": 785,
-    "offer.sign: ok": 70,
-    "offer.sign: refused": 307,
-    "offer.signing_input: ok": 89,
-    "offer.signing_input: refused": 288,
-    "offer.verify: ok": 60,
-    "offer.verify: refused": 132
-   },
-   "asked": {
-    "canonical": 414,
-    "case.evaluate": 356,
-    "directory.run": 1136,
-    "evidence.assess": 1190,
-    "offer.check": 958,
-    "offer.sign": 377,
-    "offer.signing_input": 377,
-    "offer.verify": 192
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1103
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 325,
-    "canonical: refused": 85,
-    "case.evaluate: ok": 189,
-    "case.evaluate: refused": 183,
-    "directory.run: ok": 1127,
-    "evidence.assess: ok": 958,
-    "evidence.assess: refused": 178,
-    "offer.check: ok": 135,
-    "offer.check: refused": 813,
-    "offer.sign: ok": 84,
-    "offer.sign: refused": 309,
-    "offer.signing_input: ok": 85,
+    "canonical: ok": 324,
+    "canonical: refused": 93,
+    "case.evaluate: ok": 158,
+    "case.evaluate: refused": 229,
+    "directory.run: ok": 679,
+    "directory.run: refused": 468,
+    "directory.run: unsupported": 22,
+    "evidence.assess: ok": 596,
+    "evidence.assess: refused": 548,
+    "offer.check: ok": 155,
+    "offer.check: refused": 773,
+    "offer.sign: ok": 64,
+    "offer.sign: refused": 286,
+    "offer.signing_input: ok": 76,
     "offer.signing_input: refused": 300,
-    "offer.verify: ok": 85,
-    "offer.verify: refused": 144
+    "offer.verify: ok": 51,
+    "offer.verify: refused": 178
    },
    "asked": {
-    "canonical": 410,
-    "case.evaluate": 372,
-    "directory.run": 1127,
-    "evidence.assess": 1136,
-    "offer.check": 948,
-    "offer.sign": 393,
-    "offer.signing_input": 385,
+    "canonical": 417,
+    "case.evaluate": 387,
+    "directory.run": 1169,
+    "evidence.assess": 1144,
+    "offer.check": 928,
+    "offer.sign": 350,
+    "offer.signing_input": 376,
     "offer.verify": 229
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1104
+   "seed": 1402
   },
   {
    "answers_of_the_first_program": {
-    "canonical: ok": 319,
-    "canonical: refused": 83,
-    "case.evaluate: ok": 193,
-    "case.evaluate: refused": 193,
-    "directory.run: ok": 1153,
-    "evidence.assess: ok": 991,
-    "evidence.assess: refused": 187,
-    "offer.check: ok": 144,
-    "offer.check: refused": 779,
-    "offer.sign: ok": 71,
-    "offer.sign: refused": 281,
-    "offer.signing_input: ok": 87,
-    "offer.signing_input: refused": 301,
-    "offer.verify: ok": 67,
-    "offer.verify: refused": 151
+    "canonical: ok": 313,
+    "canonical: refused": 107,
+    "case.evaluate: ok": 150,
+    "case.evaluate: refused": 215,
+    "directory.run: ok": 650,
+    "directory.run: refused": 469,
+    "directory.run: unsupported": 20,
+    "evidence.assess: ok": 567,
+    "evidence.assess: refused": 565,
+    "offer.check: ok": 170,
+    "offer.check: refused": 801,
+    "offer.sign: ok": 79,
+    "offer.sign: refused": 305,
+    "offer.signing_input: ok": 77,
+    "offer.signing_input: refused": 305,
+    "offer.verify: ok": 55,
+    "offer.verify: refused": 152
    },
    "asked": {
-    "canonical": 402,
-    "case.evaluate": 386,
-    "directory.run": 1153,
-    "evidence.assess": 1178,
-    "offer.check": 923,
-    "offer.sign": 352,
-    "offer.signing_input": 388,
-    "offer.verify": 218
+    "canonical": 420,
+    "case.evaluate": 365,
+    "directory.run": 1139,
+    "evidence.assess": 1132,
+    "offer.check": 971,
+    "offer.sign": 384,
+    "offer.signing_input": 382,
+    "offer.verify": 207
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1105
+   "seed": 1403
   },
   {
    "answers_of_the_first_program": {
     "canonical: ok": 303,
-    "canonical: refused": 82,
-    "case.evaluate: ok": 228,
-    "case.evaluate: refused": 176,
-    "directory.run: ok": 1148,
-    "evidence.assess: ok": 1021,
-    "evidence.assess: refused": 156,
-    "offer.check: ok": 168,
-    "offer.check: refused": 759,
-    "offer.sign: ok": 92,
-    "offer.sign: refused": 294,
-    "offer.signing_input: ok": 72,
-    "offer.signing_input: refused": 295,
-    "offer.verify: ok": 62,
-    "offer.verify: refused": 144
-   },
-   "asked": {
-    "canonical": 385,
-    "case.evaluate": 404,
-    "directory.run": 1148,
-    "evidence.assess": 1177,
-    "offer.check": 927,
-    "offer.sign": 386,
-    "offer.signing_input": 367,
-    "offer.verify": 206
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1106
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 292,
-    "canonical: refused": 54,
-    "case.evaluate: ok": 188,
-    "case.evaluate: refused": 174,
-    "directory.run: ok": 1200,
-    "evidence.assess: ok": 930,
-    "evidence.assess: refused": 210,
-    "offer.check: ok": 163,
-    "offer.check: refused": 816,
-    "offer.sign: ok": 79,
-    "offer.sign: refused": 318,
-    "offer.signing_input: ok": 78,
-    "offer.signing_input: refused": 298,
-    "offer.verify: ok": 73,
-    "offer.verify: refused": 127
-   },
-   "asked": {
-    "canonical": 346,
-    "case.evaluate": 362,
-    "directory.run": 1200,
-    "evidence.assess": 1140,
-    "offer.check": 979,
-    "offer.sign": 397,
-    "offer.signing_input": 376,
-    "offer.verify": 200
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1107
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 281,
-    "canonical: refused": 75,
-    "case.evaluate: ok": 185,
-    "case.evaluate: refused": 182,
-    "directory.run: ok": 1159,
-    "evidence.assess: ok": 998,
-    "evidence.assess: refused": 181,
-    "offer.check: ok": 159,
-    "offer.check: refused": 801,
-    "offer.sign: ok": 65,
-    "offer.sign: refused": 293,
-    "offer.signing_input: ok": 95,
-    "offer.signing_input: refused": 305,
-    "offer.verify: ok": 73,
-    "offer.verify: refused": 148
-   },
-   "asked": {
-    "canonical": 356,
-    "case.evaluate": 367,
-    "directory.run": 1159,
-    "evidence.assess": 1179,
-    "offer.check": 960,
-    "offer.sign": 358,
-    "offer.signing_input": 400,
-    "offer.verify": 221
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1108
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 353,
-    "canonical: refused": 71,
-    "case.evaluate: ok": 181,
-    "case.evaluate: refused": 194,
-    "directory.run: ok": 1119,
-    "evidence.assess: ok": 981,
-    "evidence.assess: refused": 203,
+    "canonical: refused": 77,
+    "case.evaluate: ok": 154,
+    "case.evaluate: refused": 199,
+    "directory.run: ok": 728,
+    "directory.run: refused": 445,
+    "directory.run: unsupported": 25,
+    "evidence.assess: ok": 593,
+    "evidence.assess: refused": 563,
     "offer.check: ok": 160,
-    "offer.check: refused": 766,
-    "offer.sign: ok": 89,
-    "offer.sign: refused": 294,
-    "offer.signing_input: ok": 89,
-    "offer.signing_input: refused": 309,
-    "offer.verify: ok": 60,
-    "offer.verify: refused": 131
-   },
-   "asked": {
-    "canonical": 424,
-    "case.evaluate": 375,
-    "directory.run": 1119,
-    "evidence.assess": 1184,
-    "offer.check": 926,
-    "offer.sign": 383,
-    "offer.signing_input": 398,
-    "offer.verify": 191
-   },
-   "count": 5000,
-   "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
-   "kinds": {},
-   "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
-   },
-   "seed": 1109
-  },
-  {
-   "answers_of_the_first_program": {
-    "canonical: ok": 291,
-    "canonical: refused": 63,
-    "case.evaluate: ok": 157,
-    "case.evaluate: refused": 192,
-    "directory.run: ok": 1146,
-    "evidence.assess: ok": 962,
-    "evidence.assess: refused": 217,
-    "offer.check: ok": 144,
-    "offer.check: refused": 842,
-    "offer.sign: ok": 75,
-    "offer.sign: refused": 298,
+    "offer.check: refused": 770,
+    "offer.sign: ok": 73,
+    "offer.sign: refused": 313,
     "offer.signing_input: ok": 76,
-    "offer.signing_input: refused": 314,
-    "offer.verify: ok": 69,
-    "offer.verify: refused": 154
+    "offer.signing_input: refused": 298,
+    "offer.verify: ok": 46,
+    "offer.verify: refused": 177
    },
    "asked": {
-    "canonical": 354,
-    "case.evaluate": 349,
-    "directory.run": 1146,
-    "evidence.assess": 1179,
-    "offer.check": 986,
-    "offer.sign": 373,
-    "offer.signing_input": 390,
+    "canonical": 380,
+    "case.evaluate": 353,
+    "directory.run": 1198,
+    "evidence.assess": 1156,
+    "offer.check": 930,
+    "offer.sign": 386,
+    "offer.signing_input": 374,
     "offer.verify": 223
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1110
+   "seed": 1404
   },
   {
    "answers_of_the_first_program": {
-    "canonical: ok": 333,
-    "canonical: refused": 89,
-    "case.evaluate: ok": 204,
-    "case.evaluate: refused": 201,
-    "directory.run: ok": 1129,
-    "evidence.assess: ok": 953,
-    "evidence.assess: refused": 165,
-    "offer.check: ok": 178,
-    "offer.check: refused": 745,
-    "offer.sign: ok": 86,
-    "offer.sign: refused": 305,
-    "offer.signing_input: ok": 88,
+    "canonical: ok": 276,
+    "canonical: refused": 82,
+    "case.evaluate: ok": 166,
+    "case.evaluate: refused": 207,
+    "directory.run: ok": 637,
+    "directory.run: refused": 500,
+    "directory.run: unsupported": 19,
+    "evidence.assess: ok": 632,
+    "evidence.assess: refused": 544,
+    "offer.check: ok": 174,
+    "offer.check: refused": 783,
+    "offer.sign: ok": 94,
+    "offer.sign: refused": 284,
+    "offer.signing_input: ok": 77,
+    "offer.signing_input: refused": 299,
+    "offer.verify: ok": 55,
+    "offer.verify: refused": 171
+   },
+   "asked": {
+    "canonical": 358,
+    "case.evaluate": 373,
+    "directory.run": 1156,
+    "evidence.assess": 1176,
+    "offer.check": 957,
+    "offer.sign": 378,
+    "offer.signing_input": 376,
+    "offer.verify": 226
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1405
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 284,
+    "canonical: refused": 71,
+    "case.evaluate: ok": 180,
+    "case.evaluate: refused": 253,
+    "directory.run: ok": 671,
+    "directory.run: refused": 463,
+    "directory.run: unsupported": 21,
+    "evidence.assess: ok": 598,
+    "evidence.assess: refused": 551,
+    "offer.check: ok": 154,
+    "offer.check: refused": 763,
+    "offer.sign: ok": 104,
+    "offer.sign: refused": 302,
+    "offer.signing_input: ok": 70,
     "offer.signing_input: refused": 326,
-    "offer.verify: ok": 58,
-    "offer.verify: refused": 140
+    "offer.verify: ok": 46,
+    "offer.verify: refused": 143
    },
    "asked": {
-    "canonical": 422,
-    "case.evaluate": 405,
-    "directory.run": 1129,
-    "evidence.assess": 1118,
-    "offer.check": 923,
-    "offer.sign": 391,
-    "offer.signing_input": 414,
-    "offer.verify": 198
+    "canonical": 355,
+    "case.evaluate": 433,
+    "directory.run": 1155,
+    "evidence.assess": 1149,
+    "offer.check": 917,
+    "offer.sign": 406,
+    "offer.signing_input": 396,
+    "offer.verify": 189
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1111
+   "seed": 1406
   },
   {
    "answers_of_the_first_program": {
-    "canonical: ok": 330,
-    "canonical: refused": 75,
-    "case.evaluate: ok": 207,
-    "case.evaluate: refused": 168,
-    "directory.run: ok": 1106,
-    "evidence.assess: ok": 978,
-    "evidence.assess: refused": 173,
-    "offer.check: ok": 172,
-    "offer.check: refused": 765,
-    "offer.sign: ok": 95,
-    "offer.sign: refused": 279,
-    "offer.signing_input: ok": 87,
-    "offer.signing_input: refused": 335,
-    "offer.verify: ok": 72,
-    "offer.verify: refused": 158
+    "canonical: ok": 299,
+    "canonical: refused": 67,
+    "case.evaluate: ok": 169,
+    "case.evaluate: refused": 224,
+    "directory.run: ok": 633,
+    "directory.run: refused": 476,
+    "directory.run: unsupported": 25,
+    "evidence.assess: ok": 612,
+    "evidence.assess: refused": 566,
+    "offer.check: ok": 164,
+    "offer.check: refused": 796,
+    "offer.sign: ok": 71,
+    "offer.sign: refused": 288,
+    "offer.signing_input: ok": 82,
+    "offer.signing_input: refused": 292,
+    "offer.verify: ok": 53,
+    "offer.verify: refused": 183
    },
    "asked": {
-    "canonical": 405,
-    "case.evaluate": 375,
-    "directory.run": 1106,
-    "evidence.assess": 1151,
-    "offer.check": 937,
-    "offer.sign": 374,
-    "offer.signing_input": 422,
-    "offer.verify": 230
+    "canonical": 366,
+    "case.evaluate": 393,
+    "directory.run": 1134,
+    "evidence.assess": 1178,
+    "offer.check": 960,
+    "offer.sign": 359,
+    "offer.signing_input": 374,
+    "offer.verify": 236
    },
    "count": 5000,
    "disagreements": 0,
-   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
    "kinds": {},
    "programs": {
-    "wwaa-sdk": "01b50f7",
-    "wwap-go": "fifth version, 8b8decb"
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
    },
-   "seed": 1112
+   "seed": 1407
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 296,
+    "canonical: refused": 94,
+    "case.evaluate: ok": 192,
+    "case.evaluate: refused": 221,
+    "directory.run: ok": 683,
+    "directory.run: refused": 466,
+    "directory.run: unsupported": 23,
+    "evidence.assess: ok": 570,
+    "evidence.assess: refused": 555,
+    "offer.check: ok": 157,
+    "offer.check: refused": 785,
+    "offer.sign: ok": 61,
+    "offer.sign: refused": 281,
+    "offer.signing_input: ok": 79,
+    "offer.signing_input: refused": 305,
+    "offer.verify: ok": 62,
+    "offer.verify: refused": 170
+   },
+   "asked": {
+    "canonical": 390,
+    "case.evaluate": 413,
+    "directory.run": 1172,
+    "evidence.assess": 1125,
+    "offer.check": 942,
+    "offer.sign": 342,
+    "offer.signing_input": 384,
+    "offer.verify": 232
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1408
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 302,
+    "canonical: refused": 82,
+    "case.evaluate: ok": 166,
+    "case.evaluate: refused": 247,
+    "directory.run: ok": 595,
+    "directory.run: refused": 461,
+    "directory.run: unsupported": 22,
+    "evidence.assess: ok": 601,
+    "evidence.assess: refused": 560,
+    "offer.check: ok": 159,
+    "offer.check: refused": 814,
+    "offer.sign: ok": 87,
+    "offer.sign: refused": 276,
+    "offer.signing_input: ok": 80,
+    "offer.signing_input: refused": 323,
+    "offer.verify: ok": 50,
+    "offer.verify: refused": 175
+   },
+   "asked": {
+    "canonical": 384,
+    "case.evaluate": 413,
+    "directory.run": 1078,
+    "evidence.assess": 1161,
+    "offer.check": 973,
+    "offer.sign": 363,
+    "offer.signing_input": 403,
+    "offer.verify": 225
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1409
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 282,
+    "canonical: refused": 85,
+    "case.evaluate: ok": 159,
+    "case.evaluate: refused": 217,
+    "directory.run: ok": 682,
+    "directory.run: refused": 434,
+    "directory.run: unsupported": 23,
+    "evidence.assess: ok": 613,
+    "evidence.assess: refused": 567,
+    "offer.check: ok": 172,
+    "offer.check: refused": 803,
+    "offer.sign: ok": 94,
+    "offer.sign: refused": 293,
+    "offer.signing_input: ok": 66,
+    "offer.signing_input: refused": 299,
+    "offer.verify: ok": 56,
+    "offer.verify: refused": 155
+   },
+   "asked": {
+    "canonical": 367,
+    "case.evaluate": 376,
+    "directory.run": 1139,
+    "evidence.assess": 1180,
+    "offer.check": 975,
+    "offer.sign": 387,
+    "offer.signing_input": 365,
+    "offer.verify": 211
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1410
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 329,
+    "canonical: refused": 89,
+    "case.evaluate: ok": 175,
+    "case.evaluate: refused": 234,
+    "directory.run: ok": 624,
+    "directory.run: refused": 462,
+    "directory.run: unsupported": 20,
+    "evidence.assess: ok": 581,
+    "evidence.assess: refused": 544,
+    "offer.check: ok": 162,
+    "offer.check: refused": 775,
+    "offer.sign: ok": 78,
+    "offer.sign: refused": 332,
+    "offer.signing_input: ok": 77,
+    "offer.signing_input: refused": 300,
+    "offer.verify: ok": 50,
+    "offer.verify: refused": 168
+   },
+   "asked": {
+    "canonical": 418,
+    "case.evaluate": 409,
+    "directory.run": 1106,
+    "evidence.assess": 1125,
+    "offer.check": 937,
+    "offer.sign": 410,
+    "offer.signing_input": 377,
+    "offer.verify": 218
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1411
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 289,
+    "canonical: refused": 81,
+    "case.evaluate: ok": 187,
+    "case.evaluate: refused": 252,
+    "directory.run: ok": 661,
+    "directory.run: refused": 499,
+    "directory.run: unsupported": 14,
+    "evidence.assess: ok": 516,
+    "evidence.assess: refused": 529,
+    "offer.check: ok": 169,
+    "offer.check: refused": 792,
+    "offer.sign: ok": 84,
+    "offer.sign: refused": 288,
+    "offer.signing_input: ok": 77,
+    "offer.signing_input: refused": 341,
+    "offer.verify: ok": 66,
+    "offer.verify: refused": 155
+   },
+   "asked": {
+    "canonical": 370,
+    "case.evaluate": 439,
+    "directory.run": 1174,
+    "evidence.assess": 1045,
+    "offer.check": 961,
+    "offer.sign": 372,
+    "offer.signing_input": 418,
+    "offer.verify": 221
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "79d3b79",
+    "wwap-go": "sixth version, 79d3b79"
+   },
+   "seed": 1412
   }
  ],
  "first": {
@@ -3188,9 +3214,1288 @@
     "wwap-go": "fifth version"
    },
    "seed": 1012
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 278,
+    "canonical: refused": 73,
+    "case.evaluate: ok": 212,
+    "case.evaluate: refused": 174,
+    "directory.run: ok": 1184,
+    "evidence.assess: ok": 946,
+    "evidence.assess: refused": 209,
+    "offer.check: ok": 177,
+    "offer.check: refused": 755,
+    "offer.sign: ok": 71,
+    "offer.sign: refused": 307,
+    "offer.signing_input: ok": 92,
+    "offer.signing_input: refused": 290,
+    "offer.verify: ok": 76,
+    "offer.verify: refused": 156
+   },
+   "asked": {
+    "canonical": 351,
+    "case.evaluate": 386,
+    "directory.run": 1184,
+    "evidence.assess": 1155,
+    "offer.check": 932,
+    "offer.sign": 378,
+    "offer.signing_input": 382,
+    "offer.verify": 232
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1101
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 303,
+    "canonical: refused": 81,
+    "case.evaluate: ok": 207,
+    "case.evaluate: refused": 150,
+    "directory.run: ok": 1175,
+    "evidence.assess: ok": 989,
+    "evidence.assess: refused": 184,
+    "offer.check: ok": 163,
+    "offer.check: refused": 764,
+    "offer.sign: ok": 71,
+    "offer.sign: refused": 310,
+    "offer.signing_input: ok": 83,
+    "offer.signing_input: refused": 316,
+    "offer.verify: ok": 64,
+    "offer.verify: refused": 140
+   },
+   "asked": {
+    "canonical": 384,
+    "case.evaluate": 357,
+    "directory.run": 1175,
+    "evidence.assess": 1173,
+    "offer.check": 927,
+    "offer.sign": 381,
+    "offer.signing_input": 399,
+    "offer.verify": 204
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1102
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 340,
+    "canonical: refused": 74,
+    "case.evaluate: ok": 187,
+    "case.evaluate: refused": 169,
+    "directory.run: ok": 1136,
+    "evidence.assess: ok": 996,
+    "evidence.assess: refused": 194,
+    "offer.check: ok": 173,
+    "offer.check: refused": 785,
+    "offer.sign: ok": 70,
+    "offer.sign: refused": 307,
+    "offer.signing_input: ok": 89,
+    "offer.signing_input: refused": 288,
+    "offer.verify: ok": 60,
+    "offer.verify: refused": 132
+   },
+   "asked": {
+    "canonical": 414,
+    "case.evaluate": 356,
+    "directory.run": 1136,
+    "evidence.assess": 1190,
+    "offer.check": 958,
+    "offer.sign": 377,
+    "offer.signing_input": 377,
+    "offer.verify": 192
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1103
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 325,
+    "canonical: refused": 85,
+    "case.evaluate: ok": 189,
+    "case.evaluate: refused": 183,
+    "directory.run: ok": 1127,
+    "evidence.assess: ok": 958,
+    "evidence.assess: refused": 178,
+    "offer.check: ok": 135,
+    "offer.check: refused": 813,
+    "offer.sign: ok": 84,
+    "offer.sign: refused": 309,
+    "offer.signing_input: ok": 85,
+    "offer.signing_input: refused": 300,
+    "offer.verify: ok": 85,
+    "offer.verify: refused": 144
+   },
+   "asked": {
+    "canonical": 410,
+    "case.evaluate": 372,
+    "directory.run": 1127,
+    "evidence.assess": 1136,
+    "offer.check": 948,
+    "offer.sign": 393,
+    "offer.signing_input": 385,
+    "offer.verify": 229
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1104
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 319,
+    "canonical: refused": 83,
+    "case.evaluate: ok": 193,
+    "case.evaluate: refused": 193,
+    "directory.run: ok": 1153,
+    "evidence.assess: ok": 991,
+    "evidence.assess: refused": 187,
+    "offer.check: ok": 144,
+    "offer.check: refused": 779,
+    "offer.sign: ok": 71,
+    "offer.sign: refused": 281,
+    "offer.signing_input: ok": 87,
+    "offer.signing_input: refused": 301,
+    "offer.verify: ok": 67,
+    "offer.verify: refused": 151
+   },
+   "asked": {
+    "canonical": 402,
+    "case.evaluate": 386,
+    "directory.run": 1153,
+    "evidence.assess": 1178,
+    "offer.check": 923,
+    "offer.sign": 352,
+    "offer.signing_input": 388,
+    "offer.verify": 218
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1105
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 303,
+    "canonical: refused": 82,
+    "case.evaluate: ok": 228,
+    "case.evaluate: refused": 176,
+    "directory.run: ok": 1148,
+    "evidence.assess: ok": 1021,
+    "evidence.assess: refused": 156,
+    "offer.check: ok": 168,
+    "offer.check: refused": 759,
+    "offer.sign: ok": 92,
+    "offer.sign: refused": 294,
+    "offer.signing_input: ok": 72,
+    "offer.signing_input: refused": 295,
+    "offer.verify: ok": 62,
+    "offer.verify: refused": 144
+   },
+   "asked": {
+    "canonical": 385,
+    "case.evaluate": 404,
+    "directory.run": 1148,
+    "evidence.assess": 1177,
+    "offer.check": 927,
+    "offer.sign": 386,
+    "offer.signing_input": 367,
+    "offer.verify": 206
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1106
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 292,
+    "canonical: refused": 54,
+    "case.evaluate: ok": 188,
+    "case.evaluate: refused": 174,
+    "directory.run: ok": 1200,
+    "evidence.assess: ok": 930,
+    "evidence.assess: refused": 210,
+    "offer.check: ok": 163,
+    "offer.check: refused": 816,
+    "offer.sign: ok": 79,
+    "offer.sign: refused": 318,
+    "offer.signing_input: ok": 78,
+    "offer.signing_input: refused": 298,
+    "offer.verify: ok": 73,
+    "offer.verify: refused": 127
+   },
+   "asked": {
+    "canonical": 346,
+    "case.evaluate": 362,
+    "directory.run": 1200,
+    "evidence.assess": 1140,
+    "offer.check": 979,
+    "offer.sign": 397,
+    "offer.signing_input": 376,
+    "offer.verify": 200
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1107
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 281,
+    "canonical: refused": 75,
+    "case.evaluate: ok": 185,
+    "case.evaluate: refused": 182,
+    "directory.run: ok": 1159,
+    "evidence.assess: ok": 998,
+    "evidence.assess: refused": 181,
+    "offer.check: ok": 159,
+    "offer.check: refused": 801,
+    "offer.sign: ok": 65,
+    "offer.sign: refused": 293,
+    "offer.signing_input: ok": 95,
+    "offer.signing_input: refused": 305,
+    "offer.verify: ok": 73,
+    "offer.verify: refused": 148
+   },
+   "asked": {
+    "canonical": 356,
+    "case.evaluate": 367,
+    "directory.run": 1159,
+    "evidence.assess": 1179,
+    "offer.check": 960,
+    "offer.sign": 358,
+    "offer.signing_input": 400,
+    "offer.verify": 221
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1108
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 353,
+    "canonical: refused": 71,
+    "case.evaluate: ok": 181,
+    "case.evaluate: refused": 194,
+    "directory.run: ok": 1119,
+    "evidence.assess: ok": 981,
+    "evidence.assess: refused": 203,
+    "offer.check: ok": 160,
+    "offer.check: refused": 766,
+    "offer.sign: ok": 89,
+    "offer.sign: refused": 294,
+    "offer.signing_input: ok": 89,
+    "offer.signing_input: refused": 309,
+    "offer.verify: ok": 60,
+    "offer.verify: refused": 131
+   },
+   "asked": {
+    "canonical": 424,
+    "case.evaluate": 375,
+    "directory.run": 1119,
+    "evidence.assess": 1184,
+    "offer.check": 926,
+    "offer.sign": 383,
+    "offer.signing_input": 398,
+    "offer.verify": 191
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1109
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 291,
+    "canonical: refused": 63,
+    "case.evaluate: ok": 157,
+    "case.evaluate: refused": 192,
+    "directory.run: ok": 1146,
+    "evidence.assess: ok": 962,
+    "evidence.assess: refused": 217,
+    "offer.check: ok": 144,
+    "offer.check: refused": 842,
+    "offer.sign: ok": 75,
+    "offer.sign: refused": 298,
+    "offer.signing_input: ok": 76,
+    "offer.signing_input: refused": 314,
+    "offer.verify: ok": 69,
+    "offer.verify: refused": 154
+   },
+   "asked": {
+    "canonical": 354,
+    "case.evaluate": 349,
+    "directory.run": 1146,
+    "evidence.assess": 1179,
+    "offer.check": 986,
+    "offer.sign": 373,
+    "offer.signing_input": 390,
+    "offer.verify": 223
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1110
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 333,
+    "canonical: refused": 89,
+    "case.evaluate: ok": 204,
+    "case.evaluate: refused": 201,
+    "directory.run: ok": 1129,
+    "evidence.assess: ok": 953,
+    "evidence.assess: refused": 165,
+    "offer.check: ok": 178,
+    "offer.check: refused": 745,
+    "offer.sign: ok": 86,
+    "offer.sign: refused": 305,
+    "offer.signing_input: ok": 88,
+    "offer.signing_input: refused": 326,
+    "offer.verify: ok": 58,
+    "offer.verify: refused": 140
+   },
+   "asked": {
+    "canonical": 422,
+    "case.evaluate": 405,
+    "directory.run": 1129,
+    "evidence.assess": 1118,
+    "offer.check": 923,
+    "offer.sign": 391,
+    "offer.signing_input": 414,
+    "offer.verify": 198
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1111
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 330,
+    "canonical: refused": 75,
+    "case.evaluate: ok": 207,
+    "case.evaluate: refused": 168,
+    "directory.run: ok": 1106,
+    "evidence.assess: ok": 978,
+    "evidence.assess: refused": 173,
+    "offer.check: ok": 172,
+    "offer.check: refused": 765,
+    "offer.sign: ok": 95,
+    "offer.sign: refused": 279,
+    "offer.signing_input: ok": 87,
+    "offer.signing_input: refused": 335,
+    "offer.verify: ok": 72,
+    "offer.verify: refused": 158
+   },
+   "asked": {
+    "canonical": 405,
+    "case.evaluate": 375,
+    "directory.run": 1106,
+    "evidence.assess": 1151,
+    "offer.check": 937,
+    "offer.sign": 374,
+    "offer.signing_input": 422,
+    "offer.verify": 230
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:54b785a393a6358e7303a952eb0d18970b7fec4089e9f2344a09d2ba5b891d90",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "01b50f7",
+    "wwap-go": "fifth version"
+   },
+   "seed": 1112
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 155,
+    "canonical: refused": 51,
+    "case.evaluate: ok": 75,
+    "case.evaluate: refused": 114,
+    "directory.run: ok": 335,
+    "directory.run: refused": 267,
+    "directory.run: unsupported": 20,
+    "evidence.assess: ok": 301,
+    "evidence.assess: refused": 260,
+    "offer.check: ok": 82,
+    "offer.check: refused": 366,
+    "offer.sign: ok": 33,
+    "offer.sign: refused": 157,
+    "offer.signing_input: ok": 32,
+    "offer.signing_input: refused": 150,
+    "offer.verify: ok": 20,
+    "offer.verify: refused": 82
+   },
+   "asked": {
+    "canonical": 206,
+    "case.evaluate": 189,
+    "directory.run": 622,
+    "evidence.assess": 561,
+    "offer.check": 448,
+    "offer.sign": 190,
+    "offer.signing_input": 182,
+    "offer.verify": 102
+   },
+   "count": 2500,
+   "disagreements": 27,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "directory.run: status": 26,
+    "directory.run: value": 1
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version, first state"
+   },
+   "seed": 1301
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 131,
+    "canonical: refused": 48,
+    "case.evaluate: ok": 107,
+    "case.evaluate: refused": 103,
+    "directory.run: ok": 333,
+    "directory.run: refused": 214,
+    "directory.run: unsupported": 15,
+    "evidence.assess: ok": 320,
+    "evidence.assess: refused": 294,
+    "offer.check: ok": 63,
+    "offer.check: refused": 402,
+    "offer.sign: ok": 41,
+    "offer.sign: refused": 132,
+    "offer.signing_input: ok": 39,
+    "offer.signing_input: refused": 145,
+    "offer.verify: ok": 23,
+    "offer.verify: refused": 90
+   },
+   "asked": {
+    "canonical": 179,
+    "case.evaluate": 210,
+    "directory.run": 562,
+    "evidence.assess": 614,
+    "offer.check": 465,
+    "offer.sign": 173,
+    "offer.signing_input": 184,
+    "offer.verify": 113
+   },
+   "count": 2500,
+   "disagreements": 30,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 1,
+    "directory.run: status": 29
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version, first state"
+   },
+   "seed": 1302
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 144,
+    "canonical: refused": 50,
+    "case.evaluate: ok": 86,
+    "case.evaluate: refused": 84,
+    "directory.run: ok": 327,
+    "directory.run: refused": 233,
+    "directory.run: unsupported": 16,
+    "evidence.assess: ok": 292,
+    "evidence.assess: refused": 293,
+    "offer.check: ok": 91,
+    "offer.check: refused": 381,
+    "offer.sign: ok": 41,
+    "offer.sign: refused": 144,
+    "offer.signing_input: ok": 44,
+    "offer.signing_input: refused": 150,
+    "offer.verify: ok": 25,
+    "offer.verify: refused": 99
+   },
+   "asked": {
+    "canonical": 194,
+    "case.evaluate": 170,
+    "directory.run": 576,
+    "evidence.assess": 585,
+    "offer.check": 472,
+    "offer.sign": 185,
+    "offer.signing_input": 194,
+    "offer.verify": 124
+   },
+   "count": 2500,
+   "disagreements": 22,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 2,
+    "directory.run: status": 20
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version, first state"
+   },
+   "seed": 1303
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 139,
+    "canonical: refused": 40,
+    "case.evaluate: ok": 93,
+    "case.evaluate: refused": 93,
+    "directory.run: ok": 369,
+    "directory.run: refused": 208,
+    "directory.run: unsupported": 19,
+    "evidence.assess: ok": 279,
+    "evidence.assess: refused": 284,
+    "offer.check: ok": 78,
+    "offer.check: refused": 392,
+    "offer.sign: ok": 43,
+    "offer.sign: refused": 174,
+    "offer.signing_input: ok": 39,
+    "offer.signing_input: refused": 147,
+    "offer.verify: ok": 26,
+    "offer.verify: refused": 77
+   },
+   "asked": {
+    "canonical": 179,
+    "case.evaluate": 186,
+    "directory.run": 596,
+    "evidence.assess": 563,
+    "offer.check": 470,
+    "offer.sign": 217,
+    "offer.signing_input": 186,
+    "offer.verify": 103
+   },
+   "count": 2500,
+   "disagreements": 27,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "directory.run: status": 27
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version, first state"
+   },
+   "seed": 1304
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 250,
+    "canonical: refused": 63,
+    "case.evaluate: ok": 108,
+    "case.evaluate: refused": 191,
+    "directory.run: ok": 533,
+    "directory.run: refused": 341,
+    "directory.run: unsupported": 39,
+    "evidence.assess: ok": 473,
+    "evidence.assess: refused": 466,
+    "offer.check: ok": 121,
+    "offer.check: refused": 631,
+    "offer.sign: ok": 67,
+    "offer.sign: refused": 224,
+    "offer.signing_input: ok": 58,
+    "offer.signing_input: refused": 240,
+    "offer.verify: ok": 51,
+    "offer.verify: refused": 144
+   },
+   "asked": {
+    "canonical": 313,
+    "case.evaluate": 299,
+    "directory.run": 913,
+    "evidence.assess": 939,
+    "offer.check": 752,
+    "offer.sign": 291,
+    "offer.signing_input": 298,
+    "offer.verify": 195
+   },
+   "count": 4000,
+   "disagreements": 16,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 1,
+    "directory.run: status": 15
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version after its first correction"
+   },
+   "seed": 1311
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 240,
+    "canonical: refused": 67,
+    "case.evaluate: ok": 117,
+    "case.evaluate: refused": 168,
+    "directory.run: ok": 532,
+    "directory.run: refused": 361,
+    "directory.run: unsupported": 36,
+    "evidence.assess: ok": 486,
+    "evidence.assess: refused": 480,
+    "offer.check: ok": 132,
+    "offer.check: refused": 619,
+    "offer.sign: ok": 60,
+    "offer.sign: refused": 217,
+    "offer.signing_input: ok": 67,
+    "offer.signing_input: refused": 251,
+    "offer.verify: ok": 44,
+    "offer.verify: refused": 123
+   },
+   "asked": {
+    "canonical": 307,
+    "case.evaluate": 285,
+    "directory.run": 929,
+    "evidence.assess": 966,
+    "offer.check": 751,
+    "offer.sign": 277,
+    "offer.signing_input": 318,
+    "offer.verify": 167
+   },
+   "count": 4000,
+   "disagreements": 17,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 3,
+    "directory.run: status": 14
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version after its first correction"
+   },
+   "seed": 1312
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 211,
+    "canonical: refused": 79,
+    "case.evaluate: ok": 145,
+    "case.evaluate: refused": 193,
+    "directory.run: ok": 512,
+    "directory.run: refused": 365,
+    "directory.run: unsupported": 32,
+    "evidence.assess: ok": 483,
+    "evidence.assess: refused": 430,
+    "offer.check: ok": 131,
+    "offer.check: refused": 648,
+    "offer.sign: ok": 50,
+    "offer.sign: refused": 253,
+    "offer.signing_input: ok": 73,
+    "offer.signing_input: refused": 247,
+    "offer.verify: ok": 45,
+    "offer.verify: refused": 103
+   },
+   "asked": {
+    "canonical": 290,
+    "case.evaluate": 338,
+    "directory.run": 909,
+    "evidence.assess": 913,
+    "offer.check": 779,
+    "offer.sign": 303,
+    "offer.signing_input": 320,
+    "offer.verify": 148
+   },
+   "count": 4000,
+   "disagreements": 12,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 2,
+    "directory.run: status": 10
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version after its first correction"
+   },
+   "seed": 1313
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 210,
+    "canonical: refused": 59,
+    "case.evaluate: ok": 112,
+    "case.evaluate: refused": 180,
+    "directory.run: ok": 523,
+    "directory.run: refused": 366,
+    "directory.run: unsupported": 22,
+    "evidence.assess: ok": 485,
+    "evidence.assess: refused": 428,
+    "offer.check: ok": 138,
+    "offer.check: refused": 644,
+    "offer.sign: ok": 72,
+    "offer.sign: refused": 255,
+    "offer.signing_input: ok": 65,
+    "offer.signing_input: refused": 249,
+    "offer.verify: ok": 49,
+    "offer.verify: refused": 143
+   },
+   "asked": {
+    "canonical": 269,
+    "case.evaluate": 292,
+    "directory.run": 911,
+    "evidence.assess": 913,
+    "offer.check": 782,
+    "offer.sign": 327,
+    "offer.signing_input": 314,
+    "offer.verify": 192
+   },
+   "count": 4000,
+   "disagreements": 12,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {
+    "case.evaluate: class": 2,
+    "directory.run: status": 10
+   },
+   "programs": {
+    "wwaa-sdk": "4e54eec before its last correction",
+    "wwap-go": "sixth version after its first correction"
+   },
+   "seed": 1314
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 303,
+    "canonical: refused": 68,
+    "case.evaluate: ok": 152,
+    "case.evaluate: refused": 234,
+    "directory.run: ok": 669,
+    "directory.run: refused": 450,
+    "directory.run: unsupported": 28,
+    "evidence.assess: ok": 586,
+    "evidence.assess: refused": 538,
+    "offer.check: ok": 175,
+    "offer.check: refused": 767,
+    "offer.sign: ok": 91,
+    "offer.sign: refused": 295,
+    "offer.signing_input: ok": 86,
+    "offer.signing_input: refused": 342,
+    "offer.verify: ok": 65,
+    "offer.verify: refused": 151
+   },
+   "asked": {
+    "canonical": 371,
+    "case.evaluate": 386,
+    "directory.run": 1147,
+    "evidence.assess": 1124,
+    "offer.check": 942,
+    "offer.sign": 386,
+    "offer.signing_input": 428,
+    "offer.verify": 216
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1201
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 318,
+    "canonical: refused": 85,
+    "case.evaluate: ok": 171,
+    "case.evaluate: refused": 225,
+    "directory.run: ok": 691,
+    "directory.run: refused": 431,
+    "directory.run: unsupported": 24,
+    "evidence.assess: ok": 592,
+    "evidence.assess: refused": 563,
+    "offer.check: ok": 143,
+    "offer.check: refused": 788,
+    "offer.sign: ok": 88,
+    "offer.sign: refused": 318,
+    "offer.signing_input: ok": 77,
+    "offer.signing_input: refused": 276,
+    "offer.verify: ok": 58,
+    "offer.verify: refused": 152
+   },
+   "asked": {
+    "canonical": 403,
+    "case.evaluate": 396,
+    "directory.run": 1146,
+    "evidence.assess": 1155,
+    "offer.check": 931,
+    "offer.sign": 406,
+    "offer.signing_input": 353,
+    "offer.verify": 210
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1202
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 299,
+    "canonical: refused": 69,
+    "case.evaluate: ok": 171,
+    "case.evaluate: refused": 229,
+    "directory.run: ok": 669,
+    "directory.run: refused": 478,
+    "directory.run: unsupported": 15,
+    "evidence.assess: ok": 556,
+    "evidence.assess: refused": 564,
+    "offer.check: ok": 159,
+    "offer.check: refused": 809,
+    "offer.sign: ok": 82,
+    "offer.sign: refused": 346,
+    "offer.signing_input: ok": 72,
+    "offer.signing_input: refused": 282,
+    "offer.verify: ok": 36,
+    "offer.verify: refused": 164
+   },
+   "asked": {
+    "canonical": 368,
+    "case.evaluate": 400,
+    "directory.run": 1162,
+    "evidence.assess": 1120,
+    "offer.check": 968,
+    "offer.sign": 428,
+    "offer.signing_input": 354,
+    "offer.verify": 200
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1203
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 271,
+    "canonical: refused": 93,
+    "case.evaluate: ok": 159,
+    "case.evaluate: refused": 216,
+    "directory.run: ok": 651,
+    "directory.run: refused": 485,
+    "directory.run: unsupported": 17,
+    "evidence.assess: ok": 622,
+    "evidence.assess: refused": 579,
+    "offer.check: ok": 137,
+    "offer.check: refused": 787,
+    "offer.sign: ok": 94,
+    "offer.sign: refused": 325,
+    "offer.signing_input: ok": 65,
+    "offer.signing_input: refused": 283,
+    "offer.verify: ok": 71,
+    "offer.verify: refused": 145
+   },
+   "asked": {
+    "canonical": 364,
+    "case.evaluate": 375,
+    "directory.run": 1153,
+    "evidence.assess": 1201,
+    "offer.check": 924,
+    "offer.sign": 419,
+    "offer.signing_input": 348,
+    "offer.verify": 216
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1204
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 268,
+    "canonical: refused": 94,
+    "case.evaluate: ok": 182,
+    "case.evaluate: refused": 204,
+    "directory.run: ok": 624,
+    "directory.run: refused": 440,
+    "directory.run: unsupported": 28,
+    "evidence.assess: ok": 613,
+    "evidence.assess: refused": 582,
+    "offer.check: ok": 156,
+    "offer.check: refused": 773,
+    "offer.sign: ok": 77,
+    "offer.sign: refused": 330,
+    "offer.signing_input: ok": 73,
+    "offer.signing_input: refused": 323,
+    "offer.verify: ok": 57,
+    "offer.verify: refused": 176
+   },
+   "asked": {
+    "canonical": 362,
+    "case.evaluate": 386,
+    "directory.run": 1092,
+    "evidence.assess": 1195,
+    "offer.check": 929,
+    "offer.sign": 407,
+    "offer.signing_input": 396,
+    "offer.verify": 233
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1205
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 312,
+    "canonical: refused": 95,
+    "case.evaluate: ok": 144,
+    "case.evaluate: refused": 209,
+    "directory.run: ok": 650,
+    "directory.run: refused": 497,
+    "directory.run: unsupported": 23,
+    "evidence.assess: ok": 603,
+    "evidence.assess: refused": 571,
+    "offer.check: ok": 149,
+    "offer.check: refused": 795,
+    "offer.sign: ok": 76,
+    "offer.sign: refused": 281,
+    "offer.signing_input: ok": 82,
+    "offer.signing_input: refused": 322,
+    "offer.verify: ok": 48,
+    "offer.verify: refused": 143
+   },
+   "asked": {
+    "canonical": 407,
+    "case.evaluate": 353,
+    "directory.run": 1170,
+    "evidence.assess": 1174,
+    "offer.check": 944,
+    "offer.sign": 357,
+    "offer.signing_input": 404,
+    "offer.verify": 191
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1206
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 319,
+    "canonical: refused": 81,
+    "case.evaluate: ok": 150,
+    "case.evaluate: refused": 202,
+    "directory.run: ok": 642,
+    "directory.run: refused": 454,
+    "directory.run: unsupported": 23,
+    "evidence.assess: ok": 593,
+    "evidence.assess: refused": 588,
+    "offer.check: ok": 168,
+    "offer.check: refused": 782,
+    "offer.sign: ok": 68,
+    "offer.sign: refused": 341,
+    "offer.signing_input: ok": 76,
+    "offer.signing_input: refused": 305,
+    "offer.verify: ok": 44,
+    "offer.verify: refused": 164
+   },
+   "asked": {
+    "canonical": 400,
+    "case.evaluate": 352,
+    "directory.run": 1119,
+    "evidence.assess": 1181,
+    "offer.check": 950,
+    "offer.sign": 409,
+    "offer.signing_input": 381,
+    "offer.verify": 208
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1207
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 292,
+    "canonical: refused": 90,
+    "case.evaluate: ok": 178,
+    "case.evaluate: refused": 202,
+    "directory.run: ok": 647,
+    "directory.run: refused": 514,
+    "directory.run: unsupported": 20,
+    "evidence.assess: ok": 576,
+    "evidence.assess: refused": 594,
+    "offer.check: ok": 182,
+    "offer.check: refused": 780,
+    "offer.sign: ok": 73,
+    "offer.sign: refused": 278,
+    "offer.signing_input: ok": 73,
+    "offer.signing_input: refused": 286,
+    "offer.verify: ok": 53,
+    "offer.verify: refused": 162
+   },
+   "asked": {
+    "canonical": 382,
+    "case.evaluate": 380,
+    "directory.run": 1181,
+    "evidence.assess": 1170,
+    "offer.check": 962,
+    "offer.sign": 351,
+    "offer.signing_input": 359,
+    "offer.verify": 215
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1208
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 317,
+    "canonical: refused": 77,
+    "case.evaluate: ok": 174,
+    "case.evaluate: refused": 222,
+    "directory.run: ok": 648,
+    "directory.run: refused": 476,
+    "directory.run: unsupported": 19,
+    "evidence.assess: ok": 617,
+    "evidence.assess: refused": 570,
+    "offer.check: ok": 150,
+    "offer.check: refused": 751,
+    "offer.sign: ok": 74,
+    "offer.sign: refused": 310,
+    "offer.signing_input: ok": 81,
+    "offer.signing_input: refused": 326,
+    "offer.verify: ok": 44,
+    "offer.verify: refused": 144
+   },
+   "asked": {
+    "canonical": 394,
+    "case.evaluate": 396,
+    "directory.run": 1143,
+    "evidence.assess": 1187,
+    "offer.check": 901,
+    "offer.sign": 384,
+    "offer.signing_input": 407,
+    "offer.verify": 188
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1209
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 321,
+    "canonical: refused": 83,
+    "case.evaluate: ok": 185,
+    "case.evaluate: refused": 228,
+    "directory.run: ok": 684,
+    "directory.run: refused": 479,
+    "directory.run: unsupported": 18,
+    "evidence.assess: ok": 545,
+    "evidence.assess: refused": 568,
+    "offer.check: ok": 153,
+    "offer.check: refused": 729,
+    "offer.sign: ok": 77,
+    "offer.sign: refused": 305,
+    "offer.signing_input: ok": 90,
+    "offer.signing_input: refused": 326,
+    "offer.verify: ok": 45,
+    "offer.verify: refused": 164
+   },
+   "asked": {
+    "canonical": 404,
+    "case.evaluate": 413,
+    "directory.run": 1181,
+    "evidence.assess": 1113,
+    "offer.check": 882,
+    "offer.sign": 382,
+    "offer.signing_input": 416,
+    "offer.verify": 209
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1210
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 326,
+    "canonical: refused": 96,
+    "case.evaluate: ok": 178,
+    "case.evaluate: refused": 203,
+    "directory.run: ok": 693,
+    "directory.run: refused": 458,
+    "directory.run: unsupported": 19,
+    "evidence.assess: ok": 572,
+    "evidence.assess: refused": 575,
+    "offer.check: ok": 159,
+    "offer.check: refused": 764,
+    "offer.sign: ok": 73,
+    "offer.sign: refused": 290,
+    "offer.signing_input: ok": 69,
+    "offer.signing_input: refused": 319,
+    "offer.verify: ok": 46,
+    "offer.verify: refused": 160
+   },
+   "asked": {
+    "canonical": 422,
+    "case.evaluate": 381,
+    "directory.run": 1170,
+    "evidence.assess": 1147,
+    "offer.check": 923,
+    "offer.sign": 363,
+    "offer.signing_input": 388,
+    "offer.verify": 206
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1211
+  },
+  {
+   "answers_of_the_first_program": {
+    "canonical: ok": 296,
+    "canonical: refused": 72,
+    "case.evaluate: ok": 164,
+    "case.evaluate: refused": 217,
+    "directory.run: ok": 670,
+    "directory.run: refused": 498,
+    "directory.run: unsupported": 25,
+    "evidence.assess: ok": 591,
+    "evidence.assess: refused": 597,
+    "offer.check: ok": 173,
+    "offer.check: refused": 764,
+    "offer.sign: ok": 93,
+    "offer.sign: refused": 265,
+    "offer.signing_input: ok": 81,
+    "offer.signing_input: refused": 299,
+    "offer.verify: ok": 47,
+    "offer.verify: refused": 148
+   },
+   "asked": {
+    "canonical": 368,
+    "case.evaluate": 381,
+    "directory.run": 1193,
+    "evidence.assess": 1188,
+    "offer.check": 937,
+    "offer.sign": 358,
+    "offer.signing_input": 380,
+    "offer.verify": 195
+   },
+   "count": 5000,
+   "disagreements": 0,
+   "generator": "sha256:98e67a9aaa5fbb94747f17c4cd2bf34546eb56f3b1ad5b27c835269994504853",
+   "kinds": {},
+   "programs": {
+    "wwaa-sdk": "358e4c8",
+    "wwap-go": "sixth version after its second correction"
+   },
+   "seed": 1212
   }
  ],
- "note": "Generated inputs without expected answers. The first run compared the versions that had passed all 437 cases of that time. The final runs use seeds that no correction was made with. The interim runs show the versions between them. The generator changed on the way: it makes more orderly corrections of evidence, rows from a later time and amounts that are only a space. After the second reader of the final review it also makes records above the size limit, records of other versions with good and with wrong signatures, bodies with nine signatures, digests as names of rows, accounts of the start allocation and empty members of a unit. After the third reader it also makes texts that are no signature. The seeds 201 to 212 ran with the first of these three generators and showed no difference.",
+ "note": "Generated inputs without expected answers. The first run compared the versions that had passed all 437 cases of that time. The final runs use seeds that no correction was made with. The interim runs show the versions between them. The generator changed on the way: it makes more orderly corrections of evidence, rows from a later time and amounts that are only a space. After the second reader of the final review it also makes records above the size limit, records of other versions with good and with wrong signatures, bodies with nine signatures, digests as names of rows, accounts of the start allocation and empty members of a unit. After the third reader it also makes texts that are no signature. After the fifth and the sixth it also makes endpoints with unusual characters, rows and facts as text, malformed needs, retired keys that come back, other version names, wrong numbers under a good signature, deep nesting and records around 1048576 bytes. The seeds 201 to 212 ran with the first of these three generators and showed no difference.",
  "programs": [
   "wwaa-sdk",
   "wwap-go"

@@ -345,7 +345,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "A second operator with its own policy, grant and enforcement state",
    "runs": [
@@ -364,7 +364,7 @@
    "native_library": "Automerge (local)",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "Automerge histories were replayed with the real library. No independent replica owner took part.",
    "runs": [
@@ -383,7 +383,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "No registry of another project was read or written",
    "runs": [
@@ -402,7 +402,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "No MCP, A2A or AGNTCY library was exercised",
    "runs": [
@@ -421,7 +421,7 @@
    "native_library": "x402 core (local)",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "Local objects of the x402 library only. No facilitator, no chain, no payment.",
    "runs": [
@@ -440,7 +440,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "OpenStay is one local operator with synthetic owners",
    "runs": [
@@ -459,7 +459,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "No publisher, repository or identifier registry took part",
    "runs": [
@@ -478,7 +478,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "No automation platform was exercised",
    "runs": [
@@ -497,7 +497,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_verticals.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_verticals.py"
    ],
    "gap": "A simulation with invented markets. No field data.",
    "runs": [
@@ -516,7 +516,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: Deployment-wide P0 integration or bundle negotiation",
    "runs": [
@@ -535,7 +535,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_spine_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_spine_composition.py"
    ],
    "gap": "Whole chapter: L1. Missing: Cross-owner revocation, policy epoch service and branch merge",
    "runs": [
@@ -554,7 +554,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: Validate the issuer, attribution fractions or earned claims",
    "runs": [
@@ -573,7 +573,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_wwap_wire.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_wwap_wire.py"
    ],
    "gap": "Whole chapter: L1. Missing: General service negotiation, third-party effect verification and delivery guarantees",
    "runs": [
@@ -592,7 +592,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: An entitlement issuer, every later disclosure or propagation of revocation",
    "runs": [
@@ -623,7 +623,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_vouch_d183.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_vouch_d183.py"
    ],
    "gap": "Whole chapter: L1. Missing: Proving real use, rights lineage or independent beneficiary payment",
    "runs": [
@@ -642,7 +642,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_economic_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_economic_composition.py"
    ],
    "gap": "Whole chapter: L1. Missing: Independent consent, multilateral netting, cross-book finality and external recovery",
    "runs": [
@@ -661,7 +661,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_liquidity_observer.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_liquidity_observer.py"
    ],
    "gap": "Whole chapter: L1. Missing: Live evidence collection, market calibration and monetary authority",
    "runs": [
@@ -728,7 +728,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: An independent archive, live grant, authority continuity or proof of non-use",
    "runs": [
@@ -771,7 +771,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_economic_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_economic_composition.py"
    ],
    "gap": "Whole chapter: L1. Missing: Verify identity, provenance and collateral externally. Scores grant no adjudication or spend",
    "runs": [
@@ -814,7 +814,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_wwap_wire.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_wwap_wire.py"
    ],
    "gap": "Whole chapter: L1. Missing: Federated discovery, routing authority, AgentFacts, NANDA, MCP or A2A gateways",
    "runs": [
@@ -833,7 +833,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_compute_scope.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_compute_scope.py"
    ],
    "gap": "Whole chapter: L1. Missing: Worker marketplace, arbitrary jobs, pay-per-stream cancellation or independent metering",
    "runs": [
@@ -852,7 +852,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_commerce.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_commerce.py"
    ],
    "gap": "Whole chapter: L1. Missing: Independent inventory, a production merchant or an external processor",
    "runs": [
@@ -931,8 +931,8 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_salon_guidance.py",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_wwap_wire.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_salon_guidance.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_wwap_wire.py"
    ],
    "gap": "Whole chapter: L1. Missing: A complete personal agent, arbitrary tool mediation or offline rights fencing",
    "runs": [
@@ -963,7 +963,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: Production deployment, replicated coordination and operational supervision",
    "runs": [
@@ -1030,7 +1030,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "Whole chapter: L1. Missing: Independent writers, restored copies, offline grants and full mesh failover",
    "runs": [
@@ -1049,7 +1049,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_crypto_signer.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_crypto_signer.py"
    ],
    "gap": "Whole chapter: L1. Missing: Fleet-wide policy rotation, historical revalidation or independent certification",
    "runs": [
@@ -1092,7 +1092,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_vouch_d183.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_vouch_d183.py"
    ],
    "gap": "Whole chapter: L1. Missing: Independent seller funding, extension, appeal funding and automatic repair",
    "runs": [
@@ -1111,7 +1111,7 @@
    "native_library": "none",
    "operators": "one",
    "evidence": [
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_commerce_t17.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_commerce_t17.py"
    ],
    "gap": "Whole chapter: L1. Missing: Live card, bank, ACH, chain or KNC adapters, a remote execution fence or cross-region writer service",
    "runs": [
@@ -1131,9 +1131,9 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_commerce.py",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_commerce_composition.py",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_commerce_t17.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_commerce.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_commerce_composition.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_commerce_t17.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1153,7 +1153,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_spine_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_spine_composition.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1214,7 +1214,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py",
     "https://github.com/worldwideagent/wwaa-poc/blob/63d24e6a594568a43a12de6efb7ef8940e8f17f4/tests/protocol/node/test_r2_memory_border_owner_housekeeping.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
@@ -1256,7 +1256,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1276,7 +1276,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_economic_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_economic_composition.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1296,7 +1296,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_economic_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_economic_composition.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1316,7 +1316,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_economic_composition.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_economic_composition.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1356,7 +1356,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1390,7 +1390,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1494,7 +1494,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1514,8 +1514,8 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_cross_authority.py",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_cross_authority.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1535,8 +1535,8 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_compute_scope.py",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_receipt_durability.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_compute_scope.py",
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_receipt_durability.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [
@@ -1634,7 +1634,7 @@
    "operators": "one",
    "evidence": [
     "composition/register.json",
-    "https://github.com/worldwideagent/wwaa/blob/01b50f775d90c09c2d81d5a84faec3873b62cbf1/tests/test_protocol_invariants.py"
+    "https://github.com/worldwideagent/wwaa/blob/79d3b79812157d882e747de30e286b8e56156c53/tests/test_protocol_invariants.py"
    ],
    "gap": "One synthetic operator. The tests cover selected traces of this interaction.",
    "runs": [

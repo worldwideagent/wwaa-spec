@@ -4,7 +4,7 @@
 
 ## Recommendation
 
-**READY WITH DOCUMENTED LIMITATIONS**, for a merge as proposed and experimental text and code. No finding of severity P0 or P1 is open.
+**READY WITH DOCUMENTED LIMITATIONS**, for a merge as proposed and experimental text and code. No finding of severity P0 or P1 is open. An earlier edition of this report said the same while the size limit of a record was still open. Two more readers found that, and it is corrected ([V-01](FINAL-REVIEW.md)).
 
 | Question | Answer |
 | --- | --- |
@@ -22,7 +22,7 @@ A merge does not activate anything. The profile stays a proposal, KNC gets no ne
 | Text at the start | [`wwaa-spec` 8ca5682](https://github.com/worldwideagent/wwaa-spec/tree/8ca5682532209a8e01df421c9897cc2ad97d373a), branch `review/core-104-service-discovery` |
 | SDK at the start | [`wwaa` bf867c8](https://github.com/worldwideagent/wwaa/tree/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c), branch `review/core-104-service-discovery` |
 | Main branches brought in by merge | `wwaa-spec` `703755c`, `wwaa` `4536b6e`. They contain CORE-101 to CORE-103 |
-| Result | `wwaa-spec` branch [`integration/core-104-independent-conformance`](https://github.com/worldwideagent/wwaa-spec/tree/integration/core-104-independent-conformance) · `wwaa` [`01b50f7`](https://github.com/worldwideagent/wwaa/tree/01b50f775d90c09c2d81d5a84faec3873b62cbf1) on the branch of the same name |
+| Result | `wwaa-spec` branch [`integration/core-104-independent-conformance`](https://github.com/worldwideagent/wwaa-spec/tree/integration/core-104-independent-conformance) · `wwaa` [`79d3b79`](https://github.com/worldwideagent/wwaa/tree/79d3b79812157d882e747de30e286b8e56156c53) on the branch of the same name |
 | OpenStay | `wwaa-poc` `63d24e6`. Not changed by this work |
 
 The review branches of the start stay as they are. The history of both integration branches contains them.
@@ -32,8 +32,8 @@ The review branches of the start stay as they are. The history of both integrati
 | Area | Change |
 | --- | --- |
 | CORE-105 | New proposal: what a claim of independent implementation has to show, six levels, and rules for a result that others can repeat or contest |
-| Profile of CORE-104 | One rule for every place where a reader had to guess: numbers, text, endpoints, limits, classes of refusal, arrival of records, incomplete answers, the reference of evidence, the counting of evidence |
-| Suite | [584 cases](../../README.md) with the sentence of the text behind each one, a runner for any number of programs, generated inputs, schemas, a matrix that refuses a level without evidence |
+| Profile of CORE-104 | One rule for every place where a reader was seen to guess: numbers, text, endpoints, limits, classes of refusal, arrival of records, incomplete answers, the reference of evidence, the counting of evidence |
+| Suite | [819 cases](../../README.md) with the sentence of the text behind each one, a runner for any number of programs, generated inputs, schemas, a matrix that refuses a level without evidence |
 | Python SDK | Follows the exact text. Adds completeness, hard filters, several signatures, the expired state, kits that read the records of their area |
 | Go program | A new implementation from the text alone, frozen before the first comparison, corrected in separate commits |
 | Reading copy | [Markdown](../../../../docs/proposals/service-discovery/WWAA-CORE-104-review.md) and [PDF](../../../../docs/proposals/service-discovery/WWAA-CORE-104-review.pdf), the edition 5.6.3 with CORE-104 and CORE-105, marked as a review copy |
@@ -42,10 +42,10 @@ The review branches of the start stay as they are. The history of both integrati
 
 | Source | P0 | P1 | P2 | P3 | Open |
 | --- | --- | --- | --- | --- | --- |
-| [Differences between the programs](CROSS-IMPLEMENTATION-DISCREPANCIES.md) | 0 | 8 | 21 | 11 | none |
+| [Differences between the programs](CROSS-IMPLEMENTATION-DISCREPANCIES.md) | 0 | 11 | 27 | 13 | none |
 | [Architecture](CORE-104-ARCHITECTURE-REVIEW.md) | 0 | 5 | 1 | 1 | A-06, P2: a signed form for the checkpoint of a retired key |
 | [Economics](CORE-104-ECONOMIC-REVIEW.md) | 0 | 5 | 1 | 0 | none |
-| [Final review](FINAL-REVIEW.md) | 0 | 29 | 10 | 4 | R-09, P2: the suite does not examine names of sources, age and truncation |
+| [Final review](FINAL-REVIEW.md) | 0 | 36 | 22 | 8 | R-09, P2: the suite does not examine names of sources, age and truncation. V-17, P2: three points that need a decision and not a correction |
 | [Developer experience](CORE-104-DEVELOPER-EXPERIENCE.md) | 0 | 0 | 6 | 5 | DX-001 and DX-002, P2: a check of a folder cannot read terms or compare an offer with a program. The output says so |
 
 Some findings describe the same fault from two sides.
@@ -54,9 +54,9 @@ Some findings describe the same fault from two sides.
 
 | Examination | Result |
 | --- | --- |
-| Python SDK, all tests | 649 passed, none failed, none skipped, with the test of a real signer in its own process |
+| Python SDK, all tests | 743 passed, none failed, none skipped, with the test of a real signer in its own process |
 | Go program | `go vet`, `go test` and `go test -race` without a finding |
-| Both programs, all four directions | 584 cases give 1510 right answers, none wrong, none unsupported, none open. Handovers of state between the programs: 500 right |
+| Both programs, all four directions | 819 cases give 2178 right answers, none wrong, none unsupported, none open. Handovers of state between the programs: 740 right |
 | Generated inputs | 60,000 in 12 runs with new seeds, no difference. The first run had 86 in 1,500 |
 | Specification | `composition/check.py fast` and the checks of the edition 5.6.3 pass. The release check refuses, as it has to: there is no production evidence |
 | Composition | 15 composed situations pass. The checks of CORE-101 to CORE-103 pass with the new SDK |
@@ -123,6 +123,11 @@ All nine areas (standing, memory, discovery, interoperability, payment, commerce
 | Withdrawals are kept without an end (profile, section 5) | Open. The space for them has no limit in the text, and a full reader refuses new keys and says so |
 | Comparison of the reference of evidence between programs | Published vectors only. The interface has no operation for it |
 | Release checks of the edition: evidence of production interactions | Fail on purpose until such evidence exists |
+| Who may correct the text or promote a feature (CORE-105, open points) | Not settled. The people who run this project have to decide it |
+| What a directory leaves out, and a first chance for a newcomer (profile, section 5) | Open. The profile has no rule for either |
+| A power cut while the Go command saves | Not tested |
+| Rules without a case ([open points](../../OPEN-POINTS.md)) | Listed one by one |
+| Independence after corrections that somebody guided (CORE-105, open points) | Not settled. Only the first Go version shows what the text alone gives |
 | A second reader of the last corrections who has not seen the first comparison | Done with outside coding agents, see the [final review](FINAL-REVIEW.md). A person from another organization has not read it |
 
 ## For the maintainers

@@ -18,6 +18,7 @@
 | Third version | The text had become more exact after [generated inputs](differential.json). An agent got the changed sentences and no example of what had failed |
 | Fourth version | The same again after the [final review](FINAL-REVIEW.md) and the next inputs. Another agent then corrected the handover of state in two steps, from the text |
 | Fifth version | After the second reader of the final review. An agent got the changed sentences and the faults that the reader had found in the Go program, and no new case. Another agent then corrected it in two steps from the text |
+| Sixth version | After the fifth and the sixth reader. An agent got the changed sentences and the faults that the readers had found in the Go program, and no new case. Four more sessions then corrected it from sentences that had become exact since |
 | History | Each version is a commit of its own |
 
 The complete record, with the tasks, the digests and the checks of the sandbox, is in the [clean-room folder](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go/cleanroom). The declarations of the [first](declarations/go.json) and the [present](declarations/go-corrected.json) version state each dimension of independence.
@@ -55,6 +56,13 @@ A known case that passes shows that a fault did not come back. Only a question t
 | Fifth | The 56 cases for these seven points | All right at the first attempt |
 | Fifth | 10,000 inputs of the extended generator | 5 answers differ, because the text left a point open: `XD-039` |
 | Fifth | 25 examples that a third reader worked out by hand | All right. One fault on the Python side: `XD-040` |
+| Fifth | 60,000 generated inputs with twelve new seeds | No difference |
+| Fifth | Questions of a fifth and a sixth reader | Faults or open points in one program or both: `XD-041` to `XD-049`. The generator had never made such inputs |
+| Sixth | The 229 cases that followed | 227 right at the first attempt. In the other two the text had not said clearly that each value of a need is checked by itself |
+| Sixth | 10,000 inputs of the extended generator | 106 answers differ. 69 come from the same two cases, one from `XD-050` and 36 from `XD-051` |
+| Sixth | 16,000 more inputs | 57 answers differ, all from `XD-051`. In 49 of them the Go program already followed the rule that the text has now |
+| Sixth | 60,000 more inputs with twelve new seeds | No difference |
+| Sixth | Questions of a seventh reader | Three differences: W-01, W-02 and W-04 of the [final review](FINAL-REVIEW.md) |
 | Both programs at the end | 60,000 generated inputs with twelve new seeds | No difference |
 
 The [list of differences](CROSS-IMPLEMENTATION-DISCREPANCIES.md) says for each one which side was wrong: the text, the Go program, the Python program or the examination.
