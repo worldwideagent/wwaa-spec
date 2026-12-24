@@ -1,0 +1,104 @@
+{
+ "schema": "WWAA-INDEPENDENCE-DECLARATION/0.1",
+ "subject_implementation": {
+  "name": "wwaa-sdk",
+  "version": "5.6.2",
+  "vendor": "WWAA",
+  "language": "Python",
+  "runtime": "CPython 3.12",
+  "source_available": true,
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/wwaa_core"
+ },
+ "compared_against": [
+  {
+   "name": "wwap-go",
+   "version": "first",
+   "vendor": "WWAA",
+   "language": "Go",
+   "runtime": "go1.27.1",
+   "source_available": true,
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go"
+  },
+  {
+   "name": "wwap-go",
+   "version": "corrected",
+   "vendor": "WWAA",
+   "language": "Go",
+   "runtime": "go1.27.1",
+   "source_available": true,
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/implementations/go"
+  }
+ ],
+ "specification": {
+  "revision": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+  "digest": "sha256:ee80e8d8bcc7998a07ae525df66e85148340ae89cb411c073d65dab2d6db26c8",
+  "profile": "WWAP-SERVICE/0.1",
+  "negotiated_profile": "EXAM-ED25519/0.1"
+ },
+ "dimensions": {
+  "source": {
+   "status": "demonstrated",
+   "reason": "It existed before the Go program and contains nothing of it. Its authors also wrote the text."
+  },
+  "language": {
+   "status": "demonstrated",
+   "reason": "Go and Python."
+  },
+  "runtime": {
+   "status": "demonstrated",
+   "reason": "A compiled Go binary and CPython."
+  },
+  "library": {
+   "status": "demonstrated",
+   "reason": "No shared protocol, JSON or cryptographic code. The Go program uses only its standard library. The Python program uses the packages of the SDK. Both implement the same public standards."
+  },
+  "test_author": {
+   "status": "partial",
+   "reason": "A third coding agent wrote the cases from the text and saw neither program. The examiner is the same person who commissioned the programs."
+  },
+  "organization": {
+   "status": "not_demonstrated",
+   "reason": "One person commissioned the text, both programs and the examination."
+  },
+  "infrastructure": {
+   "status": "not_demonstrated",
+   "reason": "Both programs ran on one computer."
+  },
+  "administration": {
+   "status": "not_demonstrated",
+   "reason": "One examiner started both programs and held all test keys."
+  },
+  "evidence_custody": {
+   "status": "not_demonstrated",
+   "reason": "All records are synthetic and lay in one place."
+  },
+  "economic": {
+   "status": "not_demonstrated",
+   "reason": "Both programs were made for the same project."
+  }
+ },
+ "shared_dependencies": [
+  "Its authors wrote the profile and the published vectors",
+  "The commissioning person and the examination computer"
+ ],
+ "independent_phase": {
+  "started_at": "before 2026-12-23",
+  "first_result_preserved": true,
+  "first_result_reference": "conformance/independent-implementation/reports/core-104/first-examination/README.md",
+  "consulted_other_implementation": false,
+  "later_corrections": [
+   "The corrections of this review follow the corrected text and the examination cases",
+   "The examined state is commit 763f9cad61c68ddf4be802816b8e90039a9adf54 of the SDK repository. The program existed before this examination, at commit bf867c81294f541ebd15d1507a0dda5fe8ea7c7c, for the text at commit 8ca5682532209a8e01df421c9897cc2ad97d373a of the specification repository"
+  ]
+ },
+ "declarant": {
+  "name": "Examiner of CORE-104",
+  "organization": null,
+  "declared_at": "2026-12-23"
+ },
+ "limits": [
+  "The authors of this program know what the text was meant to say. So it cannot show that the text is sufficient. Only the Go program can",
+  "No claim of organizational or operator independence",
+  "The digest is the one that runners/run.py writes into a result, over every text that sets a rule"
+ ]
+}

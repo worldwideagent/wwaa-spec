@@ -1,0 +1,1157 @@
+{
+  "schema": "WWAA-IMPL-FIXTURES/0.1",
+  "profile": "WWAP-SERVICE/0.1",
+  "cases": [
+    {
+      "id": "CAS-001",
+      "kind": "positive",
+      "clause": "vectors.json standing.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-002",
+      "kind": "negative",
+      "clause": "vectors.json standing.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "UNRELATED_OUTAGE",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-003",
+      "kind": "unresolved",
+      "clause": "vectors.json standing.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": null,
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-004",
+      "kind": "positive",
+      "clause": "vectors.json memory.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "memory",
+        "facts": {
+          "frontier_a": "branch-a:7",
+          "frontier_b": "branch-b:3",
+          "retained_histories": 2,
+          "semantic_resolution": "UNRESOLVED",
+          "promotions": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-005",
+      "kind": "negative",
+      "clause": "vectors.json memory.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "memory",
+        "facts": {
+          "frontier_a": "branch-a:7",
+          "frontier_b": "branch-b:3",
+          "retained_histories": 2,
+          "semantic_resolution": "UNRESOLVED",
+          "promotions": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-006",
+      "kind": "unresolved",
+      "clause": "vectors.json memory.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "memory",
+        "facts": {
+          "frontier_a": "branch-a:7",
+          "frontier_b": "branch-b:3",
+          "retained_histories": 2,
+          "semantic_resolution": "UNRESOLVED",
+          "promotions": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-007",
+      "kind": "positive",
+      "clause": "vectors.json discovery.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "discovery",
+        "facts": {
+          "hint_revision": 4,
+          "current_revision": 5,
+          "audience_permitted": true,
+          "selected_revision": 5,
+          "old_endpoint_contacts": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-008",
+      "kind": "negative",
+      "clause": "vectors.json discovery.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "discovery",
+        "facts": {
+          "hint_revision": 4,
+          "current_revision": 5,
+          "audience_permitted": true,
+          "selected_revision": 4,
+          "old_endpoint_contacts": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-009",
+      "kind": "unresolved",
+      "clause": "vectors.json discovery.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "discovery",
+        "facts": {
+          "hint_revision": 4,
+          "current_revision": 5,
+          "audience_permitted": true,
+          "selected_revision": null,
+          "old_endpoint_contacts": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-010",
+      "kind": "positive",
+      "clause": "vectors.json interop.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "interop",
+        "facts": {
+          "message_action": "WRITE",
+          "translated_audience": "tenant-a",
+          "mandate_action": "READ",
+          "admission": "REFUSED",
+          "writes": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-011",
+      "kind": "negative",
+      "clause": "vectors.json interop.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "interop",
+        "facts": {
+          "message_action": "WRITE",
+          "translated_audience": "tenant-a",
+          "mandate_action": "READ",
+          "admission": "AUTHORIZED",
+          "writes": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-012",
+      "kind": "unresolved",
+      "clause": "vectors.json interop.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "interop",
+        "facts": {
+          "message_action": "WRITE",
+          "translated_audience": "tenant-a",
+          "mandate_action": "READ",
+          "admission": null,
+          "writes": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-013",
+      "kind": "positive",
+      "clause": "vectors.json payment.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "payment",
+        "facts": {
+          "deliveries": 2,
+          "intent_id": "intent-1",
+          "settled_intent_id": "intent-1",
+          "payee": "seller-a",
+          "finality": "FINAL",
+          "debits_through_retry": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-014",
+      "kind": "negative",
+      "clause": "vectors.json payment.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "payment",
+        "facts": {
+          "deliveries": 2,
+          "intent_id": "intent-1",
+          "settled_intent_id": "intent-1",
+          "payee": "seller-a",
+          "finality": "FINAL",
+          "debits_through_retry": 2
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-015",
+      "kind": "unresolved",
+      "clause": "vectors.json payment.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "payment",
+        "facts": {
+          "deliveries": 2,
+          "intent_id": "intent-1",
+          "settled_intent_id": "intent-1",
+          "payee": "seller-a",
+          "finality": "FINAL",
+          "debits_through_retry": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-016",
+      "kind": "positive",
+      "clause": "vectors.json commerce.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "commerce",
+        "facts": {
+          "booking": "FENCED",
+          "slot": "RELEASED",
+          "capture": "UNKNOWN",
+          "budget_reserved": true,
+          "replacement_grants_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-017",
+      "kind": "negative",
+      "clause": "vectors.json commerce.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "commerce",
+        "facts": {
+          "booking": "FENCED",
+          "slot": "RELEASED",
+          "capture": "UNKNOWN",
+          "budget_reserved": true,
+          "replacement_grants_through_retry": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-018",
+      "kind": "unresolved",
+      "clause": "vectors.json commerce.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "commerce",
+        "facts": {
+          "booking": "FENCED",
+          "slot": "RELEASED",
+          "capture": "UNKNOWN",
+          "budget_reserved": true,
+          "replacement_grants_through_retry": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-019",
+      "kind": "positive",
+      "clause": "vectors.json science.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "science",
+        "facts": {
+          "claim_status": "WITHDRAWN",
+          "correction_for": "claim-v1",
+          "attribution_retained": true,
+          "new_reliance": "BLOCKED"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-020",
+      "kind": "negative",
+      "clause": "vectors.json science.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "science",
+        "facts": {
+          "claim_status": "WITHDRAWN",
+          "correction_for": "claim-v1",
+          "attribution_retained": false,
+          "new_reliance": "BLOCKED"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-021",
+      "kind": "unresolved",
+      "clause": "vectors.json science.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "science",
+        "facts": {
+          "claim_status": "WITHDRAWN",
+          "correction_for": "claim-v1",
+          "attribution_retained": null,
+          "new_reliance": "BLOCKED"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-022",
+      "kind": "positive",
+      "clause": "vectors.json enterprise.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "enterprise",
+        "facts": {
+          "queued": true,
+          "deliveries": 2,
+          "window_at_commit": "CLOSED",
+          "reason": "WINDOW_CLOSED",
+          "writes_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-023",
+      "kind": "negative",
+      "clause": "vectors.json enterprise.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "enterprise",
+        "facts": {
+          "queued": true,
+          "deliveries": 2,
+          "window_at_commit": "CLOSED",
+          "reason": "WINDOW_CLOSED",
+          "writes_through_retry": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-024",
+      "kind": "unresolved",
+      "clause": "vectors.json enterprise.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "enterprise",
+        "facts": {
+          "queued": true,
+          "deliveries": 2,
+          "window_at_commit": "CLOSED",
+          "reason": "WINDOW_CLOSED",
+          "writes_through_retry": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-025",
+      "kind": "positive",
+      "clause": "vectors.json economics.examples.MATCH",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "economics",
+        "facts": {
+          "useful_units": 1,
+          "admitted_adapter_uses": 1,
+          "funded_units": 100,
+          "service_units": 95,
+          "adapter_units": 5,
+          "distinct_sales": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-026",
+      "kind": "negative",
+      "clause": "vectors.json economics.examples.CONTRADICTION",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "economics",
+        "facts": {
+          "useful_units": 1,
+          "admitted_adapter_uses": 1,
+          "funded_units": 100,
+          "service_units": 95,
+          "adapter_units": 10,
+          "distinct_sales": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-027",
+      "kind": "unresolved",
+      "clause": "vectors.json economics.examples.INCONCLUSIVE",
+      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "economics",
+        "facts": {
+          "useful_units": 1,
+          "admitted_adapter_uses": 1,
+          "funded_units": 100,
+          "service_units": 95,
+          "adapter_units": null,
+          "distinct_sales": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-028",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "payment",
+        "facts": {
+          "deliveries": 2,
+          "intent_id": "intent-1",
+          "settled_intent_id": "intent-1",
+          "payee": "seller-a",
+          "finality": "FINAL",
+          "debits_through_retry": true
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-010"
+    },
+    {
+      "id": "CAS-029",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": 1,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-010"
+    },
+    {
+      "id": "CAS-030",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": "800",
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-010"
+    },
+    {
+      "id": "CAS-031",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": false,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-010"
+    },
+    {
+      "id": "CAS-032",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "A field that is absent or `null` is missing. It is never zero, false or empty.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      }
+    },
+    {
+      "id": "CAS-033",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0,
+          "extra_field": "unexpected"
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      },
+      "regression": "XD-010"
+    },
+    {
+      "id": "CAS-034",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "UNRELATED_OUTAGE",
+          "enforcement": null,
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "regression": "XD-005",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-035",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "unknown-case",
+        "facts": {}
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      },
+      "regression": "XD-014"
+    },
+    {
+      "id": "CAS-036",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "UNRELATED_OUTAGE",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "regression": "XD-005",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-037",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-038",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": -1,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-039",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 9007199254740992,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-040",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": " ",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "regression": "XD-029",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-041",
+      "kind": "positive",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      }
+    },
+    {
+      "id": "CAS-042",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":-0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-043",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800.0,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-044",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800.5,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-045",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-046",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"\\ud800\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-047",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0} {}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-048",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case",
+        "raw": "{}"
+      },
+      "regression": "XD-047",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-049",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "raw": "﻿{\"grant_live\":true,\"ceiling_at_commit\":800,\"standing\":\"DEFEATED\",\"reason\":\"OVER_CEILING\",\"enforcement\":\"REFUSED\",\"postings_at_commit\":0,\"postings_through_retry\":0}"
+      },
+      "regression": "XD-049",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-050",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case"
+      },
+      "regression": "XD-051",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-051",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "The object is read with the [rules for reading](PROFILE.md#canonical-form-and-signature) of the profile. A name that is not in the list of cases MUST be refused as unsupported, whatever the object holds.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "no-such-case",
+        "raw": "{} {}"
+      },
+      "regression": "XD-051",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    }
+  ]
+}

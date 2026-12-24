@@ -1,0 +1,129 @@
+{
+  "schema": "WWAA-EXAM-RESULT/0.1",
+  "examiner": {
+    "name": "independent-examiner",
+    "tool": "conformance/independent-implementation/runners/run.py",
+    "tool_version": "0.3",
+    "tool_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "run_at": "2026-12-24T10:00:00Z"
+  },
+  "specification": {
+    "revision": "WWAA v5.6.2 + CORE-104 review 2026-12-23",
+    "digest": null,
+    "profile": "WWAP-SERVICE/0.1",
+    "auth_profile": "EXAM-ED25519/0.1"
+  },
+  "environment": {
+    "os": "Darwin",
+    "arch": "x86_64",
+    "python_version": "3.9.6",
+    "notes": "Single-host stdio examination."
+  },
+  "qualification": {
+    "level": "L3",
+    "capability": "WWAP-SERVICE/0.1 discovery and evidence assessment",
+    "native_library": false,
+    "status": "experimental"
+  },
+  "implementations": [
+    {
+      "name": "acme-wwap-engine",
+      "version": "0.1.0",
+      "vendor": "Acme Systems Ltd.",
+      "source_available": false,
+      "source_reference": null,
+      "command": "./acme-wwap-exam",
+      "capabilities": null,
+      "independence_declaration": "examples/independence-declaration.example.json"
+    },
+    {
+      "name": "go-wwap-exam",
+      "version": "0.1.0",
+      "vendor": "Independent Contributor B",
+      "source_available": true,
+      "source_reference": "git:0123456789abcdef",
+      "command": "./go-wwap-exam",
+      "capabilities": null,
+      "independence_declaration": null
+    }
+  ],
+  "inputs": {
+    "fixtures": [
+      {
+        "file": "canonical.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "case_count": 20
+      }
+    ],
+    "keys_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "signers": ["acme-wwap-engine", "go-wwap-exam"],
+    "filter_prefix": null
+  },
+  "summary": {
+    "total_cases": 1,
+    "pass": 2,
+    "fail": 0,
+    "unsupported": 0,
+    "open": 0,
+    "skipped": 0,
+    "disagreements": 0,
+    "disagreements_open": 0,
+    "handover_pass": 0,
+    "handover_fail": 0,
+    "handover_unsupported": 0,
+    "programs_without_pass": [],
+    "directions_without_pass": [],
+    "exit_code": 0
+  },
+  "directions": [
+    {
+      "signer": "acme-wwap-engine",
+      "consumer": "acme-wwap-engine",
+      "pass": 1,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": "acme-wwap-engine",
+      "consumer": "go-wwap-exam",
+      "pass": 1,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    }
+  ],
+  "results": [
+    {
+      "case_id": "CAN-001",
+      "file": "canonical.json",
+      "op": "canonical",
+      "kind": "positive",
+      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
+      "signer": null,
+      "impl": "acme-wwap-engine",
+      "outcome": "pass",
+      "open_chosen": null,
+      "response": {
+        "id": "r-2",
+        "status": "ok",
+        "value": { "bytes": "7b2261223a322c2262223a317d" }
+      },
+      "detail": ""
+    }
+  ],
+  "disagreements": [],
+  "handovers": [],
+  "skipped": [],
+  "unsupported": [],
+  "limits": [
+    "Synthetic fixtures and public RFC 8032 test keys only.",
+    "Single-host stdio examination; does not demonstrate operator independence (IIC-06)."
+  ]
+}

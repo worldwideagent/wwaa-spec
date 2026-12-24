@@ -1,0 +1,963 @@
+{
+ "schema": "WWAA-REVIEW-RESULTS/0.1",
+ "examined": "2026-12-24",
+ "examiner": "One person with outside coding agents, on two computers. No second operator",
+ "specification": {
+  "repository": "https://github.com/worldwideagent/wwaa-spec",
+  "starting_commit": "8ca5682532209a8e01df421c9897cc2ad97d373a",
+  "main_merged": "703755c2ab14f1f88b860fb66d530f550f443388",
+  "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+  "note": "The commit before the one that adds this file and the reports"
+ },
+ "sdk": {
+  "repository": "https://github.com/worldwideagent/wwaa",
+  "starting_commit": "bf867c81294f541ebd15d1507a0dda5fe8ea7c7c",
+  "main_merged": "4536b6e55bbb68708eede58f4a6040ca6dfe6c9e",
+  "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54"
+ },
+ "runs": [
+  {
+   "id": "SDK-SUITE",
+   "title": "Complete tests of the Python SDK, with the test of a real signer in its own process",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "python -m pytest -q",
+   "environment": {
+    "system": "Linux container",
+    "python": "3.12",
+    "liboqs": "built from the pinned source of the SDK",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "passed": 747,
+    "failed": 0,
+    "skipped": 0
+   },
+   "output_digest": "sha256:014bba6985d97592235297dfc72c61f252f20514b4368332d608cece10191a19",
+   "output_end": [
+    "........................................................................ [ 96%]",
+    "...........................                                              [100%]",
+    "747 passed in 78.70s (0:01:18)"
+   ],
+   "note": "No test was skipped. test_real_signer_subprocess ran with the real post-quantum library",
+   "programs": [
+    "wwaa-sdk"
+   ],
+   "covers": [
+    "tests/test_commerce.py",
+    "tests/test_commerce_composition.py",
+    "tests/test_commerce_effects.py",
+    "tests/test_commerce_standing.py",
+    "tests/test_commerce_t17.py",
+    "tests/test_compute_scope.py",
+    "tests/test_cross_authority.py",
+    "tests/test_crypto_signer.py",
+    "tests/test_economic_composition.py",
+    "tests/test_exam_adapter.py",
+    "tests/test_liquidity_book.py",
+    "tests/test_liquidity_observer.py",
+    "tests/test_liquidity_sales.py",
+    "tests/test_protocol_invariants.py",
+    "tests/test_receipt_durability.py",
+    "tests/test_release_compatibility.py",
+    "tests/test_reliance.py",
+    "tests/test_reliance_limits.py",
+    "tests/test_salon_guidance.py",
+    "tests/test_sdk_scope.py",
+    "tests/test_service_demo.py",
+    "tests/test_service_evidence.py",
+    "tests/test_service_starter.py",
+    "tests/test_services.py",
+    "tests/test_spec_edition.py",
+    "tests/test_spine_composition.py",
+    "tests/test_verticals.py",
+    "tests/test_vouch_d183.py",
+    "tests/test_wwap_wire.py"
+   ]
+  },
+  {
+   "id": "GO-VET",
+   "title": "Go implementation: go vet ./...",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "cd implementations/go && go vet ./...",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "packages_ok": 0,
+    "packages_failed": 0
+   },
+   "output_digest": "sha256:28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+   "output_end": [
+    "exit 0"
+   ]
+  },
+  {
+   "id": "GO-TEST",
+   "title": "Go implementation: go test ./...",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "cd implementations/go && go test ./...",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "packages_ok": 6,
+    "packages_failed": 0
+   },
+   "output_digest": "sha256:29a7b54a09037f1a7afbc770c617d250c2796a44c410c3c889826c5ebd2d595b",
+   "output_end": [
+    "?   \tgithub.com/worldwideagent/wwaa/implementations/go/examples/generate\t[no test files]",
+    "ok  \tgithub.com/worldwideagent/wwaa/implementations/go/wire\t2.601s",
+    "exit 0"
+   ]
+  },
+  {
+   "id": "GO-RACE",
+   "title": "Go implementation: go test -race ./...",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "cd implementations/go && go test -race ./...",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "packages_ok": 6,
+    "packages_failed": 0
+   },
+   "output_digest": "sha256:f0725cf6a7b7f1aa95e8b3d6f14a7945ce490fc15108c678f209f67304c11bab",
+   "output_end": [
+    "?   \tgithub.com/worldwideagent/wwaa/implementations/go/examples/generate\t[no test files]",
+    "ok  \tgithub.com/worldwideagent/wwaa/implementations/go/wire\t5.144s",
+    "exit 0"
+   ]
+  },
+  {
+   "id": "CROSS-EXAM",
+   "title": "Both programs, all four directions",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/run.py --impl wwaa-sdk=… --impl wwap-go=… --signer all --expect-open 0",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "pass": 2402
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/CROSS-IMPLEMENTATION-RESULTS.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1601",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1601 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1602",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1602 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1603",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1603 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1604",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1604 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1605",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1605 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1606",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1606 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1607",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1607 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1608",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1608 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1609",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1609 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1610",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1610 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1611",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1611 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "GENERATED-1612",
+   "title": "Generated inputs without expected answers",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python3 -B conformance/independent-implementation/runners/differential.py --seed 1612 --count 5000",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "inputs": 5000,
+    "disagreements": 0
+   },
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/differential.json"
+   ]
+  },
+  {
+   "id": "SPEC-FAST",
+   "title": "Checks of the specification, with CORE-101 to CORE-105 and the reading copy",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python -B composition/check.py fast",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "passed": 102,
+    "failed": 0
+   },
+   "output_digest": "sha256:626d0950f7dd7aedfa56aa9b23c55130f5da1a2eda7917e12b012786e848aac7",
+   "output_end": [
+    "Published manuscript trace: {\"decisions\": 226, \"direct_links\": 89, \"family_only\": 924, \"fixture_only\": 7, \"requirement_candidates\": 1013, \"unlinked_including_fixtures\": 931}",
+    "Checked 28 boundaries and 401 links. Inventory checks do not qualify products.",
+    "exit 0"
+   ],
+   "programs": [
+    "wwaa-spec checks",
+    "wwaa-spec suite"
+   ],
+   "covers": [
+    "composition/test_checker.py",
+    "composition/test_uncertainty.py",
+    "composition/test_review_policy.py",
+    "composition/test_standing.py",
+    "composition/test_reliance.py",
+    "composition/test_reliance_withdrawal.py",
+    "composition/test_pairs.py",
+    "composition/test_service_discovery.py",
+    "composition/test_independent_implementation.py"
+   ]
+  },
+  {
+   "id": "SPEC-SERVICES",
+   "title": "Reading copy matches its sources",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python -B composition/build_reliance.py --services --check && python -B composition/publish_review.py --check",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {},
+   "output_digest": "sha256:b63efe549686fba1f53f3d2a03d2d28573abfc75552f1cc03092147cbbe9c28f",
+   "output_end": [
+    "Markdown: 865 folios and 6 proposals agree, 547 lines",
+    "Matched WWAA-CORE-104-review.pdf SHA256 2b4c8229f2847d88416d23bea3ce517f3cb7ebaeff496dec5bf70c9106d24a3d",
+    "exit 0"
+   ]
+  },
+  {
+   "id": "SPEC-EDITION",
+   "title": "Checks of the published edition",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "The first three steps of ci/composition.yml that need no product checkout",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {},
+   "output_digest": "sha256:674e9dda94a881d31ab0c96962f6dea18b8bffd755938ce77b54244ddc6e6100",
+   "output_end": [
+    "settlement_lab.py rc 0",
+    "policy_lab.py rc 0",
+    "exit 0"
+   ],
+   "note": "The release check has to fail: no production evidence exists. It does"
+  },
+  {
+   "id": "COMPOSITION-SDK",
+   "title": "Checks of CORE-101 to CORE-103 with the SDK: standing, downstream, exchange, scenarios, removed rules, priority, controls",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+   "command": "python -B composition/test_standing_sdk.py, test_downstream.py, downstream/test_exchange.py, test_scenarios.py --memory, scenario_controls.py, coverage/test_priority.py, coverage/controls.py, each with --sdk PATH_OF_THE_SDK",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "parts": 9
+   },
+   "output_digest": "sha256:26937e15604ace62f6715a2f67ea894159cb8f3e751d51f23665830e75c75b30",
+   "output_end": [
+    "Ran 12 tests in 2.040s",
+    "OK",
+    "rc 0"
+   ],
+   "note": "Nine parts, since test_scenarios.py ran in three. The same nine also pass with the SDK revision 121f14a that ci/composition.yml names"
+  },
+  {
+   "id": "COMPOSITION",
+   "title": "Fifteen composed situations with the SDK",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "python -B conformance/independent-implementation/reports/core-104/composition/composition_exam.py PATH_OF_THE_SDK",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "pass": 15
+   },
+   "output_digest": "sha256:cb0fa8b50584aa59b04ce8d14075ca03acdeed44d4ddeab343888ac3618ea167",
+   "output_end": [
+    "{\"expected\":{\"paid_support\":[0,0,0],\"unknown\":3,\"useful\":0},\"id\":\"CM-15\",\"observed\":{\"paid_support\":[0,0,0],\"unknown\":3,\"useful\":0},\"verdict\":\"PASS\"}",
+    "{\"expected\":{\"blanket_refusal_detected\":true,\"positive_control\":[\"PRESERVED\",\"COMMIT\",1,1,0]},\"id\":\"CM-16\",\"observed\":{\"blanket_refusal_detected\":true,\"positive_control\":[\"PRESERVED\",\"COMMIT\",1,1,0]},\"verdict\":\"PASS\"}",
+    "{\"expected\":{\"correlated\":\"GAP\",\"correlated_limits\":[\"shared control\"],\"independent\":\"YES\",\"repeated\":\"YES\"},\"id\":\"CM-17\",\"observed\":{\"correlated\":\"GAP\",\"correlated_limits\":[\"shared control\"],\"independent\":\"YES\",\"repeated\":\"YES\"},\"verdict\":\"PASS\"}"
+   ]
+  },
+  {
+   "id": "ECONOMY",
+   "title": "Eighteen controlled economic cases",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "python -B conformance/independent-implementation/reports/core-104/economics/economic_exam.py PATH_OF_THE_SDK",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "cases": 18
+   },
+   "output_digest": "sha256:2a3ba359431f28fd34ce64ba8c841addefddb2a245b9146159589a08b04364f5",
+   "output_end": [
+    "{\"claim\":\"An observed incumbent ranks before a trial newcomer. The newcomer is not labeled adverse. Without a trial request the newcomer is omitted.\",\"clause\":\"SD-03\",\"expected\":\"Order incumbent then newcomer when trials are requested. Newcomer absent otherwise.\",\"id\":\"established-vs-newcomer\",\"input\":\"Incumbent has eight useful rows and three funders. Newcomer has no rows.\",\"observed\":{\"no_trials\":[{\"adverse\":0,\"expired\":0,\"issuer\":\"incumbent\",\"knc_backers\":3,\"knc_micro\":3,\"sponsored\":false,\"state\":\"OBSERVED\",\"unknown\":0,\"useful\":8}],\"trials\":[{\"adverse\":0,\"expired\":0,\"issuer\":\"incumbent\",\"knc_backers\":3,\"knc_micro\":3,\"sponsored\":false,\"state\":\"OBSERVED\",\"unknown\":0,\"useful\":8},{\"adverse\":0,\"expired\":0,\"issuer\":\"newcomer\",\"knc_backers\":0,\"knc_micro\":0,\"sponsored\":false,\"state\":\"TRIAL\",\"unknown\":0,\"useful\":0}]},\"verdict\":\"BOUNDED\"}",
+    "{\"claim\":\"Verified free use can outrank a shorter paid history. Past eight useful rows, one extra funder outranks further free use.\",\"clause\":\"SD-06\",\"expected\":[\"free-shop\",\"paid-shop\"],\"id\":\"free-service-verified-use\",\"input\":\"Twenty free useful rows against seven paid rows, then against eight paid rows.\",\"observed\":{\"against_eight\":[\"paid-shop\",\"free-shop\"],\"against_seven\":[\"free-shop\",\"paid-shop\"],\"one_free_row_has_no_knc\":{\"free-shop\":{\"adverse\":0,\"expired\":0,\"knc_backers\":0,\"knc_micro\":0,\"unknown\":0,\"useful\":1}}},\"verdict\":\"BOUNDED\"}",
+    "{\"claim\":\"A useful provider who is not a genesis account and shows no KNC fee is still OBSERVED.\",\"clause\":\"SD-05\",\"expected\":{\"genesis_sum_equals_supply\":true,\"knc_micro\":0,\"state\":\"OBSERVED\",\"useful\":1},\"id\":\"no-knc-held\",\"input\":\"One free useful row. No balance is consulted. Genesis total stays at SUPPLY.\",\"observed\":{\"genesis_sum\":10000000000000,\"issuer_in_genesis\":false,\"search\":[{\"adverse\":0,\"expired\":0,\"issuer\":\"unfunded\",\"knc_backers\":0,\"knc_micro\":0,\"sponsored\":false,\"state\":\"OBSERVED\",\"unknown\":0,\"useful\":1}],\"supply\":10000000000000},\"verdict\":\"BOUNDED\"}"
+   ],
+   "evidence": [
+    "conformance/independent-implementation/reports/core-104/economics/economic_exam.jsonl"
+   ],
+   "note": "Three cases stay open on purpose: an undeclared relation, a gross amount entered as a fee, and a change of control behind an unchanged name"
+  },
+  {
+   "id": "VERTICALS",
+   "title": "Demonstration of all nine areas",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
+   "command": "python -m wwaa_core.verticals demo && python -m wwaa_core.service_demo",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "areas": 9
+   },
+   "output_digest": "sha256:f60ff146c7b42b18233a8ed311b842f463b434ea617161461d95fbd303376450",
+   "output_end": [
+    "  }",
+    "}",
+    "exit 0"
+   ]
+  },
+  {
+   "id": "AUTOMERGE",
+   "title": "Reconciliation with the native library @automerge/automerge 3.6.0",
+   "repository": "https://github.com/worldwideagent/wwaa-spec",
+   "commit": "8ca5682532209a8e01df421c9897cc2ad97d373a",
+   "command": "node experiment.mjs, two runs",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "runs": 2,
+    "different_bytes": 0
+   },
+   "output_digest": "sha256:d4c424f5b361543e9f0338fa06787ec75cb1ad73dd5b1de8ff1f926c042c529c",
+   "output_end": [
+    "run 1 exit 0",
+    "run 2 exit 0",
+    "both runs gave the same bytes"
+   ],
+   "note": "Synthetic data. The package was installed before the examination"
+  },
+  {
+   "id": "X402",
+   "title": "Comparison with the native library @x402/core 2.35.0",
+   "repository": "https://github.com/worldwideagent/wwaa",
+   "commit": "ab0d0dd",
+   "command": "node probe.mjs",
+   "environment": {
+    "system": "macOS 15.8.1, x86-64",
+    "python": "3.12",
+    "go": "1.27.1",
+    "network": "not used"
+   },
+   "outcome": "pass",
+   "counts": {
+    "fixtures": 1
+   },
+   "output_digest": "sha256:1148d89ade744475bb383b16bb6773f787fc8f3f1a582bde3395f36c84ef8533",
+   "output_end": [
+    "{\"roundTrips\":[\"payment-required\",\"payment-response\",\"payment-signature\"],\"v2StructuralSchemas\":2,\"rejectedFormatControls\":3,\"unresolvedControls\":13,\"positiveControl\":\"MATCHED_FIXTURE\",\"synthetic\":true}",
+    "exit 0"
+   ],
+   "note": "One synthetic requirement. No payment and no facilitator"
+  },
+  {
+   "id": "OPENSTAY-SUITE",
+   "title": "Complete tests of OpenStay",
+   "repository": "https://github.com/worldwideagent/wwaa-poc",
+   "commit": "63d24e6a594568a43a12de6efb7ef8940e8f17f4",
+   "command": "make test-all, in parts",
+   "environment": {
+    "system": "Linux container",
+    "python": "3.12",
+    "liboqs": "built from the pinned source of the SDK",
+    "network": "not used"
+   },
+   "outcome": "fail",
+   "counts": {
+    "passed": 2901,
+    "failed": 1,
+    "skipped": 0
+   },
+   "output_digest": "sha256:64140815d5cc3a03f088d552a5f0e53c2c5bd03a3b3cfbc728427cd4a13e7ef6",
+   "output_end": [
+    "INSPECT-0    106 passed, 1 warning in 10.17s | INSPECT-0 exit 0",
+    "missing: none",
+    "TOTAL passed 2901 failed 1 skipped 0 in 254 s"
+   ],
+   "note": "The failure existed before and has nothing to do with this work: a fixed wait in LEDGER-0 is too short on a loaded computer. With a wait of 5 seconds it passes 100 of 100 times. The main branch has only changed documents since that commit",
+   "programs": [
+    "OpenStay"
+   ],
+   "covers": [
+    "tests/apps/nomad_client/test_amount_provenance.py",
+    "tests/apps/nomad_client/test_screens_and_flows.py",
+    "tests/apps/nomad_client/test_sdk_node_mode.py",
+    "tests/apps/nomad_client/test_security_and_boundaries.py",
+    "tests/apps/nomad_client/test_transfer.py",
+    "tests/apps/openstay_host/test_act1_real_feed.py",
+    "tests/apps/openstay_host/test_amount_provenance.py",
+    "tests/apps/openstay_host/test_boundaries.py",
+    "tests/apps/openstay_host/test_closure_ui.py",
+    "tests/apps/openstay_host/test_entrypoint.py",
+    "tests/apps/openstay_host/test_forms.py",
+    "tests/apps/openstay_host/test_fresh_provider.py",
+    "tests/apps/openstay_host/test_health.py",
+    "tests/apps/openstay_host/test_inbox_story.py",
+    "tests/apps/openstay_host/test_module_workflow.py",
+    "tests/apps/openstay_host/test_narrative_labels.py",
+    "tests/apps/openstay_host/test_round11_stay_card.py",
+    "tests/apps/openstay_host/test_round12_demurrage.py",
+    "tests/apps/openstay_host/test_round12_mobile.py",
+    "tests/apps/openstay_host/test_round12_notice.py",
+    "tests/apps/openstay_host/test_screens.py",
+    "tests/apps/openstay_host/test_sdk_adapter.py",
+    "tests/apps/turnover_oracle/test_amount_markers.py",
+    "tests/apps/turnover_oracle/test_boundaries.py",
+    "tests/apps/turnover_oracle/test_formatting.py",
+    "tests/apps/turnover_oracle/test_handler.py",
+    "tests/apps/turnover_oracle/test_predicate.py",
+    "tests/apps/turnover_oracle/test_sdk_integration.py",
+    "tests/apps/turnover_oracle/test_ui.py",
+    "tests/apps/wwaaa_client/proposer/test_catalogue.py",
+    "tests/apps/wwaaa_client/proposer/test_hidden_text.py",
+    "tests/apps/wwaaa_client/proposer/test_isolation.py",
+    "tests/apps/wwaaa_client/test_boundary.py",
+    "tests/apps/wwaaa_client/test_display.py",
+    "tests/apps/wwaaa_client/test_forms.py",
+    "tests/apps/wwaaa_client/test_fresh_act1.py",
+    "tests/apps/wwaaa_client/test_live_adapter.py",
+    "tests/apps/wwaaa_client/test_money.py",
+    "tests/apps/wwaaa_client/test_narrative_controls.py",
+    "tests/apps/wwaaa_client/test_node.py",
+    "tests/apps/wwaaa_client/test_portable_wallet.py",
+    "tests/apps/wwaaa_client/test_proposer.py",
+    "tests/apps/wwaaa_client/test_round12.py",
+    "tests/apps/wwaaa_client/test_round13.py",
+    "tests/apps/wwaaa_client/test_round14.py",
+    "tests/apps/wwaaa_client/test_screens.py",
+    "tests/boundary/stack/test_cli_contracts.py",
+    "tests/boundary/stack/test_hooks_amounts.py",
+    "tests/boundary/stack/test_network_listeners.py",
+    "tests/boundary/stack/test_signer_pages.py",
+    "tests/boundary/stack/test_topology.py",
+    "tests/boundary/static/test_ast_lint.py",
+    "tests/boundary/static/test_boundaries_document.py",
+    "tests/boundary/static/test_dependencies_htmx.py",
+    "tests/boundary/static/test_guest_independence.py",
+    "tests/boundary/static/test_import_contracts.py",
+    "tests/boundary/static/test_plane_map.py",
+    "tests/boundary/static/test_vocab_lint.py",
+    "tests/boundary/topology/test_generator.py",
+    "tests/boundary/topology/test_image_check.py",
+    "tests/boundary/topology/test_manifest.py",
+    "tests/boundary/topology/test_profiles.py",
+    "tests/boundary/topology/test_relay.py",
+    "tests/boundary/topology/test_smoke_checks.py",
+    "tests/boundary/topology/test_stub.py",
+    "tests/docs/test_docs_check.py",
+    "tests/e2e/test_act1_acceptance.py",
+    "tests/e2e/test_denied_draft.py",
+    "tests/e2e/test_live_controller.py",
+    "tests/e2e/test_unknown.py",
+    "tests/protocol/act1_audit/test_audit.py",
+    "tests/protocol/api_contract/test_openapi_contract.py",
+    "tests/protocol/api_contract/test_peers_and_hold_lines.py",
+    "tests/protocol/api_contract/test_round10_hold_lien.py",
+    "tests/protocol/api_contract/test_round6_event_amounts.py",
+    "tests/protocol/api_contract/test_round7_additions.py",
+    "tests/protocol/api_contract/test_router_behavior.py",
+    "tests/protocol/bootstrap/test_bootstrap_cli.py",
+    "tests/protocol/bootstrap/test_genesis.py",
+    "tests/protocol/bootstrap/test_pub_reader.py",
+    "tests/protocol/bootstrap/test_round2.py",
+    "tests/protocol/bootstrap/test_seed_and_peers.py",
+    "tests/protocol/chain/test_checkpoint.py",
+    "tests/protocol/chain/test_evidence.py",
+    "tests/protocol/chain/test_golden_128s.py",
+    "tests/protocol/chain/test_merkle.py",
+    "tests/protocol/chain/test_meta_tamper.py",
+    "tests/protocol/chain/test_quorum.py",
+    "tests/protocol/commerce_close/test_closure.py",
+    "tests/protocol/contracts/test_amendment.py",
+    "tests/protocol/contracts/test_amendment10.py",
+    "tests/protocol/contracts/test_amendment2.py",
+    "tests/protocol/contracts/test_amendment3.py",
+    "tests/protocol/contracts/test_amendment4.py",
+    "tests/protocol/contracts/test_amendment5.py",
+    "tests/protocol/contracts/test_amendment6.py",
+    "tests/protocol/contracts/test_amendment7.py",
+    "tests/protocol/contracts/test_amendment8.py",
+    "tests/protocol/contracts/test_amendment9.py",
+    "tests/protocol/contracts/test_canonical.py",
+    "tests/protocol/contracts/test_digest.py",
+    "tests/protocol/contracts/test_ledger.py",
+    "tests/protocol/contracts/test_ports.py",
+    "tests/protocol/contracts/test_registries.py",
+    "tests/protocol/contracts/test_schema_drift.py",
+    "tests/protocol/contracts/test_signer.py",
+    "tests/protocol/contracts/test_types.py",
+    "tests/protocol/contracts/test_vocabulary.py",
+    "tests/protocol/crosscheck/test_core_vs_independent_vectors.py",
+    "tests/protocol/crypto/test_kat_fips205.py",
+    "tests/protocol/crypto/test_sealed.py",
+    "tests/protocol/crypto/test_selftest_and_hygiene.py",
+    "tests/protocol/crypto/test_signatures.py",
+    "tests/protocol/drills/test_actor.py",
+    "tests/protocol/drills/test_checks.py",
+    "tests/protocol/drills/test_decisions.py",
+    "tests/protocol/gate/test_attacks.py",
+    "tests/protocol/gate/test_budget.py",
+    "tests/protocol/gate/test_epochs.py",
+    "tests/protocol/gate/test_gate_matrix.py",
+    "tests/protocol/gate/test_mandates.py",
+    "tests/protocol/gate/test_properties.py",
+    "tests/protocol/gate/test_round4_ruling19_and_delegate_key.py",
+    "tests/protocol/gate/test_stateless.py",
+    "tests/protocol/gate/test_trust_path_findings.py",
+    "tests/protocol/inspector/test_block_and_journal_views.py",
+    "tests/protocol/inspector/test_entrypoint.py",
+    "tests/protocol/inspector/test_inprocess_ledger.py",
+    "tests/protocol/inspector/test_pages.py",
+    "tests/protocol/inspector/test_retirement.py",
+    "tests/protocol/inspector/test_security.py",
+    "tests/protocol/inspector/test_verification.py",
+    "tests/protocol/journal/test_bond.py",
+    "tests/protocol/journal/test_hypothesis.py",
+    "tests/protocol/journal/test_invariants.py",
+    "tests/protocol/journal/test_recheck1_journal_repro.py",
+    "tests/protocol/journal/test_recheck2_money_journal_repro.py",
+    "tests/protocol/journal/test_review1_journal_repro.py",
+    "tests/protocol/journal/test_story.py",
+    "tests/protocol/ledger_service/test_act1_and_replay.py",
+    "tests/protocol/ledger_service/test_act2_royalty.py",
+    "tests/protocol/ledger_service/test_act3_rebind.py",
+    "tests/protocol/ledger_service/test_policy_gate_clock_routes.py",
+    "tests/protocol/ledger_service/test_property_differential.py",
+    "tests/protocol/ledger_service/test_quorum_and_validators.py",
+    "tests/protocol/ledger_service/test_recheck1_repro.py",
+    "tests/protocol/ledger_service/test_recheck2_money_repro.py",
+    "tests/protocol/ledger_service/test_recheck2_repro.py",
+    "tests/protocol/ledger_service/test_recheck3_repro.py",
+    "tests/protocol/ledger_service/test_recheck4_repro.py",
+    "tests/protocol/ledger_service/test_review1_auth_repro.py",
+    "tests/protocol/ledger_service/test_review1_state_quorum_repro.py",
+    "tests/protocol/ledger_service/test_round8_quorum_wait_and_liens.py",
+    "tests/protocol/ledger_service/test_round9_repro.py",
+    "tests/protocol/ledger_service/test_ruling19_evidence_repro.py",
+    "tests/protocol/money/test_accrual_spec.py",
+    "tests/protocol/money/test_bond_properties.py",
+    "tests/protocol/money/test_demurrage.py",
+    "tests/protocol/money/test_golden_numbers.py",
+    "tests/protocol/money/test_hold_properties.py",
+    "tests/protocol/money/test_royalty_properties.py",
+    "tests/protocol/money/test_source_constraints.py",
+    "tests/protocol/node/test_bp01_standby_balances.py",
+    "tests/protocol/node/test_m2_promotion.py",
+    "tests/protocol/node/test_r10_operation_status_scope.py",
+    "tests/protocol/node/test_r11_act1_app_shapes.py",
+    "tests/protocol/node/test_r11_discovery_directory.py",
+    "tests/protocol/node/test_r11_terms_authoring.py",
+    "tests/protocol/node/test_r12_events_and_signals.py",
+    "tests/protocol/node/test_r13_ledger_wait_and_pending_sync.py",
+    "tests/protocol/node/test_r14_nlsec.py",
+    "tests/protocol/node/test_r2_durability_and_idempotency.py",
+    "tests/protocol/node/test_r2_memory_border_owner_housekeeping.py",
+    "tests/protocol/node/test_r2_signer_and_ledger.py",
+    "tests/protocol/node/test_r3_adoption.py",
+    "tests/protocol/node/test_r4_display_and_hooks.py",
+    "tests/protocol/node/test_r5_ruling19_events_spine.py",
+    "tests/protocol/node/test_r7_contract_fields.py",
+    "tests/protocol/node/test_rights_preview.py",
+    "tests/protocol/node/test_stage1_store_config_routes.py",
+    "tests/protocol/node/test_stage2_mandate_gate_counters.py",
+    "tests/protocol/node/test_stage3_border_memory_events.py",
+    "tests/protocol/node/test_stage4_act1_e2e.py",
+    "tests/protocol/node/test_stage5_6_invariance_promotion_inspect_hooks.py",
+    "tests/protocol/node/test_standby_reads.py",
+    "tests/protocol/node/test_transfer_status.py",
+    "tests/protocol/owner_console/test_approval_flows.py",
+    "tests/protocol/owner_console/test_config_audit_boundaries.py",
+    "tests/protocol/owner_console/test_round4_defaults_and_guards.py",
+    "tests/protocol/owner_console/test_round5_approval_binding.py",
+    "tests/protocol/owner_console/test_round6_inbox_discovery.py",
+    "tests/protocol/owner_console/test_round7_delivery_timeout.py",
+    "tests/protocol/owner_console/test_round8_inbox_resilience.py",
+    "tests/protocol/owner_console/test_security_and_hostile.py",
+    "tests/protocol/owner_console/test_trust_path_findings.py",
+    "tests/protocol/owner_console/test_verified_promotion.py",
+    "tests/protocol/service_contracts/test_border_mesh_hooks.py",
+    "tests/protocol/service_contracts/test_ledger_contracts.py",
+    "tests/protocol/service_contracts/test_round7_inspect_health.py",
+    "tests/protocol/service_contracts/test_round8_operation_account.py",
+    "tests/protocol/service_contracts/test_snapshots_and_boundaries.py",
+    "tests/protocol/signer/test_cold_device.py",
+    "tests/protocol/signer/test_isolated_signer.py",
+    "tests/protocol/signer/test_round4_gated_send.py",
+    "tests/protocol/signer/test_round5_findings.py",
+    "tests/protocol/signer/test_round6_frozen_extensions.py",
+    "tests/protocol/signer/test_round7_ledger_audience.py",
+    "tests/protocol/signer/test_trust_path_findings.py",
+    "tests/protocol/spine/test_act1.py",
+    "tests/protocol/spine/test_bom.py",
+    "tests/protocol/spine/test_chain.py",
+    "tests/protocol/spine/test_genesis_seed.py",
+    "tests/protocol/spine/test_store.py",
+    "tests/protocol/spine/test_tenant_binding.py",
+    "tests/protocol/spine/test_trust_path.py",
+    "tests/protocol/story_audit/test_story_audit.py",
+    "tests/protocol/wwap/test_envelope.py",
+    "tests/protocol/wwap/test_messages.py",
+    "tests/protocol/wwap/test_observation.py",
+    "tests/protocol/wwap/test_operation.py",
+    "tests/protocol/wwap/test_sealed.py",
+    "tests/protocol/wwap/test_terms.py",
+    "tests/scenarios/control/test_actions_and_port.py",
+    "tests/scenarios/control/test_clock_wording.py",
+    "tests/scenarios/control/test_live_drills.py",
+    "tests/scenarios/control/test_security_and_boundaries.py",
+    "tests/scenarios/control/test_tmo05_clock_timeout.py",
+    "tests/scenarios/control/test_views_and_states.py",
+    "tests/scenarios/fixtures/test_fixtures.py",
+    "tests/scenarios/fixtures/test_registries.py",
+    "tests/scenarios/fixtures/test_strings.py",
+    "tests/scenarios/fixtures/test_strings_check.py",
+    "tests/scenarios/narrative/test_act1.py",
+    "tests/scenarios/narrative/test_browser.py",
+    "tests/sdk/test_act1_roundtrip.py",
+    "tests/sdk/test_boundaries_and_snapshot.py",
+    "tests/sdk/test_errors_and_poller.py",
+    "tests/sdk/test_round10_fresh_stub.py",
+    "tests/sdk/test_round6_events_and_raw.py",
+    "tests/sdk/test_round7_stub.py",
+    "tests/sdk/test_round8_stub_events.py",
+    "tests/sdk/test_round9_fresh_stub.py",
+    "tests/tools/demo/test_demo_stack.py",
+    "tests/tools/tiers/test_test_all.py",
+    "tests/tools/tiers/test_tier_measure.py",
+    "tests/tools/tiers/test_tier_plan.py",
+    "tests/verify2/test_checkpoints.py",
+    "tests/verify2/test_digest.py",
+    "tests/verify2/test_import.py",
+    "tests/verify2/test_jcs.py",
+    "tests/verify2/test_merkle.py",
+    "tests/verify2/test_report.py",
+    "tests/verify2/test_slhdsa.py",
+    "tests/verify2/test_stdlib_only.py"
+   ],
+   "failed_files": [
+    "tests/protocol/ledger_service/test_review1_state_quorum_repro.py"
+   ]
+  }
+ ],
+ "separate_kinds": {
+  "failed_before_this_work": [
+   "OPENSTAY-SUITE: LEDGER-0"
+  ],
+  "new_failures": [],
+  "environment_limits": [
+   "No network during the examinations",
+   "The race detector ran on macOS only",
+   "PDF pages were checked by eye on a sample"
+  ],
+  "unsupported": [
+   "Go: generator of kits, transport, storage for an application, everything outside WWAP-SERVICE/0.1"
+  ],
+  "not_qualified": [
+   "Separate operators (L4)",
+   "Production (L5)",
+   "Quote, reservation, payment and refund between two programs",
+   "Everything that qualification-matrix.json lists below L3"
+  ]
+ },
+ "not_run": [
+  "No real payment, bank, chain, facilitator or registry",
+  "No hosted origin of another party",
+  "No experiment with a second operator",
+  "No official release check with production evidence"
+ ]
+}
