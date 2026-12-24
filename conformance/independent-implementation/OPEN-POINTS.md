@@ -53,4 +53,5 @@ These items cannot be dispatched directly through [INTERFACE.md](INTERFACE.md) w
 
 1. **No format for L4 and L5 yet.** The check refuses both levels. The first examination with separate operators, or the first report about operation, brings the format for its evidence, together with false examples that the check refuses. What the levels ask for is in [CORE-105](../../docs/proposals/independent-implementation/README.md#qualification-levels).
 2. **A test file is only a name.** For L2 a recorded run has to cover the file, at the named commit and for the named program, and the file must not be among the failures of the run. Whether the test covers positive, negative and unresolved situations is for a reader to see.
-3. **A record can be false.** The check finds a contradiction between files. It does not find a report that somebody made up.
+3. **It opens no link.** The list of runs names each file that a run covered. Whether that list is true for another repository is for a reader to see. For a test in this repository the check does not compare the commit, since the published run belongs to the commit before the reports.
+4. **A record can be false.** The check finds a contradiction between files. It does not find a report that somebody made up, or a list of failures that is not complete.

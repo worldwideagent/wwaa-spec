@@ -79,7 +79,7 @@ Every member shown in the example is required. There are no defaults. `null` is 
 
 The canonical form of a record has at most 131072 bytes. A larger one MUST be refused. This is a rule like the others of this section: an authentic record above the limit still takes part in the order of arrival below. The limit restricts the pilot representation, without narrowing existing WWAA assets.
 
-A reader has to be able to process a manifest of 1048576 bytes and a catalog of 32 records. It MAY stop beyond that. Then it reports the source as incompletely read.
+A reader has to be able to process a manifest of 1048576 bytes and a catalog of 32 records. It MAY stop beyond that, also within the text of a single record. Then it reports the source as incompletely read. What it did not read has no class of refusal.
 
 ### Updates and withdrawal
 

@@ -86,7 +86,8 @@ class IndependentImplementation(unittest.TestCase):
                  {"level": "L2", "evidence": ["composition/register.json"]},
                  {"implementations": ["wwaa-sdk"]}, {"evidence": [go, python]}, {"evidence": [published, go]},
                  {"evidence": [published, base + "declarations/go.json", python]},  # the first Go version
-                 {"operations": ["quote.accept"]}, {"operations": []}, {"operators": "zero"}, {"operators": ["demo:a", "demo:b"]},
+                 {"operations": ["quote.accept"]}, {"operations": []}, {"operators": "zero"}, {"operators": "none"},
+                 {"operators": ["demo:a", "demo:b"]},
                  {"level": "L4"}, {"level": "L5"}]
         for change in false:
             with self.subTest(change), self.assertRaises(ValueError):
@@ -105,17 +106,29 @@ class IndependentImplementation(unittest.TestCase):
             alone = base + Path(file.name).name
             for change in ({"runs": []}, {"runs": [listed + "GO-VET"]}, {"runs": [listed + "NOWHERE"]}, {"runs": [published + "#SDK-SUITE"]},
                            {"implementations": ["OpenStay"]}, {"evidence": [f"{elsewhere}{'0' * 40}/tests/test_services.py"]},
-                           {"evidence": [f"{elsewhere}{sdk}/other/test_services.py"]}, {"evidence": [alone]},
+                           {"evidence": [f"{elsewhere}{sdk}/other/test_services.py"]}, {"evidence": [alone]}, {"operators": "none"},
+                           {"evidence": [f"{elsewhere}{sdk}/tests/test_that_does_not_exist.py"]},
                            {"evidence": [alone], "implementations": ["wwaa-spec checks"], "runs": [listed + "SPEC-FAST"]},
                            {"evidence": [inside + openstay["failed_files"][0]], "implementations": ["OpenStay"], "runs": [listed + "OPENSTAY-SUITE"]}):
                 with self.subTest(change), self.assertRaises(ValueError):
                     matrix.check({"rows": [tested | change]})
 
-        def planted(document, *others):
+        def planted(document, *others, **change):
             with tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
                 json.dump(document, file)
                 file.flush()
-                matrix.check({"rows": [good | {"evidence": [base + Path(file.name).name, *others]}]})
+                matrix.check({"rows": [good | {"evidence": [base + Path(file.name).name, *others]} | change]})
+
+        tests = f"{elsewhere}{sdk}/tests/test_services.py"
+        run_of = next(r for r in runs["runs"] if r["id"] == "SDK-SUITE")
+        for change in ({"failed_files": ["tests/test_services.py"]}, {"counts": {"passed": 1, "failed": 10}},
+                       {"counts": {"passed": 0}}, {"outcome": "fail"}, {"outcome": "not run"}, {"commit": "0" * 40}):
+            with self.subTest(change), tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
+                json.dump(runs | {"runs": [run_of | change]}, file)
+                file.flush()
+                for evidence in ([tests], [published, tests]):
+                    with self.assertRaises(ValueError):
+                        matrix.check({"rows": [tested | {"evidence": evidence, "runs": [base + Path(file.name).name + "#SDK-SUITE"]}]})
 
         first, *others = result["handovers"]
         planted(result, go, python)
@@ -127,12 +140,34 @@ class IndependentImplementation(unittest.TestCase):
                     {"inputs": {"fixtures": [f | {"sha256": "0" * 64} for f in result["inputs"]["fixtures"]]}},
                     *({"specification": result["specification"] | {key: "other"}} for key in result["specification"]),
                     {"implementations": [i | {"version": "9.9"} for i in result["implementations"]]}, {"schema": "other"},
-                    {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]}):
+                    {"inputs": {"fixtures": []}}, {"qualification": {"status": "withdrawn"}}, {"qualification": {"status": "contested"}},
+                    *({"summary": result["summary"] | {key: 1}} for key in ("handover_fail", "handover_unsupported", "unsupported", "skipped", "open")),
+                    {"results": [*result["results"], some[0] | {"outcome": "fail"}]},
+                    {"implementations": [i | {"untested_operations": ["directory.run"]} for i in result["implementations"]]},
+                    *({"implementations": [i | {"capabilities": i["capabilities"] | {key: []}} for i in result["implementations"]]}
+                      for key in ("profiles", "auth_profiles", "operations")),
+                    {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]},
+                    {"handovers": [h | {"signer": None} for h in result["handovers"]]}):
             with self.subTest(list(bad)), self.assertRaises(ValueError):
                 planted(result | bad, go, python)
-        for final in ([], [{"count": 5000, "disagreements": 1}], [{"count": 0, "disagreements": 0}]):
-            with self.subTest(final), self.assertRaises(ValueError):
-                planted({"final": final}, published, go, python)
+        with self.assertRaises(ValueError):  # also a lower level has to name the right text
+            with tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
+                json.dump(result | {"specification": result["specification"] | {"digest": "sha256:" + "0" * 64}}, file)
+                file.flush()
+                matrix.check({"rows": [good | {"level": "L2", "evidence": [base + Path(file.name).name]}]})
+        own = json.loads((REPORT / "declarations/go-corrected.json").read_text(encoding="utf-8"))
+        planted(own, published, python)
+        for change in ({"consulted_other_implementation": True}, {"first_result_preserved": False}):
+            with self.subTest(change), self.assertRaises(ValueError):
+                planted(own | {"independent_phase": own["independent_phase"] | change}, published, python)
+        with self.assertRaises(ValueError):  # two declarations for one version
+            planted(own, published, go, python)
+        agreed = json.loads((REPORT / "differential.json").read_text(encoding="utf-8"))["final"][0]
+        planted({"final": [agreed]}, published, go, python)
+        for final in ([], [agreed | {"disagreements": 1}], [agreed | {"count": 0}], [agreed | {"programs": {"a": "1", "b": "1"}}]):
+            for level in ("L2", "L3"):
+                with self.subTest(final=final, level=level), self.assertRaises(ValueError):
+                    planted({"final": final}, published, go, python, level=level)
 
     def test_published_result_belongs_to_these_fixtures(self):
         path = REPORT / "CROSS-IMPLEMENTATION-RESULTS.json"
