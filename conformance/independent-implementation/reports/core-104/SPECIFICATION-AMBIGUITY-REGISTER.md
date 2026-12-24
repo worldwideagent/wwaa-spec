@@ -102,7 +102,7 @@ The second reader of the [final review](FINAL-REVIEW.md) worked out examples by 
 | Does it matter what a contested settlement offer says? | No. The answer is incomplete whatever it says | Two statements contradict each other, and the next one can say something else. Found by generated inputs | P 3, step 6 | XD-039 |
 | Which class has a record that a reader stopped reading? | Replaced by AMB-050 | The first answer was “none”. It let one reader see a withdrawal and another miss it | P 2, Fields | XD-041 |
 
-Two more readers examined the text and the programs before a merge, and a third one the corrections. Their findings and the questions that followed led to these decisions:
+Two more readers examined the text and the programs before a merge, and two others the corrections. Their findings and the questions that followed led to these decisions:
 
 | Question | Decision | Reason | Settled in | Number |
 | --- | --- | --- | --- | --- |
@@ -115,7 +115,10 @@ Two more readers examined the text and the programs before a merge, and a third 
 | Does a conflict end when all its keys are retired? | No. Only an authentic higher sequence ends it | Otherwise a restart changes the answer | P 2, step 4; P 2, Handing over | XD-044 |
 | What becomes of a held record whose signature the successor does not accept? | It stays held and offers nothing. Its sequence is the floor | Otherwise a withdrawn offer comes back | P 2, Handing over | XD-043 |
 | Which signatures go through a restart? | All that the reader kept, also those that are no longer accepted | A key can be accepted again. Otherwise the answer depends on which signature came first | P 2, Handing over | XD-050 |
-| When does the gap end that a missing record leaves? | When that record or a newer one arrives. Reading all sources again does not end it if none of them has it | The successor knows that a newer record exists and not what it says | P 2, Handing over | W-02 of the [final review](FINAL-REVIEW.md) |
+| When does the gap end that a missing record leaves? | When that record or a newer one arrives. Reading all sources again does not end it if none of them has it | The successor knows that a newer record exists and not what it says | P 2, Handing over | XD-054 |
+| AMB-053. What can a successor miss, which answers does it reach, and what ends it? | Five gaps in a table: a refused key, a dropped signature, a record without an accepted signature, a sequence without its record, a record that nobody can read | One sentence for all of them was wrong for some. A gap that ends too early hides a record, and one that never ends makes the word incomplete worthless | P 2, Handing over; I, The state for a successor | XD-052, XD-053, XD-054, XD-055 |
+| What does it mean to read the sources again? | Every source was read completely after the gap arose. A refused record was read. What arises meanwhile stays | Two programs had counted differently | P 2, Handing over | XD-052, XD-055 |
+| Which form does a request of the examination have? | Exactly the one that the interface shows | A program that guesses hides a fault of the other | I, Operations | XD-056 |
 | Does an adverse outcome count that nobody checked independently? | It counts as unknown | The interface said so. The rule belongs into the profile | P 4, Counting, rule 3 | none |
 
 What stays open stands in section 5 of the profile, in CORE-105 under “Open points” and in the [open points](../../OPEN-POINTS.md) of the examination.

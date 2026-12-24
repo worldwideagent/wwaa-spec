@@ -19,6 +19,7 @@
 | Fourth version | The same again after the [final review](FINAL-REVIEW.md) and the next inputs. Another agent then corrected the handover of state in two steps, from the text |
 | Fifth version | After the second reader of the final review. An agent got the changed sentences and the faults that the reader had found in the Go program, and no new case. Another agent then corrected it in two steps from the text |
 | Sixth version | After the fifth and the sixth reader. An agent got the changed sentences and the faults that the readers had found in the Go program, and no new case. Four more sessions then corrected it from sentences that had become exact since |
+| Seventh version | After the eighth reader. An agent got the changed sentences about what a successor can miss and what follows from them in words, and no new case. Two more sessions made the form of requests exact and added tests |
 | History | Each version is a commit of its own |
 
 The complete record, with the tasks, the digests and the checks of the sandbox, is in the [clean-room folder](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go/cleanroom). The declarations of the [first](declarations/go.json) and the [present](declarations/go-corrected.json) version state each dimension of independence.
@@ -28,7 +29,7 @@ The complete record, with the tasks, the digests and the checks of the sandbox, 
 | Part of CORE-104 | State |
 | --- | --- |
 | Canonical form, signing input, Ed25519 signatures, `WWAP-SERVICE/0.1` offers and withdrawals | Built and examined in all four directions |
-| Sequences, conflicts, expiry, withdrawal, a journal that survives a restart | Built and examined, also by handing the records of one program to the other |
+| Sequences, conflicts, expiry, withdrawal, a journal that survives a restart | Built and examined, also by handing the whole state of one program to the other |
 | Search with every required condition, rails, separately authorized settlers, incomplete answers | Built and examined |
 | Evidence: units, corrections, finality, maturity, funders, circles of payments | Built and examined |
 | The nine published comparisons | Built and examined |
@@ -63,6 +64,11 @@ A known case that passes shows that a fault did not come back. Only a question t
 | Sixth | 16,000 more inputs | 57 answers differ, all from `XD-051`. In 49 of them the Go program already followed the rule that the text has now |
 | Sixth | 60,000 more inputs with twelve new seeds | No difference |
 | Sixth | Questions of a seventh reader | Three differences: W-01, W-02 and W-04 of the [final review](FINAL-REVIEW.md) |
+| Sixth | Random sequences with states that go to a successor | Faults or open points in one program or both: `XD-052`, `XD-053`, `XD-055` |
+| Seventh | The 62 cases that followed | All right at the first attempt. Four of the cases had expected something else, and the text decided against them |
+| Seventh | 152 malformed requests | It answered 9 that the Python program refused. The interface had not said that its forms are exact: `XD-056`. Six more cases hold this |
+| Seventh | 20,000 random sequences against a small model of the text, also with a state from the Python program | No difference |
+| Seventh | 80,000 inputs of the extended generator, with handovers | No difference. Three long answers came too late, since the examination program read them slowly. It is corrected |
 | Both programs at the end | 60,000 generated inputs with twelve new seeds | No difference |
 
 The [list of differences](CROSS-IMPLEMENTATION-DISCREPANCIES.md) says for each one which side was wrong: the text, the Go program, the Python program or the examination.

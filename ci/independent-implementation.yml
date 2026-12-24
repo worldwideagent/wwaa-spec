@@ -26,7 +26,7 @@ jobs:
         with:
           repository: worldwideagent/wwaa
           # The revision that the published result names.
-          ref: 79d3b79812157d882e747de30e286b8e56156c53
+          ref: 763f9cad61c68ddf4be802816b8e90039a9adf54
           persist-credentials: false
           path: sdk
       - uses: actions/setup-go@v5

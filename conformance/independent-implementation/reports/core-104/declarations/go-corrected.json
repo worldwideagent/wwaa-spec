@@ -7,7 +7,7 @@
   "language": "Go",
   "runtime": "go1.27.1",
   "source_available": true,
-  "source_reference": "https://github.com/worldwideagent/wwaa/tree/79d3b79812157d882e747de30e286b8e56156c53/implementations/go"
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/implementations/go"
  },
  "compared_against": [
   {
@@ -21,8 +21,8 @@
   }
  ],
  "specification": {
-  "revision": "a728f03bf184853d5b48504b3a3518dd117de4b6",
-  "digest": "sha256:8a4881d4b634f84791bc60143c6d7402a8cff7c2fed641542f57dc1888d01fe7",
+  "revision": "284933d10296b2a22f3f12a295d45aa904fb4fee",
+  "digest": "sha256:ee80e8d8bcc7998a07ae525df66e85148340ae89cb411c073d65dab2d6db26c8",
   "profile": "WWAP-SERVICE/0.1",
   "negotiated_profile": "EXAM-ED25519/0.1"
  },
