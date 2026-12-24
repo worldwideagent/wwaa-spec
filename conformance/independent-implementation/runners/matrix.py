@@ -117,6 +117,13 @@ def exchanged(data, row, wanted):
                 f"{name}: the handovers from {pair[0]} to {pair[1]} are of one kind only")
 
 
+def consistent(run):
+    """A run without a failure passed. A run with failures names the files that failed."""
+    if run["counts"].get("failed"):
+        return run["outcome"] == "fail" and bool(run.get("failed_files"))
+    return run["outcome"] == "pass" and not run.get("failed_files")
+
+
 def ran(row):
     """A recorded run executed each named test file, at the named commit, and the file did not fail."""
     name, programs = row["id"], set()
@@ -134,7 +141,7 @@ def ran(row):
         repository, commit, file = pin.group(1, 2, 3) if pin else (HOME, None, test.partition("#")[0])
         carried = [r for r in runs if r["repository"] == repository and commit in (None, r["commit"])
                    and file in r.get("covers", ()) and file not in r.get("failed_files", ()) and r["counts"].get("passed", 0) > 0
-                   and (bool(r["counts"].get("failed")), r["outcome"]) in ((False, "pass"), (bool(r.get("failed_files")), "fail"))]
+                   and consistent(r)]
         require(carried, f"{name}: no recorded run shows that {file} passed")
         programs |= {p for r in carried for p in r["programs"]}
     return programs
