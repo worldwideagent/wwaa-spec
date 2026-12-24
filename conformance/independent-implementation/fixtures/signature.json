@@ -62,8 +62,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNSUPPORTED",
-          "MALFORMED"
+          "UNSUPPORTED"
         ]
       }
     },
@@ -492,9 +491,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNAUTHENTIC",
-          "UNSUPPORTED",
-          "MALFORMED"
+          "UNAUTHENTIC"
         ]
       }
     },
@@ -1950,8 +1947,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNAUTHENTIC",
-          "MALFORMED"
+          "UNAUTHENTIC"
         ]
       }
     },
@@ -2024,8 +2020,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNAUTHENTIC"
+          "MALFORMED"
         ]
       }
     },
@@ -2454,9 +2449,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNAUTHENTIC",
-          "UNSUPPORTED",
-          "MALFORMED"
+          "UNSUPPORTED"
         ]
       }
     },
@@ -2530,8 +2523,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNAUTHENTIC"
+          "MALFORMED"
         ]
       }
     },
@@ -3188,6 +3180,189 @@
         "status": "refused",
         "class": [
           "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "SIG-061",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\" \",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-040",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-062",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"xyz\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-040",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
+        ]
+      }
+    },
+    {
+      "id": "SIG-063",
+      "kind": "negative",
+      "clause": "INTERFACE.md, The authentication profile of the suite",
+      "quote": "Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`.",
+      "op": "offer.verify",
+      "input": {
+        "record": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[{\"allowed_issuers\":[\"demo:settlement\"],\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"proof_policy\":\"book-v1\",\"rail_id\":\"clearing\"}],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"SYNTHETIC-PLACEHOLDER\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ]
+      },
+      "regression": "XD-040",
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNAUTHENTIC"
         ]
       }
     }

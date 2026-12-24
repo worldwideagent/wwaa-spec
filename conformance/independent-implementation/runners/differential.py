@@ -142,7 +142,9 @@ def presigned(rng, body):
         signature = ed25519_sign(seed, signing_input_bytes(body))[1]
     except (KeyError, TypeError, ValueError, AttributeError):
         return None
-    return jcs_serialize(body | {"signature": signature if rng.random() < .7 else "00" * 64})
+    if rng.random() > .7:
+        signature = rng.choice(["00" * 64, "00", " ", "xyz", "", "SYNTHETIC-PLACEHOLDER", "\u00e9", signature.upper(), signature + " ", None, 1])
+    return jcs_serialize(body | {"signature": signature})
 
 
 def witnessed(rng, programs):

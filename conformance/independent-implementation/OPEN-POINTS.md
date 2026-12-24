@@ -4,7 +4,7 @@ This register tracks ambiguities found in the specification text or [INTERFACE.m
 
 ## Open
 
-None. Every point from OP-01 to OP-26 is settled by the corrected specification (`../../docs/proposals/service-discovery/PROFILE.md`, `README.md`, `CONFORMANCE.md` and [INTERFACE.md](INTERFACE.md)). All 581 fixture cases have a single expected outcome.
+None. Every point from OP-01 to OP-26 is settled by the corrected specification (`../../docs/proposals/service-discovery/PROFILE.md`, `README.md`, `CONFORMANCE.md` and [INTERFACE.md](INTERFACE.md)). All 584 fixture cases have a single expected outcome.
 
 ## Settled
 
@@ -46,3 +46,11 @@ These items cannot be dispatched directly through [INTERFACE.md](INTERFACE.md) w
    - Domain separation is checked through exact expected bytes in `offer.signing_input` (`SIG-001` to `SIG-003`), patching `profile` after signing (`SIG-013`, `SIG-048`), and substituting the RFC 8032 TEST 1 empty-message signature (`SIG-047`).
    - Because a strict `WWAP-SERVICE/0.1` `offer.sign` may refuse to sign an unsupported transport (`DIR-019`), a `WWAP-SERVICE/0.2` record (`DIR-070`, `DIR-071`, `DIR-088`), or an oversized record (`SIG-053`), those few records are pre-signed with RFC 8032 Ed25519 in [fixtures/make.py](fixtures/make.py) (self-checked against `KEYS.json`) so every consumer runs them.
 2. **No operation for the portable evidentiary basis**: `INTERFACE.md` has no operation for computing the `sha256:` reference of `PROFILE.md` section 4 (`Evidence scope`). Published test vectors with the exact input, canonical bytes and expected `sha256:` value are provided in [fixtures/basis.json](fixtures/basis.json).
+
+## Limits of the check of the matrix
+
+[matrix.py](runners/matrix.py) compares files. It cannot do more than that:
+
+1. **No format for L4 and L5 yet.** The check refuses both levels. The first examination with separate operators, or the first report about operation, brings the format for its evidence, together with false examples that the check refuses. What the levels ask for is in [CORE-105](../../docs/proposals/independent-implementation/README.md#qualification-levels).
+2. **A test file is only a name.** For L2 a recorded run has to cover the file, at the named commit and for the named program, and the file must not be among the failures of the run. Whether the test covers positive, negative and unresolved situations is for a reader to see.
+3. **A record can be false.** The check finds a contradiction between files. It does not find a report that somebody made up.

@@ -578,11 +578,11 @@ def build_offer():
 
     # Unknown role, effect, transport (OFF-014..OFF-016 in 1-indexed: wait, OFF-014 is role=oracle)
     add("negative", cl_fields, q_role_id,
-        raw_json(base_offer(role="oracle")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
+        raw_json(base_offer(role="oracle")), {"status": "refused", "class": ["MALFORMED"]})
     add("negative", cl_fields, q_eff,
-        raw_json(base_offer(effect="delete")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
+        raw_json(base_offer(effect="delete")), {"status": "refused", "class": ["MALFORMED"]})
     add("negative", cl_fields, q_tr,
-        raw_json(base_offer(transport="GRPC")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
+        raw_json(base_offer(transport="GRPC")), {"status": "refused", "class": ["MALFORMED"]})
 
     # Unknown profile version (OFF-017..OFF-019).
     add("negative", cl_ref, q_unsup,
@@ -649,16 +649,16 @@ def build_offer():
     # Unknown / extra fields in offer, rail, unsigned body with signature.
     o_extra = base_offer()
     o_extra["extra"] = "nope"
-    add("negative", cl_fields, q_req, raw_json(o_extra), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+    add("negative", cl_fields, q_req, raw_json(o_extra), {"status": "refused", "class": ["MALFORMED"]})
 
     r_extra = base_rail()
     r_extra["network"] = "mainnet"
     add("negative", cl_fields, q_req, raw_json(base_offer(rails=[r_extra])),
-        {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+        {"status": "refused", "class": ["MALFORMED"]})
 
     o_sig = base_offer()
     o_sig["signature"] = "00" * 64
-    add("negative", cl_fields, q_req, raw_json(o_sig), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+    add("negative", cl_fields, q_req, raw_json(o_sig), {"status": "refused", "class": ["MALFORMED"]})
 
     # Duplicate keys in offer, rail, withdrawal, and escaped duplicate key.
     raw_dup = raw_json(base_offer())[:-1] + ',"sequence":2}'
@@ -854,7 +854,7 @@ def build_offer():
     for wextra_k, wextra_v in [("expires", 2000000000), ("endpoint", "https://service.example/api"), ("release", "v1"), ("extra", 1)]:
         w = base_withdrawal()
         w[wextra_k] = wextra_v
-        add("negative", cl_wd, q_wd, raw_json(w), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+        add("negative", cl_wd, q_wd, raw_json(w), {"status": "refused", "class": ["MALFORMED"]})
 
     for wmiss in ["profile", "issuer", "role", "capability", "audience", "sequence"]:
         w = base_withdrawal()
@@ -863,7 +863,7 @@ def build_offer():
 
     o_mixed = base_offer()
     o_mixed["withdrawn"] = True
-    add("negative", cl_wd, q_wd, raw_json(o_mixed), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+    add("negative", cl_wd, q_wd, raw_json(o_mixed), {"status": "refused", "class": ["MALFORMED"]})
 
     # --- New cases for corrected specification rules (OFF-161..OFF-183) ---
     # OFF-161 (XD-002): Reordered keys and whitespace accepted in offer.check.
@@ -996,7 +996,7 @@ def build_signature():
 
     add("negative", cl_ref, q_unsup,
         "offer.signing_input", {"raw": raw_json(base_offer(profile="WWAP-SERVICE/0.2"))},
-        {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
+        {"status": "refused", "class": ["UNSUPPORTED"]})
 
     # --- offer.sign round-trip checks ---
     add("positive", cl_sig, q_si, "offer.sign",
@@ -1046,7 +1046,7 @@ def build_signature():
     tamper_offer = base_offer(rails=[base_rail(asset_id="fiat:USD", exponent=2)])
 
     offer_tampers = [
-        ("profile", ["profile"], "WWAP-SERVICE/0.2", ["UNAUTHENTIC", "UNSUPPORTED", "MALFORMED"]),
+        ("profile", ["profile"], "WWAP-SERVICE/0.2", ["UNAUTHENTIC"]),
         ("issuer", ["issuer"], "demo:service-b", ["UNAUTHENTIC"]),
         ("role", ["role"], "adapter", ["UNAUTHENTIC"]),
         ("capability", ["capability"], "other.cap", ["UNAUTHENTIC"]),
@@ -1092,11 +1092,11 @@ def build_signature():
         {"status": "refused", "class": ["UNAUTHENTIC"]})
     add("negative", cl_if, q_if_hex, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "truncate_sig", "len": 64}]), "trust": trust_std},
-        {"status": "refused", "class": ["UNAUTHENTIC", "MALFORMED"]})
+        {"status": "refused", "class": ["UNAUTHENTIC"]})
     add("negative", cl_s2, q_rec,
         "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "delete", "path": ["signature"]}]), "trust": trust_std},
-        {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC"]})
+        {"status": "refused", "class": ["MALFORMED"]})
     add("negative", cl_sig, q_can,
         "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "replace_raw", "old": '"signature":', "new": '"signature":"' + ("00" * 64) + '","signature":'}]),
@@ -1134,13 +1134,13 @@ def build_signature():
     add("negative", cl_sig, q_si, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["profile"], "value": "WWAP-OTHER/0.1"}]),
          "trust": trust_std},
-        {"status": "refused", "class": ["UNAUTHENTIC", "UNSUPPORTED", "MALFORMED"]})
+        {"status": "refused", "class": ["UNSUPPORTED"]})
 
     # --- New signature cases (SIG-049..SIG-054) ---
     add("negative", cl_s2, q_rec, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["signature"], "value": ""}]),
          "trust": trust_std},
-        {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC"]})
+        {"status": "refused", "class": ["MALFORMED"]})
 
     add("negative", cl_s2, q_rec, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["signature"], "value": 123}]),
@@ -1193,6 +1193,12 @@ def build_signature():
     q_kept = "`MALFORMED`: it is not readable, or a member that every version keeps is missing or malformed."
     first(q_kept, jcs_serialize(base_offer() | {"sequence": 0} | broken_sig), "MALFORMED")
     first(q_kept, presign_record({k: v for k, v in json.loads(unknown).items() if k != "signature"} | {"sequence": None}, "service_a"), "MALFORMED")
+
+    # Any nonempty text is a signature, and only the authentication profile judges it (XD-040).
+    for text in (" ", "xyz", "SYNTHETIC-PLACEHOLDER"):
+        add("negative", cl_if, "Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`.", "offer.verify",
+            {"record": jcs_serialize(base_offer() | {"signature": text}), "trust": trust_std},
+            {"status": "refused", "class": ["UNAUTHENTIC"]}, regression="XD-040")
 
     rfc_vectors = [
         {

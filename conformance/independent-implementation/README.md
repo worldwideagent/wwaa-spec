@@ -13,12 +13,12 @@ Anybody can run this, add a program, add a case and publish a result. Nobody has
 | Path | Content |
 | --- | --- |
 | [INTERFACE.md](INTERFACE.md) | The interface of an examined program: one JSON object per line on standard input and output |
-| [fixtures/](fixtures/README.md) | 581 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
+| [fixtures/](fixtures/README.md) | 584 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
 | [runners/run.py](runners/run.py) | The examination. Python 3.9 or later, standard library only |
 | [runners/differential.py](runners/differential.py) | Gives several programs the same generated inputs and reports where they differ |
 | [runners/selftest.py](runners/selftest.py) | Shows with small faulty programs that the examination notices faults |
 | [runners/check_schemas.py](runners/check_schemas.py) | Checks a result, a declaration or a list of capabilities against its schema |
-| [runners/matrix.py](runners/matrix.py) | Writes the [qualification matrix](QUALIFICATION-MATRIX.md) from [its data](qualification-matrix.json) and refuses a level without the evidence for it |
+| [runners/matrix.py](runners/matrix.py) | Writes the [qualification matrix](QUALIFICATION-MATRIX.md) from [its data](qualification-matrix.json) and refuses a level without the evidence for it. It refuses L4 and L5 altogether, see the [open points](OPEN-POINTS.md#limits-of-the-check-of-the-matrix) |
 | [examination-result.schema.json](examination-result.schema.json), [independence-declaration.schema.json](independence-declaration.schema.json), [implementation-capabilities.schema.json](implementation-capabilities.schema.json) | The three documents of a report, each with an [example](examples/examination-result.example.json) |
 | [reports/core-104/](reports/core-104/README.md) | The first examination: the Python SDK and an independent Go program |
 | [OPEN-POINTS.md](OPEN-POINTS.md) | Points where the text allowed several answers, how each was settled, and the limits of the interface |
@@ -51,6 +51,7 @@ The [SDK repository](https://github.com/worldwideagent/wwaa) holds both programs
 | `--expect-open N` | Fail when more than `N` cases have no single answer in the text |
 | `--timeout SECONDS` | Limit for one question, 5 seconds by default |
 | `--out FILE` | Write the result as [JSON](examination-result.schema.json) |
+| `--revision NAME` | Name the examined text in the result, for example by its commit. The result also holds a digest of the text |
 | `--declaration NAME=FILE` | Name the [declaration of independence](independence-declaration.schema.json) of a program in the result |
 
 The exit code is 0 when nothing failed, no hand-over failed and no two programs differ. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.

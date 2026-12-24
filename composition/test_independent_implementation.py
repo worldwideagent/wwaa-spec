@@ -76,7 +76,6 @@ class IndependentImplementation(unittest.TestCase):
                 "implementations": ["wwaa-sdk", "wwap-go"], "native_library": "none", "gap": "x", "operations": ["directory.run"],
                 "evidence": [published, base + "differential.json", go, python]}
         matrix.check({"rows": [good]})
-        two = ["demo:a", "demo:b"]
         elsewhere = "https://github.com/worldwideagent/wwaa/blob/"
         false = [{"level": "L0", "source": "nowhere.md"}, {"level": "L1", "source": ""}, {"gap": ""},
                  {"level": "L2", "evidence": ["README.md"]}, {"level": "L2", "implementations": []},
@@ -87,11 +86,30 @@ class IndependentImplementation(unittest.TestCase):
                  {"level": "L2", "evidence": ["composition/register.json"]},
                  {"implementations": ["wwaa-sdk"]}, {"evidence": [go, python]}, {"evidence": [published, go]},
                  {"evidence": [published, base + "declarations/go.json", python]},  # the first Go version
-                 {"operations": ["quote.accept"]}, {"operations": []}, {"operators": "zero"}, {"operators": "two"}, {"operators": ["demo:a"]},
-                 {"operators": ["demo:a", "demo:a"]}, {"level": "L4"}, {"level": "L4", "operators": two}, {"level": "L5", "operators": two}]
+                 {"operations": ["quote.accept"]}, {"operations": []}, {"operators": "zero"}, {"operators": ["demo:a", "demo:b"]},
+                 {"level": "L4"}, {"level": "L5"}]
         for change in false:
             with self.subTest(change), self.assertRaises(ValueError):
                 matrix.check({"rows": [good | change]})
+
+        # An L2 row with a test file needs a recorded run of that file, at that commit, for that program.
+        runs = json.loads((REPORT / "core-104-conformance-results.json").read_text(encoding="utf-8"))
+        listed = base + "core-104-conformance-results.json#"
+        sdk = next(r["commit"] for r in runs["runs"] if r["id"] == "SDK-SUITE")
+        openstay = next(r for r in runs["runs"] if r["id"] == "OPENSTAY-SUITE")
+        inside = f"https://github.com/worldwideagent/wwaa-poc/blob/{openstay['commit']}/"
+        tested = good | {"level": "L2", "implementations": ["wwaa-sdk"], "evidence": [f"{elsewhere}{sdk}/tests/test_services.py"],
+                         "runs": [listed + "SDK-SUITE"]}
+        matrix.check({"rows": [tested]})
+        with tempfile.NamedTemporaryFile("w", prefix="test_", suffix=".py", dir=REPORT) as file:
+            alone = base + Path(file.name).name
+            for change in ({"runs": []}, {"runs": [listed + "GO-VET"]}, {"runs": [listed + "NOWHERE"]}, {"runs": [published + "#SDK-SUITE"]},
+                           {"implementations": ["OpenStay"]}, {"evidence": [f"{elsewhere}{'0' * 40}/tests/test_services.py"]},
+                           {"evidence": [f"{elsewhere}{sdk}/other/test_services.py"]}, {"evidence": [alone]},
+                           {"evidence": [alone], "implementations": ["wwaa-spec checks"], "runs": [listed + "SPEC-FAST"]},
+                           {"evidence": [inside + openstay["failed_files"][0]], "implementations": ["OpenStay"], "runs": [listed + "OPENSTAY-SUITE"]}):
+                with self.subTest(change), self.assertRaises(ValueError):
+                    matrix.check({"rows": [tested | change]})
 
         def planted(document, *others):
             with tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
@@ -107,6 +125,7 @@ class IndependentImplementation(unittest.TestCase):
                     {"results": [r | {"signer": None} for r in result["results"]]}, {"results": some + chosen},
                     {"summary": result["summary"] | {"exit_code": 1}}, {"summary": result["summary"] | {"disagreements": 1}},
                     {"inputs": {"fixtures": [f | {"sha256": "0" * 64} for f in result["inputs"]["fixtures"]]}},
+                    *({"specification": result["specification"] | {key: "other"}} for key in result["specification"]),
                     {"implementations": [i | {"version": "9.9"} for i in result["implementations"]]}, {"schema": "other"},
                     {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]}):
             with self.subTest(list(bad)), self.assertRaises(ValueError):

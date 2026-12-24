@@ -2,11 +2,12 @@
 """Check qualification-matrix.json and write QUALIFICATION-MATRIX.md from it.
 
 A level is a claim. This program refuses levels that the named evidence cannot carry.
-It reads files. It cannot see whether a report is true, and it opens no link.
+It reads files. It cannot see whether a report is true, whether a named test covers
+positive, negative and unresolved situations, and it opens no link.
 Standard library only.
 """
 import argparse
-import datetime
+import fnmatch
 import hashlib
 import json
 from pathlib import Path
@@ -15,6 +16,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_schemas import validate  # noqa: E402
+from run import specification_digest  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
@@ -26,9 +28,9 @@ ROW = {"id", "area", "capability", "source", "level", "implementations", "native
        "evidence", "gap"}
 
 
-PINNED = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/blob/[0-9a-f]{40}/[^\s?#]+(#\S+)?")
+HOME = "https://github.com/worldwideagent/wwaa-spec"
+PINNED = re.compile(r"(https://github\.com/[\w.-]+/[\w.-]+)/blob/([0-9a-f]{40})/([^\s?#]+)(#\S+)?")
 TEST = re.compile(r"(test_\w+\.py|\w+_test\.go)")
-DIMENSIONS = ("administration", "infrastructure", "evidence_custody")
 
 
 def require(ok, message):
@@ -100,16 +102,37 @@ def exchanged(data, row, wanted):
                 f"{name}: the handovers from {pair[0]} to {pair[1]} are of one kind only")
 
 
-def shown(data, dimension):
-    return data["dimensions"].get(dimension, {}).get("status") == "demonstrated"
+def ran(row, wanted):
+    """A recorded run executed each named test file, at the named commit, and the file did not fail."""
+    name, programs = row["id"], set()
+    runs = []
+    for entry in row.get("runs", ()):
+        path, _, wanted_run = entry.partition("#")
+        local(path)
+        report = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        require(type(report) is dict and report.get("schema") == "WWAA-REVIEW-RESULTS/0.1", f"{name}: {path} is no list of runs")
+        found = [r for r in report["runs"] if r["id"] == wanted_run]
+        require(len(found) == 1, f"{name}: {path} has no run {wanted_run}")
+        runs += found
+    for test in filter(is_test, row["evidence"]):
+        pin = PINNED.fullmatch(test)
+        repository, commit, file = pin.group(1, 2, 3) if pin else (HOME, None, test.partition("#")[0])
+        carried = [r for r in runs if r["repository"] == repository and commit in (None, r["commit"])
+                   and any(fnmatch.fnmatchcase(file, p) for p in r.get("covers", ()))
+                   and r["counts"].get("passed", 0) > 0
+                   and (r["outcome"] == "pass" or r.get("failed_files") and file not in r["failed_files"])]
+        require(carried, f"{name}: no recorded run shows that {file} passed")
+        programs |= {p for r in carried for p in r["programs"]}
+    require(wanted <= programs, f"{name}: no recorded run of {sorted(wanted - programs)}")
 
 
-def period(report):
-    try:
-        start, end = (datetime.date.fromisoformat(report["period"][k]) for k in ("from", "to"))
-    except (KeyError, TypeError, ValueError):
-        return False
-    return start < end
+def same_text(result, own, name):
+    """The result, the declaration and the text of today are about one version of one profile."""
+    text, declared = result["specification"], own["specification"]
+    require(text.get("digest") == specification_digest(), f"{name}: the result belongs to another text")
+    require((text["revision"], text["digest"], text["profile"], text["auth_profile"])
+            == (declared["revision"], declared["digest"], declared["profile"], declared["negotiated_profile"]),
+            f"{name}: the result and a declaration name different texts or profiles")
 
 
 def check(data):
@@ -130,9 +153,9 @@ def check(data):
         for path in [row["source"], *row["evidence"]]:
             local(path)
         rank = LEVELS.index(row["level"])
-        operators = row["operators"]
-        require(operators in ("none", "one") or type(operators) is list and len(set(operators)) == len(operators) >= 2
-                and all(type(o) is str and o.strip() for o in operators), f"{name}: operators is none, one or a list of names")
+        require(rank < 4, f"{name}: no format for evidence of separate operators or of operation exists yet. "
+                          "Whoever has the first evidence of this kind proposes the format with it")
+        require(row["operators"] in ("none", "one"), f"{name}: operators is none or one")
         if rank < 2:
             continue
         files = {p: json.loads((ROOT / p).read_text(encoding="utf-8")) for p in row["evidence"]
@@ -140,7 +163,9 @@ def check(data):
         results = {p: d for p, d in files.items() if type(d) is dict and d.get("schema") == "WWAA-EXAM-RESULT/0.1"}
         wanted = set(row["implementations"])
         require(wanted, f"{name}: L2 names the program that passed")
-        require(results or any(map(is_test, row["evidence"])), f"{name}: L2 needs a test file or an examination result")
+        require(results or any(map(is_test, row["evidence"])), f"{name}: L2 needs a test file with its run or an examination result")
+        if not results:
+            ran(row, wanted)
         require(not results or row.get("operations"), f"{name}: name the operations of the result")
         for path, result in results.items():
             passed(result, path, row, wanted)
@@ -159,7 +184,9 @@ def check(data):
             versions = {i["name"]: i["version"] for i in result["implementations"] if i["name"] in wanted}
             for who, version in versions.items():
                 own = declared.get((who, version))
-                require(own and shown(own, "source"), f"{name}: L3 needs a declaration of separate source for {who} {version}")
+                require(own and own["dimensions"]["source"]["status"] == "demonstrated",
+                        f"{name}: L3 needs a declaration of separate source for {who} {version}")
+                same_text(result, own, name)
                 against = {(c["name"], c["version"]) for c in own["compared_against"]}
                 require({v for v in versions.items() if v[0] != who} <= against,
                         f"{name}: the declaration of {who} does not speak about the programs of {path}")
@@ -167,18 +194,6 @@ def check(data):
             if "final" in d:
                 require(d["final"] and all(r["disagreements"] == 0 and r["count"] > 0 for r in d["final"]),
                         f"{name}: {path} shows no agreement on generated inputs")
-        if rank < 4:
-            continue
-        require(type(operators) is list, f"{name}: L4 needs separate operators by name")
-        require(all(shown(d, k) for d in declared.values() for k in DIMENSIONS),
-                f"{name}: L4 needs separate administration, infrastructure and records")
-        parties = {d["declarant"]["organization"] for d in declared.values()}
-        require(None not in parties and len(parties) >= 2, f"{name}: L4 needs a declaration from each operator")
-        if rank >= 5:
-            reports = [d for d in files.values() if type(d) is dict and "period" in d]
-            require(any(period(d) and set(d.get("operators", ())) == set(operators) and type(d.get("incidents")) is list
-                        and d.get("recovery") and d.get("limits") for d in reports),
-                    f"{name}: L5 needs a report with period, operators, incidents, recovery and limits")
 
 
 def cell(text):
@@ -219,7 +234,7 @@ def render(data):
         for r in rows:
             out.append("| " + " | ".join(cell(x) for x in (
                 r["id"], r["capability"], link(r["source"]), r["level"], ", ".join(r["implementations"]) or "none",
-                r["native_library"], r["operators"] if type(r["operators"]) is str else ", ".join(r["operators"]), " · ".join(map(link, r["evidence"])) or "none", r["gap"])) + " |")
+                r["native_library"], r["operators"], " · ".join(map(link, r["evidence"])) or "none", r["gap"])) + " |")
         out.append("")
     known = {r["area"] for r in data["rows"]} - {g["area"] for g in data["groups"]}
     require(not known, f"Rows without a group: {sorted(known)}")

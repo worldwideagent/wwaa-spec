@@ -243,7 +243,6 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNSUPPORTED",
           "MALFORMED"
         ]
       }
@@ -260,7 +259,6 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNSUPPORTED",
           "MALFORMED"
         ]
       }
@@ -277,7 +275,6 @@
       "expect": {
         "status": "refused",
         "class": [
-          "UNSUPPORTED",
           "MALFORMED"
         ]
       }
@@ -971,8 +968,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -988,8 +984,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -1005,8 +1000,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -2446,8 +2440,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -2463,8 +2456,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -2480,8 +2472,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -2497,8 +2488,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },
@@ -2611,8 +2601,7 @@
       "expect": {
         "status": "refused",
         "class": [
-          "MALFORMED",
-          "UNSUPPORTED"
+          "MALFORMED"
         ]
       }
     },

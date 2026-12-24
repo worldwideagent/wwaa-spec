@@ -19,7 +19,7 @@ Answer: `{"id": "case-1", "status": "ok", "value": {...}}`
 
 ## The authentication profile of the suite
 
-CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside the record. For the suite this is `EXAM-ED25519/0.1`: Ed25519 over the signing input of the profile, the signature in lowercase hexadecimal (128 characters). `trust` lists who may sign for whom:
+CORE-104 leaves the algorithm and the trust in keys to an agreed profile outside the record. For the suite this is `EXAM-ED25519/0.1`: Ed25519 over the signing input of the profile, the signature in lowercase hexadecimal (128 characters). Any other nonempty text is a signature that nobody accepts, so its record is `UNAUTHENTIC`. `trust` lists who may sign for whom:
 
 `[{"issuer": "demo:a", "public_key": "<64 hex>", "roles": ["service"], "audiences": ["demo"]}]`
 

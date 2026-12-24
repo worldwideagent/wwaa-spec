@@ -110,3 +110,6 @@ No earlier case changed its answer. One quoted sentence grew longer (`EVD-050` a
 | XD-037 | `EVD-118` to `EVD-134` (17) | The accounts of the start allocation |
 | XD-038 | `EVD-135` to `EVD-138` (4) | An empty member of the economic unit |
 | XD-039 | `DIR-128` to `DIR-131` (4) | What a contested record itself says. From generated inputs after these corrections |
+| XD-040 | `SIG-061` to `SIG-063` (3) | A signature that is no signature. From the third reader |
+
+With the fixed order of the classes, 17 older cases that accepted several classes accept one now: `SIG-004`, `SIG-013`, `SIG-039`, `SIG-040`, `SIG-048`, `SIG-049`, `OFF-014` to `OFF-016`, `OFF-059` to `OFF-061`, `OFF-150` to `OFF-153` and `OFF-160`. Both programs had given exactly this class before.

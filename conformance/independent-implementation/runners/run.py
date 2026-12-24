@@ -1083,7 +1083,7 @@ def run_suite(args):
             "run_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         },
         "specification": {
-            "revision": "WWAA v5.6.2 + CORE-104 review 2026-12-23",
+            "revision": args.revision,
             "digest": specification_digest(),
             "profile": "WWAP-SERVICE/0.1",
             "auth_profile": "EXAM-ED25519/0.1",
@@ -1227,6 +1227,8 @@ def main():
     parser.add_argument("--declaration", action="append", default=[], type=parse_impl_arg,
                         help="Independence declaration as NAME=FILE or address, copied into the result (repeatable).")
     parser.add_argument("--examiner", default="local-examiner", help="Examiner identifier for result report.")
+    parser.add_argument("--revision", default="not named",
+                        help="Name of the examined text, for example its commit. A level above L2 needs it.")
     parser.add_argument("--expect-open", type=int, default=None,
                         help="Fail if more than N open cases exist in the run.")
     args = parser.parse_args()
