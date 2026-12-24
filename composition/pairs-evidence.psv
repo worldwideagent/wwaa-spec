@@ -1,0 +1,52 @@
+topic|kind|file::test|what it shows
+COMMERCE|model|composition/test_pairs.py::Pairs|Delegated reservation and sealed non-use share cancellation evidence. Serialized slot coverage separates them.
+COMMERCE|sdk|sdk/tests/test_commerce.py::test_CLS_T06_closed_child_set_and_omissions|Replacement refuses every omitted child or delegated owner and succeeds only after the complete set closes.
+COMMERCE|sdk|composition/test_standing_sdk.py::test_missing_application_check_is_detectable|A callback that omits the live room check writes a booking while the room is closed.
+COMMERCE|process|composition/test_downstream.py::Downstream.test_12_negative_control_trusted_owner_can_lie_about_standing|A signed unauthorized allocation is caught by the independent database audit.
+SPINE|model|composition/test_pairs.py::Pairs|Revision 4 correction and withdrawal share the stale index. The contiguous stream separates them.
+SPINE|sdk|sdk/tests/test_spine_composition.py::test_spine_dependency_retraction|Withdrawal before commit raises StaleRevision while the other order commits and later replay stays historical.
+ROYALTY|model|composition/test_pairs.py::Pairs|A retry and a second delivery share two report IDs. The independent meter separates one use from two.
+RIGHTS|model|composition/test_pairs.py::Pairs|Release and consumption of the competing reservation share the cached count. Serialized capacity separates them.
+ROUTE|model|composition/test_pairs.py::Pairs|Retention and reassignment share the signed listing. The current tenant binding separates them.
+ROUTE|sdk|sdk/tests/test_cross_authority.py::test_cmp_route_001_endpoint_change_requires_a_fresh_scoped_grant|An endpoint change and signer change refuse contact until a fresh scoped grant is issued.
+WORKFLOW|model|composition/test_pairs.py::Pairs|Inclusive and exclusive amendments share the failover recommendation. The active mandate separates them.
+COMPUTE|model|composition/test_pairs.py::Pairs|Submission before and after generation 3 share the generation 2 output. Scheduler order separates them.
+COMPUTE|sdk|sdk/tests/test_cross_authority.py::test_cmp_compute_001_reassigned_unit_requires_own_commitment_and_payout|A reassigned unit needs its own commitment and matching payout evidence.
+CLEAR|model|composition/test_pairs.py::Pairs|Commit and abort share prepare plus timeout. The durable round decision separates them.
+CLEAR|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_prepared_exclusion_dispute_and_restart|Restart preserves the prepared reserve and the single final committed decision.
+CLEAR|sdk|sdk/tests/test_economic_composition.py::test_CLEAR_maturity_consent_rollback_and_abort|Abort and commit leave different conserved balances and invalid transitions are refused.
+HOLD|model|composition/test_pairs.py::Pairs|Distinct cover and a senior lien share gross collateral. Live lots and priority separate them.
+HOLD|sdk|sdk/tests/test_economic_composition.py::test_HOLD_backing_is_exclusive_and_lost_cover_stops_outbox|Reused backing is refused and loss of lien or horizon stops the outbox while preserving the claim.
+TRUST|model|composition/test_pairs.py::Pairs|Separate sponsors and one sponsor with aliases share payer keys. Funding ancestry separates them.
+TRUST|sdk|sdk/tests/test_economic_composition.py::test_TRUST_scope_aliases_and_durable_evidence_replay|Aliases with common origin or collateral are excluded from independent score weight and retained for review.
+BORDER|model|composition/test_pairs.py::Pairs|External settlement and failure share internal netting. The external final record separates them.
+EXIT|model|composition/test_pairs.py::Pairs|Three successes with three eligible operations and with an omitted fourth failure share receipts. The roster separates them.
+ATTEST|model|composition/test_pairs.py::Pairs|Faults on days 9 and 11 share complaint and renewal. The witnessed interval separates warranty cover.
+CLIENT|model|composition/test_pairs.py::Pairs|Offline consumption and unused return share the restored slot. The old-generation record separates them.
+CLIENT|sdk|sdk/tests/test_cross_authority.py::test_cmp_client_001_resolve_offline_use_before_transfer|A restored writer cannot reuse offline capacity and replacement waits for use, reversal, and reconciliation.
+BRANCH|model|composition/test_pairs.py::Pairs|Destination redemption and an unused fence share delayed absence. The final destination decision separates them.
+CUSTODY|model|composition/test_pairs.py::Pairs|Carrier acceptance and rejection share the sender scan. Independent handoff evidence separates them.
+PHYSICAL|model|composition/test_pairs.py::Pairs|Old-unit and replacement supply share facility demand. Independent unit readings separate them.
+CARE|model|composition/test_pairs.py::Pairs|Receipt and provider return share dispatch. Recipient or advocate delivery evidence separates them.
+STEWARDSHIP|model|composition/test_pairs.py::Pairs|Six new units and four new plus two credited units share weight. Certified lineage separates them.
+ARCHIVE|model|composition/test_pairs.py::Pairs|Decoded bytes and failed retrieval share a digest. The complete timed review log separates them.
+IDENTITY|model|composition/test_pairs.py::Pairs|Active and retired delegations share the historical signature. Current policy status separates them.
+IDENTITY|sdk|sdk/tests/test_cross_authority.py::test_cmp_identity_001_rotation_keeps_history_separate_from_authority|Old delegation and epoch fail for new use while the historical receipt remains readable.
+MIGRATION|model|composition/test_pairs.py::Pairs|Complete cutover and an open old adapter share the restored epoch. The writer inventory separates them.
+MIGRATION|sdk|sdk/tests/test_commerce_composition.py::test_old_sql_writer_cannot_dispatch_through_a_cutover|The predecessor SQL writer cannot dispatch after cutover.
+MIGRATION|sdk|sdk/tests/test_protocol_invariants.py::test_worker_migration_preserves_unknown_and_fences_old_writer|Migration retains unknown exposure and rejects writes through the old worker.
+GATEWAY|model|composition/test_pairs.py::Pairs|Approved binding and proxy switching share health. Authenticated domain binding separates them.
+GATEWAY|sdk|sdk/tests/test_compute_scope.py::test_live_request_rechecks_scope_after_certificate_cache_hit|Changed genesis, domain, epoch, and node are rejected despite a cached grant.
+OPENSTAY|model|composition/test_pairs.py::Pairs|Commit before crash and unused fencing share the lost reply. Durable order and inventory separate them.
+RECONCILE|model|composition/test_pairs.py::Pairs|Unused sealing and delayed execution share the empty lookup. Original-operation disposition separates them.
+RECONCILE|sdk|sdk/tests/test_commerce.py::test_CLS_T01_delayed_first_arrival|Empty status does not release exposure and the delayed original command is fenced unused after closure.
+RECONCILE|sdk|sdk/tests/test_commerce.py::test_CLS_T04_lookup_cannot_execute|Status lookup cannot execute and only the original bound retry can do so.
+RACE|model|composition/test_pairs.py::Pairs|Void before capture and partial capture before void share the acknowledgement. Ordered rail postings separate them.
+RACE|sdk|sdk/tests/test_commerce.py::test_CLS_T09_capture_void_race|Both commit orders are tested. Capture first blocks replacement while void first fences the late capture.
+TENANT|model|composition/test_pairs.py::Pairs|Tenant A and copied tenant B sequences share internal consistency. The external checkpoint separates them.
+TENANT|sdk|sdk/tests/test_spine_composition.py::test_projection_requires_a_tenant_bound_prefix_including_zero|Another tenant cannot advance or read the bound projection and an unbound prefix stays uncertain.
+LOCAL|model|composition/test_pairs.py::Pairs|Unused fencing and an unfenced later effect share rejection. Fence plus business-state coverage separates them.
+LOCAL|sdk|sdk/tests/test_protocol_invariants.py::test_local_provider_inconsistent_finality_retains_both_and_stops_spending|Contradictory authentic finality enters review, retains both records, and blocks new spending.
+LOCAL|sdk|sdk/tests/test_commerce.py::test_CLS_T14_conflicting_terminal_evidence|A contradictory signed terminal receipt blocks replacement and remains stored with the original.
+LOCAL|sdk|sdk/tests/test_commerce_effects.py::test_strict_new_unused_fence_requires_proven_absence|An unused fence is refused when business state or a dispatch path proves possible execution.
+LOCAL|process|composition/test_downstream.py::Downstream.test_05_fence_beats_leased_copy|A leased delayed worker receives the durable unused fence and no allocation appears.

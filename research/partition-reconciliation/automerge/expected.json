@@ -1,0 +1,54 @@
+{
+  "upstream": "Automerge 3.6.0",
+  "transport": "local binary changes",
+  "historyChanges": 4,
+  "ordersTested": 6,
+  "deliveriesPerOrder": 6,
+  "ordersWithDependencyGap": 3,
+  "nativeConflictPaths": [],
+  "positiveControlPaths": [
+    "/sources/r1/status"
+  ],
+  "staleReferences": [
+    "SOURCE_REVIEW",
+    "GRANT_RECHECK"
+  ],
+  "payeeMismatch": true,
+  "beforeUse": {
+    "heads": [
+      "72ff4b73aebcfa6bd7d50613254a69b7e70cefdbfded5f74f4a692b40335f198"
+    ],
+    "writeFrontier": {}
+  },
+  "complete": {
+    "heads": [
+      "0373a5df29ade6c7aa4c543b85419bf16255840f81d65dc3d6616161ef9d1487",
+      "c5b7b7949e2c79839389f9c4c0dc1d4970d8e41bfdd68a0f9e4464f1a8440583"
+    ],
+    "writeFrontier": {}
+  },
+  "maskPoint": {
+    "heads": [
+      "0373a5df29ade6c7aa4c543b85419bf16255840f81d65dc3d6616161ef9d1487",
+      "c5b7b7949e2c79839389f9c4c0dc1d4970d8e41bfdd68a0f9e4464f1a8440583"
+    ],
+    "writeFrontier": {
+      "aa": [
+        "f9e4b5047882c62fe8d6950f8674df857865cb2b91f676f9e65dfe81033b595c"
+      ]
+    }
+  },
+  "fullStatus": "WITHDRAWN",
+  "maskedStatus": "ADMITTED",
+  "unguardedMissingHeadResult": {},
+  "guardedMissingHeadResult": "MISSING_HEADS",
+  "sameHeadsDifferentView": true,
+  "originalReceipt": {
+    "id": "op1",
+    "paidUnits": 60,
+    "payee": "old"
+  },
+  "withoutOwnerEvidence": "KNOWLEDGE_REVIEW",
+  "withOwnerEvidence": "RECHECK_AT_OWNER_COMMIT",
+  "postings": 0
+}

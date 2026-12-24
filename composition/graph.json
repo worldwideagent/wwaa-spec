@@ -207,7 +207,7 @@
     "CMP-COMMERCE-001",
     "CMP-RACE-001",
     "choice",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-COMMERCE-001",
@@ -219,7 +219,7 @@
     "CMP-COMMERCE-001",
     "CMP-LOCAL-001",
     "budget",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-COMMERCE-001",
@@ -261,13 +261,13 @@
     "CMP-SPINE-001",
     "CMP-MIGRATION-001",
     "watermark",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-SPINE-001",
     "CMP-TENANT-001",
     "revision",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-SPINE-001",
@@ -603,7 +603,7 @@
     "CMP-COMPUTE-001",
     "CMP-CLIENT-001",
     "lease",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-COMPUTE-001",
@@ -759,7 +759,7 @@
     "CMP-CLEAR-001",
     "CMP-LOCAL-001",
     "budget",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-HOLD-001",
@@ -1035,7 +1035,7 @@
     "CMP-CLIENT-001",
     "CMP-COMMERCE-001",
     "choice",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-CLIENT-001",
@@ -1071,7 +1071,7 @@
     "CMP-CLIENT-001",
     "CMP-RACE-001",
     "choice",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-BRANCH-001",
@@ -1299,7 +1299,7 @@
     "CMP-PHYSICAL-001",
     "CMP-SPINE-001",
     "revision",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-PHYSICAL-001",
@@ -1401,7 +1401,7 @@
     "CMP-PHYSICAL-001",
     "CMP-TENANT-001",
     "revision",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-PHYSICAL-001",
@@ -1791,7 +1791,7 @@
     "CMP-MIGRATION-001",
     "CMP-CLIENT-001",
     "lease",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-MIGRATION-001",
@@ -2139,7 +2139,7 @@
     "CMP-RACE-001",
     "CMP-COMMERCE-001",
     "choice",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-RACE-001",
@@ -2247,7 +2247,7 @@
     "CMP-TENANT-001",
     "CMP-SPINE-001",
     "revision",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-TENANT-001",
@@ -2283,7 +2283,7 @@
     "CMP-TENANT-001",
     "CMP-MIGRATION-001",
     "watermark",
-    "consume"
+    "shared write"
   ],
   [
     "CMP-LOCAL-001",

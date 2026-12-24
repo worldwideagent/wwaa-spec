@@ -86,7 +86,7 @@ authorization protocol. JNY-03 and JNY-05 recover a single provider through
 
 **JNY-07** uses the SDK's Q64.64 clock with a 110,000,000-second horizon.
 The displayed index step uses a 1,000-share reference lot whose live value
-falls to 900. The 100-unit complement is arithmetic on that lot. No Commons
+falls to 900. The 100-unit complement is arithmetic on that lot. It is the allowance for decay: after the step the lot still backs the claims of 800 and 100, with nothing left over. The vector's separate `cover` of 100 is a guarantee funded outside the lot. Its use for the extension takes nothing from the lot. No Commons
 transfer is claimed. The actual 800 and 100 holds each use independently
 rounded shares. The funding callback observes their live identities and
 shares. The fee lot settles separately and contributes no additional

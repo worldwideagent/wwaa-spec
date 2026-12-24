@@ -1,0 +1,15 @@
+{
+  "partition":{"years":10,"old":"r1","new":"r2","withdrawals":["r1"],"alternate":"lab-Y","grant_days":90},
+  "original":{"publisher":10500,"A":1890,"B":1680,"C":630,"audit":300},
+  "proposed":{"publisher":10500,"A":1890,"B":1680,"D":630,"audit":300},
+  "slice":{"id":"ledger-X/use7/item1/C","asset":"USD:6:book-X","disposition":"case-1","free":300,"pending":120},
+  "ordered_events":[
+    ["send1","reserve",["C",210,"DIRECT"]],
+    ["ack1","resolve",["send1","DIRECT","FINAL"]],
+    ["send2","reserve",["C",120,"IBC"]],
+    ["ack2","resolve",["send2","IBC","ACK"]],
+    ["amend-1","remap",["case-1","C","D",300]]
+  ],
+  "adjudicated_if":{"FINAL":330,"FENCED_NONEXECUTION":210},
+  "recovery":[["bond",90],["insurance",80]]
+}

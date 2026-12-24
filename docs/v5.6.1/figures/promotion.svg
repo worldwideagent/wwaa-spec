@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 212" role="img">
+<title>Revalidate the dependency under the admission fence</title>
+<style>text{font:16px Helvetica,Arial,sans-serif}</style>
+<rect width="900" height="212" fill="white"/>
+<text x="10" y="26" fill="#087779">Revalidate the dependency under the admission fence</text>
+<rect x="8" y="40" width="272" height="44" rx="5" fill="#13253b"/>
+<text x="144" y="68" text-anchor="middle" fill="#ffffff">Candidate P</text>
+<rect x="313" y="40" width="272" height="44" rx="5" fill="#edf3f9"/>
+<text x="449" y="68" text-anchor="middle" fill="#203b51">Source R at epoch 7</text>
+<path d="M285 62h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+<rect x="618" y="40" width="272" height="44" rx="5" fill="#e6f4f1"/>
+<text x="754" y="68" text-anchor="middle" fill="#203b51">Review still open</text>
+<path d="M590 62h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+<rect x="8" y="94" width="272" height="44" rx="5" fill="#13253b"/>
+<text x="144" y="122" text-anchor="middle" fill="#ffffff">Withdrawal first</text>
+<rect x="313" y="94" width="272" height="44" rx="5" fill="#edf3f9"/>
+<text x="449" y="122" text-anchor="middle" fill="#203b51">Epoch 8 invalidates R</text>
+<path d="M285 116h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+<rect x="618" y="94" width="272" height="44" rx="5" fill="#e6f4f1"/>
+<text x="754" y="122" text-anchor="middle" fill="#203b51">Block old promotion</text>
+<path d="M590 116h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+<rect x="8" y="148" width="272" height="44" rx="5" fill="#13253b"/>
+<text x="144" y="176" text-anchor="middle" fill="#ffffff">Promotion first</text>
+<rect x="313" y="148" width="272" height="44" rx="5" fill="#edf3f9"/>
+<text x="449" y="176" text-anchor="middle" fill="#203b51">Commit P with lineage</text>
+<path d="M285 170h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+<rect x="618" y="148" width="272" height="44" rx="5" fill="#e6f4f1"/>
+<text x="754" y="176" text-anchor="middle" fill="#203b51">Restrict affected use</text>
+<path d="M590 170h22m-7 -6l7 6 -7 6" stroke="#087779" stroke-width="2" fill="none"/>
+</svg>

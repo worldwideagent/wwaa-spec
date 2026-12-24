@@ -1,0 +1,1014 @@
+requirement|harm|test|reason
+ATT-001|authority|unit|An attestation could gain independent power over identities or ledger entries.
+ATT-002|authority|unit|Attested keys could gain routing, consensus, fee or collateral privileges.
+ATT-003|effect|unit|Unscoped reliance can authorize actions beyond the accepted policy.
+ATT-004|effect|unit|Signed statements could bypass controls and authorize forbidden changes.
+ATT-005|effect|unit|Mismatched semantics could make unsupported claims drive accepted decisions.
+ATT-006|attribution|unit|One operator's keys could be misattributed to several independent observers.
+ATT-007|disclosure|unit|Ignoring disclosure limits can irreversibly expose private observation data.
+ATT-008|evidence|unit|A valid signature could be misrepresented as proof of real-world truth.
+ATT-009|earned|people|Later misconduct could wrongly erase earned rights or impose unsupported liability.
+ATT-010|evidence|unit|Merged or cyclic records could falsify signatures, status or reliance history.
+ATT-011|disclosure|unit|Authority confusion could expose third-party evidence or permit unauthorized use.
+ATT-012|recovery|pair|Users could be trapped when another implementation cannot retrieve or recover credentials.
+ATT-013|earned|unit|Expiry could wrongly erase covered reliance or an open claim.
+ATT-014|recovery|operator|Inaccessible keys or nonexistent financial cover could strand users despite custody claims.
+ATT-015|effect|unit|Unpinned profiles could change privacy, acceptance or coverage after submission.
+ATT-016|control|operator|One community could impose its badge rules on unrelated mesh users.
+ATT-017|earned|unit|Inferred amendments could impose new duties and erase surviving rights.
+ATT-018|quality|people|Badge unavailability could unfairly deny enrollment, review or suitable alternatives.
+ATT-019|earned|unit|Caregiver faults could wrongly strip beneficiary eligibility or misassign liability.
+ATT-020|money|unit|A replayed proof could generate a second fee without a new use.
+ATT-021|quality|unit|Missing scope, age or uncertainty can mislead initial reliance decisions.
+ATT-022|disclosure|people|Users cannot assess unwanted disclosure, charges or absent reserved cover.
+ATT-023|attribution|unit|Graph density could make one issuer appear to represent independent people.
+ATT-024|disclosure|pair|A failed private proof could silently expose the holder's identity.
+BDR-001|authority|unit|Anonymous admission lets unidentified parties obtain contractual authority without accountable responsibility.
+BDR-002|earned|unit|Local revisions could erase accepted duties, earned payables, or surviving rights.
+BDR-003|authority|unit|Location-based trust lets unauthorized actors bypass authentication, authorization, and evidence checks.
+BDR-004|authority|unit|Unbound grants let an admitted party exceed accepted terms and offline permissions.
+BDR-005|earned|unit|Distributing unreserved value can leave external earned obligations without funding.
+BDR-006|money|unit|Repeated levies can charge the same gross amount twice.
+BDR-007|money|unit|Accepting unsupported requirements can commit funds before rights, proof, or coverage exist.
+BDR-008|money|pair|Gateways observing the same balance may reserve it independently, causing double spending.
+BDR-009|money|unit|Ambiguous reservations or child allocations can duplicate the same asset or capacity.
+BDR-010|effect|unit|Broken idempotency can repeat operations or accept changed requests under old keys.
+BDR-011|money|unit|Releasing uncertain holds can permit double spending before rejection is definitive.
+BDR-012|evidence|operator|Presenting local state as current can falsify revocation, finality, and collateral evidence.
+BDR-013|earned|unit|Reassigning accepted obligations can strip counterparties of coverage they relied on.
+BDR-014|effect|people|Common failure alone cannot justify affiliate seizure or personal liability.
+BDR-015|money|unit|Reusing collateral can leave guarantees and SLA claims underfunded.
+BDR-016|disclosure|unit|Exporting without every owner's permission can expose private facts irreversibly.
+BDR-017|evidence|unit|Treating one assurance as another can certify unpaid or unobserved claims.
+BDR-018|disclosure|pair|Propagation must invalidate claims without exposing protected dependency topology.
+BDR-019|money|unit|Double counting obligations or bases can misdirect funds and overstate distributable money.
+BDR-020|money|unit|Substituting internal points for dollars can leave real obligations unpaid.
+BDR-021|money|unit|Shared reserves can back two promises, leaving liabilities unfunded.
+BDR-022|evidence|operator|Off-protocol activity escapes observation, invalidating completeness claims.
+BDR-023|earned|pair|Unilateral changes strip counterparties of previously accepted contractual rights.
+BDR-024|recovery|operator|Release without recovery trials can leave gateway obligations stranded.
+BND-001|money|unit|Incorrect binding can redirect coverage toward unintended claimants or events.
+BND-002|attribution|unit|Later fraud alone could wrongly assign fault to the original signer.
+BND-003|money|people|Missing attribution or authority enables wrongful payment or denial.
+BND-004|money|pair|Undeclared limits or suspicion-based seizure can take unrelated funds.
+BND-005|earned|people|Unreviewed forfeiture can seize earned pay, unrelated guarantees, or care funding.
+BND-006|money|unit|Ambiguous assets or units cause incorrect payments and limit accounting.
+BND-007|money|pair|Unbacked coverage can be presented as funded, leaving losses unpaid.
+BND-008|money|operator|Concurrent claims can exceed caps and pay out the same capacity twice.
+BND-009|money|pair|Misstated ownership or independence concentrates losses and enables excessive promises.
+BND-010|earned|unit|Existing protected exposure is cut to accommodate an underfunded quote.
+BND-011|earned|pair|Unilateral term changes remove accepted coverage or create exposure without consent.
+BND-012|money|unit|Ambiguous time arithmetic shifts coverage boundaries and wrongly changes payouts.
+BND-013|earned|unit|Collapsed states can cancel incident coverage or release reserved resources incorrectly.
+BND-014|earned|unit|Term expiry alone can strip timely claims or unknown effects of protection.
+BND-015|evidence|unit|Release can erase claim history or admit stale claims from long-expired credentials.
+BND-016|money|unit|Incorrect decay arithmetic changes caps, coverage amounts, or payment obligations.
+BND-017|earned|unit|Lower future limits retroactively strip existing coverage or accrued claims.
+BND-018|money|unit|Timeout-based release double-spends reserves needed for pending claims.
+BND-019|earned|unit|Unauthorized retroactive amendments can erase rights or pay already earned.
+BND-020|money|pair|Renewal could double-use collateral, erase claims, or refresh presence without observation.
+BND-021|money|unit|Users could be charged unaccepted fees or under unclear refund terms.
+BND-022|money|pair|Replayed or duplicate evidence could trigger payment for nonexistent additional use.
+BND-023|earned|unit|Misallocation can divert the pool and deprive workers of earned pay.
+BND-024|evidence|unit|Paid verification could be counted as independent proof of merit.
+CARE-001|evidence|unit|Merging states or breaking causal links corrupts the care record.
+CARE-002|earned|people|Recipients can lose authorized support or have their choices overridden.
+CARE-003|authority|operator|Unqualified providers could gain permission to perform clinical acts.
+CARE-004|control|people|A provider could become the sole judge of its own claim.
+CARE-005|effect|unit|Work outside the accepted plan could proceed without valid authorization.
+CARE-006|money|pair|Accepted work may lack reserved funds, leaving providers unpaid.
+CARE-007|disclosure|unit|Unauthorized discovery could expose identities, home locations, and sensitive care needs.
+CARE-008|money|pair|Retries or key changes could create duplicate claims for one service.
+CARE-009|earned|people|Acknowledgements could fabricate observations or strip unrelated rights and future complaints.
+CARE-010|evidence|document|A signature count could replace evidence of actual care.
+CARE-011|earned|unit|Device or biometric requirements could exclude people from otherwise admissible care.
+CARE-012|evidence|unit|Lost provenance or hidden dependence can make weak observations appear independently confirmed.
+CARE-013|recovery|operator|Offline or locked-out people could lose pending requests and essential care.
+CARE-014|disclosure|people|Care data could be exposed or reused beyond its authorized purpose.
+CARE-015|disclosure|unit|Predictable hashes would let observers link receipts to recipients and diagnoses.
+CARE-016|disclosure|unit|A missing privacy tool could trigger public disclosure of medical data.
+CARE-017|money|unit|Broken conservation can divert funds or duplicate accepted fee payments.
+CARE-018|money|document|Hidden asset or conversion terms can impose unexpected financial losses.
+CARE-019|money|unit|Lost acknowledgements can cause a second worker to pay twice.
+CARE-020|earned|document|Recipients cannot challenge audits or appeal adverse decisions effectively.
+CARE-021|money|unit|A failed spot check could trigger seizure of unrelated balances.
+CARE-022|money|people|Unproven allegations could justify forfeiture without attributable breach or meaningful review.
+CARE-023|earned|unit|Provider review could interrupt support recipients have already qualified to receive.
+CARE-024|disclosure|operator|Exposed reporters may suffer retaliation, and breached confidentiality cannot be undone.
+CARE-025|earned|pair|Successor gaps can erase continuity and force recipients to requalify.
+CARE-026|quality|people|Without these measures, harmful service failures remain invisible and uncorrected.
+CHN-001|disclosure|document|Unspecified cryptography can conceal mismatched or insecure channel protection.
+CHN-002|disclosure|unit|Accepting ML-KEM alone defeats the profile's required cryptographic independence.
+CHN-003|disclosure|pair|Unvalidated negotiation or certificates can expose traffic to impersonation.
+CHN-004|disclosure|document|Misjudging recorded-data exposure can leave sensitive payloads decryptable later.
+CHN-005|quality|pair|Incomplete algorithm identifiers cause incompatible implementations and failed interoperability.
+CHN-006|disclosure|unit|Reusing a limited key can expose every ciphertext produced under it.
+CHN-007|disclosure|people|Unqualified platform behavior can leak keys through weak entropy or side channels.
+CHN-008|disclosure|operator|Stale or substituted key material can outlive its authorized secrecy lifetime.
+CHN-009|disclosure|pair|Unbound negotiation permits impersonation, downgrade and unknown-key-share attacks.
+CHN-010|disclosure|people|Ad hoc secret combination can silently destroy the intended key security.
+CHN-011|disclosure|pair|Missing separation or key confirmation enables reflection and nonce misuse.
+CHN-012|disclosure|document|Shared-path PSK transport leaves the avoided dependency able to expose secrets.
+CHN-013|disclosure|document|Undefined key lifetimes can expose messages beyond the intended window.
+CHN-014|disclosure|people|False healing claims can leave compromised communications readable.
+CHN-015|restore|pair|Restored sessions can replay nonces or duplicate business effects.
+CHN-016|disclosure|operator|Untracked archive copies can expose history after migration.
+CHN-017|disclosure|operator|Compromised client delivery can replace encryption and steal plaintext.
+CHN-018|disclosure|pair|Silent downgrade can expose traffic without the required independent protection.
+CHN-019|quality|unit|Unbounded key work lets peers exhaust memory, CPU, and availability.
+CHN-020|effect|operator|Replacing sessions can replay unresolved external effects without reconciliation.
+CLI-001|authority|pair|Shared credentials could give model code the broker's signing powers.
+CLI-002|authority|unit|A release alone could authorize unmandated execution, disclosure, or spending.
+CLI-003|effect|unit|Accepting stray proposals lets model content trigger unauthorized signed effects.
+CLI-004|authority|pair|An evidence card could transfer settlement authority to the terminal.
+CLI-005|authority|unit|Generated text or vouches could replace mandates and grant unauthorized authority.
+CLI-006|effect|pair|Automation could authorize effects outside any existing mandate's recipient or scope.
+CLI-007|money|unit|Non-atomic reservations can overspend authorized exposure or pay twice.
+CLI-008|effect|unit|A broker could dispatch a different action after approval.
+CLI-009|effect|unit|Injected control sequences can make untrusted content operate trusted approval controls.
+CLI-010|attribution|unit|Normalization can misattribute signatures or merge distinct principals.
+CLI-011|effect|people|Misleading approval displays can induce authorization of an unintended effect.
+CLI-012|effect|unit|Approving an unclear display can authorize unintended or incomplete terms.
+CLI-013|effect|unit|Mismatched term bindings can execute effects under terms never accepted.
+CLI-014|effect|unit|Resolver changes could impose terms neither party originally accepted.
+CLI-015|effect|unit|Accepting unknown critical terms can create unauthorized obligations.
+CLI-016|effect|unit|Treating a valid signature as full understanding can authorize unsupported terms.
+CLI-017|recovery|pair|Missing plaintext or keys can strand active state.
+CLI-018|restore|pair|Incomplete imports can restore wrong permissions or drop pending duties.
+CLI-019|effect|pair|Client changes can duplicate effects or release unresolved holds.
+CLI-020|recovery|pair|Possessing bytes does not prove independent recovery and resumption.
+CLI-021|money|operator|Unbounded automated canaries can spend funds without consent.
+CLI-022|evidence|unit|Timeouts mislabeled as incompatibility create false conformance evidence.
+CLI-023|control|pair|A test agent could impose network-wide penalties beyond its authority.
+CLI-024|recovery|pair|A second client could lose unresolved work during transfer.
+CLR-001|money|unit|Mixing asset identities or exponents can destroy value through invalid settlement.
+CLR-002|money|unit|Duplicate or invalid claims can settle the same obligation twice.
+CLR-003|earned|unit|A publisher can divert creators' earned shares without their consent.
+CLR-004|money|unit|Unbounded deferred service can create losses beyond approved credit.
+CLR-005|money|unit|A solver could clear more principal than an open claim permits.
+CLR-006|money|unit|An infeasible circulation could discharge debt without conserving participant balances.
+CLR-007|effect|unit|Changed terms under an old digest could authorize unintended obligations.
+CLR-008|money|unit|Lost votes or expiring reservations can release claims for conflicting settlement.
+CLR-009|authority|pair|A registry quorum could commit without an affected owner's consent.
+CLR-010|money|unit|Reapplying decisions could consume slices twice or corrupt journals.
+CLR-011|none|document|L names the net principal funding target for the selected profile.
+CLR-012|money|pair|A new payment route could divert residual amounts from their creditors.
+CLR-013|money|unit|Applying a fee to the wrong base could underpay a beneficiary.
+CLR-014|evidence|unit|Narrow evidence scope can hide cross-epoch chains and falsify cycle findings.
+CLR-015|money|operator|Unverified rail bindings can accept the wrong asset and lose funds.
+CLR-016|disclosure|unit|Unauthorized graph access exposes private relationships, prices and financial stress.
+CLR-017|authority|unit|A solver could assume the authority of a settlement book.
+CLR-018|evidence|operator|Skipping staged evidence can misstate what a release actually supports.
+CLS-001|authority|unit|Unpinned capabilities could grant the broker unauthorized replacement power.
+CLS-002|effect|pair|Missing coverage lets delegated effects exceed the owner's original authorization.
+CLS-003|effect|unit|A status query must not alter purchases or trigger unauthorized cancellation.
+CLS-004|money|pair|Missing reservations can dispatch exclusive slices twice and overcommit funds.
+CLS-005|effect|pair|Resuming before reconciliation can repeat effects whose outcome remains unknown.
+CLS-006|effect|pair|Changed or unauthorized retries can execute effects beyond the original mandate.
+CLS-007|effect|unit|Slot or alias confusion can execute conflicting commands as one.
+CLS-008|effect|unit|Execution after a committed refusal creates an expressly forbidden effect.
+CLS-009|money|pair|Canceling a committed effect can misstate state and trigger wrongful refunds.
+CLS-010|effect|unit|A stale writer can create effects after terminal closure.
+CLS-011|authority|pair|Unregistered children can exercise authority outside the sealed delegation.
+CLS-012|restore|unit|A restored queue can resurrect operations that were durably refused.
+CLS-013|money|operator|Unreconciled provider operations can hide lost funds or duplicate captures.
+CLS-014|money|unit|Releasing unresolved funds permits spending money still exposed to claims.
+CLS-015|earned|people|Broken funding rules can extinguish seller liens and other earned claims.
+CLS-016|effect|pair|Overlapping delegate rights can spend the same exclusive choice twice.
+CLS-017|money|unit|Duplicate receipts must never create additional reservation credits.
+CLS-018|money|unit|Stale successors can reserve or pay twice without current authority.
+CLS-019|disclosure|pair|Unencrypted or misdirected exports expose private records beyond their intended holder.
+CLS-020|restore|pair|Unsafe resumption can overwrite current state with stale incomplete records.
+CLS-021|evidence|operator|Discarding conflicts or rewriting paid history falsifies evidence and erases successors.
+CLS-022|recovery|operator|Closing unanswered cases can strand claims without review or recovery.
+CLS-023|authority|people|An adjudicator exceeding accepted powers can impose obligations without legitimate authority.
+CLS-024|money|operator|Divergent writer ordering can finalize conflicting operations and permit double payment.
+CLS-025|attribution|unit|Unbound receipts can attribute authorization or ownership to the wrong request.
+CLS-026|attribution|unit|Skipped cryptographic checks let forged statements appear properly issued.
+CLS-027|evidence|unit|Accepting incomplete coverage can hide missing evidence and unresolved child obligations.
+CLS-028|effect|unit|Automatically applying unknown statuses can cause explicitly unauthorized or unsupported effects.
+CLS-029|money|unit|Failing correspondence checks can accept inconsistent responses and duplicate credits.
+CLS-030|quality|document|Missing disclosures leave verifiers unable to judge enforcement, finality and recovery.
+CMS-001|authority|people|Labels cannot create exemption authority absent authorization from the actual economic instrument.
+CMS-002|money|people|Misclassifying private claims removes required backing and exposes depositors to losses.
+CMS-003|money|unit|Incorrect conversion or rounding can create or destroy value improperly.
+CMS-004|money|people|Collusive or controlled awards can divert public funds without genuine eligibility.
+CMS-005|earned|people|Currency decay must not strip essential support or earned provider claims.
+CMS-006|money|people|Unauthorized charges can consume restricted care funds or reduce agreed provider payment.
+CMS-007|earned|people|Misclassification can erase refund rights or turn remedies into improper redemptions.
+CMS-008|evidence|unit|Booking decay as external cash falsifies backing and overstates care capacity.
+CMS-009|money|pair|Unpinned fee terms can charge the wrong base or party.
+CMS-010|money|unit|Hidden carry terms can lock or charge funds beyond approval.
+CMS-011|money|unit|Unfunded future fees can leave due obligations unpaid.
+CMS-012|earned|unit|Misapplied credits take principal, royalties or earned fees.
+CMS-013|money|unit|Wrong accrual, units or rounding produce incorrect credit.
+CMS-014|money|unit|Overlapping intervals can claim the same value twice.
+CMS-015|money|unit|Reused or split credits can settle the same value twice.
+CMS-016|evidence|unit|False receipt categories invent costs and corrupt settlement records.
+CMS-017|evidence|unit|Unsupported claims invent lifecycle state or misstate sheltered value.
+CMS-018|earned|unit|Permanent subsidy taint can strip recipients of previously earned rights.
+CMS-019|recovery|pair|Hidden redemption claims can leave users unable to recover or leave.
+CMS-020|money|unit|Wrong horizons underfund fees or lock excessive capital.
+COM-001|effect|unit|Mixing item, currency and obligation identifiers can trigger wrong transfers.
+COM-002|authority|unit|Missing limits let an agent exceed the buyer's authority.
+COM-003|evidence|unit|Lost build and repair records destroy evidence of origin and condition.
+COM-004|money|pair|Incomplete quotes can impose unaccepted prices, fees or terms.
+COM-005|effect|unit|Racing buyers could both reserve the last item.
+COM-006|money|pair|Retrying an unknown checkout can create duplicate payment.
+COM-007|evidence|unit|Missing or altered transitions falsify the accepted history.
+COM-008|money|unit|Bad allocations or quantities produce incorrect charges and refunds.
+COM-009|effect|pair|Retrying against an unsupported adapter could repeat an external purchase.
+COM-010|evidence|unit|Mixing allegations with outcomes corrupts the review record.
+COM-011|evidence|document|Incomplete metric definitions let report rates masquerade as overall merchant failure.
+COM-012|evidence|unit|Duplicate reports could multiply influence, while correlation provenance disappears.
+COM-013|money|unit|Automatic or unauthorized penalties can take funds without agreed process.
+COM-014|effect|unit|Conflicting bookings can both survive, creating reservations nobody authorized.
+COM-015|effect|unit|A booking could proceed with only part of the required capacity.
+COM-016|authority|unit|A credential could grant the wrong party access outside its booking.
+COM-017|earned|unit|Automatic denial can strip a supported claimant of remedy.
+COM-018|money|pair|Unreconciled replacement can dispatch twice or spend funding twice.
+COM-019|money|unit|Unapproved changes or duplicate meters can charge more than accepted.
+COM-020|disclosure|unit|Overbroad exports can expose location or access secrets irreversibly.
+COM-021|effect|pair|Unnegotiated evidence rules can trigger replacements the other party never accepted.
+CORE-01|authority|unit|Missing authorization lets outsiders read data or trigger forbidden effects.
+CORE-02|effect|unit|Untrusted content could directly promote revisions without local authorization.
+CORE-03|evidence|unit|Overwritten history or premature deletion destroys corrections and required audit evidence.
+CORE-04|effect|unit|A changed replay could execute a different effect under an accepted key.
+CORE-05|evidence|unit|Treating missing evidence as failure falsifies verification and can deny claims.
+CORE-06|disclosure|unit|Unbounded derived data or logs can reveal information beyond authorized release.
+CORE-07|money|unit|Unbalanced or non-atomic postings permit overspending and value creation from nothing.
+CORE-08|earned|unit|Hidden destinations or reassignment can divert beneficiaries' earned entitlements.
+CORE-09|effect|pair|A local timeout could release unknown external effects without reconciliation.
+CORE-10|money|unit|A score or allegation could directly seize funds without authorized transition.
+CORE-100|money|pair|Two successors could spend against the same exclusive purchase.
+CORE-11|evidence|document|Undefined populations and denominators can misrepresent internal activity as external demand.
+CORE-12|restore|pair|Unfenced old writers can resurrect stale state and erase accepted rights.
+CORE-13|disclosure|unit|Publishing a resource could silently grant training access.
+CORE-14|money|unit|Broken reservation separation can double-book capacity and spend money twice.
+CORE-15|disclosure|unit|Missing rights evidence could expose private data through answers, routing or logs.
+CORE-16|disclosure|pair|Migration could leak private data by ignoring custody and transfer limits.
+CORE-17|control|pair|Paid placement could let one relay control discovery and hide fees.
+CORE-18|earned|unit|Repricing can strip purchased grants or erase existing obligations.
+CORE-19|money|unit|Identity-based rules could create unearned royalties and pricing privileges.
+CORE-20|money|unit|Unfunded or duplicate royalties could drain money without valid service.
+CORE-21|money|unit|Invalid charges or repurposed liabilities can take protected money.
+CORE-22|money|people|False recovery assumptions can hide losses and understate real risk.
+CORE-23|earned|people|Unreviewed observations could impose false liability and strip earned rights.
+CORE-24|effect|people|Missing consent or invalid instruments could transfer property without authority.
+CORE-25|attribution|unit|Mixing graph types can assign actions and materials to false sources.
+CORE-26|earned|operator|Migration could erase appeals or promise compensation without available funding.
+CORE-27|money|people|Status-based pricing can divert money from actual services and costs.
+CORE-28|authority|unit|Merged states let one authority approve, deliver and pay unchecked.
+CORE-29|money|unit|Mixed funds can finance commitments twice and divert earned care pay.
+CORE-30|recovery|people|Mandatory biometrics or devices can block care and expose private data.
+CORE-31|authority|people|Merged roles could impose liability and recovery without independent appeal.
+CORE-32|earned|unit|Cutting support solely for missed metrics can ignore adverse outcomes.
+CORE-33|evidence|unit|Rewriting originals falsifies evidence and can alter accepted allocations.
+CORE-34|earned|unit|Internal distributions could strip earned pay or protected operating rights.
+CORE-35|money|pair|Blended asset terms could turn unfunded external demand into value.
+CORE-36|money|pair|Admissions could lack finite cover or falsely imply external settlement.
+CORE-37|disclosure|pair|Exports could reveal private data beyond authorized audiences or purposes.
+CORE-38|recovery|pair|Mixing lifecycle transitions could strand portable history or block authorized offboarding.
+CORE-39|earned|pair|Workers could lose earned use of already issued evidence.
+CORE-40|evidence|pair|Acknowledgements could falsely prove inclusion, consistency, or delivery.
+CORE-41|authority|unit|Hidden fields could bypass checks and validate unauthorized claims.
+CORE-42|evidence|unit|Overwriting corrections or merging transitions would corrupt historical evidence.
+CORE-43|authority|pair|Portable claims could inherit consensus authority without backing.
+CORE-44|evidence|unit|Merging categories could hide fee origins and recapture uncertainty.
+CORE-45|authority|unit|Retrieved content could exercise unauthorized signing, disclosure, or tool rights.
+CORE-46|recovery|operator|Missing bytes, keys, or custody could permanently block recovery.
+CORE-47|effect|unit|Unsupported or altered terms could bind parties without valid acceptance.
+CORE-48|money|pair|Offline merges could lose original payments or apply conflicting effects.
+CORE-49|authority|operator|Unauthorized actors could control disputes, evidence, appeals, and remedies.
+CORE-50|money|pair|Hidden sponsorship and unbounded debits could falsify discovery and drain funds.
+CORE-51|restore|pair|Recovery could restore stale state while dropping existing rights or duties.
+CORE-52|authority|unit|Personhood or app credentials could gain unrelated protocol powers.
+CORE-53|evidence|pair|Valid signatures could imply acceptance of claims beyond their proven meaning.
+CORE-54|money|pair|Dependency paths could expand signer liability beyond acknowledged finite cover.
+CORE-55|earned|pair|Expiry could erase timely claims and rights that should survive.
+CORE-56|effect|unit|Missing bindings permit unauthorized reuse and false uniqueness claims.
+CORE-57|disclosure|unit|Unprotected holder material exposes private data despite misleading privacy claims.
+CORE-58|earned|operator|Unscoped fees and blocked portability or appeals remove established rights.
+CORE-59|effect|pair|Replayed source signatures could authorize unintended destination operations.
+CORE-60|money|pair|Broken conservation or concurrent claims permit duplicate spending of assets.
+CORE-61|money|pair|Incomplete inventories permit duplicate asset use or unconsented liability erasure.
+CORE-62|effect|pair|Missing scope or finality lets invalid state be accepted or replayed.
+CORE-63|money|pair|Invalid netting or unfunded residuals cause losses and unpaid royalties.
+CORE-64|authority|operator|False custody signals can transfer exclusive physical control without authority.
+CORE-65|restore|pair|Migration can preserve false balances or discard support and liabilities.
+CORE-66|recovery|operator|Dropping unknown effects or late claims can permanently block valid recovery.
+CORE-67|evidence|operator|Incomplete inventories falsely present partially classical paths as fully post-quantum.
+CORE-68|effect|unit|Ambiguous bindings let signatures authorize different bytes or execution domains.
+CORE-69|effect|unit|Missing components or hidden fallback let unauthorized payloads pass verification.
+CORE-70|authority|pair|A session credential could be reused as execution authority.
+CORE-71|authority|operator|Replacing recovery policy could create a global key or erase claims.
+CORE-72|authority|unit|Unscoped learned evidence could bypass the owner’s deterministic authority.
+CORE-73|effect|operator|Treating registration as permission enables unauthorized integrations and unsupported service expectations.
+CORE-74|disclosure|unit|Mislabeled exports can disclose tenant data despite redaction or zero-knowledge claims.
+CORE-75|money|unit|Unbacked scores could create money or pledge the same capital twice.
+CORE-76|evidence|document|Mislabeled evidence status falsifies the basis for relying on claims.
+CORE-77|evidence|people|Unsupported cryptanalytic claims can misstate actual security and applicable constructions.
+CORE-78|authority|unit|Cloned or rolled-back signers could reuse signing power.
+CORE-79|authority|pair|Attackers could change suite policy without independent owner authorization.
+CORE-80|disclosure|pair|Missing key authentication could expose confidential admissions.
+CORE-81|disclosure|document|Captured ciphertext remains decryptable despite rekeying or replacement wrappers.
+CORE-82|authority|operator|Copied keys could gain unwarranted hardware or post-quantum authority.
+CORE-83|restore|pair|A migration could revive obsolete authority or lose unresolved work.
+CORE-84|authority|people|Unreviewed profiles could activate without accepted owner authority.
+CORE-85|money|unit|Relabeling positions could reset decay and distort redemption value.
+CORE-86|money|unit|Rounding or accounting errors could create charges or destroy value.
+CORE-87|earned|unit|Adverse index changes could strip guaranteed protected-horizon value.
+CORE-88|earned|unit|Entitlements could lack backing throughout their protected lifecycle.
+CORE-89|money|unit|Reused collateral could leave overlapping promises without funds.
+CORE-90|effect|pair|Unreserved exposure could execute effects beyond the accepted mandate.
+CORE-91|authority|people|Private actors could capture or redirect exempt public capital.
+CORE-92|money|unit|Reused or aliased credits could create value twice.
+CORE-93|earned|unit|Expiry could erase earned claims or accepted obligations.
+CORE-94|effect|pair|Treating offline calculations as final could execute unapproved effects.
+CORE-95|effect|unit|Signed instructions could escape without authorization or full exposure reserves.
+CORE-96|effect|pair|Timeouts could hide uncertain effects and permit unintended execution.
+CORE-97|effect|pair|Closed scopes could execute later despite claims of non-execution.
+CORE-98|authority|unit|Issuers could authorize effects beyond their actual powers.
+CORE-99|money|pair|Replacement could double-charge owners or drop unresolved obligations.
+CRY-001|evidence|document|Incomplete claims can falsely certify post-quantum protection and hidden dependencies.
+CRY-002|authority|unit|Elliptic-curve shortcuts can authorize operations the no-ECC profile forbids.
+CRY-003|disclosure|pair|Downgrades or undisclosed mixed assurance can expose protected communications.
+CRY-004|evidence|unit|Ambiguous digests can make distinct objects share one commitment.
+CRY-005|quality|unit|Oversized objects can exhaust memory or verification capacity.
+CRY-006|attribution|unit|Rehashing could forge earlier provenance or reinterpret pinned terms.
+CRY-007|authority|unit|Unqualified primitive substitution can enable forged authority or exposed sessions.
+CRY-008|authority|pair|Cloned signing state can reuse one-time keys and forge authority.
+CRY-009|authority|unit|Unpinned parameters or modes enable algorithm confusion and invalid signatures.
+CRY-010|authority|operator|Poor custody or rotation lets signing keys authorize unintended actions.
+CRY-011|quality|unit|Unbounded keys, proofs or queues enable resource exhaustion.
+CRY-012|authority|pair|Components could authenticate different actions, authorizing an unintended operation.
+CRY-013|authority|unit|Fallback or substitution lets an unapproved signature authorize the transaction.
+CRY-014|evidence|document|Signers could appear independent despite shared custody or recovery.
+CRY-015|disclosure|pair|Missing authenticated establishment or record protection exposes session contents.
+CRY-016|disclosure|document|Hidden classical dependencies can expose traffic trusted as no-ECC.
+CRY-017|disclosure|pair|Downgrade or transcript substitution can expose another tenant's traffic.
+CRY-018|disclosure|document|Unqualified nonce or state handling can expose confidential channel traffic.
+CRY-019|restore|pair|Cloned state could replay old authority and reset mandate limits.
+CRY-020|attribution|unit|Channel participation could be misreported as independently verified authorship.
+CRY-021|restore|pair|Rollback or replay can restore superseded channel state after crashes.
+CRY-022|effect|unit|Hidden curve dependencies can let forged proofs authorize lasting actions.
+CRY-023|quality|document|Incomplete profiles hide assumptions and prevent independent verifier assessment.
+CRY-024|evidence|document|Assurance claims could exceed what the cited analysis covers.
+CRY-025|evidence|document|Conflated qualifications can turn execution evidence into false truth claims.
+CRY-026|authority|unit|Unbound root updates let attackers seize account authorization.
+CRY-027|effect|unit|Downgraded or ambiguous leaves can authorize actions outside accepted policy.
+CRY-028|disclosure|document|Misleading anonymity claims expose users to irreversible linkage and metadata profiling.
+CRY-029|quality|document|Undisclosed dependencies hide who can decrypt, order, or halt service.
+CRY-030|money|unit|Hidden retries can execute one order twice and charge twice.
+CRY-031|evidence|document|A buyer could rely on a protection the ordering system cannot provide.
+CRY-032|authority|unit|A weak suite can retain permissions and authorize its own replacement.
+CRY-033|restore|unit|Faulty recovery can revive stale authority or erase accepted obligations.
+CRY-034|effect|pair|Partitioned nodes may accept stale authority and permit unauthorized effects.
+CRY-035|authority|unit|Weak or reusable recovery secrets let attackers take over accounts.
+CRY-036|evidence|pair|New commitments could lose the link to the original records.
+CRY-037|earned|unit|Migration can erase earned claims or impose unaccepted forfeiture deadlines.
+CRY-038|effect|pair|Unqualified legacy credentials can be accepted under assurances they lack.
+CRY-039|evidence|document|Unproved obligations misrepresented as verification falsify release assurance evidence.
+CRY-040|quality|operator|Unbounded invalid work exhausts capacity and degrades service for everyone.
+DSP-001|earned|document|Unbound terms let providers redefine completion and withhold earned payment.
+DSP-002|earned|unit|Unilateral amendments can remove accepted rights after work begins.
+DSP-003|earned|unit|Merged states can forfeit earned payment or bypass liability review.
+DSP-004|effect|unit|Timeouts could wrongly close care or fraud cases without review.
+DSP-005|effect|unit|Reports could trigger unauthorized holds without separate economic authorization.
+DSP-006|money|unit|Unscoped duplicate holds could freeze unrelated balances or erase liabilities.
+DSP-007|earned|unit|A billing dispute could cut off funded care before a substitute arrives.
+DSP-008|disclosure|unit|Unauthorized evidence access could expose private data beyond recall.
+DSP-009|disclosure|operator|Leakage could escape attribution and leave no finite collateral for redress.
+DSP-010|control|unit|Hidden control links could conceal collusion behind supposedly independent panels.
+DSP-011|authority|unit|Late policy changes or retries could rig panel selection.
+DSP-012|evidence|unit|Replayed or guessable commitments could corrupt ballot integrity.
+DSP-013|evidence|unit|Invalid openings or silence could produce a false verdict.
+DSP-014|control|operator|Collusion or correlated operators could capture outcomes while appearing qualified.
+DSP-015|recovery|unit|Unbounded fees or unclear authority could block meaningful appeals.
+DSP-016|evidence|unit|Lost conflict evidence could make overlapping panels appear disjoint.
+DSP-017|money|unit|Reviewers could lose unpledged funds without attributable misconduct or review.
+DSP-018|money|unit|Retries could double-debit bonds or seize beyond the award.
+ECO-001|authority|unit|Root identifiers could falsely grant land ownership or ledger authority.
+ECO-002|money|unit|Graph cycles could mint unlimited unfunded royalties.
+ECO-003|authority|people|Registers could grant disputed or unowned rights beyond grantor authority.
+ECO-004|effect|unit|Missing terms could permit unauthorized resource use, exclusion or transfer.
+ECO-005|earned|people|Transfers could erase improvement ownership or owed compensation.
+ECO-006|evidence|unit|Missing lineage could make observations unverifiable or misleading.
+ECO-007|effect|pair|Wrong components could post unauthorized monetary effects.
+ECO-008|evidence|document|Performance claims become incomparable, biased, or unsupported.
+ECO-009|evidence|document|Shared sources can be miscounted as independent corroborating measurements.
+ECO-010|evidence|unit|Unrelated proxies can falsely satisfy distinct ecological targets.
+ECO-011|money|unit|Wrong baselines or beneficiaries can trigger unsupported payments.
+ECO-012|money|unit|Unbound claims could bypass authority, payment limits, or supporting evidence.
+ECO-013|evidence|unit|An estimate could be used outside its horizon or without its uncertainty.
+ECO-014|effect|unit|Prohibited damage could proceed without authorized, adequate collateral.
+ECO-015|evidence|unit|A lot could appear to contain more usable material than measured.
+ECO-016|money|unit|Inputs could be reused or outputs created beyond recorded quantities.
+ECO-017|earned|pair|Unauthorized transfers could erase deposit rights or evade cleanup duties.
+ECO-018|evidence|unit|Different recovery measures could be conflated into unsupported material claims.
+ECO-019|money|unit|Rounding or allocation errors could create, lose, or double-pay funds.
+ECO-020|evidence|unit|Resource categories could be misrepresented as available, licensed, or extracted inventory.
+ECO-021|money|pair|Unaccepted revisions or bundled charges could change prices and fees unfairly.
+ECO-022|evidence|operator|Lost custody records or unauthorized controls can taint evidence and exceed authority.
+ECO-023|attribution|people|Wrong sources or causes could shift cleanup duties onto innocent parties.
+ECO-024|money|unit|Unauthorized or unfunded remedies could move money despite unresolved challenges.
+ECO-025|money|unit|Restricted or refundable balances could be spent as available capital.
+ECO-026|earned|operator|Premature closure could extinguish monitoring and recovery rights after milestone payment.
+ECO-027|earned|unit|Erasing competing claims could dispossess legitimate tenure or consent holders.
+ECO-028|authority|operator|False coverage claims could imply authority over nonparticipating outside parties.
+ECO-029|restore|pair|Replay could restore wrong rights while simulated evidence appears real.
+ECO-030|evidence|operator|Scaling decisions could ignore monitoring errors and disputed attribution.
+ELG-001|earned|document|Eligible people cannot learn coverage, authority, funding priorities or appeal rights.
+ELG-002|authority|unit|People may lose decision authority or care through prohibited shortcuts.
+ELG-003|recovery|people|A person without a device could lose access to intake.
+ELG-004|money|unit|Unbounded provisional service can create unauthorized credit and unclear accountability.
+ELG-005|authority|document|Conflicted or unqualified reviewers can exercise unauthorized decision power.
+ELG-006|disclosure|people|Unnecessary clinical requests expose private data. Votes cannot replace judgment.
+ELG-007|earned|operator|Recipients cannot understand or challenge decisions or obtain independent review.
+ELG-008|earned|unit|People can lose continuing support through unnecessary repeated proof requirements.
+ELG-009|earned|unit|Unrelated technical or provider events can silently remove baseline support rights.
+ELG-010|earned|unit|A single observation can wrongly erase past care and future support.
+ELG-011|authority|unit|Physical support needs may be mistaken for lost decision or money authority.
+ELG-012|recovery|operator|Recipients cannot leave abusive providers or safely report abuse independently.
+ELG-013|authority|unit|Representatives or providers can exceed authority and control decisions or funds.
+ELG-014|earned|people|People may be coerced into goals or lose essential services.
+ELG-015|money|unit|Reused outcomes or unclear entitlement can cause duplicate or unlimited payments.
+ELG-016|quality|operator|Rewarding easy cases hides unmet need and worsens care for difficult cases.
+ELG-017|disclosure|unit|Protected evidence can become permanently visible in public payment routing records.
+ELG-018|control|document|Local duplicate checks may become global identity control without redress.
+ELG-019|recovery|people|A lost credential could interrupt essential support.
+ELG-020|evidence|unit|Lost decision history prevents challenge and falsifies past obligations.
+ELG-021|effect|unit|Invalid decisions may be accepted and cause lasting unauthorized changes elsewhere.
+ELG-022|earned|unit|Shortfalls could erase accepted wages or hide unmet service needs.
+ELG-023|quality|operator|Missing measures can hide exclusion and poor outcomes.
+ELG-024|quality|operator|Unqualified release could leave service inaccessible, unfunded or impossible to appeal.
+ENCL-001|earned|unit|Budgets could override earned pay or distort provider merit.
+ENCL-002|authority|pair|Local bypass could grant unauthorized power or break shared recovery.
+ENCL-003|authority|unit|Unscoped delegation lets someone exercise power without authorization.
+ENCL-004|evidence|unit|Merged records could rewrite observations and destroy causal evidence.
+ENCL-005|evidence|unit|Silent rewrites could falsify evidence and erase previously earned terms.
+ENCL-006|evidence|unit|Missing telemetry details can conceal gaps and prevent later evidence review.
+ENCL-007|authority|unit|Unbound revisions could let unauthorized issuers change compensation rules.
+ENCL-008|earned|unit|Wrong activation could impose unintended terms on accepted obligations.
+ENCL-009|earned|people|Misleading labels could hide earned pay or permit unlawful wage deductions.
+ENCL-010|money|unit|Confused asset records could cause wrongful transfers or lost redemptions.
+ENCL-011|money|pair|Unfunded conversion could lose assets and strand the original operation.
+ENCL-012|earned|unit|Free-pool leakage could spend restricted assets and earned care pay.
+ENCL-013|money|unit|Unbacked distributions could pay out assets without authorization or funding.
+ENCL-014|money|unit|Double assignment could duplicate payments or rewrite earlier expense records.
+ENCL-015|money|unit|Bad splitting could create value or shortchange accepted beneficiaries.
+ENCL-016|money|unit|Unpinned allocation could mint shares or arbitrarily divert remaining funds.
+ENCL-017|evidence|unit|Merged fields could turn planning weights into false evidence or royalties.
+ENCL-018|money|unit|Treating points as money could create unfunded wages or false claims.
+ENCL-019|disclosure|people|Overbroad exports could expose private activity through data or correlation.
+ENCL-020|authority|unit|Offline delegation could exceed its authority or invent finality.
+ENCL-021|earned|operator|Departure could erase earned appeal, export, or correction rights.
+ENCL-022|quality|unit|Context-free comparisons can mislead decisions without directly changing records.
+ENCL-023|recovery|document|Missing rollback terms could strand existing obligations.
+ENCL-024|earned|pair|Exit could erase earned pay, licenses, evidence, or appeals.
+EXP-001|authority|unit|Missing fields let assertions exceed their authority, scope, evidence, or limitations.
+EXP-002|attribution|unit|Conflating sources misattributes conclusions as independent or internal observations.
+EXP-003|quality|unit|Prohibited proxies could grant merit without evidence of actual performance.
+EXP-004|recovery|pair|Workers could lose promised export rights when leaving later.
+EXP-005|recovery|pair|Broken identity or evidence links can prevent legitimate holder recovery.
+EXP-006|evidence|unit|Termination could falsely erase work history and block review.
+EXP-007|evidence|unit|Metrics without context cannot be verified or compared meaningfully.
+EXP-008|evidence|unit|A compensation multiplier could inflate reported activity.
+EXP-009|attribution|unit|Shared work could be misattributed as several exclusive individual contributions.
+EXP-010|disclosure|unit|Excess disclosure would expose private data that cannot be recalled.
+EXP-011|disclosure|document|Understated leakage can expose private activity through unexpected transaction linkage.
+EXP-012|disclosure|unit|Unsupported requests could silently reveal the private dependency graph.
+EXP-013|evidence|unit|Unbound scores could fabricate proof of properties never actually demonstrated.
+EXP-014|evidence|unit|Duplicate or ineligible events would falsify reported aggregate totals.
+EXP-015|money|pair|A stolen credential could authorize payouts without the holder's consent.
+EXP-016|authority|unit|Conflated status could grant access or acceptance without current authority.
+EXP-017|earned|pair|An employer could block a former worker's challenge to a correction.
+EXP-018|effect|unit|Stale status or offline proofs could authorize actions after permission expired.
+EXP-019|evidence|unit|Valid proofs could conceal bad provenance, conflicts, biased populations or missing corrections.
+EXP-020|money|unit|Replaying one presentation could duplicate execution, reputation or payment entitlements.
+EXP-021|attribution|unit|Reusing events or funds could fabricate independent reputation and bypass anti-wash controls.
+EXP-022|money|unit|False claims could trigger unfunded penalties or seizure of unrelated wallets.
+EXP-023|disclosure|unit|Side channels could expose source data or buyer identities despite presentation restrictions.
+EXP-024|quality|unit|False profile claims could make peers use proof versions deployments cannot verify.
+EXP-025|effect|unit|Unadmitted credentials could change governed state or routing weight without local acceptance.
+EXP-026|recovery|unit|Losing optional cryptography could block a holder's permitted minimal release.
+FEV-001|evidence|unit|Unbound fields could attach forecasts to the wrong subject, policy or population.
+FEV-002|authority|unit|Cross-owner writes could let one component exercise another component's authority.
+FEV-003|evidence|unit|A later revision could appear available at the original observation time.
+FEV-004|evidence|unit|Later information could leak into a backtest without an explicit retrospective-simulation label.
+FEV-005|evidence|unit|Unpinned market conventions could resolve identical forecasts against different prices or dates.
+FEV-006|evidence|unit|Late registration could cherry-pick populations after outcomes, invalidating comparisons and claimed coverage.
+FEV-007|evidence|pair|A late commitment could make a forecast look timely.
+FEV-008|disclosure|unit|Unbound or unsalted openings could expose licensed source data or buyer identities.
+FEV-009|earned|unit|Honest branch differences could be punished as equivocation, forfeiting earned standing.
+FEV-010|evidence|unit|Mismatched payloads or scoring rules could produce meaningless or incomparable forecast scores.
+FEV-011|evidence|operator|Unpinned execution assumptions could present hypothetical returns as achievable or actual performance.
+FEV-012|evidence|people|Hidden variants or dropped delistings could overstate performance and conceal regime drift.
+FEV-013|evidence|unit|Dropping missing outcomes could turn incomplete cohorts into falsely complete scores.
+FEV-014|earned|unit|Bad outcomes could reverse research fees already earned.
+FEV-015|money|unit|Duplicate reservations or uncapped reimbursement could exhaust funds and cause losses.
+FEV-016|authority|unit|An unpinned evaluator could gain control over dispute outcomes.
+FEV-017|disclosure|unit|Citations could expose restricted data or create unearned payment claims.
+FEV-018|authority|unit|Receipts or rank could unlock trading or money-movement capabilities.
+FEV-019|effect|operator|Stale authority could submit unauthorized or duplicate live orders.
+FEV-020|evidence|unit|Corrections could erase original forecasts or prior decision records.
+FEV-021|disclosure|unit|Broken access classes could expose confidential positions and trading restrictions.
+FEV-022|evidence|unit|Combined metrics could destroy distinct evidence across observers and revisions.
+FEV-023|earned|people|Ordinary losses could trigger unsupported fraud findings and penalties.
+FEV-024|money|operator|A manifest flag could enable unsafe deployment with unbounded financial exposure.
+FLW-001|authority|unit|Discovery metadata or evaluators could seize owner privileges.
+FLW-002|evidence|document|Intent or inspection could be misrepresented as measured external qualification.
+FLW-003|recovery|pair|Existing users could lose admission, mandates, obligations or recovery protections.
+FLW-004|quality|unit|A display alias could silently change the wire version.
+FLW-005|authority|unit|An unauthorized or stale manifest could enter the execution set.
+FLW-006|authority|pair|An adapter could forward authority into another tenant.
+FLW-007|effect|unit|Changed side effects could occur without an explicit revision or consent.
+FLW-008|quality|operator|Wrong measurements could hide real costs and degrade deployed service.
+FLW-009|effect|unit|Generated prose could authorize an operation nobody actually permitted.
+FLW-010|effect|pair|Stale authority or expected state could permit an unauthorized mutation.
+FLW-011|recovery|operator|Accepting narrative success could strand operations after uncertain provider outcomes.
+FLW-012|effect|unit|Silent queue bypass could permit actions without the required authority.
+FLW-013|quality|unit|Unpinned profiles make learned-check results irreproducible and incomparable.
+FLW-014|effect|unit|Aggregate scores could admit actions despite failed critical constraints.
+FLW-015|effect|people|Undefined error handling can admit harmful cases or reject valid participants.
+FLW-016|effect|unit|Adaptive refinement can manufacture admissions while consuming unbounded compute.
+FLW-017|evidence|unit|A verifier could credit a proof for a claim outside its scope.
+FLW-018|evidence|unit|Approximate executions could be falsely certified as deployment-equivalent.
+FLW-019|effect|operator|Valid proofs could be mistaken for current authority, funds or capacity.
+FLW-020|effect|pair|Silent downgrade could admit actions without required proof.
+FLW-021|disclosure|unit|Unauthorized exports irreversibly expose data beyond audience, purpose or reuse.
+FLW-022|disclosure|people|Combined context, graphs and timing can reidentify supposedly redacted people.
+FLW-023|disclosure|unit|Relocating resolvers or renaming URLs could expose private resources.
+FLW-024|evidence|pair|Exports could lose evidence or assert predicates lacking records and authority.
+FLW-025|money|unit|Formula-only allocation can divert funds and ignore binding obligations.
+FLW-026|authority|unit|Credentials or payment could be mistaken for trust and gain control.
+FLW-027|money|unit|Unbounded concurrent admissions can create liabilities exceeding the bond.
+FLW-028|earned|unit|Dormant workflows could impose charges and erase protected earned claims.
+FRK-001|control|unit|Mandatory global infrastructure could place independent deployments under one operator.
+FRK-002|authority|unit|Substituted ancestry or authority rules could legitimize an unauthorized branch.
+FRK-003|evidence|document|Overbroad conservation claims can falsely assure users about asset safety.
+FRK-004|earned|unit|Branch rejection could erase earned payables, accepted claims or recovery rights.
+FRK-005|effect|pair|Ambiguous preimages could make one branch's acceptance authorize another.
+FRK-006|effect|unit|Replayed or altered mandates could authorize actions nobody approved.
+FRK-007|effect|unit|Caller-chosen context could make verification approve unauthorized operations.
+FRK-008|authority|pair|Lost evidence or legacy upgrades could grant unauthorized permissions.
+FRK-009|authority|pair|Legacy envelopes or divergent vectors could grant admission without proper authority.
+FRK-010|money|unit|Incomplete snapshots could misstate balances and permit unauthorized spending.
+FRK-011|earned|unit|Overbroad freezing could suspend rights outside the migration plan.
+FRK-012|money|unit|Duplicated snapshots could release protected assets or multiply reservations.
+FRK-013|earned|pair|Migration could strip upstream rights or strand accepted claims.
+FRK-014|money|unit|Substituted plans could redirect resources or improperly move money.
+FRK-015|money|operator|An unqualified authority could let competing claims settle twice.
+FRK-016|money|unit|Weak owner checks could exceed asset bounds or redirect allocations.
+FRK-017|money|unit|Overlapping buckets could double-spend value or erase committed entitlements.
+FRK-018|money|unit|Forks could recreate spent ancestor value and multiply spendable funds.
+FRK-019|money|unit|Uncertain finality could present speculative principal as spendable, causing losses.
+FRK-020|money|operator|Unbound intents or false atomicity claims could spend without matching allocation.
+FRK-021|money|pair|Replayed certificates or new relayers could credit the same entitlement twice.
+FRK-022|restore|pair|Crashes or client migration could forget pending outcomes and release encumbrances.
+FRK-023|evidence|unit|Deleting effective entries falsifies history and hides unauthorized reversals.
+FRK-024|money|pair|Unfunded fees or false conversion could destroy principal or merchant settlement value.
+FRK-025|authority|unit|A quorum could move principal without the holder's mandate.
+FRK-026|earned|unit|A sample deadline could cancel an existing claim.
+FRK-027|money|operator|Hidden charges could shift unfunded claiming costs to recipients or providers.
+FRK-028|quality|unit|Fixture-based release tests must cover every listed failure mode.
+HCE-001|authority|document|The optional profile must identify governance, beneficiaries, assets, and obligations.
+HCE-002|money|unit|Need-based support must never create transferable rank or unearned fees.
+HCE-003|money|unit|Pay requires accepted care delivery or a contracted availability unit.
+HCE-004|money|unit|Restricted balances must remain disjoint and unavailable to unrelated claims.
+HCE-005|money|document|Asset identity, issuer, precision, and settlement terms must be explicit.
+HCE-006|money|people|Each contribution needs authorized provenance and an accurate available balance.
+HCE-007|money|unit|Each lot's allocations must never exceed its eligible balance.
+HCE-008|money|unit|Slashing stays outside base funding, follows priority, and never double-pays.
+HCE-009|money|document|Declared investment and spending rules must separate planning value from cash.
+HCE-010|money|pair|Two care orders could rely on the same funding reserve.
+HCE-011|quality|people|Forecasts must translate token quantities into real service capacity.
+HCE-012|quality|document|Published models must expose assumptions and reconcile against actual outcomes.
+HCE-013|earned|unit|Positive cash must not hide buffer shortfalls or earned payables.
+HCE-014|earned|unit|A policy update could confiscate a provider's earned claim.
+HCE-015|money|unit|Timeouts must preserve encumbrances until authoritative resolution or compensation.
+HCE-016|earned|unit|Essential eligibility must survive suspicion, key loss, and appeals.
+HCE-017|recovery|document|A readable plan must expose priorities, authority, notice, appeals, and bridges.
+HCE-018|money|unit|Dispatcher compensation must stay finite, accepted, and separately allocated.
+HCE-019|authority|document|Every discretionary power needs a named accountable authority.
+HCE-020|money|operator|An unverified custody claim could conceal a funding shortfall.
+HCE-021|earned|unit|Prospective revisions must preserve existing grants, holds, payables, and appeals.
+HCE-022|evidence|operator|Incomplete reports conceal true costs, exclusions, and unresolved complaints.
+HCE-023|money|pair|Acceptance without agreed funding leaves care obligations without money.
+HCE-024|evidence|unit|Missing fixtures leave required financial behavior without release evidence.
+HLD-001|money|unit|Unbound asset terms can admit incompatible or unintended instruments.
+HLD-002|money|unit|Spendable unbacked claims permit double spending and unfunded payments.
+HLD-003|money|unit|Ambiguous entitlement or hidden fees change amounts beneficiaries actually receive.
+HLD-004|authority|unit|One party could bind others or wrongly extinguish underlying debt.
+HLD-005|money|unit|Insufficient backing or unbounded horizons leave protected entitlements underfunded.
+HLD-006|money|unit|An inadequate seller reserve cannot fund the promised refund.
+HLD-007|money|unit|Floor substitution silently shortchanges the exact refund reference.
+HLD-008|money|unit|Skipping rechecks admits new risk with insufficient backing.
+HLD-009|money|unit|Replayed dispositions can allocate shares twice or omit payment.
+HLD-010|money|unit|Incorrect fault restitution leaves buyers short after seller breach.
+HLD-011|money|unit|Incompatible allocations shortchange one protected beneficiary to fund another.
+HLD-012|money|unit|Overlapping slices reuse backing and corrupt remaining refund entitlements.
+HLD-013|money|unit|Incomplete reservations leave mandated payments and extensions underfunded.
+HLD-014|money|pair|Nonexclusive liens let the same shares secure conflicting obligations.
+HLD-015|money|unit|A pledged bond could be spent twice across guarantees.
+HLD-016|effect|pair|A service could proceed before its funding owner confirms a reservation.
+HLD-017|money|unit|A short horizon leaves later disputes and settlements without funding.
+HLD-018|money|unit|Lost history or reused slices can erase coverage and duplicate disposal.
+HLD-019|money|pair|Unfunded dispute carry stalls resolution and leaves review costs unpaid.
+HLD-020|earned|unit|Exhaustion could erase protected principal or timely claims.
+HLD-021|earned|unit|Short funding leaves valid later claims without coverage.
+HLD-022|money|unit|A seller payout could consume the separate warranty reserve.
+HLD-023|earned|unit|New-business limits could wrongly shrink existing coverage.
+HLD-024|earned|unit|Carry costs could silently reduce protected care payments.
+HLD-025|authority|unit|Incomplete scope lets offline signers exceed granted authority.
+HLD-026|earned|operator|External payouts could be marked settled without final payment.
+HLD-027|earned|unit|Policy changes could dilute guarantees already accepted.
+HLD-028|earned|document|Migration could omit liabilities or misclassify eligible contracts.
+IBC-001|authority|pair|Unpinned peers could inject false initial state.
+IBC-002|authority|unit|Invalid updates could install attacker-controlled commitment roots.
+IBC-003|authority|pair|Silent transitions could drop required verification rules.
+IBC-004|authority|pair|Failed suspension leaves equivocating authority trusted and claims at risk.
+IBC-005|quality|document|Incomplete advertisements prevent independent proof verification.
+IBC-006|authority|pair|Unbound proofs could authorize transitions from obsolete rules.
+IBC-007|evidence|people|Proof success could falsely imply solvency or finality.
+IBC-008|authority|pair|Unsupported modes could gain trust and weaken guarantees without consent.
+IBC-009|effect|pair|Weak packet binding permits replay or wrong-destination execution.
+IBC-010|money|pair|Duplicate delivery could execute one operation twice.
+IBC-011|money|pair|A transport receipt could be treated as final payment.
+IBC-012|money|operator|Retrying uncertain operations can pay twice or erase completed payments.
+IBC-013|earned|unit|Branch imports could erase upstream payments or impose unauthorized royalties.
+IBC-014|money|unit|Unbound entries could pay royalties without valid obligations or authority.
+IBC-015|money|unit|Header-only proofs could create unbacked spendable native balances.
+IBC-016|money|pair|Route failures could double-post value or prevent stage recovery.
+IBC-017|attribution|unit|Stubs could misstate source domains, revisions, evidence, or mappings.
+IBC-018|authority|unit|Inclusion proofs alone could activate rights without independent authorization.
+IBC-019|money|unit|Re-export could duplicate issuance rights or utilization charges.
+IBC-020|evidence|pair|Stale or unsupported checks could be presented as current validity.
+IBC-021|earned|pair|Unconsented netting could extinguish valid creditor claims without actual discharge.
+IBC-022|money|unit|Reusing prepared claims could cause duplicate payouts across routes.
+IBC-023|money|unit|Unbound conversions could overdebit sources or underdeliver destination assets.
+IBC-024|money|unit|Unknown outcomes could be settled by minting unbacked proceeds.
+IBC-025|evidence|pair|Imported assertions could become independently verified facts or operational entitlements.
+IBC-026|authority|unit|A peer could revoke a record outside its authority.
+IBC-027|evidence|pair|Missing or stale evidence could be reported as currently known.
+IBC-028|earned|unit|Overbroad quarantine could erase earned payables and pending claims.
+IDX-001|money|unit|Adoption could impose unauthorized charges on unrelated assets.
+IDX-002|money|unit|Lifecycle transitions could leave redeemable balances without indexed backing.
+IDX-003|evidence|document|Claims could omit assumptions needed to assess their validity.
+IDX-004|money|unit|Commons labels could enable unfunded or unauthorized private payouts.
+IDX-005|money|unit|A clock unit error could charge the wrong decay.
+IDX-006|money|unit|Local arithmetic could change scheduled amounts and rounding outcomes.
+IDX-007|money|unit|Different replay chunks could produce different balances for the same interval.
+IDX-008|money|unit|Separate updates can lose or duplicate shares and backing.
+IDX-009|money|unit|Mismatched decay can create or destroy backing without explanation.
+IDX-010|money|unit|The same fractions cannot back both shares and Commons.
+IDX-011|money|unit|Rounding must move actual backing once and preserve floors.
+IDX-012|money|unit|Commingling lets committed assets satisfy several claims simultaneously.
+IDX-013|earned|unit|Wrong guarantee inputs can underfund floors and remove promised protection.
+IDX-014|money|unit|Changed numerators alter restitution through later authorized transactions.
+IDX-015|earned|unit|Rounding cannot reduce promised minima or create unfunded shares.
+IDX-016|money|unit|Reusing lien backing leaves enforceable claims without assets.
+IDX-017|quality|document|Incomplete examples misstate carry costs and omitted charges.
+IDX-018|money|unit|Rounded displays can overfund or underfund exact share allocations.
+IDX-019|money|unit|Overflow or excess precision can corrupt admitted financial state.
+IDX-020|money|unit|Rescaling can destroy backing, freeze decay, or erase residuals.
+IDX-021|earned|unit|Policy changes cannot erase already funded terminal guarantees.
+IDX-022|restore|unit|Replay must not revive superseded economic states or effects.
+IDX-023|money|operator|Spend exclusivity and finality need evidence beyond deterministic computation.
+IDX-024|money|unit|Hidden index changes can impose incorrect charges and misattribute offsets.
+LAB-001|attribution|unit|Mixing categories misattributes work, artifacts, maintenance, and reusable knowledge.
+LAB-002|authority|operator|Status-based authority can permit access, contracting, tasks, or disclosure.
+LAB-003|authority|unit|Recorded performance could be treated as permission to enter a workplace.
+LAB-004|evidence|unit|Unbound assertions can be replayed against different tasks or scopes.
+LAB-005|evidence|people|Shared failures can look like independent confirmation.
+LAB-006|earned|unit|Missing observations could wrongly trigger forfeiture of rights or pay.
+LAB-007|money|unit|Boundary or identity errors could duplicate or misdirect active-use compensation.
+LAB-008|money|unit|A faulty replacement could duplicate the allocation base and overpay.
+LAB-009|evidence|unit|Repairing one subsection could erase another subsection's age and warranty history.
+LAB-010|money|unit|Retried events could create duplicate payment obligations.
+LAB-011|money|unit|Uncapped shares could pay out more than the available pool.
+LAB-012|money|pair|Poor reconciliation could lose unknown funds or apply corrections out of order.
+LAB-013|earned|unit|Separate earned wages could be withheld or converted into new royalties.
+LAB-014|money|pair|Work could proceed before warranty funding and liability caps are accepted.
+LAB-015|earned|people|Failure alone could forfeit earned rights without an attributable reviewed breach.
+LAB-016|money|unit|A safety warning could liquidate unrelated funds before a decision.
+LAB-017|disclosure|people|Using data without a rights basis can irreversibly expose private information.
+LAB-018|attribution|unit|Training membership could be misrepresented as proof of a movement's source.
+LAB-019|attribution|unit|An unpinned estimator could attribute payouts to the wrong source.
+LAB-020|disclosure|pair|Missing recipient permission could irreversibly expose video, identity, or customer-space data.
+LAB-021|authority|unit|Outcome records could unilaterally change pay, rights, debts, or workplace authority.
+LAB-022|quality|operator|Qualified open or repaired equipment could be excluded, worsening service.
+LAB-023|restore|pair|A restart could revive stale state and repeat already completed allocations.
+LAB-024|evidence|document|Missing fixture runs or unclear test origins can falsify conformance evidence.
+LOG-001|effect|pair|Weak offers could permit carriage outside agreed cargo, capacity, or time limits.
+LOG-002|authority|operator|A carrier could be dispatched after its operating authority expires.
+LOG-003|money|pair|Grouping deliveries could silently merge separate freight obligations.
+LOG-004|evidence|pair|Different signed payloads can falsify custody history and conceal responsibility.
+LOG-005|attribution|document|Recorded custody cannot prove which carrier caused latent damage.
+LOG-006|earned|unit|A telemetry gap could void a credible claim.
+LOG-007|earned|unit|Undisputed earned compensation remains blocked by unrelated liability disputes.
+LOG-008|evidence|unit|Broken validation or atomicity falsifies custody history and loses actions.
+MIG-001|money|unit|Outsiders could obtain leases or payouts without underlying legal rights.
+MIG-002|effect|unit|Missing consent or competing claims no longer prevent unauthorized activation.
+MIG-003|money|unit|An invoice could replace the accepted price and inflate payment.
+MIG-004|money|unit|Unfunded obligations could be marked paid without authorized funding.
+MIG-005|authority|operator|One authority could finalize legal, resource, and money outcomes beyond its remit.
+MIG-006|effect|unit|Changed terms or stale resource heads could still close successfully.
+MIG-007|money|unit|Timeout could release resources while the original payout remains possible.
+MIG-008|money|unit|Double allocation creates assets or erases protected liabilities.
+MIG-009|earned|unit|Migration extinguishes earned payables, grants, or claims without authorization.
+MIG-010|earned|unit|Unilateral changes confiscate vested rights or block lawful exit.
+MIG-011|earned|unit|Association alone could forfeit rights without evidence, authority, or challenge.
+MIG-012|evidence|document|Unlabeled simulations could be mistaken for real legal and financial effects.
+MOD-001|evidence|document|Unsupported performance claims cannot be reproduced or fairly compared.
+MOD-002|authority|unit|A manifest could bypass a required permission check.
+MOD-003|evidence|document|Combined reports hide costs and falsely imply proofs create facts or funding.
+MOD-004|evidence|document|Missing experimental context makes results impossible to reproduce or trust.
+MOD-005|money|unit|Ancestry alone could divert royalties from the funded pool to outsiders.
+MOD-006|money|unit|Invalid allocations could divert or duplicate participant funds.
+MOD-007|money|unit|Unstable rounding or allocation can change beneficiary totals and break conservation.
+MOD-008|money|unit|Reinjecting gross at each ancestor duplicates the original payment.
+MOD-009|authority|pair|Divergent roots or stale evidence can grant unauthorized edge admission.
+MOD-010|money|unit|Double-counted collateral supports commitments without actual capacity.
+MOD-011|authority|unit|Scores could gain signing, issuer, or asset authority.
+MOD-012|earned|operator|Capital or root requirements could remove entry and appeal rights.
+MOD-013|money|unit|Ambiguous accrual rules or rounding change earned balances.
+MOD-014|money|unit|Unfunded debits or restricted reserves can cover improper charges.
+MOD-015|evidence|people|Observed market shares alone cannot establish ownership or collusion.
+MOD-016|money|unit|Duplicate or unrealized receipt references allocate nonexistent funds.
+MOD-017|money|document|Undefined variables or footprint collateral can create unbacked obligations.
+MOD-018|quality|unit|Unspecified exponent evaluation makes calculated results implementation-dependent.
+MOD-019|effect|operator|A score or alert could liquidate funds without dispute authority.
+MOD-020|earned|people|Conflated reports could erase warranty claims and interrupt funded continuity.
+MOD-021|evidence|document|Bounded targets could be misrepresented as perpetual actuarial solvency.
+MOD-022|evidence|document|Proved safety could be confused with assumptions or empirical claims.
+MOD-023|evidence|unit|Unfinished or mismatched theorem claims could be treated as proved.
+MOD-024|evidence|pair|A proof could be claimed for handlers that violate its assumptions.
+NET-001|evidence|unit|Merged measures can overstate cover and misclassify returned escrow.
+NET-002|money|operator|Unbounded hop fees drain payers and reward adversary-lengthened paths.
+NET-003|evidence|people|Overlapping deductions can fabricate attacker-cost evidence and conceal common control.
+NET-004|money|unit|Unfunded estimates could back obligations and cause losses.
+NET-005|evidence|document|An unscoped flow estimate could be mistaken for observed exposure.
+NET-006|money|unit|Shared caps stop concurrent paths overspending one budget.
+NET-007|evidence|unit|Missing bounds or witnesses leave exposure decisions impossible to verify.
+NET-008|attribution|document|Related roots could be counted as independent observers.
+NET-009|attribution|unit|Caller-set flags can assign subsidies false funding sources.
+NET-010|money|unit|Broken conservation lets partial origins inflate asset amounts.
+NET-011|money|unit|Double-counted exclusions distort eligible budgets and measured outcomes.
+NET-012|earned|document|Permanent taint could strip rights or pay already earned.
+NET-013|attribution|unit|Unbound responses can misattribute stale or incomplete discovery results.
+NET-014|evidence|pair|A paid ranking could be displayed as empirical performance.
+NET-015|evidence|unit|Incomplete exports prevent replay and hide discovery truncation.
+NET-016|control|operator|Locked discovery lets one relay control client selection.
+NET-017|evidence|document|A proposed identifier could be advertised as interoperable.
+NET-018|restore|unit|Recovery could erase live obligations and restore invalid state.
+NET-019|authority|operator|Shared failure domains let one custodian seize recovery.
+NET-020|control|document|A founder key could retain undisclosed administrative power.
+NET-021|money|unit|Unbound compensation can pay for unrelated or unmetered service.
+NET-022|money|pair|Duplicate metering can push aggregate path costs past authorization.
+NET-023|money|people|Weak review lets commons funds flow to conflicted operators.
+NET-024|money|operator|Duplicated claims and mixed reserves can drain operational funds.
+PER-001|disclosure|unit|Unsupported disclosure semantics could expose private data irreversibly.
+PER-002|recovery|unit|Missing prior authority can leave holders unable to export or recover.
+PER-003|evidence|document|Missing limits let partial captures masquerade as complete history.
+PER-004|evidence|unit|Inventing missing witnesses creates false claims from unsupported inputs.
+PER-005|evidence|unit|Circular checkpoint dependencies invalidate digest verification and provenance.
+PER-006|evidence|unit|Silent epoch changes rewrite signed history and hide corrections.
+PER-007|evidence|unit|Resetting continuity lets new keys erase compromise and history.
+PER-008|evidence|pair|Unknown receipt outcomes misrepresented as proof falsify delivery and consistency claims.
+PER-009|evidence|unit|Insufficient material leaves advertised claims unsupported despite package assurances.
+PER-010|effect|pair|Retries or rewraps can trigger duplicate execution events.
+PER-011|disclosure|unit|Rotation cannot undo plaintext exposure or protect old ciphertext.
+PER-012|recovery|operator|False success can hide data nobody can retrieve or decrypt.
+PER-013|earned|unit|Readiness rules cannot delay value or care already earned.
+PER-014|effect|pair|Missing fences can commit exclusive resources without valid acknowledgement.
+PER-015|money|pair|Releasing uncertain reservations permits the same resources to be spent twice.
+PER-016|authority|unit|Incident handling cannot justify unrelated publication or asset seizure.
+PER-017|evidence|unit|Missing binding authentication makes predicate proofs unreliable.
+PER-018|evidence|unit|Sparse openings cannot substantiate complete SLA aggregates or rankings.
+PER-019|authority|unit|Unbound presentations permit replay by wrong holders or audiences.
+PER-020|authority|operator|Treating possession as authority lets invalid issuers and sources act.
+PER-021|disclosure|unit|Public issuer-specific paths can reveal the hidden employer.
+PER-022|evidence|unit|Skipped checks make conflicted or repeated evidence appear independent.
+PER-023|disclosure|people|Unsalted or predictable encodings expose private names and groups.
+PER-024|disclosure|pair|Unsupported hiding must fail without expanding audience or claims.
+PER-025|earned|unit|Accepted terms and delivered artifacts must suffice without employer interaction.
+PER-026|disclosure|unit|Diagnostics, delegation and recovery must not expose extra data.
+PER-027|disclosure|document|Policy must cover linkage, repeated queries, status retrieval and identity publication.
+PER-028|quality|operator|Unmeasured releases can ship poor performance and unqualified side-channel handling.
+PER-029|authority|unit|Conflation lets stale evidence override current status and receiver decisions.
+PER-030|evidence|unit|Losing scope or lineage falsifies corrections and erases legitimate history.
+PER-031|authority|unit|Historical membership alone cannot establish current validity or input truth.
+PER-032|authority|unit|Proof success must not mint credit, weight, relief or promotion.
+PER-033|evidence|document|Unfixed terms make throughput claims ambiguous and impossible to compare.
+PER-034|money|unit|Reused payments across epochs or aliases cause duplicate credit.
+PER-035|attribution|unit|Volume alone cannot prove sole authorship, marginal value or entitlement.
+PER-036|evidence|unit|Proofs and anchors cannot upgrade observation into independent outcome evidence.
+PER-037|evidence|document|Different success criteria could make incompatible service results look comparable.
+PER-038|evidence|unit|Dropping slow or unresolved calls falsifies rates and destroys revision evidence.
+PER-039|evidence|document|Unnamed assumptions make confidence bounds unsupported beyond their sampled population.
+PER-040|evidence|unit|Silent rewrites falsify signed metrics and hide correction history.
+PER-041|evidence|document|Zero forfeiture alone cannot prove complete review or error-free service.
+PER-042|evidence|unit|Topology changes alone cannot prove successful use, contribution, novelty or leadership.
+PER-043|evidence|unit|Unfixed population or tie rules permit manipulated ranks and inclusion boundaries.
+PER-044|evidence|pair|Inclusion paths alone cannot establish global percentiles or complete cohort coverage.
+PER-045|money|document|Incomplete underwriting terms can misprice risk and leave obligations without coverage.
+PER-046|money|unit|Concurrent admissions could exceed capacity, leaving sponsored obligations unfunded.
+PER-047|authority|unit|Sponsorship could purchase validator power and favorable evidence decisions.
+PER-048|control|unit|Repeated presentations could bypass actor limits, letting one operator dominate roles.
+PER-049|earned|document|Prestige or payroll rank could replace published criteria, denying earned opportunities.
+PER-050|evidence|document|Omitting measurements and limits could make adoption and cost claims misleading.
+PRV-001|effect|unit|Unpinned policy could accept unauthorized claims and trigger unpermitted actions.
+PRV-002|evidence|unit|Unavailable evidence could be reported verified, falsifying the verification result.
+PRV-003|effect|pair|A proof could be replayed for another audience or action.
+PRV-004|authority|unit|An attestation could gain execution or consensus privileges outside its scope.
+PRV-005|effect|unit|A wrong nullifier profile could permit replay or unauthorized credential use.
+PRV-006|disclosure|pair|An unauthenticated scope could enable deliberate cross-verifier holder correlation.
+PRV-007|effect|unit|Migration could reset consumed quota, permitting duplicate use without authorization.
+PRV-008|effect|unit|A mismatched scope could be admitted, authorizing an unintended purpose.
+PRV-009|evidence|document|A scope check could be misrepresented as global proof of uniqueness.
+PRV-010|effect|unit|A race could consume one nullifier twice and grant duplicate admissions.
+PRV-011|effect|unit|A changed request could consume the same admission under another identity.
+PRV-012|authority|pair|A non-owner could finalize admission during partitions, exceeding its authority.
+PRV-013|disclosure|unit|Hidden metadata or linkability could expose holder information unexpectedly.
+PRV-014|evidence|document|Missing asset or snapshot details could overstate bonded value.
+PRV-015|money|pair|Double-counted reserves could leave liabilities unfunded or pay twice.
+PRV-016|effect|pair|Acceptance before reservation could create obligations nobody authorized.
+PRV-017|effect|unit|Stale or rolled-back status could admit revoked credentials for unauthorized actions.
+PRV-018|disclosure|pair|Undisclosed issuer requests expose presentation activity and enable correlation.
+PRV-019|evidence|unit|Status changes can falsify history and erase surviving obligations.
+PRV-020|earned|unit|Bitmap outages wrongly end established care without required review.
+PRV-021|authority|unit|Unrestricted model access permits unauthorized signing and secret export.
+PRV-022|effect|unit|Resetting admission history grants unauthorized quota without established continuity.
+PRV-023|disclosure|document|Unauthorized linkage exposes enrollment history that revocation cannot erase.
+PRV-024|quality|pair|Missing qualification leaves interoperability, admission, compromise, and recovery defects undetected.
+RCH-001|evidence|document|Conflated claim categories overstate what publication and proofs establish.
+RCH-002|evidence|document|An advisory could appear current after its source changes.
+RCH-003|evidence|document|Wrong dependencies produce unsupported assurance and migration status.
+RCH-004|evidence|people|Mismatched theorems create unsupported conclusions for actual schemes and parameters.
+RCH-005|evidence|document|Conflated estimates distort security conclusions and operational priorities.
+RCH-006|evidence|people|Unsupported attack claims misstate evidence and provoke unnecessary replacement.
+RCH-007|evidence|document|Merged properties hide which required security guarantee actually failed.
+RCH-008|evidence|people|Module counts conceal weak paths and overstate end-to-end assurance.
+RCH-009|money|unit|Suite migration can erase royalties, replay nonces, and cancel cover.
+RCH-010|evidence|document|Incomplete hash claims conceal assumptions and unsupported security estimates.
+RCH-011|evidence|people|Output widening without cumulative budgeting overstates protection across object lifetimes.
+RCH-012|recovery|document|Unseen shared failures can strand deployments without authorized migration.
+RCH-013|evidence|document|Unscoped verification claims falsely imply checks were independently reproduced.
+RCH-014|quality|unit|Incomplete admission testing leaves exploitable implementation and recovery defects.
+RCH-015|control|operator|Research publishers could rotate keys or seize accounts globally.
+RCH-016|authority|pair|Emergency migration could bypass rights and seize authority.
+RES-001|recovery|operator|A quorum of receipts could conceal insufficient fragments for recovery.
+RES-002|evidence|pair|Ambiguous acknowledgements cannot prove what each custodian accepted.
+RES-003|recovery|operator|A custodian could promise recovery without a working key path.
+RES-004|money|pair|Custody without prior reservation can leave required funding unpaid.
+RES-005|money|pair|Concurrent reuse can spend one balance twice.
+RES-006|money|unit|Incomplete fee terms permit wrong charges or unfunded repairs.
+RES-007|evidence|pair|Treating UNKNOWN as success fabricates custody evidence.
+RES-008|money|pair|Unreviewed forfeiture can seize funds without an attributable breach.
+RES-009|recovery|operator|Expiry or funding gaps could delete data despite surviving duties.
+RES-010|money|pair|Overissued child budgets can exceed reserved backing.
+RES-011|restore|operator|Unqualified rollback assumptions can revive obsolete state as valid.
+RES-012|money|document|A ceiling alone cannot establish funds for every offline payment.
+RES-013|authority|pair|Missing bindings let stale delegates authorize unrelated offline effects.
+RES-014|money|pair|Reusing unknown allocations can double-spend resources still committed offline.
+RES-015|attribution|pair|Automatic truth promotion can rewrite authorship and erase contradictions.
+RES-016|authority|operator|Unqualified allocators can assign the same exclusive capacity twice.
+RES-017|earned|pair|Dropping duties lets breaching parties escape owed remedies.
+RES-018|money|document|Finite reserves cannot cover every possible loss.
+RGT-001|authority|unit|Optional labels must not silently grant permissions or pricing obligations.
+RGT-002|disclosure|pair|Unbound or unrestricted catalogs can expose private metadata.
+RGT-003|money|pair|Unbound quotes let prices and rights change after acceptance.
+RGT-004|disclosure|unit|Evaluation permission could be reused to publish restricted material.
+RGT-005|authority|unit|Missing bindings let child grants exceed their delegated authority.
+RGT-006|money|pair|Concurrent consumers can spend the same limited allowance twice.
+RGT-007|effect|unit|Dropped duties or widened scopes permit uses nobody authorized.
+RGT-008|money|unit|Provenance matches alone could trigger payments or legal conclusions.
+RGT-009|money|unit|Duplicate allocations divert money and misstate accepted payment obligations.
+RGT-010|disclosure|unit|A permissive input could override the output owner's release policy.
+RGT-011|disclosure|unit|A routing summary could expose protected inputs without release approval.
+RGT-012|disclosure|unit|Omitting the root policy could allow a forbidden release.
+RGT-013|disclosure|unit|A stale decision could release a different payload.
+RGT-014|earned|unit|A catalog update could silently rewrite an accepted grant.
+RGT-015|evidence|document|Claims beyond actual control create false deletion or compliance assurance.
+RGT-016|disclosure|operator|Unauthorized probes can expose protected content beyond approved limits.
+RGT-017|evidence|unit|Changed bytes or lost mappings invalidate canary evidence and conclusions.
+RGT-018|attribution|people|Treating allegations as proof can wrongly attribute copying and remedies.
+RGT-019|authority|people|A cure without every authority leaves others' rights unlawfully waived.
+RGT-020|quality|unit|Missing required profile features break conformance and interoperability.
+RLK-001|authority|unit|Unidentified rights let unsupported exclusivity claims confer control.
+RLK-002|authority|unit|Aliases or branch identifiers could create duplicate exclusive entitlements.
+RLK-003|authority|people|Registration cannot manufacture missing property or consent rights.
+RLK-004|evidence|unit|Lost provenance, freshness or uncertainty undermines decisions and challenges.
+RLK-005|authority|pair|Independent registries can allocate one exclusive right twice.
+RLK-006|authority|unit|An old owner could issue an exclusive right again after handover.
+RLK-007|authority|pair|Partitioned actors need exact accepted delegation before acting.
+RLK-008|authority|pair|Stale bridge evidence cannot create local issuance authority.
+RLK-009|effect|pair|Original operation bindings prevent unauthorized combined handover effects.
+RLK-010|earned|unit|Supersession preserves accepted duties and claims until discharge.
+RLK-011|earned|pair|Connectivity loss alone cannot extinguish tenure or support.
+RLK-012|earned|operator|Provider changes must preserve funded care and earned claims.
+RLK-013|evidence|document|Plans must inventory assets, obligations, needs, and exposures.
+RLK-014|money|unit|Authorized acknowledgements prevent erased claims and duplicated backing.
+RLK-015|authority|people|Migration preserves choice, representation, privacy, and independent appeal.
+RLK-016|earned|document|A missing bridge plan could interrupt essential care during migration.
+RLK-017|money|unit|A formula could trigger a fee without the payer's agreement.
+RLK-018|evidence|document|Published assumptions and uncertainty enable meaningful independent review.
+RLK-019|evidence|document|Headcount and cost-weighted obligations must remain explicitly distinct.
+RLK-020|money|unit|Reconciliation preserves residual duties and prevents duplicate adjustments.
+RLK-021|evidence|unit|Separate records prevent projected receipts appearing as settled cash.
+RLK-022|money|operator|Future-stream admission needs verified funding and shortfall gates.
+RLK-023|money|pair|Destination settlement needs matching assets, consent, and owner evidence.
+RLK-024|earned|pair|Suspension cannot erase surviving claims or continuity duties.
+SCA-001|effect|unit|A committed disclosure slot could be issued again.
+SCA-002|authority|unit|One allocation key prevents tenants creating separate caps.
+SCA-003|disclosure|unit|Frozen rights bind audience, purpose, access, and reuse.
+SCA-004|effect|unit|Frozen supply cannot expand without fresh authorization.
+SCA-005|effect|unit|Split holds can reserve resources twice or lose reservations.
+SCA-006|money|unit|Incorrect payment binding can send wrong or duplicate funds.
+SCA-007|money|operator|Blind retries can pay twice after uncertain outcomes.
+SCA-008|authority|pair|Two writers could allocate the same finite capacity.
+SCA-009|restore|operator|Cloned or restored writers can resurrect superseded allocation state.
+SCA-010|money|unit|A quote could exceed the accepted ceiling after rounding.
+SCA-011|money|unit|Fee crediting errors can overcharge buyers or distort refunds.
+SCA-012|control|unit|Multiple bids let one organization capture many positions.
+SCA-013|evidence|document|Without evidence limits, verifiers can accept falsified records.
+SCA-014|disclosure|unit|A cached summary could publish restricted content.
+SCA-015|evidence|people|Forecast misses mislabeled as fraud create false evidence.
+SCA-016|effect|unit|Invalid activation can create duplicate pools or excess capacity.
+SCA-017|effect|pair|Racing requests could issue the last seat twice.
+SCA-018|authority|document|Premature delegation can grant power without proven recovery safeguards.
+SIG-001|authority|unit|Missing bindings permit replayed actions or unintended authority.
+SIG-002|authority|operator|Cloned one-time state can authorize conflicting signatures.
+SIG-003|effect|unit|Channel reuse can execute actions never separately authorized.
+SIG-004|authority|unit|Version confusion can bypass required signature checks.
+SIG-005|authority|unit|Unbound delegation lets children exceed authorized scope.
+SIG-006|authority|pair|Missing proof admits impostors or stale issuer evidence.
+SIG-007|authority|unit|Ambiguous leaves or proofs can authorize keys beyond delegation.
+SIG-008|quality|operator|Unmeasured latency or overload can make signing and admission unusable.
+SIG-009|effect|unit|Mismatched trees, algorithms, incarnations, or owners could authorize unintended signatures.
+SIG-010|effect|unit|Unsafe state reuse could release signatures nobody authorized.
+SIG-011|restore|unit|Restored stale state could survive restart and authorize unsafe signatures.
+SIG-012|quality|unit|An incompatible identifier could break verification across implementations.
+SIG-013|effect|unit|Old envelopes could authorize operations without the originally required second algorithm.
+SIG-014|effect|unit|An altered operation or keyset could pass without the intended authorization.
+SIG-015|authority|pair|A peer could accept fewer signatures than its policy requires.
+SIG-016|evidence|people|Unpinned assumptions can make a security evaluation irreproducible and misleading.
+SIG-017|attribution|document|Vendor claims could be mistaken for independently observed physical evidence.
+SIG-018|evidence|document|A weak or forged enrollment could be presented as stronger evidence.
+SIG-019|authority|pair|Stale or compromised credentials could remain accepted beyond their justified authority.
+SIG-020|attribution|pair|Shared MAC keys could falsely attribute telemetry to devices or other parties.
+SIG-021|evidence|document|Missing configuration and fault details make conformance claims impossible to reproduce.
+SIG-022|quality|operator|Unreported latency and reconnect costs can leave deployments overloaded and unprepared.
+SIG-023|authority|operator|An unqualified service could gain production authority without required owner review.
+SIG-024|money|pair|Unauthorized status changes could release protected funds or expand signing authority.
+SYS-001|earned|people|Identity traits could divert rewards from contributors who earned them.
+SYS-002|money|unit|Ineligible events could trigger unfunded royalties and drain allocated rewards.
+SYS-003|money|unit|Charges could attach to unrelated wallets or facts without consent.
+SYS-004|authority|people|A larger bond could buy decision power without improving the evidence.
+SYS-005|money|unit|A duplicate receipt could trigger another royalty.
+SYS-006|money|unit|Duplicate claims could create extra pools and overpay participants.
+SYS-007|money|unit|Randomness or meaningless complexity could divert rewards without useful contribution.
+SYS-008|money|unit|A registry lease could incur uncapped charges.
+SYS-009|earned|unit|Carrying costs could strip beneficiaries, refunds, or earned payments.
+SYS-010|money|unit|A holder transfer could wrongly inflate or erase committed claims.
+SYS-011|money|unit|Dropping fractional carry could change the total charge.
+SYS-012|money|unit|Retries or fresh request IDs could charge one interval twice.
+SYS-013|evidence|unit|Mixed edge types could turn transfers or dependencies into false proof.
+SYS-014|attribution|people|Clustering could be presented as ownership despite hidden gaps and uncertainty.
+SYS-015|money|unit|An investigative score could directly seize funds or falsely establish affiliation.
+SYS-016|evidence|unit|A single cleared claim could be counted repeatedly as fresh demand.
+SYS-017|money|unit|Reused events or inflated network claims could drain rebate funds.
+SYS-018|money|unit|Weak reserve bindings could leave admitted losses without enforceable collateral coverage.
+SYS-019|money|unit|Renaming entities could hide correlated failures and understate needed reserves.
+SYS-020|money|people|An anomaly could trigger forfeiture without proof, authority, or meaningful appeal.
+SYS-021|money|unit|Claimants could seize collateral twice or fabricate recovery for real losses.
+SYS-022|money|people|Hidden limits or wealth proxies could deny coverage when correlated losses occur.
+SYS-023|money|operator|Skipping simulation could allow real debits or collateral losses beyond safe limits.
+SYS-024|disclosure|people|A concentration feature could expose private spending or protected design data.
+SYS-025|money|unit|Untested splitting, wash trading, or insurer failure could shift losses unnoticed.
+SYS-026|evidence|people|Selective metrics could fabricate success and overstate reduced rent extraction.
+TRU-001|attribution|unit|Unbound observations could credit the wrong model, revision, or observer.
+TRU-002|authority|unit|Scores must never bypass local permission and authority boundaries.
+TRU-003|quality|unit|Uncalibrated weights can distort routing without directly granting authority.
+TRU-004|evidence|unit|Repeated observations of one service could inflate its influence.
+TRU-005|attribution|operator|Missing lineage can credit the wrong operator, model, or source.
+TRU-006|evidence|people|Comparing unlike claims or losing spans fabricates support and contradiction.
+TRU-007|control|unit|Relaxing diversity lets one correlated cluster dominate quorum decisions.
+TRU-008|evidence|unit|Changing endpoints after evaluation can falsify the reported result.
+TRU-009|evidence|unit|Missing outcomes relabeled as success falsify evaluation evidence.
+TRU-010|effect|operator|Evaluation alone must not trigger unauthorized live deployment.
+TRU-011|disclosure|operator|Broken isolation can irreversibly expose restricted flag labels or evaluation answers.
+TRU-012|evidence|pair|Weak commitment binding permits verdict substitution or later alteration.
+TRU-013|earned|unit|Treating no-reveal as false can strip evaluators of earned rewards.
+TRU-014|authority|people|Unqualified or conflicted reviewers can gain improper decision power.
+TRU-015|quality|unit|Averaging incompatible support silently corrupts scores and downstream routing decisions.
+TRU-016|evidence|unit|An empty cohort could produce a fabricated score.
+TRU-017|control|operator|Hidden common control can fabricate diversity and capture cohort influence.
+TRU-018|earned|unit|Unauthorized holds can deprive people of earnings already owed.
+TRU-019|money|operator|Overstated collateral can expose unrelated assets to loss.
+TRU-020|money|unit|Excess commitments or mixed reserves can cause unfunded claims and duplicate payment.
+TRU-021|evidence|unit|Failed repair leaves false dependencies and unsupported deception labels in records.
+TRU-022|money|unit|Unbacked co-liability can impose endorser losses beyond any authorized cap.
+TRU-023|money|operator|Repeated external operations can pay twice without reconciliation.
+TRU-024|earned|operator|Untested gates can wrongly remove pay or rights already earned.

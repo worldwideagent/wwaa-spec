@@ -1,0 +1,56 @@
+{
+  "dependency": {
+    "title": "Three owner decisions feed one admission",
+    "rows": [
+      ["Order authority", "Service obligation", "Need remains?"],
+      ["Inventory writer", "Capacity released", "No overlap?"],
+      ["Payment authority", "Enforced disposition", "Budget survives?"],
+      ["Choice authority", "All facts plus mandate", "Admit once or wait"]
+    ]
+  },
+  "promotion": {
+    "title": "Revalidate the dependency under the admission fence",
+    "rows": [
+      ["Candidate P", "Source R at epoch 7", "Review still open"],
+      ["Withdrawal first", "Epoch 8 invalidates R", "Block old promotion"],
+      ["Promotion first", "Commit P with lineage", "Restrict affected use"]
+    ]
+  },
+  "payment": {
+    "title": "One payment identity, two possible commit orders",
+    "rows": [
+      ["Void commits first", "Fence all late captures", "FENCED_UNUSED"],
+      ["Capture commits first", "Retain charge and fee", "EFFECT_FINAL"],
+      ["Reversal then commits", "Link refund to capture", "EFFECT_REVERSED"],
+      ["Outcome unavailable", "Keep original exposure", "PENDING"]
+    ]
+  },
+  "contenders": {
+    "title": "The candidates share the same predecessor right",
+    "rows": [
+      ["Agent B requests 7", "A / slice S / epoch g", "Compare in one journal"],
+      ["Agent C requests 7", "A / slice S / epoch g", "Compare in one journal"],
+      ["B wins this schedule", "Advance once to g + 1", "Reserve B and queue B"],
+      ["C still expects g", "Observe winner B", "No C dispatch"]
+    ]
+  },
+  "conflict": {
+    "title": "Response depends on what can still be prevented",
+    "rows": [
+      ["Before admission", "Freeze the affected right", "Preserve A and review"],
+      ["B queued locally", "Fence unsent work", "Recheck A and B"],
+      ["B may have escaped", "Retain both exposures", "Reconcile both writers"],
+      ["Later generation", "Follow the affected line", "Review live descendants"]
+    ]
+  },
+  "refund": {
+    "title": "Available authority after each event",
+    "rows": [
+      ["Ceiling and policy", "Charge 8, then return 6", "Reserve successor 7"],
+      ["100 / net", "92 becomes 98", "91 available"],
+      ["100 / gross", "92 stays 92", "85 available"],
+      ["10 / net", "2 becomes 8", "1 available"],
+      ["10 / gross", "2 stays 2", "Decline successor"]
+    ]
+  }
+}

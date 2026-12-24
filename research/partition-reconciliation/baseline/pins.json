@@ -1,0 +1,93 @@
+{
+  "review_date": "2026-12-23",
+  "public_repositories": [
+    {
+      "repository": "worldwideagent/wwaa-spec",
+      "branch": "hardening/v5.6.1-compositional-correctness",
+      "tip": "ce5f990f69a9220cef45cdad78dcc6f4f3c89c98",
+      "subject": "Require independent peer checks and pin the tested receiver and SDK separately",
+      "unique_to_main": 7,
+      "unique_to_branch": 20,
+      "tree": "93de100dac44a0815df9497499e536304b3a3601"
+    },
+    {
+      "repository": "worldwideagent/wwaa-spec",
+      "branch": "main",
+      "tip": "c0a36a2627bf177e6e61332f23f67219e38b214c",
+      "subject": "Publish ten WWAA Open Engineering Challenges with offline examples",
+      "unique_to_main": 0,
+      "unique_to_branch": 0,
+      "tree": "4b3a251c683742c3b66262d87cc96cd4310a4915"
+    },
+    {
+      "repository": "worldwideagent/wwaa-spec",
+      "branch": "review/v5.6.2-liquidity-observer",
+      "tip": "29fa7df130577848e2cf2be382630acc17418c38",
+      "subject": "Publish WWAA v5.6.2 economic review in PDF and Markdown with 34 new folios and reproducible checks",
+      "unique_to_main": 7,
+      "unique_to_branch": 21,
+      "tree": "7cd0c72b03bb55e2113234ea2e7c86ee0248d283"
+    },
+    {
+      "repository": "worldwideagent/wwaa-spec",
+      "branch": "tools/5.6.2-composition-checks",
+      "tip": "2c9e8bb9ee619f9c006bdc93573a810e6fef9962",
+      "subject": "Document how to reproduce the v5.6.2 review and identify its limits",
+      "unique_to_main": 2,
+      "unique_to_branch": 0,
+      "tree": "d8ac00edeb8ab4de0a0a7e32f3484fc7008ccccc"
+    },
+    {
+      "repository": "worldwideagent/wwaa",
+      "branch": "hardening/v5.6.1-compositional-correctness",
+      "tip": "21efdfcf00b59dc00aa3a50173e64051cf3590e8",
+      "subject": "Integrate the published SDK 5.6.2 observatory and retain one offline reader",
+      "unique_to_main": 3,
+      "unique_to_branch": 0,
+      "tree": "fd4a495c559ab1b82a53fe75fef294818f5c4171"
+    },
+    {
+      "repository": "worldwideagent/wwaa",
+      "branch": "main",
+      "tip": "7dd2e9cc4989a974c050456dc452c5e6e566fde5",
+      "subject": "Merge pull request #2 from worldwideagent/ops/guide-release",
+      "unique_to_main": 0,
+      "unique_to_branch": 0,
+      "tree": "c3675acaed81af6b82acada0b95a6446c2d3faca"
+    },
+    {
+      "repository": "worldwideagent/wwaa",
+      "branch": "ops/guide-release",
+      "tip": "4ee57fa50fe230e282a8e613f1453cbe48264bc5",
+      "subject": "Negotiate WWAP 5.6.2 and verify signed citations across both editions",
+      "unique_to_main": 1,
+      "unique_to_branch": 0,
+      "tree": "c3675acaed81af6b82acada0b95a6446c2d3faca"
+    },
+    {
+      "repository": "worldwideagent/wwaa-poc",
+      "branch": "hardening/v5.6.1-compositional-correctness",
+      "tip": "eb8b146298f9525a88e5c25ba90430d67b755183",
+      "subject": "Pin the integrated 5.6.2 SDK including the published observatory",
+      "unique_to_main": 1,
+      "unique_to_branch": 0,
+      "tree": "c1be093547a58a61b4f2c4c4de1608585140ea58"
+    },
+    {
+      "repository": "worldwideagent/wwaa-poc",
+      "branch": "main",
+      "tip": "63d24e6a594568a43a12de6efb7ef8940e8f17f4",
+      "subject": "Merge pull request #1 from worldwideagent/hardening/v5.6.1-compositional-correctness",
+      "unique_to_main": 0,
+      "unique_to_branch": 0,
+      "tree": "c1be093547a58a61b4f2c4c4de1608585140ea58"
+    }
+  ],
+  "site_snapshot_sha256": {
+    "https://worldwideagent.ai/": "5ba95fb2c0d984aaadbd24a764515c4671837a844b10308419bb9d7691af8a65",
+    "https://worldwideagent.ai/wwap/manifest": "1322057d6da10c05697f737977de93a00ab70cba5dfaeaf999948e75aaaf95e6",
+    "https://thehigherintelligenceagency.com/": "f5055adb04d148db486d5fc48c03f145cf09f9ddec2edee0031cac0085cfdf94",
+    "https://thehigherintelligenceagency.com/research/": "6bc4a41a75a2f40d7732176063ba4d8e4a2dff1c031ced76458467bb76f44722"
+  },
+  "open_public_pr": "https://github.com/worldwideagent/wwaa-spec/pull/1"
+}

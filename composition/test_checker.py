@@ -1,8 +1,10 @@
 """Offline mutation checks. Run with python -B composition/test_checker.py."""
 
 import copy
+import tempfile
 import unittest
 from dataclasses import replace
+from pathlib import Path
 
 import boundaries
 import economic_checks
@@ -16,6 +18,7 @@ from check import (
     check_products,
     check_schedules,
     check_workflow,
+    workflow_text,
 )
 from register import compile_register, load_rows, read, validate
 
@@ -255,10 +258,7 @@ class RegisterChecks(unittest.TestCase):
                 economic_checks.check_report(wrong, expected)
 
     def test_commented_pins_and_disabled_steps_do_not_count(self):
-        path = SPEC / "ci/composition.yml"
-        if not path.exists():
-            path = SPEC / ".github/workflows/composition.yml"
-        workflow = path.read_text()
+        workflow = workflow_text(SPEC)
         commits = self.evidence["commits"]
         check_workflow(workflow, commits)
         for bad in (
@@ -272,7 +272,17 @@ class RegisterChecks(unittest.TestCase):
                 "# run: python -B composition/check.py release",
             ),
             workflow.replace("python -B docs/v5.6.2/verify.py", "# missing verifier"),
+            workflow.replace(" --parent docs/v5.6.1", ""),
+            workflow.replace(" --wire", ""),
+            workflow.replace(" --benchmark", ""),
+            workflow.replace("python -B tools/challenge_examples.py", "# missing challenge cases"),
             workflow.replace("python -B policy_lab.py", "# missing economic checks"),
+            workflow.replace("python -B composition/test_standing_sdk.py", "# missing standing check"),
+            workflow.replace("--false-hook veto", "--false-hook historical"),
+            workflow.replace("python -B composition/test_downstream.py", "# missing receiver"),
+            workflow.replace("path: sdk-evidence", "path: other"),
+            workflow.replace('node-version: "24"', 'node-version: "18"'),
+            workflow.replace("tests/test_commerce_effects.py", "tests/other.py"),
             workflow.replace("git diff --exit-code", "git diff"),
             workflow.replace("    steps:", "    if: false\n    steps:"),
             workflow.replace("  peer:", "  peer:\n    needs: review"),
@@ -282,6 +292,23 @@ class RegisterChecks(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 check_workflow(bad, commits)
+
+    def test_an_active_workflow_is_the_reviewed_template(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            template, active = root / "ci/composition.yml", root / ".github/workflows/composition.yml"
+            active.parent.mkdir(parents=True)
+            active.write_text("name: only here\n")
+            with self.assertRaises(ValueError):
+                workflow_text(root)
+            template.parent.mkdir()
+            template.write_text("name: reviewed\n")
+            with self.assertRaises(ValueError):
+                workflow_text(root)
+            active.write_bytes(template.read_bytes())
+            self.assertEqual(workflow_text(root), "name: reviewed\n")
+            active.unlink()
+            self.assertEqual(workflow_text(root), "name: reviewed\n")
 
 
 if __name__ == "__main__":

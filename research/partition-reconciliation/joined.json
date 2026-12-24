@@ -1,0 +1,126 @@
+{
+  "accounting": {
+    "FENCED_NONEXECUTION": {
+      "paid": {
+        "C": 210
+      },
+      "payable": {
+        "C": 0,
+        "D": 420
+      },
+      "separate_award": {
+        "authorized": 210,
+        "funded": 170,
+        "funded_by": {
+          "bond": 90,
+          "insurance": 80
+        },
+        "unfunded": 40
+      }
+    },
+    "FINAL": {
+      "paid": {
+        "C": 330
+      },
+      "payable": {
+        "C": 0,
+        "D": 300
+      },
+      "separate_award": {
+        "authorized": 330,
+        "funded": 170,
+        "funded_by": {
+          "bond": 90,
+          "insurance": 80
+        },
+        "unfunded": 160
+      }
+    },
+    "alternate_path": "NEW_REVISION_REVIEW",
+    "delta_if_authorized": {
+      "A": 0,
+      "B": 0,
+      "C": -630,
+      "D": 630,
+      "audit": 0,
+      "publisher": 0
+    },
+    "during_outage": {
+      "free": {
+        "C": 0,
+        "D": 300
+      },
+      "in_flight": {
+        "send2": [
+          "C",
+          120,
+          "IBC"
+        ]
+      },
+      "paid": {
+        "C": 210
+      }
+    },
+    "future_quote": "INDETERMINATE",
+    "known_now": "r2",
+    "known_then": "r1",
+    "unqualified_path": "BLOCKED",
+    "years": 10
+  },
+  "counterfactual": {
+    "by_use": {
+      "ledger-X/use7/item1": {
+        "changed_or_recomputed_splits": 1,
+        "delta": {
+          "@C": -630,
+          "@D": 630
+        }
+      }
+    },
+    "cohort": "4c4acce3eeefb7f5d2db1eb975479a1882346c4a8a2bb506b3a6c1c424df125b",
+    "mode": "COUNTERFACTUAL",
+    "posting_authority": false
+  },
+  "impact": {
+    "needs_new_support": [
+      "p1"
+    ],
+    "recheck_alternative": [
+      "p2"
+    ],
+    "review_uses": [
+      "ledger-X/use7/item1"
+    ],
+    "withdrawn": [
+      "r1"
+    ]
+  },
+  "incompatible_replacements": "CONTESTED",
+  "real_postings": 0,
+  "separate_right_and_admission": {
+    "expired": {
+      "after_late_reply": 10,
+      "after_new_witness_if_all_other_checks_pass": false,
+      "approved_new_use": false,
+      "prior_final": 8,
+      "prior_held": 2,
+      "right": "DENY_WINDOW"
+    },
+    "retrieve_only": {
+      "after_late_reply": 10,
+      "after_new_witness_if_all_other_checks_pass": false,
+      "approved_new_use": false,
+      "prior_final": 8,
+      "prior_held": 2,
+      "right": "DENY_ACTION"
+    },
+    "surviving": {
+      "after_late_reply": 10,
+      "after_new_witness_if_all_other_checks_pass": true,
+      "approved_new_use": false,
+      "prior_final": 8,
+      "prior_held": 2,
+      "right": "ALLOW"
+    }
+  }
+}

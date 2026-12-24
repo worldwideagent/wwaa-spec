@@ -1,0 +1,63 @@
+{
+  "profile": "WWAA-UNCERTAINTY/0.1-draft",
+  "operation": "stay-17",
+  "terms": "fixture:terms-1",
+  "scope": "tenant-a/night-4",
+  "loss_group": "stay-17/guest/service-loss",
+  "asset": "TEST",
+  "exponent": 2,
+  "effect": "replace",
+  "required": {
+    "order": "CLOSED_UNUSED",
+    "inventory": "RELEASED",
+    "payment": "FENCED_UNUSED",
+    "delegation": "NO_ACTIVE_CHILD"
+  },
+  "evidence_max_age": 5,
+  "next_check": 2,
+  "review_start": 100,
+  "review_end": 110,
+  "review_cost_cap": 3,
+  "appeal_end": 120,
+  "appeal_cost_cap": 2,
+  "temporary_hold_cap": 4,
+  "loss_cap": 10,
+  "funded_cover": 6,
+  "reviewer": "independent-review",
+  "escalation": "assisted-appeal",
+  "preserve": [
+    "lookup",
+    "appeal",
+    "independent-care"
+  ],
+  "on_unknown": "WITHHOLD_DEPENDENT_ACTION",
+  "choice": {
+    "parties": [
+      "guest",
+      "host",
+      "rights-owner"
+    ],
+    "primary": "engine-a/1",
+    "standby": [
+      "engine-b/3"
+    ],
+    "settlement": "owner-ledger/test-1",
+    "dispute": "forum-x/2",
+    "appeal": "forum-y/1",
+    "allocation": "ordered-largest-remainder/v1",
+    "order": [
+      "seller",
+      "author",
+      "VERIFIER_AUDIT_POOL"
+    ],
+    "weights": [
+      70,
+      28,
+      2
+    ],
+    "round_at": "each-pool",
+    "residue": "largest-fraction-then-order",
+    "export": "scoped-recovery/fixture-1",
+    "unlisted_failure": "OBSERVE_ONLY"
+  }
+}

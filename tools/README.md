@@ -18,6 +18,15 @@ The conversion is mechanical and driven by the PDF's layout:
 
 The script fails unless every page keeps exactly the letters, digits and words of the PDF text, and the words of every text fragment (a line of prose, a table-cell piece, a code segment) appear together and in order. These checks do not prove that every table's structure or the reading order across fragments is right: the PDF is the authoritative text.
 
+## Other tools
+
+| Script | What it does | Needs |
+|---|---|---|
+| `publish_561.py` | Rebuilds the v5.6.1 review copy | See [its build notes](../docs/v5.6.1/BUILD.md) |
+| `registers_563.py` | Writes the requirements register and the list of test cases of v5.6.3 | Python 3.10 or later, standard library only |
+| `publish_563.py` | Builds the v5.6.3 PDF, Markdown and checksums from v5.6.2 and the proposals. `test_publish_563.py` tests it | See [its build notes](../docs/v5.6.3/BUILD.md) |
+| `challenge_examples.py` | Checks the ten open challenges | Python 3.10 or later, standard library only |
+
 ## Regenerate v5.3
 
 From the repository root, on macOS:

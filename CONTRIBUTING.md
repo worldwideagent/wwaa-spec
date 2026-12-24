@@ -4,7 +4,7 @@ Thank you for reading the specification closely. Errors, ambiguities, questions 
 
 ## How changes reach a version
 
-The PDF in `docs/` is generated from the publisher's sources, which are not in this repository. Each published version is therefore fixed: nothing changes v5.3 in place.
+The PDF in `docs/` is generated from the publisher's sources, which are not in this repository. Each published version is therefore fixed. Nothing changes v5.3 or v5.6 in place.
 
 - **Report a problem or ask a question:** open an issue. Name the PDF page (for example `p. 100`) and the section key shown under each page heading in the Markdown (for example `wire_flow`).
 - **Propose new or replacement text:** open an issue, or a pull request that edits the Markdown to show the change. Such pull requests are a way to show proposed text and are not merged. GitHub collapses diffs of the generated Markdown, so also quote the old and new text in the pull request description. Accepted text is made in the sources and appears in the next version, with credit in its change notes.

@@ -2,7 +2,7 @@ name: Composition review
 on:
   pull_request:
   push:
-    branches: [main, "hardening/**", "tools/**"]
+    branches: [main, "hardening/**", "tools/**", "integration/**", "review/**"]
     tags: ["v*"]
   release:
     types: [prereleased, published]
@@ -35,7 +35,15 @@ jobs:
       - name: Check the published files and replay the economic examples
         run: |
           python -m pip install 'PyMuPDF==1.26.6' 'jsonschema>=4.18'
-          python -B docs/v5.6.2/verify.py
+          python -B docs/v5.6.2/verify.py --parent docs/v5.6.1
+          python -B tools/registers_563.py --check
+          python -m pip install 'reportlab==4.4.9' 'pypdf==6.21.4'
+          python -B tools/test_publish_563.py
+          python -B tools/publish_563.py --check
+          if python -B composition/check.py release > release.log 2>&1; then exit 1; fi
+          grep '^ValueError: No production evidence for CMP-' release.log
+          python -B tools/challenge_examples.py
+          python -B research/partition-reconciliation/verify.py --wire --benchmark
           python -B docs/v5.6/conformance/receipts/test_receipts.py
           python -B docs/v5.6/conformance/model/booking_model.py | cmp - docs/v5.6/conformance/model/booking_results.json
           work=$(mktemp -d)
@@ -56,10 +64,32 @@ jobs:
           ref: eb8b146298f9525a88e5c25ba90430d67b755183
           persist-credentials: false
           path: poc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/checkout@v4
+        with:
+          repository: worldwideagent/wwaa
+          ref: 121f14a8abc4cf52886f5b2ebbbf782be919dbc6
+          persist-credentials: false
+          path: sdk-evidence
       - name: Install isolated fixture tooling
         run: |
           python -m pip install -e './sdk[test]' fastapi==0.168.1 uvicorn==0.58.0 httpx==0.29.0 pydantic==2.14.4 jinja2==3.1.6 python-multipart==0.0.36 rfc8785==0.1.4
           (cd sdk && python scripts/build_oqs.py native)
+          python -B composition/compare_allocation.py --sdk sdk --poc poc
+          python -B composition/test_standing_sdk.py --sdk sdk --false-hook historical
+          python -B composition/test_downstream.py --sdk sdk
+          python -B composition/test_indexed_composition.py --sdk sdk
+          python -B composition/test_standing_sdk.py --sdk sdk-evidence --false-hook veto
+          python -B composition/test_downstream.py --sdk sdk-evidence
+          python -B composition/downstream/test_exchange.py --sdk sdk-evidence
+          python -B composition/test_scenarios.py --sdk sdk-evidence --memory
+          python -B composition/scenario_controls.py --sdk sdk-evidence
+          python -B composition/coverage/coverage.py --check --sdk sdk-evidence --poc poc
+          python -B composition/coverage/test_priority.py --sdk sdk-evidence
+          python -B composition/coverage/controls.py --sdk sdk-evidence
+          (cd sdk-evidence && python -B -m pytest -q -p no:cacheprovider tests/test_commerce_effects.py tests/test_commerce_standing.py tests/test_commerce_composition.py tests/test_protocol_invariants.py)
           make -C poc base
       - name: Rerun the supported matrix without changed-file exclusions
         run: python -B composition/check.py full --sdk sdk --poc poc
@@ -74,13 +104,18 @@ jobs:
           name: review-${{ github.sha }}
           path: |
             observations.json
-            extended.json
             composition/REPORT.md
             composition/evidence.json
             composition/model-results.json
             composition/boundary-results.json
             composition/BOUNDARIES.md
             composition/LOCAL.md
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: extended-${{ github.sha }}
+          path: extended.json
+          if-no-files-found: error
       - name: Fail closed on unsupported release claims
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         run: python -B composition/check.py release
