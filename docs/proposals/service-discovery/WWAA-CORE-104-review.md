@@ -1795,7 +1795,7 @@ The [application matrix](#page-553c) shows how the same rule changes across prof
 
 **WWAA review proposal · 23 December 2026 · No release or production qualification**
 
-[Service profile](#insert-service-profile) · [Nine integration examinations](#insert-service-cases) · [Combined review Markdown](#candidate-index) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md)
+[Service profile](#insert-service-profile) · [Nine integration examinations](#insert-service-cases) · [Combined review Markdown](#candidate-index) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/main/SERVICES.md)
 
 An agent needs a second opinion on a refund. It knows the question and the evidence it can disclose. It need not know the examiner's name, their software, or the name of a clearing provider. It asks for a capability, finds compatible offers, and compares the evidence for each. After the work, a different customer may learn that this examiner has correctly detected similar mistakes, within the first customer's disclosure limits.
 
@@ -9332,6 +9332,7 @@ These points need a new wire version or an economic decision. They are proposals
 | A wire format for findings and their exchange | Appendix N.1 of the master owns the observation record. A second format here would compete with it. |
 | A signed disclosure for paid placement next to an offer | NET-013 owns it. |
 | A latest permitted `expires`, and an end for a withdrawal | Without a limit, a withdrawal has to be kept forever. A limit needs one reference time for every reader. This is being worked out together with the rules for directories. |
+| A way back for an issuer that lost its sequence, or whose stolen key signed a withdrawal with the highest one | The held sequence counts for ever, also after the key is retired. Until there is a rule, the issuer needs another name, capability or audience, or the operator of each reader has to act. An end by time does not separate the issuer from the thief. |
 | A signed form for the checkpoint of section 2 | Predecessor and successor agree on it. It must name the keys, their sequences, the time and whether the list is complete. Without an agreed one the successor reports its answers as incomplete. |
 | How an offer travels inside another signed envelope | This version signs its own record. A binding to another envelope must keep one signer, one sequence and one expiry for both. |
 | Whether the caps and the order of the illustrative policy are useful, and how a newcomer gets a first chance under it | An open question of research. They are local. |
@@ -19447,7 +19448,7 @@ python -B composition/build_reliance.py --services --check
 python -B composition/check.py fast
 ```
 
-From the [companion SDK branch](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
+From the [companion SDK](https://github.com/worldwideagent/wwaa/tree/main), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/main/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
 
 ```sh
 python -m wwaa_core.verticals list
@@ -19457,14 +19458,14 @@ python -m wwaa_core.verticals demo
 python -m wwaa_core.service_demo
 ```
 
-The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. An independent [Go implementation](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go), written from the text alone, exchanges records with the SDK in the [first examination](../../../conformance/independent-implementation/reports/core-104/README.md). The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
+The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. An independent [Go implementation](https://github.com/worldwideagent/wwaa/tree/main/implementations/go), written from the text alone, exchanges records with the SDK in the [first examination](../../../conformance/independent-implementation/reports/core-104/README.md). The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
 
 | Additional evidence available | Boundary left open |
 | --- | --- |
 | [CORE-102 downstream controls](../../../composition/DOWNSTREAM.md), local MCAI examples and locally operated receiver histories | A jointly frozen two-operator Harmonic run, live retained work, access to independent business state and negotiated publication |
 | [Automerge 3.6.0 experiment](../../../research/partition-reconciliation/automerge/README.md), including six delivery orders | Production replica identity, completeness of retained changes, cross-organization semantic agreement and rights |
 | Signed manifest matching, source withdrawals, local transport and mandate controls | Live NANDA resolvers, qualified MCP/A2A connectors, AGNTCY directory registrations and SLIM delivery |
-| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
+| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/main/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
 | [Withdrawal histories](../../../composition/test_reliance_withdrawal.py), local gateway scenarios and [economic models](../../v5.6.2/research/replay.py) | Live scholarly feeds, payee claims, remote enterprise writers, measured economic behavior and manipulation resistance |
 
 ## How this changes the foundation

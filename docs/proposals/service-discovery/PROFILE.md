@@ -222,6 +222,7 @@ These points need a new wire version or an economic decision. They are proposals
 | A wire format for findings and their exchange | Appendix N.1 of the master owns the observation record. A second format here would compete with it. |
 | A signed disclosure for paid placement next to an offer | NET-013 owns it. |
 | A latest permitted `expires`, and an end for a withdrawal | Without a limit, a withdrawal has to be kept forever. A limit needs one reference time for every reader. This is being worked out together with the rules for directories. |
+| A way back for an issuer that lost its sequence, or whose stolen key signed a withdrawal with the highest one | The held sequence counts for ever, also after the key is retired. Until there is a rule, the issuer needs another name, capability or audience, or the operator of each reader has to act. An end by time does not separate the issuer from the thief. |
 | A signed form for the checkpoint of section 2 | Predecessor and successor agree on it. It must name the keys, their sequences, the time and whether the list is complete. Without an agreed one the successor reports its answers as incomplete. |
 | How an offer travels inside another signed envelope | This version signs its own record. A binding to another envelope must keep one signer, one sequence and one expiry for both. |
 | Whether the caps and the order of the illustrative policy are useful, and how a newcomer gets a first chance under it | An open question of research. They are local. |

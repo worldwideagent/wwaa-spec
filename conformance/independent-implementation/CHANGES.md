@@ -187,4 +187,5 @@ No existing case identifier or expected outcome changed. Quotes were corrected i
 - The obsolete skipped-handover outcome and its counters were removed from reports, schemas, examples and qualification checks.
 - Generated directory inputs include trust changes, restarts, complete source rereads and first-step states. Some inputs are exported and exchanged between programs. A seed fixes the inputs, and generated multi-signature bodies have at most eight signatures.
 - The runner reads the answers of a program in blocks. It read them byte by byte before, so an answer of 1 MiB took about two seconds and could pass the time limit on a busy computer. The self-test asks for an answer of 8 MiB.
+- After the merge: the self-test waits ten seconds and not three for a program that starts again, since one run failed on a busy computer. The cause of that failure was not proven. No case changed.
 - The self-test exports complete state and checks planted faults involving floors, unreadable records, dropped signatures, refused keys and complete source rereads.
