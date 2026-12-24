@@ -82,7 +82,15 @@
           "source_reference": { "type": ["string", "null"] },
           "command": { "type": ["string", "null"] },
           "capabilities": { "type": ["object", "null"] },
-          "independence_declaration": { "type": ["string", "object", "null"] }
+          "independence_declaration": { "type": ["string", "object", "null"] },
+          "untested_operations": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "untested_query_options": {
+            "type": ["array", "null"],
+            "items": { "type": "string", "minLength": 1 }
+          }
         }
       }
     },
@@ -107,7 +115,8 @@
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
-        "filter_prefix": { "type": ["string", "null"] }
+        "filter_prefix": { "type": ["string", "null"] },
+        "expect_open": { "type": ["integer", "null"], "minimum": 0 }
       }
     },
     "summary": {
@@ -132,6 +141,7 @@
         "fail": { "type": "integer", "minimum": 0 },
         "unsupported": { "type": "integer", "minimum": 0 },
         "open": { "type": "integer", "minimum": 0 },
+        "open_cases": { "type": "integer", "minimum": 0 },
         "skipped": { "type": "integer", "minimum": 0 },
         "disagreements": { "type": "integer", "minimum": 0 },
         "disagreements_open": { "type": "integer", "minimum": 0 },
@@ -183,6 +193,7 @@
           "signer": { "type": ["string", "null"] },
           "impl": { "type": "string", "minLength": 1 },
           "outcome": { "enum": ["pass", "fail", "unsupported", "open", "skipped"] },
+          "regression": { "type": ["string", "null"] },
           "open_chosen": { "type": ["object", "null"] },
           "response": { "type": ["object", "null"] },
           "detail": { "type": "string" }

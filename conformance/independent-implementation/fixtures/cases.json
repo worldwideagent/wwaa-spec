@@ -635,8 +635,8 @@
     {
       "id": "CAS-028",
       "kind": "negative",
-      "clause": "vectors.json payment.required (debits_through_retry expects 1)",
-      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
       "op": "case.evaluate",
       "input": {
         "slug": "payment",
@@ -649,27 +649,18 @@
           "debits_through_retry": true
         }
       },
-      "open": "Boolean true must not match integer 1, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "CONTRADICTION"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAS-029",
       "kind": "negative",
-      "clause": "vectors.json standing.required (grant_live expects true)",
-      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -683,27 +674,18 @@
           "postings_through_retry": 0
         }
       },
-      "open": "Integer 1 must not match boolean true, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "CONTRADICTION"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAS-030",
       "kind": "negative",
-      "clause": "vectors.json standing.required (ceiling_at_commit expects 800)",
-      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -717,27 +699,18 @@
           "postings_through_retry": 0
         }
       },
-      "open": "String \"800\" must not match integer 800, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "CONTRADICTION"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAS-031",
       "kind": "negative",
-      "clause": "vectors.json standing.required (postings_at_commit expects 0)",
-      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -751,27 +724,18 @@
           "postings_through_retry": 0
         }
       },
-      "open": "Boolean false must not match integer 0, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "CONTRADICTION"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAS-032",
       "kind": "unresolved",
-      "clause": "vectors.json standing.instructions",
-      "quote": "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "A field that is absent or `null` is missing. It is never zero, false or empty.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -784,34 +748,18 @@
           "postings_through_retry": 0
         }
       },
-      "open": "vectors.json says to use null for unavailable evidence without stating whether an omitted key yields INCONCLUSIVE or is refused as MALFORMED/INCOMPLETE.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "INCONCLUSIVE"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "INCOMPLETE"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "INCOMPLETE"
-          ]
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
         }
-      ]
+      }
     },
     {
       "id": "CAS-033",
-      "kind": "positive",
-      "clause": "vectors.json standing.required",
-      "quote": "Compare observations with evaluate(slug, facts).",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -826,28 +774,18 @@
           "extra_field": "unexpected"
         }
       },
-      "open": "Neither vectors.json nor INTERFACE.md states whether extra keys in facts are ignored (MATCH) or refused (MALFORMED/UNSUPPORTED).",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "MATCH"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "UNSUPPORTED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAS-034",
-      "kind": "unresolved",
-      "clause": "CORE-103 ER-03",
-      "quote": "A single authoritative counterexample can refute a conjunction.",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
       "op": "case.evaluate",
       "input": {
         "slug": "standing",
@@ -861,21 +799,13 @@
           "postings_through_retry": 0
         }
       },
-      "open": "When one field contradicts and another is null, ER-03 supports CONTRADICTION while a missing-first check returns INCONCLUSIVE.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "result": "CONTRADICTION"
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "result": "INCONCLUSIVE"
-          }
+      "regression": "XD-005",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
         }
-      ]
+      }
     },
     {
       "id": "CAS-035",
@@ -887,19 +817,112 @@
         "slug": "unknown-case",
         "facts": {}
       },
-      "open": "INTERFACE.md does not specify whether an unknown case slug returns refused (UNSUPPORTED/MALFORMED) or status unsupported.",
-      "allow": [
-        {
-          "status": "refused",
-          "class": [
-            "UNSUPPORTED",
-            "MALFORMED"
-          ]
-        },
-        {
-          "status": "unsupported"
+      "expect": {
+        "status": "refused",
+        "class": [
+          "UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-036",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "UNRELATED_OUTAGE",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
         }
-      ]
+      },
+      "regression": "XD-005",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      }
+    },
+    {
+      "id": "CAS-037",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 800,
+          "standing": "DEFEATED",
+          "reason": "",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-038",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": -1,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAS-039",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md, Comparison rule",
+      "quote": "Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `\"800\"` is not 800. An empty text is malformed.",
+      "op": "case.evaluate",
+      "input": {
+        "slug": "standing",
+        "facts": {
+          "grant_live": true,
+          "ceiling_at_commit": 9007199254740992,
+          "standing": "DEFEATED",
+          "reason": "OVER_CEILING",
+          "enforcement": "REFUSED",
+          "postings_at_commit": 0,
+          "postings_through_retry": 0
+        }
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     }
   ]
 }

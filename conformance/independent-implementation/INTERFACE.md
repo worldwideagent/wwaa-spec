@@ -30,7 +30,7 @@ An issuer without an entry, another role, another audience or another key is `UN
 | Operation | Input | `value` |
 | --- | --- | --- |
 | `capabilities` | none | your [capability declaration](implementation-capabilities.schema.json) |
-| `canonical` | `raw`: JSON text | `bytes`: canonical bytes as lowercase hex |
+| `canonical` | `raw`: JSON text whose numbers follow the number rule of the profile | `bytes`: canonical bytes as lowercase hex |
 | `offer.check` | `raw`: JSON text of an unsigned offer or withdrawal | `kind` (`offer` or `withdrawal`), `body` as parsed |
 | `offer.signing_input` | `raw`: unsigned body | `bytes`: exact signing input as hex |
 | `offer.sign` | `raw`: unsigned body, `secret_key`: 32-byte seed as hex | `record`: JSON text of the signed record |
@@ -46,7 +46,7 @@ An issuer without an entry, another role, another audience or another key is `UN
 
 `query` holds hard requirements: `role`, `capability`, `audience`, and optionally `effect`, `terms`, `proof`, `release`, `asset_id`, `rail_id`, `operations`, `issuers`, `settlers`, `include_sponsored` (default false), `paid` (`free`, `paid` or absent for both). A requirement your program cannot check makes the answer `unsupported`. Never ignore it.
 
-`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known gap or conflict could hide a candidate. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing.
+`candidates` is a list without order: `{"issuer", "sequence", "release", "settler", "settler_sequence", "rail", "sponsored"}`. `rail` is `null` for a free offer, otherwise an object with `rail_id`, `asset_id`, `exponent`, `proof_policy`, `finality`. `complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query. An expired or withdrawn record does not make it false. A candidate is one offer with one of its rails, for a paid service or adapter joined with one settlement offer. With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`. `sponsored` is true when one of the joined offers is sponsored. The operation returns compatible candidates. It ranks nothing, contacts nobody and grants nothing.
 
 ### `evidence.assess`
 
@@ -56,18 +56,18 @@ Each row is one observation that the observer already authenticated:
 | --- | --- |
 | `subject` | `issuer`, `role`, `capability`, `release`, `basis` (reference of the evidentiary basis) |
 | `observer`, `scope` | for whom the row counts |
-| `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. |
-| `revision`, `corrects` | `corrects` names the revision that this row replaces, or `null` |
-| `observed`, `mature`, `expires` | integer seconds, expiry is exclusive |
+| `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
+| `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null` |
+| `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. |
 | `outcome` | `useful`, `adverse` or `unknown` |
 | `independent` | the outcome was checked independently |
 | `disputed`, `payment_disputed` | booleans |
 | `funding` | `independent_knc`, `sponsored`, `related`, `free` or `other` |
 | `funder` | effective funder or `null` |
-| `net` | retained eligible fee in the smallest unit as decimal text |
+| `net` | retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991 |
 | `final` | the payment is final |
 
-The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support.
+The value is a list, one entry for each subject: `{"subject": {...}, "useful": 1, "adverse": 0, "unknown": 0, "expired": 0, "funders": 1, "net": "30"}`. `funders` and `net` count only qualified, independent, final and mature KNC support. The sum `net` can exceed the range of one row and stays exact. A row that is disputed or not independent counts as `unknown`, also when it says `adverse`. A unit whose history does not form one chain counts as `unknown` once and does not end the operation. Two fees on one unit give no paid support, since the rows cannot express a partition.
 
 ## Taking part with a new language
 

@@ -1,21 +1,22 @@
 # Fixtures for WWAP-SERVICE/0.1
 
-These files hold language-neutral examination cases derived from the specification text alone.
+These files hold language-neutral examination cases derived from the corrected specification text alone.
 
 ## Files
 
-- `canonical.json`: `canonical` operation (RFC 8785 / I-JSON rules).
-- `offer.json`: `offer.check` operation (offers, rails, withdrawals, limits, encodings).
-- `signature.json`: `offer.signing_input`, `offer.sign`, `offer.verify`, plus `rfc8032_known_answers` taken verbatim from RFC 8032 section 7.1.
-- `directory.json`: `directory.run` and `directory.export` operations.
-- `evidence.json`: `evidence.assess` operation.
-- `cases.json`: `case.evaluate` operation (all 27 published cases from `vectors.json` plus type, missing, extra, mixed and unknown-slug checks).
-- `KEYS.json`: public Ed25519 test vectors from RFC 8032 section 7.1.
-- `make.py`: generator script with every expected outcome and open point written by hand.
+- [canonical.json](canonical.json): `canonical` operation (RFC 8785 and the profile number rule).
+- [offer.json](offer.json): `offer.check` operation (offers, rails, withdrawals, limits, encodings, serialization).
+- [signature.json](signature.json): `offer.signing_input`, `offer.sign`, `offer.verify`, plus `rfc8032_known_answers` taken verbatim from RFC 8032 section 7.1.
+- [directory.json](directory.json): `directory.run` and `directory.export` operations (expiry, arrival order, conflicts, withdrawals, `WWAP-SERVICE/0.2` suppression, restarts, settlement join, sponsorship, hard requirements).
+- [evidence.json](evidence.json): `evidence.assess` operation (economic units, series, splits, corrections, disputes, maturity, expiry, safe integer row limits and exact decimal sums).
+- [cases.json](cases.json): `case.evaluate` operation (all 27 published cases from `vectors.json` plus type, empty text, range, missing, extra, mixed and unknown-slug checks).
+- [basis.json](basis.json): published test vectors for the portable evidentiary basis of `PROFILE.md` section 4 (`Evidence scope`).
+- [KEYS.json](KEYS.json): public Ed25519 test vectors from RFC 8032 section 7.1.
+- [make.py](make.py): generator script with every expected outcome written by hand and verbatim quote verification against the specification files.
 
 ## Fixture file shape
 
-Each fixture file has this top-level object:
+Each executable fixture file has this top-level object:
 
 ```json
 {
@@ -30,17 +31,32 @@ Each entry in `cases` has:
 - `id`: unique case identifier (`CAN-001`, `OFF-001`, `SIG-001`, `DIR-001`, `EVD-001`, `CAS-001`).
 - `kind`: `positive`, `negative` or `unresolved`.
 - `clause`: exact location in the specification or interface text.
-- `quote`: short verbatim words from that clause.
-- `op`: operation name from `conformance/independent-implementation/INTERFACE.md`.
+- `quote`: verbatim words from that cited file. `make.py` fails if any quote is not found verbatim.
+- `op`: operation name from [../INTERFACE.md](../INTERFACE.md).
 - `input`: JSON object sent as `input`. Raw JSON inputs are stored as text strings (`raw`) so duplicate keys, escapes, numbers and whitespace survive parsing.
+- `regression`: optional regression identifier (`XD-001` to `XD-005`) marking cases that cover confirmed differences between programs and the text.
 - `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`.
-- `open` and `allow`: used instead of `expect` where the text allows more than one reading. `open` states the readings in one sentence. `allow` lists every permitted outcome in the same shape as `expect`.
+- `open` and `allow`: used instead of `expect` only if the text still allows more than one reading. Currently 0 cases are open.
 
 `expect.value` is compared as a subset: every named member must match, and extra members may exist. For `directory.run` `candidates` and `evidence.assess` output lists, element order is ignored. Booleans never equal integers (`true != 1`, `false != 0`).
 
-## Signing placeholders (`$sign`) and patches
+## Published basis vectors (`basis.json`)
 
-The suite does not precompute WWAP signatures with an external library. Any signed record inside a fixture input is written as:
+[../INTERFACE.md](../INTERFACE.md) defines no operation for the portable evidentiary basis in `PROFILE.md` section 4 (`Evidence scope`). [basis.json](basis.json) publishes two vectors computed with the Python standard library alone:
+
+- `BAS-001`: the paid service offer from `PROFILE.md` section 2 with its five-member `KNC-GENESIS` rail.
+- `BAS-002`: a free service offer (`rails: []`) with `rail: null`.
+
+Each vector gives:
+
+- `input`: the unsigned `offer` and the selected 5-member `rail` (or `null`).
+- `canonical_payload`: the RFC 8785 canonical UTF-8 JSON of `[offer without sequence and expires, rail]`.
+- `bytes_hex`: the lowercase hexadecimal encoding of `WWAP-SERVICE/0.1/basis` (ASCII), one zero byte (`0x00`), and `canonical_payload` in UTF-8.
+- `basis`: `sha256:` followed by the 64 lowercase hexadecimal digits of the SHA-256 digest of those exact bytes.
+
+## Signing placeholders (`$sign`), pre-signed records and patches
+
+Valid `WWAP-SERVICE/0.1` records in fixtures are written as:
 
 ```json
 {
@@ -54,9 +70,9 @@ The suite does not precompute WWAP signatures with an external library. Any sign
 }
 ```
 
-At run time, `conformance/independent-implementation/runners/run.py` resolves every `$sign` object:
+At run time, [../runners/run.py](../runners/run.py) resolves every `$sign` object:
 
-1. Look up `seed` for `key` in `KEYS.json`.
+1. Look up `seed` for `key` in [KEYS.json](KEYS.json).
 2. Call `offer.sign` on the active signer program with `{"raw": body, "secret_key": seed}`.
 3. Apply each item in `patch` (if present) in order to the returned signed JSON text.
 
@@ -71,12 +87,15 @@ Supported `patch` operations:
 | `truncate_sig` | `len` | Truncate `signature` to `len` characters. |
 | `reformat` | none | Reorder top-level keys and add indentation whitespace without changing semantics. |
 | `replace_raw` | `old`, `new` | Replace the first occurrence of `old` with `new` in the raw JSON string. |
+| `append_raw` | `suffix` | Append `suffix` to the end of the raw JSON string. |
+
+A few negative and version-suppression cases (`DIR-019` with `transport: "QUIC"`, `DIR-070`, `DIR-071` and `DIR-088` with `WWAP-SERVICE/0.2`, and `SIG-053` with 131073 canonical bytes) contain signed records that a strict `WWAP-SERVICE/0.1` `offer.sign` refuses to sign. Those records are pre-signed in [make.py](make.py) using RFC 8032 Ed25519 arithmetic in the Python standard library, self-checked on every run against all four RFC 8032 vectors in [KEYS.json](KEYS.json).
 
 With `--signer all`, the runner executes every `$sign` case once per implementation that supports `offer.sign`.
 
 ## Keys (`KEYS.json`)
 
-All four keys in `KEYS.json` come verbatim from RFC 8032 section 7.1 (TEST 1, TEST 2, TEST 3 and TEST SHA(abc)), with their seed, public key, message and signature marked `"source": "from RFC 8032"`. Never use these keys outside this examination suite.
+All four keys in [KEYS.json](KEYS.json) come verbatim from RFC 8032 section 7.1 (TEST 1, TEST 2, TEST 3 and TEST SHA(abc)), with their seed, public key, message and signature marked `"source": "from RFC 8032"`. Never use these keys outside this examination suite.
 
 ## Regenerating fixtures
 
@@ -85,3 +104,5 @@ Run:
 ```sh
 python3 conformance/independent-implementation/fixtures/make.py
 ```
+
+`make.py` verifies all RFC 8032 keys, checks every case quote verbatim against the corrected specification files, regenerates all six fixture files and [basis.json](basis.json), and prints the counts.

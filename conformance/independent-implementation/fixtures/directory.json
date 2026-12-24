@@ -5,8 +5,8 @@
     {
       "id": "DIR-001",
       "kind": "positive",
-      "clause": "PROFILE.md section 2, table row Sequence and expiry",
-      "quote": "Expiry is exclusive integer Unix seconds.",
+      "clause": "PROFILE.md section 2, Fields (Expires)",
+      "quote": "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value.",
       "op": "directory.run",
       "input": {
         "now": 1999999999,
@@ -80,6 +80,7 @@
           "audience": "demo"
         }
       },
+      "regression": "XD-001",
       "expect": {
         "status": "ok",
         "value": {
@@ -107,8 +108,8 @@
     {
       "id": "DIR-002",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, table row Sequence and expiry",
-      "quote": "Expiry is exclusive integer Unix seconds.",
+      "clause": "PROFILE.md section 2, Fields (Expires)",
+      "quote": "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value.",
       "op": "directory.run",
       "input": {
         "now": 2000000000,
@@ -193,8 +194,8 @@
     {
       "id": "DIR-003",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, table row Sequence and expiry",
-      "quote": "Expiry is exclusive integer Unix seconds.",
+      "clause": "PROFILE.md section 2, Fields (Expires)",
+      "quote": "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value.",
       "op": "directory.run",
       "input": {
         "now": 2000000001,
@@ -279,8 +280,8 @@
     {
       "id": "DIR-004",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, table row Sequence and expiry",
-      "quote": "Expiry is exclusive integer Unix seconds.",
+      "clause": "PROFILE.md section 2, Fields (Expires)",
+      "quote": "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value.",
       "op": "directory.run",
       "input": {
         "now": 2000000000,
@@ -365,8 +366,8 @@
     {
       "id": "DIR-005",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, table row Sequence and expiry",
-      "quote": "Expiry is exclusive integer Unix seconds.",
+      "clause": "PROFILE.md section 2, Fields (Expires)",
+      "quote": "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value.",
       "op": "directory.run",
       "input": {
         "now": 1999999999,
@@ -446,7 +447,7 @@
       "id": "DIR-006",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -557,7 +558,7 @@
       "id": "DIR-007",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A lower sequence than the held one is stale. Nothing changes.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -668,7 +669,7 @@
       "id": "DIR-008",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy.",
+      "quote": "The same sequence and the same canonical body is the same record. Several valid signatures over it count once.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -779,7 +780,7 @@
       "id": "DIR-009",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy.",
+      "quote": "The same sequence and the same canonical body is the same record. Several valid signatures over it count once.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -885,7 +886,7 @@
       "id": "DIR-010",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy.",
+      "quote": "The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -968,6 +969,7 @@
           "audience": "demo"
         }
       },
+      "regression": "XD-001",
       "expect": {
         "status": "ok",
         "value": {
@@ -980,7 +982,7 @@
       "id": "DIR-011",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy.",
+      "quote": "The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1073,9 +1075,9 @@
     },
     {
       "id": "DIR-012",
-      "kind": "unresolved",
+      "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy.",
+      "quote": "The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1167,68 +1169,35 @@
           "audience": "demo"
         }
       },
-      "open": "PROFILE.md says to resolve conflicts by authenticated forward correction under the conflict policy without fixing a default policy for whether seq 2 clears quarantine and sets complete: true.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:service",
-                "sequence": 2,
-                "release": "v2",
-                "settler": "demo:settlement",
-                "settler_sequence": 1,
-                "rail": {
-                  "rail_id": "clearing",
-                  "asset_id": "KNC-GENESIS",
-                  "exponent": 6,
-                  "proof_policy": "book-v1",
-                  "finality": "booked"
-                },
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:service",
-                "sequence": 2,
-                "release": "v2",
-                "settler": "demo:settlement",
-                "settler_sequence": 1,
-                "rail": {
-                  "rail_id": "clearing",
-                  "asset_id": "KNC-GENESIS",
-                  "exponent": 6,
-                  "proof_policy": "book-v1",
-                  "finality": "booked"
-                },
-                "sponsored": false
-              }
-            ],
-            "complete": false
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [],
-            "complete": false
-          }
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "v2",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
         }
-      ]
+      }
     },
     {
       "id": "DIR-013",
       "kind": "unresolved",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known gap or conflict could hide a candidate.",
+      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1333,7 +1302,7 @@
       "id": "DIR-014",
       "kind": "positive",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known gap or conflict could hide a candidate.",
+      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1438,7 +1407,7 @@
       "id": "DIR-015",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1542,7 +1511,7 @@
       "id": "DIR-016",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A lower sequence than the held one is stale. Nothing changes.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1637,7 +1606,7 @@
       "id": "DIR-017",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1720,39 +1689,29 @@
           "audience": "demo"
         }
       },
-      "open": "PROFILE.md forbids a withdrawal from restoring a predecessor without stating whether a higher sequence after a withdrawal republishes the service or remains permanently withdrawn.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:service",
-                "sequence": 3,
-                "release": "v3",
-                "settler": null,
-                "settler_sequence": null,
-                "rail": null,
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [],
-            "complete": true
-          }
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 3,
+              "release": "v3",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
         }
-      ]
+      }
     },
     {
       "id": "DIR-018",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1839,7 +1798,7 @@
       "id": "DIR-019",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1898,12 +1857,7 @@
             "source": "mirror-a"
           },
           {
-            "ingest": {
-              "$sign": {
-                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":2,\"expires\":2000000000,\"transport\":\"QUIC\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
-                "key": "service_a"
-              }
-            },
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"a2f7d3c9d4d83c504e71382658513d73979e7ea1d31c7497285901f786cb7dd5a828d0fe6242b92f46b58dca949b5260d63265da2c20c5b655cf2fd0e5a4470e\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"QUIC\"}",
             "source": "mirror-b"
           }
         ],
@@ -1913,29 +1867,19 @@
           "audience": "demo"
         }
       },
-      "open": "An unsupported signed successor must not restore seq 1, leaving open whether complete becomes false due to the unsupported successor or stays true.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [],
-            "complete": false
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [],
-            "complete": true
-          }
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
         }
-      ]
+      }
     },
     {
       "id": "DIR-020",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2021,7 +1965,7 @@
       "id": "DIR-021",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor.",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2107,7 +2051,7 @@
       "id": "DIR-022",
       "kind": "positive",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Keep the latest authenticated sequence and conflicts through restart.",
+      "quote": "Keep the latest sequence, its record and any conflict through a restart.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2215,7 +2159,7 @@
       "id": "DIR-023",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Keep the latest authenticated sequence and conflicts through restart.",
+      "quote": "Keep the latest sequence, its record and any conflict through a restart.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2313,7 +2257,7 @@
       "id": "DIR-024",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Keep the latest authenticated sequence and conflicts through restart.",
+      "quote": "Keep the latest sequence, its record and any conflict through a restart.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2411,7 +2355,7 @@
       "id": "DIR-025",
       "kind": "negative",
       "clause": "PROFILE.md section 2, Updates and withdrawal",
-      "quote": "Keep the latest authenticated sequence and conflicts through restart.",
+      "quote": "Keep the latest sequence, its record and any conflict through a restart.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2508,8 +2452,8 @@
     {
       "id": "DIR-026",
       "kind": "positive",
-      "clause": "INTERFACE.md, directory.run",
-      "quote": "A refused record does not end the run.",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "It has to be readable as JSON and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2619,7 +2563,7 @@
       "id": "DIR-027",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2705,7 +2649,7 @@
       "id": "DIR-028",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2791,7 +2735,7 @@
       "id": "DIR-029",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2877,7 +2821,7 @@
       "id": "DIR-030",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -2963,7 +2907,7 @@
       "id": "DIR-031",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3049,7 +2993,7 @@
       "id": "DIR-032",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3135,7 +3079,7 @@
       "id": "DIR-033",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3224,7 +3168,7 @@
       "id": "DIR-034",
       "kind": "positive",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3338,7 +3282,7 @@
       "id": "DIR-035",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3424,7 +3368,7 @@
       "id": "DIR-036",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3515,7 +3459,7 @@
       "id": "DIR-037",
       "kind": "positive",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3705,7 +3649,7 @@
     {
       "id": "DIR-039",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, table row Issuer, audience, capability and role",
+      "clause": "PROFILE.md section 2, Fields (Issuer, audience, capability and role)",
       "quote": "A distributor explicitly authorized for one audience cannot reuse the offer in another.",
       "op": "directory.run",
       "input": {
@@ -3801,8 +3745,8 @@
     {
       "id": "DIR-040",
       "kind": "positive",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3889,8 +3833,8 @@
     {
       "id": "DIR-041",
       "kind": "positive",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -3976,8 +3920,8 @@
     {
       "id": "DIR-042",
       "kind": "negative",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4054,8 +3998,8 @@
     {
       "id": "DIR-043",
       "kind": "negative",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4132,8 +4076,8 @@
     {
       "id": "DIR-044",
       "kind": "negative",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4210,8 +4154,8 @@
     {
       "id": "DIR-045",
       "kind": "negative",
-      "clause": "PROFILE.md section 3, step 3",
-      "quote": "For a free path check that the caller does not require a paid facility.",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4298,7 +4242,7 @@
       "id": "DIR-046",
       "kind": "negative",
       "clause": "PROFILE.md section 3, step 3",
-      "quote": "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations.",
+      "quote": "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4374,8 +4318,8 @@
     {
       "id": "DIR-047",
       "kind": "negative",
-      "clause": "INTERFACE.md, directory.run; README.md SD-03",
-      "quote": "Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "`include_sponsored` (default false)",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4451,8 +4395,8 @@
     {
       "id": "DIR-048",
       "kind": "negative",
-      "clause": "INTERFACE.md, directory.run; README.md SD-03",
-      "quote": "Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "`include_sponsored` (default false)",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4529,8 +4473,8 @@
     {
       "id": "DIR-049",
       "kind": "positive",
-      "clause": "INTERFACE.md, directory.run; README.md SD-03",
-      "quote": "Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "`sponsored` is true when one of the joined offers is sponsored.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4616,9 +4560,9 @@
     },
     {
       "id": "DIR-050",
-      "kind": "unresolved",
-      "clause": "INTERFACE.md, directory.run; README.md SD-03",
-      "quote": "Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "A candidate that joins two offers is sponsored when one of them is.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -4693,39 +4637,13 @@
           "include_sponsored": false
         }
       },
-      "open": "Neither PROFILE.md nor INTERFACE.md states whether include_sponsored filters only the service offer or also a sponsored settlement offer.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [],
-            "complete": true
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:service",
-                "sequence": 1,
-                "release": "v1",
-                "settler": "demo:settlement",
-                "settler_sequence": 1,
-                "rail": {
-                  "rail_id": "clearing",
-                  "asset_id": "KNC-GENESIS",
-                  "exponent": 6,
-                  "proof_policy": "book-v1",
-                  "finality": "booked"
-                },
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
         }
-      ]
+      }
     },
     {
       "id": "DIR-051",
@@ -5806,8 +5724,8 @@
     {
       "id": "DIR-063",
       "kind": "positive",
-      "clause": "PROFILE.md section 3, step 4",
-      "quote": "Match adapters separately.",
+      "clause": "PROFILE.md section 3, step 5",
+      "quote": "Match adapters separately, with the role `adapter`.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -5918,7 +5836,7 @@
       "id": "DIR-064",
       "kind": "positive",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`candidates` is a list without order",
+      "quote": "With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -5983,72 +5901,29 @@
           "audience": "demo"
         }
       },
-      "open": "INTERFACE.md does not specify whether a direct query with role settlement sets settler to null or to the settlement issuer.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:settlement",
-                "sequence": 1,
-                "release": "s1",
-                "settler": null,
-                "settler_sequence": null,
-                "rail": {
-                  "rail_id": "clearing",
-                  "asset_id": "KNC-GENESIS",
-                  "exponent": 6,
-                  "proof_policy": "book-v1",
-                  "finality": "booked"
-                },
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:settlement",
-                "sequence": 1,
-                "release": "s1",
-                "settler": "demo:settlement",
-                "settler_sequence": 1,
-                "rail": {
-                  "rail_id": "clearing",
-                  "asset_id": "KNC-GENESIS",
-                  "exponent": 6,
-                  "proof_policy": "book-v1",
-                  "finality": "booked"
-                },
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
-        },
-        {
-          "status": "ok",
-          "value": {
-            "candidates": [
-              {
-                "issuer": "demo:settlement",
-                "sequence": 1,
-                "release": "s1",
-                "settler": null,
-                "settler_sequence": null,
-                "rail": null,
-                "sponsored": false
-              }
-            ],
-            "complete": true
-          }
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:settlement",
+              "sequence": 1,
+              "release": "s1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
         }
-      ]
+      }
     },
     {
       "id": "DIR-065",
@@ -6209,6 +6084,2087 @@
       "expect": {
         "status": "ok",
         "value": {}
+      }
+    },
+    {
+      "id": "DIR-067",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "A candidate that joins two offers is sponsored when one of them is.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":true,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "include_sponsored": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": true
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-068",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "A candidate that joins two offers is sponsored when one of them is.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":true,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-069",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "A candidate that joins two offers is sponsored when one of them is.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":true,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "include_sponsored": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": true
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-070",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"expires\":2000000000,\"future_field\":\"v02-only\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"9ee4cb3d35919e3daff984c76c013d98280bc7c69a0bfba1549a167e2cbc3fb8a87b137b21266910281e24eb7315b6b09c4f0a5ebf05ee145e5588ee4315cf06\"}",
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-004",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-071",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"expires\":2000000000,\"future_field\":\"v02-only\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"9ee4cb3d35919e3daff984c76c013d98280bc7c69a0bfba1549a167e2cbc3fb8a87b137b21266910281e24eb7315b6b09c4f0a5ebf05ee145e5588ee4315cf06\"}",
+            "source": "mirror-b"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-004",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-072",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When one of those is missing or malformed, the record is refused and changes nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"expires\":2000000000,\"future_field\":\"v02-only\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"0ee4cb3d35919e3daff984c76c013d98280bc7c69a0bfba1549a167e2cbc3fb8a87b137b21266910281e24eb7315b6b09c4f0a5ebf05ee145e5588ee4315cf06\"}",
+            "source": "evil"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"expires\":2000000000,\"future_field\":\"v02-only\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"signature\":\"56926eab53b897e9f88a73eb7de00ee0eeefcd7cec4a3e7e2e05b0cf0562b80177a2d76d33f777e0b35ecb52ad5a96fb69e07e24ec79a9b88a2512e757291102\"}",
+            "source": "evil"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-073",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "It has to be readable as JSON and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "service_b"
+              }
+            },
+            "source": "evil"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "service_a",
+                "patch": [
+                  {
+                    "op": "flip_sig"
+                  }
+                ]
+              }
+            },
+            "source": "evil"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-074",
+      "kind": "positive",
+      "clause": "PROFILE.md section 1",
+      "quote": "A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a",
+                "patch": [
+                  {
+                    "op": "reformat"
+                  }
+                ]
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-002",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-075",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "other-aud"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"a1\",\"audience\":\"other-aud\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"a2\",\"audience\":\"other-aud\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-076",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"a1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"a2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-077",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "operations": [
+            "status"
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-078",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "settlers": [
+            "demo:settlement"
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-079",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "adapter",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-080",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 4",
+      "quote": "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"adapter\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "adapter",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "paid"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-081",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Apply every hard requirement before ranking and before truncation.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"proof\":\"sha256:2222222222222222222222222222222222222222222222222222222222222222\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"sha256:3333333333333333333333333333333333333333333333333333333333333333\",\"proof\":\"sha256:4444444444444444444444444444444444444444444444444444444444444444\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_b"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "terms": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "proof": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-082",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A lower sequence than the held one is stale. Nothing changes.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":2,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-c"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1-alt\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "v2",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-083",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Fields (Sequence)",
+      "quote": "At least 1. The next record for the same (issuer, role, capability, audience) has any higher number. A change of key does not restart it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":2,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-c"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "v2",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-084",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "It is valid state even when the consumer never saw an earlier offer.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":1,\"withdrawn\":true}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-085",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]},{\"rail_id\":\"x402\",\"asset_id\":\"fiat:USD\",\"exponent\":2,\"proof_policy\":\"receipt-v1\",\"finality\":\"final\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:settlement",
+              "sequence": 1,
+              "release": "s1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            },
+            {
+              "issuer": "demo:settlement",
+              "sequence": 1,
+              "release": "s1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": {
+                "rail_id": "x402",
+                "asset_id": "fiat:USD",
+                "exponent": 2,
+                "proof_policy": "receipt-v1",
+                "finality": "final"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-086",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3, step 1",
+      "quote": "A requirement that the reader cannot check, for example a scope, which is no field of an offer, makes the result unresolved. It MUST NOT be dropped silently.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "scope": "internal"
+        }
+      },
+      "expect": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "DIR-087",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "It consists of the held signed records: for each key the latest record with its accepted signatures, or the conflicting records.",
+      "op": "directory.export",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1-alt\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": {}
+      }
+    },
+    {
+      "id": "DIR-088",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "Keep the latest sequence, its record and any conflict through a restart.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"expires\":2000000000,\"future_field\":\"v02-only\",\"issuer\":\"demo:service\",\"profile\":\"WWAP-SERVICE/0.2\",\"role\":\"service\",\"sequence\":2,\"signature\":\"9ee4cb3d35919e3daff984c76c013d98280bc7c69a0bfba1549a167e2cbc3fb8a87b137b21266910281e24eb7315b6b09c4f0a5ebf05ee145e5588ee4315cf06\"}",
+            "source": "mirror-b"
+          },
+          {
+            "restart": true
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-c"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-004",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
       }
     }
   ]

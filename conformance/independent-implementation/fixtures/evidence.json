@@ -469,9 +469,9 @@
     },
     {
       "id": "EVD-006",
-      "kind": "unresolved",
+      "kind": "positive",
       "clause": "PROFILE.md section 4",
-      "quote": "If the single fee cannot be unambiguously partitioned for support, withhold that support.",
+      "quote": "If a unit has more than one fee and no explicit partition that sums to the total, a reader MUST withhold independent paid support for it and MUST NOT invent a split.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -536,85 +536,47 @@
           }
         ]
       },
-      "open": "PROFILE.md allows role-specific credit on a 95/5 split when unambiguously partitioned, while noting conservative implementations withhold multi-fee paid support on one unit.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 1,
-              "net": "95"
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
             },
-            {
-              "subject": {
-                "issuer": "demo:adapter",
-                "role": "adapter",
-                "capability": "temporal-standing.examine",
-                "release": "a1",
-                "basis": "basis-a1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 1,
-              "net": "5"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
             },
-            {
-              "subject": {
-                "issuer": "demo:adapter",
-                "role": "adapter",
-                "capability": "temporal-standing.examine",
-                "release": "a1",
-                "basis": "basis-a1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        }
-      ]
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-007",
-      "kind": "unresolved",
+      "kind": "negative",
       "clause": "PROFILE.md section 4",
-      "quote": "One economic unit, never four",
+      "quote": "If a unit has more than one fee and no explicit partition that sums to the total, a reader MUST withhold independent paid support for it and MUST NOT invent a split.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -679,56 +641,41 @@
           }
         ]
       },
-      "open": "Two roles claiming overlapping fees on one unit cannot both receive KNC support, leaving open whether paid support is withheld on both or the call is refused as CONFLICT.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
             },
-            {
-              "subject": {
-                "issuer": "demo:adapter",
-                "role": "adapter",
-                "capability": "temporal-standing.examine",
-                "release": "a1",
-                "basis": "basis-a1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "refused",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        }
-      ]
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          },
+          {
+            "subject": {
+              "issuer": "demo:adapter",
+              "role": "adapter",
+              "capability": "temporal-standing.examine",
+              "release": "a1",
+              "basis": "basis-a1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-008",
@@ -1004,7 +951,7 @@
       "id": "EVD-011",
       "kind": "positive",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "quote": "`corrects` names the revision of the same unit and subject that this row replaces, or `null`",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1122,7 +1069,7 @@
       "id": "EVD-012",
       "kind": "unresolved",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1159,74 +1106,32 @@
           }
         ]
       },
-      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a dangling corrects reference fails the call, quarantines the unit as unknown, or excludes it.",
-      "allow": [
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "INCOMPLETE",
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "INCOMPLETE",
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-013",
       "kind": "unresolved",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1263,72 +1168,32 @@
           }
         ]
       },
-      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a self-correcting revision fails the call or quarantines the unit.",
-      "allow": [
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-014",
       "kind": "unresolved",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "`corrects` names the revision that this row replaces, or `null`",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1393,66 +1258,26 @@
           }
         ]
       },
-      "open": "Neither PROFILE.md nor INTERFACE.md specifies whether a correction cycle fails the call or quarantines the unit.",
-      "allow": [
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-015",
@@ -1576,7 +1401,7 @@
       "id": "EVD-016",
       "kind": "positive",
       "clause": "PROFILE.md section 4",
-      "quote": "An ambiguous reversal holds the affected paid evidence.",
+      "quote": "Only the payment is disputed, or its reversal is ambiguous | Preserve the supported result | Held",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1637,8 +1462,8 @@
     {
       "id": "EVD-017",
       "kind": "unresolved",
-      "clause": "README.md SD-08",
-      "quote": "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A row that is disputed or not independent counts as `unknown`, also when it says `adverse`.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1675,59 +1500,32 @@
           }
         ]
       },
-      "open": "A disputed useful observation cannot count as useful or funded support, leaving open whether it is reported as unknown: 1 or excluded from counts.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-018",
       "kind": "unresolved",
-      "clause": "README.md SD-08",
-      "quote": "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A row that is disputed or not independent counts as `unknown`, also when it says `adverse`.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1764,75 +1562,32 @@
           }
         ]
       },
-      "open": "PROFILE.md does not specify whether a disputed adverse observation remains adverse: 1 or becomes unknown: 1.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 1,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-019",
       "kind": "positive",
       "clause": "PROFILE.md section 4",
-      "quote": "None until finality and maturity",
+      "quote": "Paid support also needs the time of finality and the time of maturity, and counts from that second on. Maturity concerns the payment. It never hides a supported result of the work.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1869,6 +1624,7 @@
           }
         ]
       },
+      "regression": "XD-003",
       "expect": {
         "status": "ok",
         "value": [
@@ -1955,8 +1711,8 @@
     {
       "id": "EVD-021",
       "kind": "positive",
-      "clause": "INTERFACE.md, evidence.assess",
-      "quote": "integer seconds, expiry is exclusive",
+      "clause": "PROFILE.md section 4",
+      "quote": "Paid support also needs the time of finality and the time of maturity, and counts from that second on. Maturity concerns the payment. It never hides a supported result of the work.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -1993,55 +1749,32 @@
           }
         ]
       },
-      "open": "INTERFACE.md states expiry is exclusive without stating whether mature is inclusive (mature <= now) or exclusive (mature < now).",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 1,
-              "net": "30"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-022",
       "kind": "positive",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "integer seconds, expiry is exclusive",
+      "quote": "integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2103,7 +1836,7 @@
       "id": "EVD-023",
       "kind": "negative",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "integer seconds, expiry is exclusive",
+      "quote": "integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2165,7 +1898,7 @@
       "id": "EVD-024",
       "kind": "negative",
       "clause": "INTERFACE.md, evidence.assess",
-      "quote": "integer seconds, expiry is exclusive",
+      "quote": "integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2227,7 +1960,7 @@
       "id": "EVD-025",
       "kind": "negative",
       "clause": "PROFILE.md section 4",
-      "quote": "Expired findings appear separately.",
+      "quote": "`EXPIRED` holds candidates whose evidence has run out.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2535,7 +2268,7 @@
     },
     {
       "id": "EVD-030",
-      "kind": "unresolved",
+      "kind": "positive",
       "clause": "README.md SD-07",
       "quote": "Measure distinct effective funders and recurrence under a declared policy.",
       "op": "evidence.assess",
@@ -2574,36 +2307,26 @@
           }
         ]
       },
-      "open": "An independent_knc row with funder: null cannot establish an effective funder, leaving open whether KNC support is withheld or the row is refused as malformed.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 1,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED",
-            "INCOMPLETE"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-031",
@@ -2732,8 +2455,8 @@
     {
       "id": "EVD-033",
       "kind": "unresolved",
-      "clause": "README.md SD-06",
-      "quote": "a self-issued success receipt cannot establish that finding.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A row that is disputed or not independent counts as `unknown`, also when it says `adverse`.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2770,59 +2493,32 @@
           }
         ]
       },
-      "open": "A non-independent useful receipt cannot establish useful work or KNC support, leaving open whether it counts as unknown: 1 or is excluded.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-034",
       "kind": "unresolved",
-      "clause": "README.md SD-06",
-      "quote": "Require independent evidence of the claimed benefit",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A row that is disputed or not independent counts as `unknown`, also when it says `adverse`.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -2859,73 +2555,26 @@
           }
         ]
       },
-      "open": "SD-06 requires independent evidence of the claimed benefit without stating whether a non-independent adverse report counts as adverse, unknown, or excluded.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 1,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-035",
@@ -3262,7 +2911,7 @@
       "id": "EVD-039",
       "kind": "positive",
       "clause": "PROFILE.md section 4",
-      "quote": "Changing the endpoint, role, proof, terms, audience, effect, rail or release resets this comparison even under the same release label.",
+      "quote": "A change of any other member is a new basis, also under the same release label.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3366,8 +3015,8 @@
     {
       "id": "EVD-040",
       "kind": "unresolved",
-      "clause": "CORE-105.md IIC-08",
-      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3432,71 +3081,32 @@
           }
         ]
       },
-      "open": "Two unlinked revisions for one unit cannot become useful or funded support, leaving open whether the unit becomes unknown, is excluded, or fails with CONFLICT.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        },
-        {
-          "status": "refused",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-041",
       "kind": "unresolved",
-      "clause": "CORE-105.md IIC-08",
-      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3589,71 +3199,32 @@
           }
         ]
       },
-      "open": "Forked corrections replacing the same parent cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        },
-        {
-          "status": "refused",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-042",
       "kind": "unresolved",
-      "clause": "CORE-105.md IIC-08",
-      "quote": "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "A unit whose history does not form one chain counts as `unknown` once and does not end the operation.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3718,71 +3289,32 @@
           }
         ]
       },
-      "open": "Divergent rows with the same revision ID cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 1,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 0,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 0,
-              "net": "0"
-            }
-          ]
-        },
-        {
-          "status": "ok",
-          "value": []
-        },
-        {
-          "status": "refused",
-          "class": [
-            "CONFLICT"
-          ]
-        },
-        {
-          "status": "unresolved",
-          "class": [
-            "CONFLICT"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
     },
     {
       "id": "EVD-043",
       "kind": "positive",
-      "clause": "README.md SD-05",
-      "quote": "Conserve integer units per asset.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3814,7 +3346,7 @@
             "payment_disputed": false,
             "funding": "independent_knc",
             "funder": "funder:1",
-            "net": "4611686018427387903",
+            "net": "4503599627370495",
             "final": true
           },
           {
@@ -3842,7 +3374,7 @@
             "payment_disputed": false,
             "funding": "independent_knc",
             "funder": "funder:2",
-            "net": "4611686018427387904",
+            "net": "4503599627370496",
             "final": true
           }
         ]
@@ -3863,7 +3395,7 @@
             "unknown": 0,
             "expired": 0,
             "funders": 2,
-            "net": "9223372036854775807"
+            "net": "9007199254740991"
           }
         ]
       }
@@ -3871,8 +3403,8 @@
     {
       "id": "EVD-044",
       "kind": "positive",
-      "clause": "README.md SD-05",
-      "quote": "Conserve integer units per asset.",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "The sum `net` can exceed the range of one row and stays exact.",
       "op": "evidence.assess",
       "input": {
         "observer": "obs:a",
@@ -3904,7 +3436,7 @@
             "payment_disputed": false,
             "funding": "independent_knc",
             "funder": "funder:1",
-            "net": "9223372036854775807",
+            "net": "9007199254740991",
             "final": true
           },
           {
@@ -3932,40 +3464,369 @@
             "payment_disputed": false,
             "funding": "independent_knc",
             "funder": "funder:2",
-            "net": "1",
+            "net": "9007199254740991",
             "final": true
           }
         ]
       },
-      "open": "INTERFACE.md encodes net as decimal text without naming a maximum bit width, so arbitrary-precision arithmetic returns 9223372036854775808 while an int64-bounded program may refuse overflow.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": [
-            {
-              "subject": {
-                "issuer": "demo:service",
-                "role": "service",
-                "capability": "temporal-standing.examine",
-                "release": "v1",
-                "basis": "basis-1"
-              },
-              "useful": 2,
-              "adverse": 0,
-              "unknown": 0,
-              "expired": 0,
-              "funders": 2,
-              "net": "9223372036854775808"
-            }
-          ]
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 2,
+            "net": "18014398509481982"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-045",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "A correction of an unknown revision, a loop, two corrections of one revision and two different rows with one revision hold that unit. It is unresolved, and other units are not affected.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u-broken",
+            "series": "KNC-GENESIS",
+            "revision": "rev-2",
+            "corrects": "rev-missing",
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "u-good",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-046",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "9007199254740992",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-047",
+      "kind": "positive",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "`series` is the asset or funding series. For KNC it is `KNC-GENESIS`.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "OTHER-SERIES",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EVD-048",
+      "kind": "negative",
+      "clause": "INTERFACE.md, evidence.assess",
+      "quote": "retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "-1",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "EVD-049",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "quote": "The economic unit is (series, source authority, original operation, delivered unit), where the series is the asset or funding series that the source authority records.",
+      "op": "evidence.assess",
+      "input": {
+        "observer": "obs:a",
+        "scope": "scope:1",
+        "now": 1900001000,
+        "rows": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "KNC-GENESIS",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "independent_knc",
+            "funder": "funder:1",
+            "net": "30",
+            "final": true
+          },
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "observer": "obs:a",
+            "scope": "scope:1",
+            "authority": "auth:1",
+            "operation": "op-1",
+            "unit": "unit-1",
+            "series": "OTHER-SERIES",
+            "revision": "rev-1",
+            "corrects": null,
+            "observed": 1900000500,
+            "mature": 1900000900,
+            "expires": 1900001500,
+            "outcome": "useful",
+            "independent": true,
+            "disputed": false,
+            "payment_disputed": false,
+            "funding": "other",
+            "funder": "funder:2",
+            "net": "50",
+            "final": true
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "temporal-standing.examine",
+              "release": "v1",
+              "basis": "basis-1"
+            },
+            "useful": 2,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 1,
+            "net": "30"
+          }
+        ]
+      }
     }
   ]
 }

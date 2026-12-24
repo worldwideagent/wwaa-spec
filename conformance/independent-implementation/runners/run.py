@@ -17,6 +17,7 @@ from pathlib import Path
 RUNNER_DIR = Path(__file__).resolve().parent
 SUITE_DIR = RUNNER_DIR.parent
 DEFAULT_FIXTURES_DIR = SUITE_DIR / "fixtures"
+CAPABILITIES_SCHEMA_PATH = SUITE_DIR / "implementation-capabilities.schema.json"
 FIXTURE_FILES = [
     "canonical.json",
     "offer.json",
@@ -25,13 +26,55 @@ FIXTURE_FILES = [
     "evidence.json",
     "cases.json",
 ]
-TOOL_VERSION = "0.1"
+ALL_OPERATIONS = [
+    "capabilities",
+    "canonical",
+    "offer.check",
+    "offer.signing_input",
+    "offer.sign",
+    "offer.verify",
+    "directory.run",
+    "directory.export",
+    "evidence.assess",
+    "case.evaluate",
+]
+ALL_QUERY_OPTIONS = [
+    "role",
+    "capability",
+    "audience",
+    "effect",
+    "terms",
+    "proof",
+    "release",
+    "asset_id",
+    "rail_id",
+    "operations",
+    "issuers",
+    "settlers",
+    "include_sponsored",
+    "paid",
+]
+TOOL_VERSION = "0.2"
+
+if str(RUNNER_DIR) not in sys.path:
+    sys.path.insert(0, str(RUNNER_DIR))
+from check_schemas import validate as schema_validate
 
 
 def sha256_file(path):
     h = hashlib.sha256()
     h.update(path.read_bytes())
     return h.hexdigest()
+
+
+def specification_digest():
+    """One digest over the three texts of the profile, or None outside the repository."""
+    folder = SUITE_DIR.parents[1] / "docs" / "proposals" / "service-discovery"
+    texts = [folder / name for name in ("PROFILE.md", "README.md", "CONFORMANCE.md")]
+    if not all(p.is_file() for p in texts):
+        return None
+    lines = "".join(f"{sha256_file(p)}  {p.name}\n" for p in texts)
+    return "sha256:" + hashlib.sha256(lines.encode("ascii")).hexdigest()
 
 
 class ImplProcess:
@@ -55,7 +98,7 @@ class ImplProcess:
             args,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=None,
             bufsize=0,
         )
         self.out_q = queue.Queue()
@@ -267,6 +310,9 @@ def apply_patches(record_text, patches):
         op = p["op"]
         if op == "replace_raw":
             record_text = record_text.replace(p["old"], p["new"], 1)
+            continue
+        if op == "append_raw":
+            record_text = record_text + p["suffix"]
             continue
         obj = json.loads(record_text)
         if op == "set":
@@ -506,34 +552,15 @@ def run_suite(args):
             all_cases.append(c_copy)
 
     impls = [ImplProcess(name, cmd, timeout=args.timeout) for name, cmd in args.impl]
-    impl_by_name = {p.name: p for p in impls}
-
-    # Query capabilities from each implementation.
-    impl_records = []
-    for p in impls:
-        tok, resp = p.call("capabilities", None, req_id="init-capabilities")
-        if tok and resp.get("status") == "ok" and isinstance(resp.get("value"), dict):
-            p.capabilities = resp["value"]
-        cap_impl = (p.capabilities or {}).get("implementation", {})
-        impl_records.append({
-            "name": p.name,
-            "version": str(cap_impl.get("version") or "unknown"),
-            "vendor": cap_impl.get("vendor"),
-            "source_available": bool(cap_impl.get("source_available", False)),
-            "source_reference": cap_impl.get("source_reference"),
-            "command": p.command,
-            "capabilities": p.capabilities,
-            "independence_declaration": None,
-        })
-
-    signers = discover_signers(impls, keys, args.signer)
-    sign_cache = {}
+    cap_schema = json.loads(CAPABILITIES_SCHEMA_PATH.read_text(encoding="utf-8"))
 
     results = []
     disagreements = []
     handovers = []
     skipped = []
     unsupported_list = []
+    runtime_unsup_ops = {p.name: set() for p in impls}
+    runtime_unsup_qopts = {p.name: set() for p in impls}
 
     # Direction stats keyed by (signer_name_or_none, consumer_name).
     dir_stats = {}
@@ -553,6 +580,64 @@ def run_suite(args):
                 "handover_unsupported": 0,
             }
         return dir_stats[key]
+
+    # Query and validate capabilities from each implementation without crashing on bad answers.
+    impl_records = []
+    for p in impls:
+        tok, resp = p.call("capabilities", None, req_id="init-capabilities")
+        cap_error = None
+        if not tok:
+            cap_error = f"capabilities transport error: {resp}"
+        elif resp.get("status") != "ok":
+            cap_error = (
+                f"capabilities returned status {resp.get('status')!r} "
+                f"({resp.get('class') or resp.get('reason', '')})"
+            )
+        elif not isinstance(resp.get("value"), dict):
+            cap_error = f"capabilities value is not a JSON object: {type(resp.get('value')).__name__}"
+        else:
+            errs = schema_validate(resp["value"], cap_schema)
+            if errs:
+                cap_error = "invalid capabilities declaration: " + "; ".join(errs[:5])
+            else:
+                p.capabilities = resp["value"]
+
+        if cap_error is not None:
+            d_cap = get_dir(None, p.name)
+            d_cap["fail"] += 1
+            results.append({
+                "case_id": "capabilities",
+                "file": "INTERFACE.md",
+                "op": "capabilities",
+                "kind": "positive",
+                "clause": "INTERFACE.md, Operations",
+                "signer": None,
+                "impl": p.name,
+                "outcome": "fail",
+                "regression": None,
+                "open_chosen": None,
+                "response": resp if tok else None,
+                "detail": cap_error,
+            })
+
+        raw_impl = p.capabilities.get("implementation") if isinstance(p.capabilities, dict) else None
+        cap_impl = raw_impl if isinstance(raw_impl, dict) else {}
+        ver = cap_impl.get("version")
+        impl_records.append({
+            "name": p.name,
+            "version": str(ver) if isinstance(ver, str) and ver else "unknown",
+            "vendor": cap_impl.get("vendor") if isinstance(cap_impl.get("vendor"), str) else None,
+            "source_available": bool(cap_impl.get("source_available", False)),
+            "source_reference": cap_impl.get("source_reference") if isinstance(cap_impl.get("source_reference"), str) else None,
+            "command": p.command,
+            "capabilities": p.capabilities,
+            "independence_declaration": None,
+            "untested_operations": [],
+            "untested_query_options": None,
+        })
+
+    signers = discover_signers(impls, keys, args.signer)
+    sign_cache = {}
 
     try:
         for case in all_cases:
@@ -574,6 +659,7 @@ def run_suite(args):
                         "signer": None,
                         "impl": p.name,
                         "outcome": "skipped",
+                        "regression": case.get("regression"),
                         "open_chosen": None,
                         "response": None,
                         "detail": "no implementation supports offer.sign",
@@ -603,6 +689,7 @@ def run_suite(args):
                                 "signer": sname,
                                 "impl": p.name,
                                 "outcome": outcome,
+                                "regression": case.get("regression"),
                                 "open_chosen": None,
                                 "response": None,
                                 "detail": resolved_inp,
@@ -629,6 +716,7 @@ def run_suite(args):
                             "signer": sname,
                             "impl": p.name,
                             "outcome": "fail",
+                            "regression": case.get("regression"),
                             "open_chosen": None,
                             "response": None,
                             "detail": resp,
@@ -662,6 +750,7 @@ def run_suite(args):
                                 "signer": sname,
                                 "impl": p.name,
                                 "outcome": "open",
+                                "regression": case.get("regression"),
                                 "open_chosen": chosen,
                                 "response": resp,
                                 "detail": "",
@@ -669,6 +758,7 @@ def run_suite(args):
                         elif got_status == "unsupported":
                             d["unsupported"] += 1
                             per_impl_outcome[p.name] = "unsupported"
+                            _record_runtime_unsup(p.name, op, resolved_inp, runtime_unsup_ops, runtime_unsup_qopts)
                             unsupported_list.append({
                                 "impl": p.name,
                                 "case_id": cid,
@@ -684,6 +774,7 @@ def run_suite(args):
                                 "signer": sname,
                                 "impl": p.name,
                                 "outcome": "unsupported",
+                                "regression": case.get("regression"),
                                 "open_chosen": None,
                                 "response": resp,
                                 "detail": str(resp.get("reason", "")),
@@ -700,6 +791,7 @@ def run_suite(args):
                                 "signer": sname,
                                 "impl": p.name,
                                 "outcome": "fail",
+                                "regression": case.get("regression"),
                                 "open_chosen": None,
                                 "response": resp,
                                 "detail": f"response did not match any allowed outcome for open case: {resp!r}",
@@ -709,6 +801,7 @@ def run_suite(args):
                         if got_status == "unsupported" and exp.get("status") != "unsupported":
                             d["unsupported"] += 1
                             per_impl_outcome[p.name] = "unsupported"
+                            _record_runtime_unsup(p.name, op, resolved_inp, runtime_unsup_ops, runtime_unsup_qopts)
                             unsupported_list.append({
                                 "impl": p.name,
                                 "case_id": cid,
@@ -724,6 +817,7 @@ def run_suite(args):
                                 "signer": sname,
                                 "impl": p.name,
                                 "outcome": "unsupported",
+                                "regression": case.get("regression"),
                                 "open_chosen": None,
                                 "response": resp,
                                 "detail": str(resp.get("reason", "")),
@@ -742,6 +836,7 @@ def run_suite(args):
                                     "signer": sname,
                                     "impl": p.name,
                                     "outcome": "pass",
+                                    "regression": case.get("regression"),
                                     "open_chosen": None,
                                     "response": resp,
                                     "detail": "",
@@ -758,6 +853,7 @@ def run_suite(args):
                                     "signer": sname,
                                     "impl": p.name,
                                     "outcome": "fail",
+                                    "regression": case.get("regression"),
                                     "open_chosen": None,
                                     "response": resp,
                                     "detail": reason,
@@ -828,6 +924,7 @@ def run_suite(args):
                                 continue
                             if eresp.get("status") == "unsupported":
                                 d_ho["handover_unsupported"] += 1
+                                runtime_unsup_ops[from_p.name].add("directory.export")
                                 handovers.append({
                                     "case_id": cid,
                                     "signer": sname,
@@ -876,6 +973,7 @@ def run_suite(args):
                                 continue
                             if hresp.get("status") == "unsupported":
                                 d_ho["handover_unsupported"] += 1
+                                _record_runtime_unsup(to_p.name, "directory.run", ho_inp, runtime_unsup_ops, runtime_unsup_qopts)
                                 handovers.append({
                                     "case_id": cid,
                                     "signer": sname,
@@ -933,10 +1031,36 @@ def run_suite(args):
         for p in impls:
             p.close()
 
+    # Compute per-program unsupported (untested) operations and query options.
+    for rec, p in zip(impl_records, impls):
+        cap = p.capabilities if isinstance(p.capabilities, dict) else None
+        decl_ops = set(cap["operations"]) if (cap and isinstance(cap.get("operations"), list)) else None
+        decl_qopts = (
+            set(cap["query_requirements"])
+            if (cap and isinstance(cap.get("query_requirements"), list))
+            else None
+        )
+        obs_ops = runtime_unsup_ops[p.name]
+        obs_qopts = runtime_unsup_qopts[p.name]
+        rec["untested_operations"] = [
+            op for op in ALL_OPERATIONS
+            if (decl_ops is not None and op not in decl_ops) or (op in obs_ops)
+        ]
+        if decl_qopts is not None:
+            rec["untested_query_options"] = [
+                q for q in ALL_QUERY_OPTIONS
+                if (q not in decl_qopts) or (q in obs_qopts)
+            ]
+        elif obs_qopts:
+            rec["untested_query_options"] = [q for q in ALL_QUERY_OPTIONS if q in obs_qopts]
+        else:
+            rec["untested_query_options"] = None
+
     total_pass = sum(1 for r in results if r["outcome"] == "pass")
     total_fail = sum(1 for r in results if r["outcome"] == "fail")
     total_unsup = sum(1 for r in results if r["outcome"] == "unsupported")
     total_open = sum(1 for r in results if r["outcome"] == "open")
+    open_cases = sum(1 for c in all_cases if "open" in c)
     total_skip = sum(1 for r in results if r["outcome"] == "skipped")
     ho_pass = sum(1 for h in handovers if h["outcome"] == "pass")
     ho_fail = sum(1 for h in handovers if h["outcome"] == "fail")
@@ -944,7 +1068,8 @@ def run_suite(args):
     non_open_dis = sum(1 for d in disagreements if not d["open_case"])
     open_dis = sum(1 for d in disagreements if d["open_case"])
 
-    exit_code = 0 if (total_fail == 0 and ho_fail == 0 and non_open_dis == 0) else 1
+    open_exceeded = args.expect_open is not None and open_cases > args.expect_open
+    exit_code = 0 if (total_fail == 0 and ho_fail == 0 and non_open_dis == 0 and not open_exceeded) else 1
 
     # Stable direction ordering.
     directions = [dir_stats[k] for k in sorted(dir_stats.keys(), key=lambda x: ("" if x[0] is None else x[0], x[1]))]
@@ -959,7 +1084,7 @@ def run_suite(args):
         },
         "specification": {
             "revision": "WWAA v5.6.2 + CORE-104 review 2026-12-23",
-            "digest": None,
+            "digest": specification_digest(),
             "profile": "WWAP-SERVICE/0.1",
             "auth_profile": "EXAM-ED25519/0.1",
         },
@@ -975,6 +1100,7 @@ def run_suite(args):
             "keys_sha256": sha256_file(keys_path),
             "signers": [s.name for s in signers],
             "filter_prefix": args.only,
+            "expect_open": args.expect_open,
         },
         "summary": {
             "total_cases": len(all_cases),
@@ -982,6 +1108,7 @@ def run_suite(args):
             "fail": total_fail,
             "unsupported": total_unsup,
             "open": total_open,
+            "open_cases": open_cases,
             "skipped": total_skip,
             "disagreements": non_open_dis,
             "disagreements_open": open_dis,
@@ -1014,6 +1141,19 @@ def run_suite(args):
     return exit_code
 
 
+def _record_runtime_unsup(impl_name, op, resolved_inp, runtime_unsup_ops, runtime_unsup_qopts):
+    if op == "directory.run" and isinstance(resolved_inp, dict) and isinstance(resolved_inp.get("query"), dict):
+        opt_keys = [
+            k for k in resolved_inp["query"].keys()
+            if k in ALL_QUERY_OPTIONS and k not in ("role", "capability", "audience")
+        ]
+        if opt_keys:
+            for k in opt_keys:
+                runtime_unsup_qopts[impl_name].add(k)
+            return
+    runtime_unsup_ops[impl_name].add(op)
+
+
 def print_summary(report):
     print("Directions:")
     header = f"{'Signer/From':<14} {'Consumer/To':<14} {'Pass':>5} {'Fail':>5} {'Unsup':>5} {'Open':>5} {'HO-Ok':>5} {'HO-Fl':>5} {'HO-Un':>5}"
@@ -1031,11 +1171,31 @@ def print_summary(report):
     print()
     print(
         f"Summary: cases={s['total_cases']} pass={s['pass']} fail={s['fail']} "
-        f"unsupported={s['unsupported']} open={s['open']} skipped={s['skipped']} "
+        f"unsupported={s['unsupported']} open={s['open']} (open_cases={s['open_cases']}) skipped={s['skipped']} "
         f"disagreements={s['disagreements']} (open={s['disagreements_open']}) "
         f"handover_pass={s['handover_pass']} handover_fail={s['handover_fail']} "
         f"handover_unsupported={s['handover_unsupported']} exit={s['exit_code']}"
     )
+
+    expect_open = report["inputs"].get("expect_open")
+    if expect_open is not None and s["open_cases"] > expect_open:
+        print(
+            f"\nOpen-case limit exceeded: {s['open_cases']} open case(s) exist, "
+            f"--expect-open allows at most {expect_open}."
+        )
+
+    print("\nUntested (unsupported) by program:")
+    for rec in report["implementations"]:
+        ops = rec.get("untested_operations") or []
+        qopts = rec.get("untested_query_options")
+        ops_str = ", ".join(ops) if ops else "none"
+        if qopts is None:
+            q_str = "not declared in capabilities"
+        elif qopts:
+            q_str = ", ".join(qopts)
+        else:
+            q_str = "none"
+        print(f"  {rec['name']}: operations={ops_str}; query_options={q_str}")
 
     fails = [r for r in report["results"] if r["outcome"] == "fail"]
     if fails:
@@ -1065,6 +1225,8 @@ def main():
     parser.add_argument("--timeout", type=float, default=5.0, help="Per-request timeout in seconds (default: 5.0).")
     parser.add_argument("--fixtures", default=str(DEFAULT_FIXTURES_DIR), help="Fixtures directory path.")
     parser.add_argument("--examiner", default="local-examiner", help="Examiner identifier for result report.")
+    parser.add_argument("--expect-open", type=int, default=None,
+                        help="Fail if more than N open cases exist in the run.")
     args = parser.parse_args()
     sys.exit(run_suite(args))
 

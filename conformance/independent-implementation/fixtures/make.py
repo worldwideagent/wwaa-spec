@@ -1,21 +1,45 @@
 #!/usr/bin/env python3
 """Generate WWAP-SERVICE/0.1 fixture files from hand-written case definitions.
 
-Every expected outcome and open point is written explicitly in this script from
-the normative text alone. No implementation is imported and no cryptographic
-signatures are computed here.
+Every expected outcome is written explicitly in this script from the corrected
+specification text alone. No external program is imported. Every case quote is
+checked verbatim against the cited specification or interface file.
+
+Valid WWAP-SERVICE/0.1 signed records use {"$sign": ...} so the runner signs
+them with each examined implementation. The few records that a strict 0.1
+signer would refuse to sign (unsupported transport, WWAP-SERVICE/0.2 successor,
+oversized signed record) are signed with textbook RFC 8032 Ed25519 using Python
+standard library arithmetic, self-checked against all four RFC 8032 test
+vectors in KEYS.json.
 """
 
+import hashlib
 import json
+import re
+import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-VECTORS_PATH = ROOT / "docs" / "proposals" / "service-discovery" / "vectors.json"
+SUITE_DIR = HERE.parent
+ROOT = SUITE_DIR.parents[1]
+SPEC_SD = ROOT / "docs" / "proposals" / "service-discovery"
+VECTORS_PATH = SPEC_SD / "vectors.json"
 KEYS_PATH = HERE / "KEYS.json"
 
 SCHEMA = "WWAA-IMPL-FIXTURES/0.1"
 PROFILE = "WWAP-SERVICE/0.1"
+
+SOURCE_DOCS = {
+    "PROFILE.md": SPEC_SD / "PROFILE.md",
+    "README.md": SPEC_SD / "README.md",
+    "CONFORMANCE.md": SPEC_SD / "CONFORMANCE.md",
+    "vectors.json": SPEC_SD / "vectors.json",
+    "INTERFACE.md": SUITE_DIR / "INTERFACE.md",
+    "CORE-105.md": ROOT / "docs" / "proposals" / "independent-implementation" / "README.md",
+    "CORE-103": ROOT / "docs" / "proposals" / "evidence-reliance" / "README.md",
+    "wwaa-master-specification-v5.6.2.md": ROOT / "docs" / "v5.6.2" / "wwaa-master-specification-v5.6.2.md",
+}
 
 with KEYS_PATH.open("r", encoding="utf-8") as fh:
     KEYS = json.load(fh)["keys"]
@@ -26,6 +50,74 @@ PUB_SERVICE_B = KEYS["service_b"]["public_key"]
 PUB_OTHER_A = KEYS["other_a"]["public_key"]
 
 
+# ---------------------------------------------------------------------------
+# Pure-stdlib RFC 8032 Ed25519 (self-checked against KEYS.json on every run)
+# ---------------------------------------------------------------------------
+_ED_P = 2**255 - 19
+_ED_L = 2**252 + 27742317777372353535851937790883648493
+_ED_D = (-121665 * pow(121666, _ED_P - 2, _ED_P)) % _ED_P
+_ED_BY = (4 * pow(5, _ED_P - 2, _ED_P)) % _ED_P
+_ED_BX = 15112221349535400772501151409588531511454012693041857206046113283949847762202
+_ED_B = (_ED_BX, _ED_BY, 1, (_ED_BX * _ED_BY) % _ED_P)
+
+
+def _ed_add(p1, p2):
+    x1, y1, z1, t1 = p1
+    x2, y2, z2, t2 = p2
+    a = ((y1 - x1) * (y2 - x2)) % _ED_P
+    b = ((y1 + x1) * (y2 + x2)) % _ED_P
+    c = (2 * _ED_D * t1 * t2) % _ED_P
+    d = (2 * z1 * z2) % _ED_P
+    e = (b - a) % _ED_P
+    f = (d - c) % _ED_P
+    g = (d + c) % _ED_P
+    h = (b + a) % _ED_P
+    return ((e * f) % _ED_P, (g * h) % _ED_P, (f * g) % _ED_P, (e * h) % _ED_P)
+
+
+def _ed_mul(s, pt):
+    q = (0, 1, 1, 0)
+    r = pt
+    while s > 0:
+        if s & 1:
+            q = _ed_add(q, r)
+        r = _ed_add(r, r)
+        s >>= 1
+    return q
+
+
+def _ed_encode(pt):
+    x, y, z, _ = pt
+    zi = pow(z, _ED_P - 2, _ED_P)
+    x = (x * zi) % _ED_P
+    y = (y * zi) % _ED_P
+    return (y | ((x & 1) << 255)).to_bytes(32, "little")
+
+
+def ed25519_sign(seed_hex, msg_bytes):
+    seed_bytes = bytes.fromhex(seed_hex)
+    h = hashlib.sha512(seed_bytes).digest()
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= 1 << 254
+    pub = _ed_encode(_ed_mul(a, _ED_B))
+    r = int.from_bytes(hashlib.sha512(h[32:] + msg_bytes).digest(), "little") % _ED_L
+    rp = _ed_encode(_ed_mul(r, _ED_B))
+    k = int.from_bytes(hashlib.sha512(rp + pub + msg_bytes).digest(), "little") % _ED_L
+    s = (r + k * a) % _ED_L
+    return pub.hex(), (rp + s.to_bytes(32, "little")).hex()
+
+
+def verify_rfc8032_keys():
+    for name, entry in KEYS.items():
+        pub, sig = ed25519_sign(entry["seed"], bytes.fromhex(entry["message"]))
+        assert pub == entry["public_key"], f"RFC 8032 public key mismatch for {name}"
+        assert sig == entry["signature"], f"RFC 8032 signature mismatch for {name}"
+
+
+# ---------------------------------------------------------------------------
+# RFC 8785 JCS helper (non-negative integers, strings, arrays, objects)
+# ---------------------------------------------------------------------------
 def jcs_str(s):
     out = ['"']
     for ch in s:
@@ -75,9 +167,20 @@ def jcs_hex(val):
     return jcs_serialize(val).encode("utf-8").hex()
 
 
+def signing_input_bytes(body):
+    return (body["profile"] + "\x00").encode("ascii") + jcs_serialize(body).encode("utf-8")
+
+
 def signing_input_hex(body):
-    raw = (body["profile"] + "\x00").encode("ascii") + jcs_serialize(body).encode("utf-8")
-    return raw.hex()
+    return signing_input_bytes(body).hex()
+
+
+def presign_record(body, key="service_a"):
+    """Pre-sign a record using RFC 8032 Ed25519 (for records a strict 0.1 offer.sign refuses)."""
+    _, sig = ed25519_sign(KEYS[key]["seed"], signing_input_bytes(body))
+    rec = dict(body)
+    rec["signature"] = sig
+    return jcs_serialize(rec)
 
 
 def raw_json(obj):
@@ -192,7 +295,68 @@ def base_trust():
     ]
 
 
-def case(cid, kind, clause, quote, op, inp, expect=None, open_text=None, allow=None):
+def make_sized_offer(target_bytes):
+    """Build a valid unsigned offer whose canonical JCS size is exactly target_bytes."""
+    def padded_id(prefix, length):
+        assert 1 <= length <= 256
+        assert len(prefix) <= length
+        return prefix + ("a" * (length - len(prefix)))
+
+    rails = []
+    # 7 full rails (~16 KB each = ~117 KB), then an 8th rail sized to hit target_bytes exactly.
+    for r in range(7):
+        ops = ["status", "reconcile"] + [padded_id(f"op-{r}-{i}-", 256) for i in range(30)]
+        iss = [padded_id(f"demo:settle-{r}-{i}-", 256) for i in range(32)]
+        rails.append(base_rail(
+            rail_id=padded_id(f"rail-{r}-", 256),
+            asset_id="KNC-GENESIS",
+            exponent=6,
+            proof_policy=padded_id(f"pp-{r}-", 256),
+            finality=padded_id(f"fin-{r}-", 256),
+            operations=ops,
+            allowed_issuers=iss,
+        ))
+
+    # Build 8th rail incrementally until within 250 bytes of target_bytes.
+    r8_ops = ["status", "reconcile"]
+    r8_iss = ["demo:settle-8-0"]
+    r8 = base_rail(rail_id="rail-7", operations=r8_ops, allowed_issuers=r8_iss)
+    offer = base_offer(rails=rails + [r8])
+
+    idx = 0
+    while len(jcs_serialize(offer).encode("utf-8")) + 259 < target_bytes:
+        if len(r8_ops) < 32:
+            r8_ops.append(padded_id(f"op-7-{idx}-", 256))
+        elif len(r8_iss) < 32:
+            r8_iss.append(padded_id(f"demo:settle-7-{idx}-", 256))
+        else:
+            raise ValueError("Cannot reach target_bytes with 8 rails")
+        idx += 1
+
+    # Add one last identifier sized to hit target_bytes exactly.
+    cur = len(jcs_serialize(offer).encode("utf-8"))
+    # Adding a string element adds 3 bytes of JSON framing: ,""
+    need = target_bytes - cur - 3
+    if need < 10:
+        # Shrink the previous entry slightly so the final entry has room.
+        if len(r8_iss) > 1:
+            r8_iss[-1] = padded_id("demo:settle-7-adj-", 100)
+        else:
+            r8_ops[-1] = padded_id("op-7-adj-", 100)
+        cur = len(jcs_serialize(offer).encode("utf-8"))
+        need = target_bytes - cur - 3
+    assert 10 <= need <= 256, f"Unexpected padding size {need}"
+    if len(r8_iss) < 32:
+        r8_iss.append(padded_id("demo:pad-", need))
+    else:
+        r8_ops.append(padded_id("op-pad-", need))
+
+    actual = len(jcs_serialize(offer).encode("utf-8"))
+    assert actual == target_bytes, f"Expected {target_bytes} bytes, got {actual}"
+    return offer
+
+
+def case(cid, kind, clause, quote, op, inp, expect=None, open_text=None, allow=None, regression=None):
     obj = {
         "id": cid,
         "kind": kind,
@@ -201,6 +365,8 @@ def case(cid, kind, clause, quote, op, inp, expect=None, open_text=None, allow=N
         "op": op,
         "input": inp,
     }
+    if regression is not None:
+        obj["regression"] = regression
     if open_text is not None:
         obj["open"] = open_text
         obj["allow"] = allow
@@ -216,17 +382,22 @@ def build_canonical():
     c = []
     n = 0
 
-    def add(kind, clause, quote, raw, expect=None, open_text=None, allow=None):
+    def add(kind, clause, quote, raw, expect=None, open_text=None, allow=None, regression=None):
         nonlocal n
         n += 1
-        c.append(case(f"CAN-{n:03d}", kind, clause, quote, "canonical", {"raw": raw}, expect, open_text, allow))
+        c.append(case(f"CAN-{n:03d}", kind, clause, quote, "canonical", {"raw": raw},
+                      expect, open_text, allow, regression))
 
     cl_jcs = "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]"
     q_jcs = "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ."
     cl_ij = "wwaa-master-specification-v5.6.2.md ref [160]"
     q_ij = "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering."
-    cl_pilot = "PROFILE.md section 2, paragraph after table"
-    q_pilot = "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions."
+    cl_can = "PROFILE.md section 2, Canonical form and signature"
+    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    cl_num = "PROFILE.md section 2, Fields (Every number)"
+    q_num = "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused."
+    cl_if_can = "INTERFACE.md, Operations (canonical)"
+    q_if_can = "`raw`: JSON text whose numbers follow the number rule of the profile"
 
     add("positive", cl_jcs, q_jcs, ' { "b" : 1 , "a" : 2 } ',
         {"status": "ok", "value": {"bytes": jcs_hex({"a": 2, "b": 1})}})
@@ -255,73 +426,66 @@ def build_canonical():
     add("positive", cl_jcs, q_jcs, '{"arr":[],"obj":{}}',
         {"status": "ok", "value": {"bytes": jcs_hex({"arr": [], "obj": {}})}})
 
-    # Safe integer boundaries 0, -1, 2^53 - 1, -(2^53 - 1).
-    add("positive", cl_ij, q_ij, '{"max":9007199254740991,"min":-9007199254740991,"zero":0}',
-        {"status": "ok", "value": {"bytes": jcs_hex({"max": 9007199254740991, "min": -9007199254740991, "zero": 0})}})
+    # CAN-008: Safe unsigned integer boundaries 0 and 2^53 - 1 (no negative number per OP-01/OP-02).
+    add("positive", cl_num, q_num, '{"max":9007199254740991,"zero":0}',
+        {"status": "ok", "value": {"bytes": jcs_hex({"max": 9007199254740991, "zero": 0})}})
 
-    # Open: integer 2^53 in standalone canonical (exact in IEEE 754 double / RFC 8785, outside I-JSON safe range).
-    add("unresolved", cl_ij, q_ij, '{"n":9007199254740992}',
-        open_text="RFC 8785 serializes 2^53 as 9007199254740992, while I-JSON validation rejects integers outside [-(2^53)+1, (2^53)-1].",
-        allow=[
-            {"status": "ok", "value": {"bytes": b'{"n":9007199254740992}'.hex()}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-
-    # Open: float 1.0 in standalone canonical (RFC 8785 yields 1; pilot no-floats rule in canonical refuses).
-    add("unresolved", cl_pilot, q_pilot, '{"n":1.0}',
-        open_text="General RFC 8785 serializes 1.0 as 1, while applying the pilot no-floats rule inside canonical refuses it.",
-        allow=[
-            {"status": "ok", "value": {"bytes": b'{"n":1}'.hex()}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-
-    # Open: exponent 1e3 in standalone canonical.
-    add("unresolved", cl_pilot, q_pilot, '{"n":1e3}',
-        open_text="General RFC 8785 serializes 1e3 as 1000, while applying the pilot no-floats rule inside canonical refuses it.",
-        allow=[
-            {"status": "ok", "value": {"bytes": b'{"n":1000}'.hex()}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-
-    # Open: fractional float 1.5 in standalone canonical.
-    add("unresolved", cl_pilot, q_pilot, '{"n":1.5}',
-        open_text="General RFC 8785 serializes 1.5 as 1.5, while applying the pilot no-floats rule inside canonical refuses it.",
-        allow=[
-            {"status": "ok", "value": {"bytes": b'{"n":1.5}'.hex()}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-
-    # Open: -0 in standalone canonical.
-    add("unresolved", cl_ij, q_ij, '{"n":-0}',
-        open_text="RFC 8785 normalizes -0 to 0, while a strict integer-only pilot canonicalizer may refuse -0.",
-        allow=[
-            {"status": "ok", "value": {"bytes": b'{"n":0}'.hex()}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-
-    # Duplicate key in canonical: pilot and I-JSON reject duplicate keys.
-    add("negative", cl_pilot, q_pilot, '{"a":1,"a":2}',
+    # CAN-009 (OP-01 settled): integer 2^53 refused as MALFORMED.
+    add("negative", cl_num, q_num, '{"n":9007199254740992}',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Duplicate key hidden by unicode escape.
-    add("negative", cl_pilot, q_pilot, '{"a":1,"\\u0061":2}',
+    # CAN-010 (OP-02 settled): float 1.0 refused as MALFORMED.
+    add("negative", cl_num, q_num, '{"n":1.0}',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Lone high surrogate forbidden by I-JSON / RFC 8785.
+    # CAN-011 (OP-02 settled): exponent 1e3 refused as MALFORMED.
+    add("negative", cl_num, q_num, '{"n":1e3}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-012 (OP-02 settled): fractional float 1.5 refused as MALFORMED.
+    add("negative", cl_num, q_num, '{"n":1.5}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-013 (OP-02 settled): -0 refused as MALFORMED.
+    add("negative", cl_num, q_num, '{"n":-0}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-014: Duplicate key at top level.
+    add("negative", cl_can, q_can, '{"a":1,"a":2}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-015: Duplicate key hidden by unicode escape.
+    add("negative", cl_can, q_can, '{"a":1,"\\u0061":2}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-016: Lone high surrogate forbidden by I-JSON / RFC 8785.
     add("negative", cl_ij, q_ij, '{"s":"\\ud800"}',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Invalid JSON syntax: trailing comma, truncated, NaN, trailing tokens.
-    add("negative", cl_jcs, q_jcs, '{"a":1,}',
+    # CAN-017..CAN-020: Invalid JSON syntax and trailing data.
+    add("negative", cl_can, q_can, '{"a":1,}',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    add("negative", cl_jcs, q_jcs, '{"a":',
+    add("negative", cl_can, q_can, '{"a":',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    add("negative", cl_jcs, q_jcs, '{"a":NaN}',
+    add("negative", cl_can, q_can, '{"a":NaN}',
         {"status": "refused", "class": ["MALFORMED"]})
 
-    add("negative", cl_jcs, q_jcs, '{"a":1} {"b":2}',
+    add("negative", cl_can, q_can, '{"a":1} {"b":2}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # CAN-021..CAN-024: Additional rules from corrected PROFILE.md and INTERFACE.md.
+    add("negative", cl_if_can, q_if_can, '{"n":-1}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    add("negative", cl_can, q_can, '{"a":{"x":1,"x":2}}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    add("negative", cl_num, q_num, '{"n":01}',
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    add("negative", cl_num, q_num, '{"n":+1}',
         {"status": "refused", "class": ["MALFORMED"]})
 
     return c
@@ -334,184 +498,177 @@ def build_offer():
     c = []
     n = 0
 
-    def add(kind, clause, quote, raw, expect=None, open_text=None, allow=None):
+    def add(kind, clause, quote, raw, expect=None, open_text=None, allow=None, regression=None):
         nonlocal n
         n += 1
-        c.append(case(f"OFF-{n:03d}", kind, clause, quote, "offer.check", {"raw": raw}, expect, open_text, allow))
+        c.append(case(f"OFF-{n:03d}", kind, clause, quote, "offer.check", {"raw": raw},
+                      expect, open_text, allow, regression))
 
+    cl_s1 = "PROFILE.md section 1"
     cl_s2 = "PROFILE.md section 2"
-    cl_pilot = "PROFILE.md section 2, paragraph after table"
+    cl_can = "PROFILE.md section 2, Canonical form and signature"
+    cl_fields = "PROFILE.md section 2, Fields"
     cl_wd = "PROFILE.md section 2, Updates and withdrawal"
-    cl_role = "PROFILE.md section 2, table row Transport, endpoint and effect"
-    cl_seq = "PROFILE.md section 2, table row Sequence and expiry"
-    cl_spon = "PROFILE.md section 2, table row Sponsorship"
-    cl_rails = "PROFILE.md section 2, table row Rails"
-    cl_ops = "PROFILE.md section 2, table row Operations"
+    cl_ref = "PROFILE.md section 3, Classes of refusal"
 
-    q_pilot = "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions."
-    q_id = "Identifiers are 1–256 printable non-space ASCII characters."
-    q_cnt = "Counters use safe unsigned JSON integers."
-    q_exp = "Exponent is 0–18, exactly 6 for KNC-GENESIS."
-    q_lim = "Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list."
-    q_role = "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`."
-    q_tr = "`MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot."
-    q_seq = "Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds."
-    q_spon = "Explicit Boolean."
-    q_rails = "An empty list on a service means no fee for this offering. It cannot authorize a later charge."
-    q_ops = "A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation."
-    q_wd = "The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`."
+    q_rec = "A record is one JSON object: the body below and exactly one more member, `signature`, a nonempty string."
+    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    q_intact = "White space, member order and escapes can change on the way and carry no meaning."
+    q_req = "Every member shown in the example is required. There are no defaults. `null` is never allowed. A body, a withdrawal and a rail with a member that this profile does not name MUST be refused."
+    q_id = "An identifier: 1 to 256 characters, each from U+0021 to U+007E. Comparison is by exact bytes. There is no normalization."
+    q_num = "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused."
+    q_role_id = "The role is `service`, `adapter` or `settlement`."
+    q_rel = "A label that already is a digest, written `sha256:` and 64 lowercase hexadecimal digits, needs no separate mapping."
+    q_tr = "The transport is `MCP`, `A2A` or `HTTPS`, an adapter choice over an authorized HTTPS endpoint."
+    q_eff = "A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`."
+    q_ep = "Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\\`, and no `%` before the path."
+    q_seq = "At least 1. The next record for the same (issuer, role, capability, audience) has any higher number."
+    q_exp_t = "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value."
+    q_spon = "`true` or `false`."
+    q_rails = "At most 16. The five members `rail_id`, `asset_id`, `exponent`, `proof_policy` and `finality` identify a rail, and no two rails of one offer agree in all five."
+    q_exp = "The exponent is 0 to 18, and exactly 6 for `KNC-GENESIS`."
+    q_rails_free = "An empty list on a service or adapter means no fee for this offering. It cannot authorize a later charge. A settlement offer has at least one rail."
+    q_ops = "Lists of distinct identifiers, at most 32 each. `operations` MUST contain `status` and `reconcile`. For a service or adapter it names the operations that a settler has to support, and `allowed_issuers` names at least one accepted settler. For a settlement offer it names the supported operations, and `allowed_issuers` is empty."
+    q_size = "The canonical form of a record has at most 131072 bytes. A larger one MUST be refused."
+    q_wd = "The body of a withdrawal has exactly the members `profile`, `issuer`, `role`, `capability`, `audience`, `sequence` and `withdrawn`, with the value `true`. It has no expiry. It is valid state even when the consumer never saw an earlier offer."
+    q_unsup = "Another version of this profile, or a requirement that the reader cannot check"
 
-    # --- Positive baselines ---
-    add("positive", cl_s2, "A single advertisement has the body below plus exactly one `signature` string.",
+    # --- Positive baselines (OFF-001..OFF-006) ---
+    add("positive", cl_s2, q_rec,
         raw_json(base_offer()), {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service", "sequence": 1}}})
 
-    add("positive", cl_rails, q_rails,
+    add("positive", cl_fields, q_rails_free,
         raw_json(base_offer(rails=[])), {"status": "ok", "value": {"kind": "offer", "body": {"rails": []}}})
 
-    add("positive", cl_ops, q_ops,
+    add("positive", cl_fields, q_ops,
         raw_json(base_settlement()), {"status": "ok", "value": {"kind": "offer", "body": {"role": "settlement", "effect": "settle"}}})
 
     add("positive", cl_wd, q_wd,
         raw_json(base_withdrawal()), {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 2, "withdrawn": True}}})
 
-    # Transports MCP and A2A.
-    add("positive", cl_role, q_tr,
+    add("positive", cl_fields, q_tr,
         raw_json(base_offer(transport="MCP")), {"status": "ok", "value": {"kind": "offer", "body": {"transport": "MCP"}}})
-    add("positive", cl_role, q_tr,
+    add("positive", cl_fields, q_tr,
         raw_json(base_offer(transport="A2A")), {"status": "ok", "value": {"kind": "offer", "body": {"transport": "A2A"}}})
 
-    # Role against effect: all 9 combinations (service+observe and settlement+settle already covered above).
-    add("positive", cl_role, q_role,
+    # --- Role against effect (OFF-007..OFF-014) ---
+    add("positive", cl_fields, q_eff,
         raw_json(base_offer(role="service", effect="execute")), {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_role, q_role,
+    add("negative", cl_fields, q_eff,
         raw_json(base_offer(role="service", effect="settle")), {"status": "refused", "class": ["MALFORMED"]})
-    add("positive", cl_role, q_role,
+    add("positive", cl_fields, q_eff,
         raw_json(base_offer(role="adapter", effect="observe")), {"status": "ok", "value": {"kind": "offer"}})
-    add("positive", cl_role, q_role,
+    add("positive", cl_fields, q_eff,
         raw_json(base_offer(role="adapter", effect="execute")), {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_role, q_role,
+    add("negative", cl_fields, q_eff,
         raw_json(base_offer(role="adapter", effect="settle")), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_role, q_role,
+    add("negative", cl_fields, q_eff,
         raw_json(base_settlement(effect="observe")), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_role, q_role,
+    add("negative", cl_fields, q_eff,
         raw_json(base_settlement(effect="execute")), {"status": "refused", "class": ["MALFORMED"]})
 
-    # Unknown role, effect, transport.
-    add("negative", "PROFILE.md section 2, table row Issuer, audience, capability and role",
-        "Use `service`, `adapter` or `settlement` and a nonexclusive capability identifier.",
+    # Unknown role, effect, transport (OFF-014..OFF-016 in 1-indexed: wait, OFF-014 is role=oracle)
+    add("negative", cl_fields, q_role_id,
         raw_json(base_offer(role="oracle")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
-    add("negative", cl_role, q_role,
+    add("negative", cl_fields, q_eff,
         raw_json(base_offer(effect="delete")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
-    add("negative", cl_role, q_tr,
+    add("negative", cl_fields, q_tr,
         raw_json(base_offer(transport="GRPC")), {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
 
-    # Unknown critical version / profile.
-    add("negative", cl_pilot, q_pilot,
+    # Unknown profile version (OFF-017..OFF-019).
+    add("negative", cl_ref, q_unsup,
         raw_json(base_offer(profile="WWAP-SERVICE/0.2")), {"status": "refused", "class": ["UNSUPPORTED"]})
-    add("negative", cl_pilot, q_pilot,
+    add("negative", cl_ref, q_unsup,
         raw_json(base_offer(profile="WWAP-OTHER/0.1")), {"status": "refused", "class": ["UNSUPPORTED"]})
-    add("negative", cl_pilot, q_pilot,
+    add("negative", cl_ref, q_unsup,
         raw_json(base_withdrawal(profile="WWAP-SERVICE/0.2")), {"status": "refused", "class": ["UNSUPPORTED"]})
 
-    # Missing required fields (offer top-level, rail sub-field, withdrawal).
-    add("negative", cl_s2, "Refuse missing required semantics.", "{}",
-        {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]})
+    # Missing required fields (offer top-level, rail sub-field).
+    add("negative", cl_fields, q_req, "{}",
+        {"status": "refused", "class": ["MALFORMED"]})
     for field in ["profile", "issuer", "role", "capability", "release", "audience",
                   "sequence", "expires", "transport", "endpoint", "terms", "proof",
                   "effect", "sponsored", "rails"]:
         o = base_offer()
         del o[field]
-        add("negative", cl_s2, "Refuse missing required semantics.", raw_json(o),
-            {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]})
+        add("negative", cl_fields, q_req, raw_json(o),
+            {"status": "refused", "class": ["MALFORMED"]})
 
     for rfield in ["rail_id", "asset_id", "exponent", "proof_policy", "finality", "operations", "allowed_issuers"]:
         r = base_rail()
         del r[rfield]
-        add("negative", cl_rails, "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
-            raw_json(base_offer(rails=[r])), {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]})
+        add("negative", cl_fields, q_req,
+            raw_json(base_offer(rails=[r])), {"status": "refused", "class": ["MALFORMED"]})
 
     # Explicit null in fields.
     for field in ["issuer", "sequence", "expires", "sponsored", "rails", "endpoint"]:
         o = base_offer(**{field: None})
-        add("negative", cl_s2, "Refuse missing required semantics.", raw_json(o),
+        add("negative", cl_fields, q_req, raw_json(o),
             {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_rails, "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+    add("negative", cl_fields, q_req,
         raw_json(base_offer(rails=[None])), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_rails, "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
+    add("negative", cl_fields, q_req,
         raw_json(base_offer(rails=[base_rail(asset_id=None)])), {"status": "refused", "class": ["MALFORMED"]})
 
     # Empty lists / objects for rails, operations, allowed_issuers.
-    add("negative", cl_rails, "Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers.",
-        raw_json(base_offer(rails=[{}])), {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]})
-    add("negative", cl_ops, q_ops,
+    add("negative", cl_fields, q_req,
+        raw_json(base_offer(rails=[{}])), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ops,
         raw_json(base_offer(rails=[base_rail(allowed_issuers=[])])), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_ops, q_ops,
+    add("negative", cl_fields, q_ops,
         raw_json(base_settlement(rails=[base_rail(allowed_issuers=["demo:settlement"])])), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_ops, q_ops,
+    add("negative", cl_fields, q_ops,
         raw_json(base_offer(rails=[base_rail(operations=[])])), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_ops, q_ops,
+    add("negative", cl_fields, q_ops,
         raw_json(base_settlement(rails=[base_rail(operations=[])])), {"status": "refused", "class": ["MALFORMED"]})
 
-    # Open: adapter with empty rails (free adapter).
-    add("positive", cl_rails, q_rails,
+    # OFF-056 (OP-03 settled): adapter with empty rails is a free adapter, ok.
+    add("positive", cl_fields, q_rails_free,
         raw_json(base_offer(role="adapter", rails=[])),
-        open_text="Rails row says an empty list on a service means no fee without stating whether an adapter shares that rule.",
-        allow=[
-            {"status": "ok", "value": {"kind": "offer", "body": {"role": "adapter", "rails": []}}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+        {"status": "ok", "value": {"kind": "offer", "body": {"role": "adapter", "rails": []}}})
 
-    # Open: settlement with empty rails.
-    add("negative", cl_rails, q_rails,
+    # OFF-057 (OP-03 settled): settlement with empty rails is MALFORMED.
+    add("negative", cl_fields, q_rails_free,
         raw_json(base_settlement(rails=[])),
-        open_text="Rails row explains empty rails only for a service without explicitly banning empty rails on a settlement offer.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer", "body": {"role": "settlement", "rails": []}}},
-        ])
+        {"status": "refused", "class": ["MALFORMED"]})
 
-    # Open: non-empty operations missing status and reconcile.
-    add("negative", cl_ops, q_ops,
+    # OFF-058 (OP-04 settled): operations without status or reconcile is MALFORMED.
+    add("negative", cl_fields, q_ops,
         raw_json(base_offer(rails=[base_rail(operations=["reserve"])])),
-        open_text="Operations row says 'Include status and reconciliation' without naming exact string tokens or stating whether offer.check rejects omissions.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
+        {"status": "refused", "class": ["MALFORMED"]})
 
-    # Unknown / extra fields in offer, rail, withdrawal.
+    # Unknown / extra fields in offer, rail, unsigned body with signature.
     o_extra = base_offer()
     o_extra["extra"] = "nope"
-    add("negative", cl_pilot, q_pilot, raw_json(o_extra), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+    add("negative", cl_fields, q_req, raw_json(o_extra), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
 
     r_extra = base_rail()
     r_extra["network"] = "mainnet"
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer(rails=[r_extra])),
+    add("negative", cl_fields, q_req, raw_json(base_offer(rails=[r_extra])),
         {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
 
-    # Unsigned offer must not contain signature field in offer.check? Open or malformed (extra field).
     o_sig = base_offer()
     o_sig["signature"] = "00" * 64
-    add("negative", cl_pilot, q_pilot, raw_json(o_sig), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+    add("negative", cl_fields, q_req, raw_json(o_sig), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
 
     # Duplicate keys in offer, rail, withdrawal, and escaped duplicate key.
     raw_dup = raw_json(base_offer())[:-1] + ',"sequence":2}'
-    add("negative", cl_pilot, q_pilot, raw_dup, {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_can, q_can, raw_dup, {"status": "refused", "class": ["MALFORMED"]})
 
     raw_dup_esc = raw_json(base_offer())[:-1] + ',"\\u0073equence":1}'
-    add("negative", cl_pilot, q_pilot, raw_dup_esc, {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_can, q_can, raw_dup_esc, {"status": "refused", "class": ["MALFORMED"]})
 
     raw_rail_dup = raw_json(base_offer()).replace('"exponent":6', '"exponent":6,"exponent":6')
-    add("negative", cl_pilot, q_pilot, raw_rail_dup, {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_can, q_can, raw_rail_dup, {"status": "refused", "class": ["MALFORMED"]})
 
     raw_wd_dup = raw_json(base_withdrawal())[:-1] + ',"withdrawn":true}'
-    add("negative", cl_pilot, q_pilot, raw_wd_dup, {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_can, q_can, raw_wd_dup, {"status": "refused", "class": ["MALFORMED"]})
 
-    # Unicode escapes for valid ASCII in keys, identifiers, and URLs (positive!).
+    # Unicode escapes for valid ASCII in keys, identifiers, and URLs (positive).
     raw_esc_ok = raw_json(base_offer()).replace('"demo:service"', '"demo:\\u0073ervice"').replace(
         '"https://service.example/api"', '"https:\\/\\/service.example\\/api"'
     ).replace('"issuer"', '"\\u0069ssuer"')
-    add("positive", cl_pilot, q_id, raw_esc_ok,
+    add("positive", cl_s1, q_intact, raw_esc_ok,
         {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service", "endpoint": "https://service.example/api"}}})
 
     # Non-ASCII, space, control, and invisible characters in identifiers across fields.
@@ -530,7 +687,7 @@ def build_offer():
         ("terms", "terms-\U0001f600"),
     ]
     for field, val in bad_ids:
-        add("negative", cl_pilot, q_id, raw_json(base_offer(**{field: val})),
+        add("negative", cl_fields, q_id, raw_json(base_offer(**{field: val})),
             {"status": "refused", "class": ["MALFORMED"]})
 
     # Non-ASCII and invisible chars inside rail identifiers.
@@ -540,172 +697,124 @@ def build_offer():
         ("proof_policy", "book v1"),
         ("finality", "booked\u0000"),
     ]:
-        add("negative", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(**{rfield: val})])),
+        add("negative", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(**{rfield: val})])),
             {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile", "op\u200b1"])])),
+    add("negative", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile", "op\u200b1"])])),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(allowed_issuers=["demo:\u00e9"])])),
+    add("negative", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(allowed_issuers=["demo:\u00e9"])])),
         {"status": "refused", "class": ["MALFORMED"]})
 
     # Identifier lengths: 1, 256 (positive), 257 (negative).
-    add("positive", cl_pilot, q_id, raw_json(base_offer(issuer="a", capability="b", release="c", audience="d", terms="e", proof="f")),
+    add("positive", cl_fields, q_id, raw_json(base_offer(issuer="a", capability="b", release="c", audience="d", terms="e", proof="f")),
         {"status": "ok", "value": {"kind": "offer"}})
     id256 = "x" * 256
     id257 = "x" * 257
-    add("positive", cl_pilot, q_id, raw_json(base_offer(issuer=id256, capability=id256, release=id256, audience=id256, terms=id256, proof=id256)),
+    add("positive", cl_fields, q_id, raw_json(base_offer(issuer=id256, capability=id256, release=id256, audience=id256, terms=id256, proof=id256)),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(issuer=id257)),
+    add("negative", cl_fields, q_id, raw_json(base_offer(issuer=id257)),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(capability=id257)),
+    add("negative", cl_fields, q_id, raw_json(base_offer(capability=id257)),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("positive", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(rail_id=id256, asset_id=id256, exponent=2, proof_policy=id256, finality=id256, operations=["status", "reconcile", id256], allowed_issuers=[id256])])),
+    add("positive", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(rail_id=id256, asset_id=id256, exponent=2, proof_policy=id256, finality=id256, operations=["status", "reconcile", id256], allowed_issuers=[id256])])),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(rail_id=id257)])),
+    add("negative", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(rail_id=id257)])),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_id, raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile", id257])])),
+    add("negative", cl_fields, q_id, raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile", id257])])),
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Sequence 0, 1, 2^53 - 1, 2^53, negative; expires 2^53 - 1, 2^53, negative, 0.
-    add("negative", cl_seq, q_seq, raw_json(base_offer(sequence=0)), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_seq, q_seq, raw_json(base_offer(sequence=-1)), {"status": "refused", "class": ["MALFORMED"]})
-    add("positive", cl_pilot, q_cnt, raw_json(base_offer(sequence=9007199254740991, expires=9007199254740991)),
+    # Sequence 0, -1, 2^53 - 1, 2^53; expires 2^53 - 1, 2^53, -1, 0.
+    add("negative", cl_fields, q_seq, raw_json(base_offer(sequence=0)), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(sequence=-1)), {"status": "refused", "class": ["MALFORMED"]})
+    add("positive", cl_fields, q_num, raw_json(base_offer(sequence=9007199254740991, expires=9007199254740991)),
         {"status": "ok", "value": {"kind": "offer", "body": {"sequence": 9007199254740991, "expires": 9007199254740991}}})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(sequence=9007199254740992)),
+    add("negative", cl_fields, q_num, raw_json(base_offer(sequence=9007199254740992)),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(expires=9007199254740992)),
+    add("negative", cl_fields, q_num, raw_json(base_offer(expires=9007199254740992)),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(expires=-1)),
+    add("negative", cl_fields, q_num, raw_json(base_offer(expires=-1)),
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Open: expires == 0 (unsigned safe integer, already expired).
-    add("positive", cl_seq, q_seq, raw_json(base_offer(expires=0)),
-        open_text="Expiry is an unsigned integer in Unix seconds, leaving open whether expires: 0 is accepted as valid syntax or refused as non-positive.",
-        allow=[
-            {"status": "ok", "value": {"kind": "offer", "body": {"expires": 0}}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    # OFF-098 (OP-05 settled): expires: 0 is a well formed number, ok.
+    add("positive", cl_fields, q_num, raw_json(base_offer(expires=0)),
+        {"status": "ok", "value": {"kind": "offer", "body": {"expires": 0}}})
 
-    # Floats: 1.5 unambiguously refused; 1.0 and 1e3 open (lexical float vs numeric integer).
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer()).replace('"sequence":1', '"sequence":1.5'),
+    # OFF-099..OFF-102 (OP-06 settled): floats and exponent notation refused as MALFORMED.
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"sequence":1', '"sequence":1.5'),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer()).replace('"sequence":1', '"sequence":1.0'),
-        open_text="PROFILE.md rejects floats without stating whether integer-valued float syntax like 1.0 is rejected lexically or accepted as integer 1.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer", "body": {"sequence": 1}}},
-        ])
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer()).replace('"expires":2000000000', '"expires":1e3'),
-        open_text="PROFILE.md rejects floats without stating whether exponent notation like 1e3 is rejected lexically or accepted as integer 1000.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer", "body": {"expires": 1000}}},
-        ])
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer()).replace('"exponent":6', '"exponent":6.0'),
-        open_text="PROFILE.md rejects floats without stating whether 6.0 in exponent is rejected lexically or accepted as integer 6.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"sequence":1', '"sequence":1.0'),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"expires":2000000000', '"expires":1e3'),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"exponent":6', '"exponent":6.0'),
+        {"status": "refused", "class": ["MALFORMED"]})
 
-    # Numbers as text, booleans as numbers, booleans for numbers.
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(sequence="1")), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(expires="2000000000")), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(exponent="6")])), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_spon, q_spon, raw_json(base_offer(sponsored=0)), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_spon, q_spon, raw_json(base_offer(sponsored=1)), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_spon, q_spon, raw_json(base_offer(sponsored="false")), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(sequence=True)), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_cnt, raw_json(base_offer(expires=True)), {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="fiat:JPY", exponent=False)])), {"status": "refused", "class": ["MALFORMED"]})
+    # Numbers as text, numbers for booleans, booleans for numbers.
+    add("negative", cl_fields, q_num, raw_json(base_offer(sequence="1")), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(expires="2000000000")), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(rails=[base_rail(exponent="6")])), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_spon, raw_json(base_offer(sponsored=0)), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_spon, raw_json(base_offer(sponsored=1)), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_spon, raw_json(base_offer(sponsored="false")), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(sequence=True)), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(expires=True)), {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer(rails=[base_rail(asset_id="fiat:JPY", exponent=False)])), {"status": "refused", "class": ["MALFORMED"]})
 
-    # Exponents: 0, 18 (positive), 19, -1 (negative), KNC-GENESIS with 6 (covered) vs 0 and 8 (negative).
-    add("positive", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="fiat:JPY", exponent=0)])),
+    # Exponents: 0, 18 (positive), 19, -1 (negative), KNC-GENESIS with 8 and 0 (negative).
+    add("positive", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="fiat:JPY", exponent=0)])),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("positive", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=18)])),
+    add("positive", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=18)])),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=19)])),
+    add("negative", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=19)])),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=-1)])),
+    add("negative", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="asset:ETH", exponent=-1)])),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="KNC-GENESIS", exponent=8)])),
+    add("negative", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="KNC-GENESIS", exponent=8)])),
         {"status": "refused", "class": ["MALFORMED"]})
-    add("negative", cl_pilot, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="KNC-GENESIS", exponent=0)])),
+    add("negative", cl_fields, q_exp, raw_json(base_offer(rails=[base_rail(asset_id="KNC-GENESIS", exponent=0)])),
         {"status": "refused", "class": ["MALFORMED"]})
 
     # 16 vs 17 rails; 32 vs 33 operations; 32 vs 33 allowed_issuers.
     rails16 = [base_rail(rail_id=f"rail-{i}") for i in range(16)]
     rails17 = [base_rail(rail_id=f"rail-{i}") for i in range(17)]
-    add("positive", cl_pilot, q_lim, raw_json(base_offer(rails=rails16)), {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_lim, raw_json(base_offer(rails=rails17)), {"status": "refused", "class": ["MALFORMED"]})
+    add("positive", cl_fields, q_rails, raw_json(base_offer(rails=rails16)), {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_fields, q_rails, raw_json(base_offer(rails=rails17)), {"status": "refused", "class": ["MALFORMED"]})
 
     ops32 = ["status", "reconcile"] + [f"op-{i}" for i in range(30)]
     ops33 = ["status", "reconcile"] + [f"op-{i}" for i in range(31)]
-    add("positive", cl_pilot, q_lim, raw_json(base_offer(rails=[base_rail(operations=ops32)])), {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_lim, raw_json(base_offer(rails=[base_rail(operations=ops33)])), {"status": "refused", "class": ["MALFORMED"]})
+    add("positive", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(operations=ops32)])), {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(operations=ops33)])), {"status": "refused", "class": ["MALFORMED"]})
 
     iss32 = [f"demo:settle-{i}" for i in range(32)]
     iss33 = [f"demo:settle-{i}" for i in range(33)]
-    add("positive", cl_pilot, q_lim, raw_json(base_offer(rails=[base_rail(allowed_issuers=iss32)])), {"status": "ok", "value": {"kind": "offer"}})
-    add("negative", cl_pilot, q_lim, raw_json(base_offer(rails=[base_rail(allowed_issuers=iss33)])), {"status": "refused", "class": ["MALFORMED"]})
+    add("positive", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(allowed_issuers=iss32)])), {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(allowed_issuers=iss33)])), {"status": "refused", "class": ["MALFORMED"]})
 
-    # Duplicate rails and identifiers (open: reject duplicate vs deduplicate within limit).
-    add("negative", cl_pilot, q_lim, raw_json(base_offer(rails=[base_rail(), base_rail()])),
-        open_text="PROFILE.md requires at most 16 unique rail tuples without stating whether duplicate rail entries are refused or deduplicated.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
-    add("negative", cl_pilot, q_lim,
+    # OFF-124..OFF-127 (OP-07 settled): duplicate rails (same five members) and duplicate list entries refused as MALFORMED.
+    add("negative", cl_fields, q_rails, raw_json(base_offer(rails=[base_rail(), base_rail()])),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_rails,
         raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile"]), base_rail(operations=["status", "reconcile", "refund"])])),
-        open_text="PROFILE.md does not specify whether rail uniqueness is keyed by the 5-tuple (rail, asset, exponent, proof_policy, finality) or the full rail object.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
-    add("negative", cl_pilot, q_lim,
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ops,
         raw_json(base_offer(rails=[base_rail(operations=["status", "reconcile", "status"])])),
-        open_text="PROFILE.md specifies at most 32 distinct identifiers per operation list without stating whether duplicate list elements are refused or allowed.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
-    add("negative", cl_pilot, q_lim,
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ops,
         raw_json(base_offer(rails=[base_rail(allowed_issuers=["demo:settlement", "demo:settlement"])])),
-        open_text="PROFILE.md specifies at most 32 distinct identifiers per issuer list without stating whether duplicate list elements are refused or allowed.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
+        {"status": "refused", "class": ["MALFORMED"]})
 
-    # URL forms, credentials in URL, http, non-HTTPS, invalid URLs.
-    add("positive", cl_role, q_tr, raw_json(base_offer(endpoint="https://service.example:8443/v1/examine")),
+    # Endpoint URL forms (OFF-128..OFF-145; OFF-130..OFF-133 settled per OP-08).
+    add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example:8443/v1/examine")),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("positive", cl_role, q_tr, raw_json(base_offer(endpoint="https://service.example")),
+    add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example")),
         {"status": "ok", "value": {"kind": "offer"}})
-    add("positive", cl_role, q_tr, raw_json(base_offer(endpoint="https://service.example/api?v=1")),
-        open_text="PROFILE.md requires an HTTPS locator without stating whether query strings are permitted in endpoint URLs.",
-        allow=[
-            {"status": "ok", "value": {"kind": "offer"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-    add("negative", cl_role, q_tr, raw_json(base_offer(endpoint="https://service.example/api#frag")),
-        open_text="PROFILE.md requires an HTTPS locator without stating whether URL fragments are permitted in endpoint URLs.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
-    add("positive", cl_role, q_tr, raw_json(base_offer(endpoint="HTTPS://service.example/api")),
-        open_text="RFC 3986 URL schemes are case-insensitive, while a literal prefix check rejects uppercase HTTPS.",
-        allow=[
-            {"status": "ok", "value": {"kind": "offer"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
-    add("negative", cl_pilot, q_pilot, raw_json(base_offer(endpoint="https://service.example/caf\u00e9")),
-        open_text="RFC 3986 URIs disallow raw non-ASCII characters, while IRI-lenient URL parsers accept UTF-8 paths.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example/api?v=1")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example/api#frag")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="HTTPS://service.example/api")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_id, raw_json(base_offer(endpoint="https://service.example/caf\u00e9")),
+        {"status": "refused", "class": ["MALFORMED"]})
     for bad_url in [
         "http://service.example/api",
         "wss://service.example/api",
@@ -720,18 +829,14 @@ def build_offer():
         "https://service.example/a b",
         "https://service.example/\u200b",
     ]:
-        add("negative", cl_pilot, q_pilot, raw_json(base_offer(endpoint=bad_url)),
+        add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint=bad_url)),
             {"status": "refused", "class": ["MALFORMED"]})
 
-    # Withdrawals: sequence 0, sequence 1, withdrawn: false, extra/missing members, mixed offer+withdrawn.
-    add("negative", cl_seq, q_seq, raw_json(base_withdrawal(sequence=0)),
+    # Withdrawals (OFF-146..OFF-160; OFF-147 settled per OP-09).
+    add("negative", cl_fields, q_seq, raw_json(base_withdrawal(sequence=0)),
         {"status": "refused", "class": ["MALFORMED"]})
     add("positive", cl_wd, q_wd, raw_json(base_withdrawal(sequence=1)),
-        open_text="Tombstone text asks for 'a higher sequence', leaving open whether stateless offer.check accepts sequence 1 or requires sequence >= 2.",
-        allow=[
-            {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 1, "withdrawn": True}}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+        {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 1, "withdrawn": True}}})
     add("negative", cl_wd, q_wd, raw_json(base_withdrawal(withdrawn=False)),
         {"status": "refused", "class": ["MALFORMED"]})
     add("negative", cl_wd, q_wd, raw_json(base_withdrawal(withdrawn="true")),
@@ -745,11 +850,88 @@ def build_offer():
     for wmiss in ["profile", "issuer", "role", "capability", "audience", "sequence"]:
         w = base_withdrawal()
         del w[wmiss]
-        add("negative", cl_wd, q_wd, raw_json(w), {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]})
+        add("negative", cl_wd, q_wd, raw_json(w), {"status": "refused", "class": ["MALFORMED"]})
 
     o_mixed = base_offer()
     o_mixed["withdrawn"] = True
     add("negative", cl_wd, q_wd, raw_json(o_mixed), {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]})
+
+    # --- New cases for corrected specification rules (OFF-161..OFF-183) ---
+    # OFF-161 (XD-002): Reordered keys and whitespace accepted in offer.check.
+    reordered_offer = {k: base_offer()[k] for k in reversed(list(base_offer().keys()))}
+    add("positive", cl_s1, q_intact, json.dumps(reordered_offer, indent=2),
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service", "sequence": 1}}},
+        regression="XD-002")
+
+    # OFF-162: Reordered keys and whitespace accepted for withdrawal.
+    reordered_wd = {k: base_withdrawal()[k] for k in reversed(list(base_withdrawal().keys()))}
+    add("positive", cl_s1, q_intact, json.dumps(reordered_wd, indent=2),
+        {"status": "ok", "value": {"kind": "withdrawal", "body": {"sequence": 2, "withdrawn": True}}})
+
+    # OFF-163: sponsored: true accepted.
+    add("positive", cl_fields, q_spon, raw_json(base_offer(sponsored=True)),
+        {"status": "ok", "value": {"kind": "offer", "body": {"sponsored": True}}})
+
+    # OFF-164..OFF-165: Missing status only, missing reconcile only.
+    add("negative", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(operations=["reconcile"])])),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ops, raw_json(base_offer(rails=[base_rail(operations=["status"])])),
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # OFF-166: Adapter with paid rail and empty allowed_issuers refused.
+    add("negative", cl_fields, q_ops, raw_json(base_offer(role="adapter", rails=[base_rail(allowed_issuers=[])])),
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # OFF-167: Two rails differing in only one of the five identifying members (finality) accepted.
+    add("positive", cl_fields, q_rails,
+        raw_json(base_offer(rails=[base_rail(finality="booked"), base_rail(finality="final")])),
+        {"status": "ok", "value": {"kind": "offer"}})
+
+    # OFF-168: Identifier ASCII boundary characters U+0021 '!' and U+007E '~' accepted.
+    add("positive", cl_fields, q_id, raw_json(base_offer(release="!release~1", terms="!t~", proof="!p~")),
+        {"status": "ok", "value": {"kind": "offer", "body": {"release": "!release~1"}}})
+
+    # OFF-169: sha256 digest labels for release, terms and proof accepted.
+    d_rel = "sha256:" + ("a" * 64)
+    d_trm = "sha256:" + ("b" * 64)
+    d_prf = "sha256:" + ("c" * 64)
+    add("positive", cl_fields, q_rel, raw_json(base_offer(release=d_rel, terms=d_trm, proof=d_prf)),
+        {"status": "ok", "value": {"kind": "offer", "body": {"release": d_rel, "terms": d_trm, "proof": d_prf}}})
+
+    # OFF-170..OFF-178: Endpoint port limits, backslash, percent before/in path, length 256/257.
+    add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example:1/api")),
+        {"status": "ok", "value": {"kind": "offer"}})
+    add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example:65535/api")),
+        {"status": "ok", "value": {"kind": "offer"}})
+    add("positive", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example/api%20v1")),
+        {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example\\api")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service%2eexample/api")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example:0/api")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_ep, raw_json(base_offer(endpoint="https://service.example:65536/api")),
+        {"status": "refused", "class": ["MALFORMED"]})
+    ep_prefix = "https://service.example/"
+    add("positive", cl_fields, q_id, raw_json(base_offer(endpoint=ep_prefix + "a" * (256 - len(ep_prefix)))),
+        {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_fields, q_id, raw_json(base_offer(endpoint=ep_prefix + "a" * (257 - len(ep_prefix)))),
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # OFF-179..OFF-181: -0, leading zero, trailing data.
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"expires":2000000000', '"expires":-0'),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_fields, q_num, raw_json(base_offer()).replace('"sequence":1', '"sequence":01'),
+        {"status": "refused", "class": ["MALFORMED"]})
+    add("negative", cl_can, q_can, raw_json(base_offer()) + " {}",
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # OFF-182..OFF-183: Canonical size limit 131072 bytes (at limit and one above).
+    add("positive", cl_s2, q_size, jcs_serialize(make_sized_offer(131072)),
+        {"status": "ok", "value": {"kind": "offer"}})
+    add("negative", cl_s2, q_size, jcs_serialize(make_sized_offer(131073)),
+        {"status": "refused", "class": ["MALFORMED"]})
 
     return c
 
@@ -761,15 +943,25 @@ def build_signature():
     c = []
     n = 0
 
-    def add(kind, clause, quote, op, inp, expect=None, open_text=None, allow=None):
+    def add(kind, clause, quote, op, inp, expect=None, open_text=None, allow=None, regression=None):
         nonlocal n
         n += 1
-        c.append(case(f"SIG-{n:03d}", kind, clause, quote, op, inp, expect, open_text, allow))
+        c.append(case(f"SIG-{n:03d}", kind, clause, quote, op, inp, expect, open_text, allow, regression))
 
-    cl_sig = "PROFILE.md section 2"
-    q_si = "Sign the ASCII profile followed by a zero byte and the canonical unsigned body."
-    q_auth = "The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record."
+    cl_s1 = "PROFILE.md section 1"
+    cl_s2 = "PROFILE.md section 2"
+    cl_sig = "PROFILE.md section 2, Canonical form and signature"
+    cl_ref = "PROFILE.md section 3, Classes of refusal"
     cl_if = "INTERFACE.md, The authentication profile of the suite"
+    cl_if_ops = "INTERFACE.md, Operations"
+
+    q_rec = "A record is one JSON object: the body below and exactly one more member, `signature`, a nonempty string."
+    q_can = "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused."
+    q_intact = "A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning."
+    q_si = "The signing input is the ASCII value of `profile`, one zero byte, and the canonical form of the record without `signature`. There is no line end after it."
+    q_auth = "A valid signature by a key that the authentication profile does not bind to this `issuer`, `role`, `capability` and `audience` does not authenticate the record."
+    q_size = "The canonical form of a record has at most 131072 bytes. A larger one MUST be refused."
+    q_unsup = "Another version of this profile, or a requirement that the reader cannot check"
     q_if_auth = "An issuer without an entry, another role, another audience or another key is `UNAUTHENTIC`."
     q_if_hex = "the signature in lowercase hexadecimal (128 characters)."
 
@@ -778,18 +970,15 @@ def build_signature():
     add("positive", cl_sig, q_si, "offer.signing_input", {"raw": raw_json(std_offer)},
         {"status": "ok", "value": {"bytes": signing_input_hex(std_offer)}})
 
-    # Uncanonicalized formatting produces identical signing_input bytes.
     pretty_offer = json.dumps(std_offer, indent=2, sort_keys=False)
     add("positive", cl_sig, q_si, "offer.signing_input", {"raw": pretty_offer},
         {"status": "ok", "value": {"bytes": signing_input_hex(std_offer)}})
 
-    # Withdrawal signing_input.
     std_wd = base_withdrawal()
     add("positive", cl_sig, q_si, "offer.signing_input", {"raw": raw_json(std_wd)},
         {"status": "ok", "value": {"bytes": signing_input_hex(std_wd)}})
 
-    # Invalid offer in offer.signing_input -> refused.
-    add("negative", cl_sig, "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+    add("negative", cl_ref, q_unsup,
         "offer.signing_input", {"raw": raw_json(base_offer(profile="WWAP-SERVICE/0.2"))},
         {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]})
 
@@ -800,7 +989,7 @@ def build_signature():
     add("positive", cl_sig, q_si, "offer.sign",
         {"raw": raw_json(std_wd), "secret_key": KEYS["service_a"]["seed"]},
         {"status": "ok", "value": {}})
-    add("negative", cl_if, "`secret_key`: 32-byte seed as hex", "offer.sign",
+    add("negative", cl_if_ops, "`secret_key`: 32-byte seed as hex", "offer.sign",
         {"raw": raw_json(std_offer), "secret_key": "deadbeef"},
         {"status": "refused", "class": ["MALFORMED"]})
 
@@ -818,10 +1007,11 @@ def build_signature():
         {"record": sign_ref(std_wd, "service_a"), "trust": trust_std},
         {"status": "ok", "value": {"kind": "withdrawal", "body": {"issuer": "demo:service", "sequence": 2, "withdrawn": True}}})
 
-    # Reformatting JSON whitespace/key order after signing still verifies (canonical signing).
-    add("positive", cl_sig, q_si, "offer.verify",
+    # SIG-010 (XD-002): Reformatting JSON whitespace/key order after signing still verifies.
+    add("positive", cl_s1, q_intact, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "reformat"}]), "trust": trust_std},
-        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}})
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}},
+        regression="XD-002")
 
     # Key rotation: issuer has two trusted keys, signed with the second key.
     trust_rot = [
@@ -833,7 +1023,6 @@ def build_signature():
         {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}})
 
     # --- Tampering of EACH member after signing ---
-    # Give trust broad roles/audiences for demo:service so role/audience tampering tests signature failure specifically.
     trust_wide = [
         {"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service", "adapter"], "audiences": ["demo", "demo2"]},
         {"issuer": "demo:service-b", "public_key": PUB_SERVICE_A, "roles": ["service"], "audiences": ["demo"]},
@@ -864,7 +1053,7 @@ def build_signature():
         ("rails[0].operations", ["rails", 0, "operations"], ["status", "reconcile"], ["UNAUTHENTIC"]),
         ("rails[0].allowed_issuers", ["rails", 0, "allowed_issuers"], ["demo:settlement-b"], ["UNAUTHENTIC"]),
     ]
-    for _label, path, new_val, classes in tamper_offer_list if False else offer_tampers:
+    for _label, path, new_val, classes in offer_tampers:
         add("negative", cl_sig, q_si, "offer.verify",
             {"record": sign_ref(tamper_offer, "service_a", patch=[{"op": "set", "path": path, "value": new_val}]),
              "trust": trust_wide},
@@ -888,24 +1077,20 @@ def build_signature():
     add("negative", cl_if, q_if_hex, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "truncate_sig", "len": 64}]), "trust": trust_std},
         {"status": "refused", "class": ["UNAUTHENTIC", "MALFORMED"]})
-    add("negative", cl_sig, "A single advertisement has the body below plus exactly one `signature` string.",
+    add("negative", cl_s2, q_rec,
         "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "delete", "path": ["signature"]}]), "trust": trust_std},
-        {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC", "INCOMPLETE"]})
-    add("negative", cl_sig, "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+        {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC"]})
+    add("negative", cl_sig, q_can,
         "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "replace_raw", "old": '"signature":', "new": '"signature":"' + ("00" * 64) + '","signature":'}]),
          "trust": trust_std},
         {"status": "refused", "class": ["MALFORMED"]})
 
-    # Open: uppercase hexadecimal signature.
+    # SIG-042 (OP-10 settled): uppercase hexadecimal signature refused as UNAUTHENTIC.
     add("negative", cl_if, q_if_hex, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "upper_sig"}]), "trust": trust_std},
-        open_text="INTERFACE.md specifies lowercase hexadecimal for signatures while PROFILE.md leaves encoding to the authentication profile, so a case-insensitive hex parser may accept uppercase.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC"]},
-            {"status": "ok", "value": {"kind": "offer"}},
-        ])
+        {"status": "refused", "class": ["UNAUTHENTIC"]})
 
     # --- Wrong key, untrusted issuer, wrong role, wrong audience ---
     add("negative", cl_if, q_if_auth, "offer.verify",
@@ -924,18 +1109,56 @@ def build_signature():
         {"status": "refused", "class": ["UNAUTHENTIC"]})
 
     # --- Another domain string ---
-    # 1. Valid RFC 8032 signature by service_a over the empty message (not WWAP-SERVICE/0.1\x00 + JCS(body)).
     wrong_domain_rec = dict(std_offer)
     wrong_domain_rec["signature"] = KEYS["service_a"]["signature"]
     add("negative", cl_sig, q_si, "offer.verify",
         {"record": raw_json(wrong_domain_rec), "trust": trust_std},
         {"status": "refused", "class": ["UNAUTHENTIC"]})
 
-    # 2. Signed with WWAP-SERVICE/0.1, profile patched to another domain string "WWAP-OTHER/0.1".
     add("negative", cl_sig, q_si, "offer.verify",
         {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["profile"], "value": "WWAP-OTHER/0.1"}]),
          "trust": trust_std},
         {"status": "refused", "class": ["UNAUTHENTIC", "UNSUPPORTED", "MALFORMED"]})
+
+    # --- New signature cases (SIG-049..SIG-054) ---
+    add("negative", cl_s2, q_rec, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["signature"], "value": ""}]),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED", "UNAUTHENTIC"]})
+
+    add("negative", cl_s2, q_rec, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "set", "path": ["signature"], "value": 123}]),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    add("negative", cl_sig, q_can, "offer.verify",
+        {"record": sign_ref(std_offer, "service_a", patch=[{"op": "append_raw", "suffix": " {}"}]),
+         "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # SIG-052..SIG-053: Canonical signed record size limit 131072 (exact) vs 131073 (one above).
+    # Adding ,"signature":"<128 hex>" to a canonical body adds exactly 143 bytes.
+    body_131072 = make_sized_offer(131072 - 143)
+    rec_131072_check = presign_record(body_131072, "service_a")
+    assert len(rec_131072_check.encode("utf-8")) == 131072
+    add("positive", cl_s2, q_size, "offer.verify",
+        {"record": sign_ref(body_131072, "service_a"), "trust": trust_std},
+        {"status": "ok", "value": {"kind": "offer", "body": {"issuer": "demo:service"}}})
+
+    body_131073 = make_sized_offer(131073 - 143)
+    rec_131073 = presign_record(body_131073, "service_a")
+    assert len(rec_131073.encode("utf-8")) == 131073
+    add("negative", cl_s2, q_size, "offer.verify",
+        {"record": rec_131073, "trust": trust_std},
+        {"status": "refused", "class": ["MALFORMED"]})
+
+    # SIG-054: Malformed body in offer.signing_input.
+    bad_body = base_offer()
+    del bad_body["issuer"]
+    add("negative", "PROFILE.md section 2, Fields",
+        "Every member shown in the example is required. There are no defaults. `null` is never allowed.",
+        "offer.signing_input", {"raw": raw_json(bad_body)},
+        {"status": "refused", "class": ["MALFORMED"]})
 
     rfc_vectors = [
         {
@@ -1002,37 +1225,57 @@ def build_directory():
             "sponsored": sponsored,
         }
 
-    def add(kind, clause, quote, steps, query, now=NOW, trust=None, expect=None, open_text=None, allow=None, op="directory.run"):
+    def add(kind, clause, quote, steps, query, now=NOW, trust=None, expect=None,
+            open_text=None, allow=None, op="directory.run", regression=None):
         nonlocal n
         n += 1
         inp = {"now": now, "trust": TRUST if trust is None else trust, "steps": steps}
         if op == "directory.run":
             inp["query"] = query
-        c.append(case(f"DIR-{n:03d}", kind, clause, quote, op, inp, expect, open_text, allow))
+        c.append(case(f"DIR-{n:03d}", kind, clause, quote, op, inp, expect, open_text, allow, regression))
 
-    cl_exp = "PROFILE.md section 2, table row Sequence and expiry"
-    q_exp = "Expiry is exclusive integer Unix seconds."
+    cl_s1 = "PROFILE.md section 1"
+    cl_exp = "PROFILE.md section 2, Fields (Expires)"
+    cl_seq = "PROFILE.md section 2, Fields (Sequence)"
+    cl_aud = "PROFILE.md section 2, Fields (Issuer, audience, capability and role)"
     cl_upd = "PROFILE.md section 2, Updates and withdrawal"
-    q_no_restore = "A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor."
-    q_conflict = "Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy."
-    q_restart = "Keep the latest authenticated sequence and conflicts through restart."
-    cl_join = "PROFILE.md section 3, step 3"
-    q_join = "For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations."
-    q_free = "For a free path check that the caller does not require a paid facility."
-    cl_spon = "INTERFACE.md, directory.run; README.md SD-03"
-    q_spon = "Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable"
+    cl_s3_1 = "PROFILE.md section 3, step 1"
+    cl_s3_3 = "PROFILE.md section 3, step 3"
+    cl_s3_4 = "PROFILE.md section 3, step 4"
+    cl_s3_5 = "PROFILE.md section 3, step 5"
+    cl_s3_6 = "PROFILE.md section 3, step 6"
     cl_if = "INTERFACE.md, directory.run"
+
+    q_intact = "A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning."
+    q_exp = "Unix seconds, exclusive. The offer is usable while the reader's clock is below this value."
+    q_seq_rot = "At least 1. The next record for the same (issuer, role, capability, audience) has any higher number. A change of key does not restart it."
+    q_unauth = "It has to be readable as JSON and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything."
+    q_stale = "A lower sequence than the held one is stale. Nothing changes."
+    q_same = "The same sequence and the same canonical body is the same record. Several valid signatures over it count once."
+    q_conflict = "The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives."
+    q_higher = "A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor."
+    q_unsup_guard = "When one of those is missing or malformed, the record is refused and changes nothing."
+    q_restart = "Keep the latest sequence, its record and any conflict through a restart."
+    q_wd_alone = "It is valid state even when the consumer never saw an earlier offer."
+    q_join = "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name."
+    q_free = "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service."
+    q_spon = "A candidate that joins two offers is sponsored when one of them is."
+    q_comp = "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query."
+    q_settle_q = "With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`."
+    q_uncheck = "A requirement your program cannot check makes the answer `unsupported`. Never ignore it."
 
     svc1 = base_offer(sequence=1, expires=EXP)
     set1 = base_settlement(sequence=1, expires=EXP)
     free1 = base_offer(sequence=1, expires=EXP, rails=[])
 
     # --- 1. Expiry: 1 second before, at, and after (service and settler, plus clock advance) ---
+    # DIR-001 (XD-001): baseline answer including complete: true.
     add("positive", cl_exp, q_exp,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(), now=EXP - 1,
-        expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}})
+        expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}},
+        regression="XD-001")
 
     add("negative", cl_exp, q_exp,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
@@ -1046,7 +1289,6 @@ def build_directory():
         base_query(), now=EXP + 1,
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Settler expires while service is still live.
     svc_long = base_offer(sequence=1, expires=EXP + 100)
     add("negative", cl_exp, q_exp,
         [{"ingest": sign_ref(svc_long, "service_a"), "source": "mirror-a"},
@@ -1054,7 +1296,6 @@ def build_directory():
         base_query(), now=EXP,
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Clock advance step crosses expiry boundary.
     add("negative", cl_exp, q_exp,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"now": EXP}],
@@ -1063,14 +1304,14 @@ def build_directory():
 
     # --- 2. Order of arrival ---
     svc2 = base_offer(sequence=2, release="v2", expires=EXP)
-    add("positive", cl_upd, q_no_restore,
+    add("positive", cl_upd, q_higher,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc2, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": True}})
 
-    add("positive", cl_upd, q_no_restore,
+    add("positive", cl_upd, q_stale,
         [{"ingest": sign_ref(svc2, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
@@ -1078,33 +1319,33 @@ def build_directory():
         expect={"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": True}})
 
     # --- 3. Two mirrors with same record, and repeated signatures on one body ---
-    add("positive", cl_upd, q_conflict,
+    add("positive", cl_upd, q_same,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc1, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}})
 
-    # Same body signed by two different valid keys of the same issuer -> counts once, not conflict.
     trust_two_keys = TRUST + [
         {"issuer": "demo:service", "public_key": PUB_OTHER_A, "roles": ["service"], "audiences": ["demo"]}
     ]
-    add("positive", cl_upd, q_conflict,
+    add("positive", cl_upd, q_same,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(free1, "other_a"), "source": "mirror-b"}],
         base_query(), trust=trust_two_keys,
         expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
 
     # --- 4. Two bodies at one sequence and their correction ---
+    # DIR-010 (XD-001): conflict sets complete: false.
     svc1_alt = base_offer(sequence=1, release="v1-alt", expires=EXP)
     add("unresolved", cl_upd, q_conflict,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(),
-        expect={"status": "ok", "value": {"candidates": [], "complete": False}})
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}},
+        regression="XD-001")
 
-    # Conflict between offer at seq 2 and withdrawal at seq 2.
     wd2 = base_withdrawal(sequence=2)
     add("unresolved", cl_upd, q_conflict,
         [{"ingest": sign_ref(svc2, "service_a"), "source": "mirror-a"},
@@ -1113,23 +1354,18 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": False}})
 
-    # Conflict at seq 1 followed by authenticated forward correction at seq 2.
-    add("unresolved", cl_upd, q_conflict,
+    # DIR-012 (OP-11 settled): higher authentic sequence ends the conflict, complete: true.
+    add("positive", cl_upd, q_conflict,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc2, "service_a"), "source": "mirror-c"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(),
-        open_text="PROFILE.md says to resolve conflicts by authenticated forward correction under the conflict policy without fixing a default policy for whether seq 2 clears quarantine and sets complete: true.",
-        allow=[
-            {"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": True}},
-            {"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": False}},
-            {"status": "ok", "value": {"candidates": [], "complete": False}},
-        ])
+        expect={"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": True}})
 
     # Conflict on sibling issuer (same capability/audience): good issuer returned, complete is false.
     svc_b1 = base_offer(issuer="demo:service-b", sequence=1, release="vb1", expires=EXP, rails=[])
-    add("unresolved", cl_if, "`complete` is false when a known gap or conflict could hide a candidate.",
+    add("unresolved", cl_if, q_comp,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(base_offer(sequence=1, release="v1-alt", expires=EXP, rails=[]), "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc_b1, "service_b"), "source": "mirror-a"}],
@@ -1139,7 +1375,7 @@ def build_directory():
     # Conflict on unrelated capability does NOT taint complete for this query.
     other_cap_a = base_offer(capability="other.cap", sequence=1, release="o1", expires=EXP, rails=[])
     other_cap_b = base_offer(capability="other.cap", sequence=1, release="o2", expires=EXP, rails=[])
-    add("positive", cl_if, "`complete` is false when a known gap or conflict could hide a candidate.",
+    add("positive", cl_if, q_comp,
         [{"ingest": sign_ref(other_cap_a, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(other_cap_b, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}],
@@ -1147,7 +1383,7 @@ def build_directory():
         expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
 
     # --- 5. Stale mirror after withdrawal ---
-    add("negative", cl_upd, q_no_restore,
+    add("negative", cl_upd, q_higher,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(wd2, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc1, "service_a"), "source": "mirror-c"},
@@ -1155,59 +1391,48 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Withdrawal arrives BEFORE stale offer.
-    add("negative", cl_upd, q_no_restore,
+    add("negative", cl_upd, q_stale,
         [{"ingest": sign_ref(wd2, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Open: higher sequence (seq 3) after withdrawal at seq 2.
+    # DIR-017 (OP-12 settled): higher sequence after withdrawal offers the service again, complete: true.
     svc3 = base_offer(sequence=3, release="v3", expires=EXP, rails=[])
-    add("positive", cl_upd, q_no_restore,
+    add("positive", cl_upd, q_higher,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(wd2, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(svc3, "service_a"), "source": "mirror-c"}],
         base_query(),
-        open_text="PROFILE.md forbids a withdrawal from restoring a predecessor without stating whether a higher sequence after a withdrawal republishes the service or remains permanently withdrawn.",
-        allow=[
-            {"status": "ok", "value": {"candidates": [cand_free(seq=3, release="v3")], "complete": True}},
-            {"status": "ok", "value": {"candidates": [], "complete": True}},
-        ])
+        expect={"status": "ok", "value": {"candidates": [cand_free(seq=3, release="v3")], "complete": True}})
 
     # --- 6. Unsupported / incompatible successor ---
-    # 6a. Valid seq 2 that changes effect/terms so it no longer matches query: must not restore seq 1.
     svc2_exec = base_offer(sequence=2, release="v2", effect="execute", expires=EXP, rails=[])
-    add("negative", cl_upd, q_no_restore,
+    add("negative", cl_upd, q_higher,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc2_exec, "service_a"), "source": "mirror-b"}],
         base_query(effect="observe"),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 6b. Unsupported signed successor in this profile (unknown transport QUIC at seq 2).
-    # Note: offer.sign may refuse to sign an unsupported body; runner handles that explicitly.
+    # DIR-019 (OP-13 settled): unsupported transport QUIC at seq 2 suppresses seq 1, complete: false.
+    # Pre-signed with RFC 8032 so strict 0.1 signers do not block running this case.
     svc2_unsup = base_offer(sequence=2, release="v2", transport="QUIC", expires=EXP, rails=[])
-    add("unresolved", cl_upd, q_no_restore,
+    add("unresolved", cl_upd, q_higher,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
-         {"ingest": sign_ref(svc2_unsup, "service_a"), "source": "mirror-b"}],
+         {"ingest": presign_record(svc2_unsup, "service_a"), "source": "mirror-b"}],
         base_query(),
-        open_text="An unsupported signed successor must not restore seq 1, leaving open whether complete becomes false due to the unsupported successor or stays true.",
-        allow=[
-            {"status": "ok", "value": {"candidates": [], "complete": False}},
-            {"status": "ok", "value": {"candidates": [], "complete": True}},
-        ])
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}})
 
     # --- 7. Expired successor ---
     svc2_exp = base_offer(sequence=2, release="v2", expires=NOW - 10, rails=[])
-    add("negative", cl_upd, q_no_restore,
+    add("negative", cl_upd, q_higher,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc2_exp, "service_a"), "source": "mirror-b"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Expired successor arrives first, then live predecessor arrives later.
-    add("negative", cl_upd, q_no_restore,
+    add("negative", cl_upd, q_higher,
         [{"ingest": sign_ref(svc2_exp, "service_a"), "source": "mirror-b"},
          {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}],
         base_query(),
@@ -1222,7 +1447,6 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}})
 
-    # Tombstone survives restart and blocks stale replay.
     add("negative", cl_upd, q_restart,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(wd2, "service_a"), "source": "mirror-b"},
@@ -1231,7 +1455,6 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Conflict survives restart.
     add("unresolved", cl_upd, q_restart,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"},
@@ -1240,7 +1463,6 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": False}})
 
-    # Expired successor survives restart and blocks stale replay.
     add("negative", cl_upd, q_restart,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(svc2_exp, "service_a"), "source": "mirror-b"},
@@ -1249,99 +1471,87 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Refused (untrusted/tampered) record does not end the run or supersede seq 1.
-    add("positive", cl_if, "A refused record does not end the run.",
+    # Refused (unauthentic) record at higher sequence suppresses nothing.
+    add("positive", cl_upd, q_unauth,
         [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
          {"ingest": sign_ref(base_offer(sequence=2, release="v2", expires=EXP, rails=[]), "service_b"), "source": "evil"},
          {"ingest": sign_ref(base_offer(sequence=2, release="v2", expires=EXP, rails=[]), "service_a", patch=[{"op": "flip_sig"}]), "source": "evil"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
 
-    # --- 9. Settlement matching: each of 7 dimensions changed on its own ---
-    # 9a. rail_id mismatch.
-    add("negative", cl_join, q_join,
+    # --- 9. Settlement matching: each dimension changed on its own ---
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(rails=[base_rail(rail_id="clearing-v2", allowed_issuers=[])]), "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9b. asset_id mismatch.
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(rails=[base_rail(asset_id="KNC-OTHER", allowed_issuers=[])]), "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9c. exponent mismatch (fiat:USD exp 6 vs exp 2).
     svc_usd6 = base_offer(rails=[base_rail(asset_id="fiat:USD", exponent=6)])
     set_usd2 = base_settlement(rails=[base_rail(asset_id="fiat:USD", exponent=2, allowed_issuers=[])])
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc_usd6, "service_a"), "source": "m"},
          {"ingest": sign_ref(set_usd2, "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9d. proof_policy mismatch.
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(rails=[base_rail(proof_policy="book-v2", allowed_issuers=[])]), "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9e. finality mismatch.
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(rails=[base_rail(finality="provisional", allowed_issuers=[])]), "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9f. issuer set mismatch (seller allowed_issuers excludes settler).
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(base_offer(rails=[base_rail(allowed_issuers=["demo:settlement-b"])]), "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9g. caller settlers set excludes settler.
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         base_query(settlers=["demo:settlement-b"]),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9h. intersection of caller settlers and seller allowed_issuers picks one of two settlers.
     svc_both_set = base_offer(rails=[base_rail(allowed_issuers=["demo:settlement", "demo:settlement-b"])])
     set_b1 = base_settlement(issuer="demo:settlement-b", sequence=1, release="sb1", expires=EXP)
-    add("positive", cl_join, q_join,
+    add("positive", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc_both_set, "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"},
          {"ingest": sign_ref(set_b1, "other_a"), "source": "m"}],
         base_query(settlers=["demo:settlement-b"]),
         expect={"status": "ok", "value": {"candidates": [cand_paid(settler="demo:settlement-b")], "complete": True}})
 
-    # 9i. operations mismatch (settler misses a service-required op).
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(rails=[base_rail(operations=["reserve", "status", "reconcile"], allowed_issuers=[])]), "settlement_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9j. operations mismatch (settler misses a caller-required op in the union).
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         base_query(operations=["status", "reconcile", "void"]),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9k. settler covers superset of union of service and caller operations (positive).
     set_super = base_settlement(rails=[base_rail(operations=["reserve", "status", "reconcile", "refund", "void"], allowed_issuers=[])])
-    add("positive", cl_join, q_join,
+    add("positive", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set_super, "settlement_a"), "source": "m"}],
         base_query(operations=["void"]),
         expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}})
 
-    # 9l. Cross-rail mix-up forbidden (SD-02).
     svc_two_rails = base_offer(rails=[
         base_rail(rail_id="clearing", asset_id="KNC-GENESIS", exponent=6, proof_policy="book-v1", finality="booked"),
         base_rail(rail_id="x402", asset_id="fiat:USD", exponent=2, proof_policy="receipt-v1", finality="final"),
@@ -1355,11 +1565,10 @@ def build_directory():
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # 9m. Settler in another audience must not join.
     trust_other_aud = TRUST + [
         {"issuer": "demo:settlement", "public_key": PUB_SETTLE_A, "roles": ["settlement"], "audiences": ["other-aud"]}
     ]
-    add("negative", "PROFILE.md section 2, table row Issuer, audience, capability and role",
+    add("negative", cl_aud,
         "A distributor explicitly authorized for one audience cannot reuse the offer in another.",
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(base_settlement(audience="other-aud"), "settlement_a"), "source": "m"}],
@@ -1367,78 +1576,72 @@ def build_directory():
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
     # --- 10. Free offers against paid queries and paid offers against free queries ---
-    add("positive", cl_join, q_free,
+    add("positive", cl_s3_4, q_free,
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
         base_query(paid="free"),
         expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
 
-    add("positive", cl_join, q_free,
+    add("positive", cl_s3_4, q_free,
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
 
-    add("negative", cl_join, q_free,
+    add("negative", cl_s3_4, q_free,
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
         base_query(paid="paid"),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    add("negative", cl_join, q_free,
+    add("negative", cl_s3_4, q_free,
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
         base_query(asset_id="KNC-GENESIS"),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    add("negative", cl_join, q_free,
+    add("negative", cl_s3_4, q_free,
         [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
         base_query(rail_id="clearing"),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    add("negative", cl_join, q_free,
+    add("negative", cl_s3_4, q_free,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         base_query(paid="free"),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    # Paid offer with no settler produces no candidate.
-    add("negative", cl_join, q_join,
+    add("negative", cl_s3_3, q_join,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
     # --- 11. Sponsorship ---
     spon_free = base_offer(sponsored=True, rails=[])
-    add("negative", cl_spon, q_spon,
+    add("negative", cl_if, "`include_sponsored` (default false)",
         [{"ingest": sign_ref(spon_free, "service_a"), "source": "m"}],
         base_query(),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    add("negative", cl_spon, q_spon,
+    add("negative", cl_if, "`include_sponsored` (default false)",
         [{"ingest": sign_ref(spon_free, "service_a"), "source": "m"}],
         base_query(include_sponsored=False),
         expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
-    add("positive", cl_spon, q_spon,
+    add("positive", cl_if, "`sponsored` is true when one of the joined offers is sponsored.",
         [{"ingest": sign_ref(spon_free, "service_a"), "source": "m"}],
         base_query(include_sponsored=True),
         expect={"status": "ok", "value": {"candidates": [cand_free(sponsored=True)], "complete": True}})
 
-    # Open: unsponsored service paired with sponsored settler when include_sponsored is false.
+    # DIR-050 (OP-14 settled): pair is sponsored when settler is sponsored; omitted by default, complete: true.
     set_spon = base_settlement(sponsored=True)
-    add("unresolved", cl_spon, q_spon,
+    add("negative", cl_s3_6, q_spon,
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set_spon, "settlement_a"), "source": "m"}],
         base_query(include_sponsored=False),
-        open_text="Neither PROFILE.md nor INTERFACE.md states whether include_sponsored filters only the service offer or also a sponsored settlement offer.",
-        allow=[
-            {"status": "ok", "value": {"candidates": [], "complete": True}},
-            {"status": "ok", "value": {"candidates": [cand_paid(sponsored=False)], "complete": True}},
-        ])
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
 
     # --- 12. Query members naming something absent + positive filters + unknown query requirement ---
     pair_steps = [
         {"ingest": sign_ref(svc1, "service_a"), "source": "m"},
         {"ingest": sign_ref(set1, "settlement_a"), "source": "m"},
     ]
-    # Positive full-filter match (verifies query.terms/proof/release/effect apply to service, not settler).
     add("positive", "README.md SD-02", "A match MUST satisfy every required predicate at once.",
         pair_steps,
         base_query(effect="observe", terms="terms-v1", proof="proof-v1", release="v1",
@@ -1465,26 +1668,21 @@ def build_directory():
 
     # Direct query for role adapter does not match role service.
     adap1 = base_offer(role="adapter", rails=[base_rail()])
-    add("positive", "PROFILE.md section 3, step 4", "Match adapters separately.",
+    add("positive", cl_s3_5, "Match adapters separately, with the role `adapter`.",
         [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
          {"ingest": sign_ref(adap1, "service_a"), "source": "m"},
          {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         base_query(role="adapter"),
         expect={"status": "ok", "value": {"candidates": [cand_paid()], "complete": True}})
 
-    # Open: direct query for role settlement (candidate shape for settler/rail unspecified).
-    add("positive", cl_if, "`candidates` is a list without order",
+    # DIR-064 (OP-15 settled): direct query for role settlement returns one entry per rail with settler=null.
+    add("positive", cl_if, q_settle_q,
         [{"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
         {"role": "settlement", "capability": "settlement.clearing", "audience": "demo"},
-        open_text="INTERFACE.md does not specify whether a direct query with role settlement sets settler to null or to the settlement issuer.",
-        allow=[
-            {"status": "ok", "value": {"candidates": [cand_paid(issuer="demo:settlement", release="s1", settler=None, sseq=None)], "complete": True}},
-            {"status": "ok", "value": {"candidates": [cand_paid(issuer="demo:settlement", release="s1", settler="demo:settlement", sseq=1)], "complete": True}},
-            {"status": "ok", "value": {"candidates": [cand_free(issuer="demo:settlement", release="s1")], "complete": True}},
-        ])
+        expect={"status": "ok", "value": {"candidates": [cand_paid(issuer="demo:settlement", release="s1", settler=None, sseq=None)], "complete": True}})
 
-    # Unknown query requirement MUST answer unsupported (never ignore it).
-    add("negative", cl_if, "A requirement your program cannot check makes the answer `unsupported`. Never ignore it.",
+    # Unknown query requirement MUST answer unsupported.
+    add("negative", cl_if, q_uncheck,
         pair_steps, base_query(jurisdiction="eu-only"),
         expect={"status": "unsupported"})
 
@@ -1494,6 +1692,203 @@ def build_directory():
          {"ingest": sign_ref(wd2, "service_a"), "source": "m"}],
         None, op="directory.export",
         expect={"status": "ok", "value": {}})
+
+    # --- 14. New cases for settled points, corrected rules and regressions (DIR-067..DIR-088) ---
+    # DIR-067 (OP-14 second case): unsponsored service + sponsored settler with include_sponsored: true.
+    add("positive", cl_s3_6, q_spon,
+        [{"ingest": sign_ref(svc1, "service_a"), "source": "m"},
+         {"ingest": sign_ref(set_spon, "settlement_a"), "source": "m"}],
+        base_query(include_sponsored=True),
+        expect={"status": "ok", "value": {"candidates": [cand_paid(sponsored=True)], "complete": True}})
+
+    # DIR-068..DIR-069: sponsored service + unsponsored settler (default omitted vs include_sponsored: true).
+    svc1_spon = base_offer(sponsored=True)
+    add("negative", cl_s3_6, q_spon,
+        [{"ingest": sign_ref(svc1_spon, "service_a"), "source": "m"},
+         {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
+    add("positive", cl_s3_6, q_spon,
+        [{"ingest": sign_ref(svc1_spon, "service_a"), "source": "m"},
+         {"ingest": sign_ref(set1, "settlement_a"), "source": "m"}],
+        base_query(include_sponsored=True),
+        expect={"status": "ok", "value": {"candidates": [cand_paid(sponsored=True)], "complete": True}})
+
+    # DIR-070..DIR-071 (XD-004): signed WWAP-SERVICE/0.2 at higher sequence suppresses seq 1 (both arrival orders).
+    svc2_v02 = {
+        "profile": "WWAP-SERVICE/0.2",
+        "issuer": "demo:service",
+        "role": "service",
+        "capability": "temporal-standing.examine",
+        "audience": "demo",
+        "sequence": 2,
+        "expires": EXP,
+        "future_field": "v02-only",
+    }
+    rec_v02 = presign_record(svc2_v02, "service_a")
+    add("unresolved", cl_upd, q_higher,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+         {"ingest": rec_v02, "source": "mirror-b"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}},
+        regression="XD-004")
+
+    add("unresolved", cl_upd, q_higher,
+        [{"ingest": rec_v02, "source": "mirror-b"},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}},
+        regression="XD-004")
+
+    # DIR-072: unauthentic or malformed WWAP-SERVICE/0.2 (bad sig / missing sequence) suppresses nothing.
+    bad_v02_sig = json.loads(rec_v02)
+    bad_v02_sig["signature"] = ("1" if bad_v02_sig["signature"][0] == "0" else "0") + bad_v02_sig["signature"][1:]
+    bad_v02_noseq = dict(svc2_v02)
+    del bad_v02_noseq["sequence"]
+    rec_v02_noseq = presign_record(bad_v02_noseq, "service_a")
+    add("positive", cl_upd, q_unsup_guard,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+         {"ingest": jcs_serialize(bad_v02_sig), "source": "evil"},
+         {"ingest": rec_v02_noseq, "source": "evil"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
+
+    # DIR-073: unauthentic withdrawal at seq 2 suppresses nothing.
+    add("positive", cl_upd, q_unauth,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(wd2, "service_b"), "source": "evil"},
+         {"ingest": sign_ref(wd2, "service_a", patch=[{"op": "flip_sig"}]), "source": "evil"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
+
+    # DIR-074 (XD-002): reformatted record accepted and same canonical body with different serialization counts once.
+    add("positive", cl_s1, q_intact,
+        [{"ingest": sign_ref(free1, "service_a", patch=[{"op": "reformat"}]), "source": "mirror-a"},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-b"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}},
+        regression="XD-002")
+
+    # DIR-075: conflict in another audience does NOT make audience "demo" incomplete.
+    trust_two_aud = TRUST + [
+        {"issuer": "demo:service", "public_key": PUB_SERVICE_A, "roles": ["service"], "audiences": ["other-aud"]}
+    ]
+    other_aud_a = base_offer(audience="other-aud", sequence=1, release="a1", expires=EXP, rails=[])
+    other_aud_b = base_offer(audience="other-aud", sequence=1, release="a2", expires=EXP, rails=[])
+    add("positive", cl_if, q_comp,
+        [{"ingest": sign_ref(other_aud_a, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(other_aud_b, "service_a"), "source": "mirror-b"},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}],
+        base_query(), trust=trust_two_aud,
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
+
+    # DIR-076: conflict in another role (adapter) does NOT make role "service" incomplete.
+    adap_a = base_offer(role="adapter", sequence=1, release="a1", expires=EXP, rails=[])
+    adap_b = base_offer(role="adapter", sequence=1, release="a2", expires=EXP, rails=[])
+    add("positive", cl_if, q_comp,
+        [{"ingest": sign_ref(adap_a, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(adap_b, "service_a"), "source": "mirror-b"},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
+
+    # DIR-077..DIR-078: free offer never satisfies a need naming operations or settlers.
+    add("negative", cl_s3_4, q_free,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
+        base_query(operations=["status"]),
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
+
+    add("negative", cl_s3_4, q_free,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "m"}],
+        base_query(settlers=["demo:settlement"]),
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
+
+    # DIR-079..DIR-080: free adapter matches adapter query without payment requirement, fails paid query.
+    free_adap = base_offer(role="adapter", sequence=1, expires=EXP, rails=[])
+    add("positive", cl_s3_4, q_free,
+        [{"ingest": sign_ref(free_adap, "service_a"), "source": "m"}],
+        base_query(role="adapter"),
+        expect={"status": "ok", "value": {"candidates": [cand_free()], "complete": True}})
+    add("negative", cl_s3_4, q_free,
+        [{"ingest": sign_ref(free_adap, "service_a"), "source": "m"}],
+        base_query(role="adapter", paid="paid"),
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
+
+    # DIR-081: terms and proof as hard requirements (digest labels, selecting one of two services).
+    d_t1 = "sha256:" + ("1" * 64)
+    d_p1 = "sha256:" + ("2" * 64)
+    d_t2 = "sha256:" + ("3" * 64)
+    d_p2 = "sha256:" + ("4" * 64)
+    svc_tp1 = base_offer(issuer="demo:service", terms=d_t1, proof=d_p1, rails=[])
+    svc_tp2 = base_offer(issuer="demo:service-b", terms=d_t2, proof=d_p2, rails=[])
+    add("positive", cl_s3_6, "Apply every hard requirement before ranking and before truncation.",
+        [{"ingest": sign_ref(svc_tp1, "service_a"), "source": "m"},
+         {"ingest": sign_ref(svc_tp2, "service_b"), "source": "m"}],
+        base_query(terms=d_t1, proof=d_p1),
+        expect={"status": "ok", "value": {"candidates": [cand_free(issuer="demo:service")], "complete": True}})
+
+    # DIR-082: order of arrival invariance for conflict resolution (seq 2 arrives before seq 1a/1b).
+    add("positive", cl_upd, q_stale,
+        [{"ingest": sign_ref(svc2, "service_a"), "source": "mirror-c"},
+         {"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"},
+         {"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [cand_paid(seq=2, release="v2")], "complete": True}})
+
+    # DIR-083: key rotation does not restart sequence.
+    free2 = base_offer(sequence=2, release="v2", expires=EXP, rails=[])
+    add("positive", cl_seq, q_seq_rot,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(free2, "other_a"), "source": "mirror-b"},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-c"}],
+        base_query(), trust=trust_two_keys,
+        expect={"status": "ok", "value": {"candidates": [cand_free(seq=2, release="v2")], "complete": True}})
+
+    # DIR-084: standalone withdrawal at seq 1 without any earlier offer.
+    wd1 = base_withdrawal(sequence=1)
+    add("positive", cl_upd, q_wd_alone,
+        [{"ingest": sign_ref(wd1, "service_a"), "source": "mirror-a"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": True}})
+
+    # DIR-085: direct role settlement query on a settlement offer with two rails returns two entries.
+    rail_knc = base_rail(rail_id="clearing", asset_id="KNC-GENESIS", exponent=6, proof_policy="book-v1", finality="booked", allowed_issuers=[])
+    rail_usd = base_rail(rail_id="x402", asset_id="fiat:USD", exponent=2, proof_policy="receipt-v1", finality="final", allowed_issuers=[])
+    set_two = base_settlement(rails=[rail_knc, rail_usd])
+    add("positive", cl_if, q_settle_q,
+        [{"ingest": sign_ref(set_two, "settlement_a"), "source": "m"}],
+        {"role": "settlement", "capability": "settlement.clearing", "audience": "demo"},
+        expect={"status": "ok", "value": {"candidates": [
+            cand_paid(issuer="demo:settlement", release="s1", settler=None, sseq=None,
+                      rail={"rail_id": "clearing", "asset_id": "KNC-GENESIS", "exponent": 6, "proof_policy": "book-v1", "finality": "booked"}),
+            cand_paid(issuer="demo:settlement", release="s1", settler=None, sseq=None,
+                      rail={"rail_id": "x402", "asset_id": "fiat:USD", "exponent": 2, "proof_policy": "receipt-v1", "finality": "final"}),
+        ], "complete": True}})
+
+    # DIR-086: uncheckable scope requirement from PROFILE.md section 3 step 1.
+    add("negative", cl_s3_1,
+        "A requirement that the reader cannot check, for example a scope, which is no field of an offer, makes the result unresolved. It MUST NOT be dropped silently.",
+        pair_steps, base_query(scope="internal"),
+        expect={"status": "unsupported"})
+
+    # DIR-087: directory.export preserves conflict state.
+    add("positive", "PROFILE.md section 2, Handing over to another implementation",
+        "It consists of the held signed records: for each key the latest record with its accepted signatures, or the conflicting records.",
+        [{"ingest": sign_ref(svc1, "service_a"), "source": "mirror-a"},
+         {"ingest": sign_ref(svc1_alt, "service_a"), "source": "mirror-b"}],
+        None, op="directory.export",
+        expect={"status": "ok", "value": {}})
+
+    # DIR-088 (XD-004): WWAP-SERVICE/0.2 suppression survives restart and blocks stale seq 1 replay.
+    add("unresolved", cl_upd, q_restart,
+        [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"},
+         {"ingest": rec_v02, "source": "mirror-b"},
+         {"restart": True},
+         {"ingest": sign_ref(free1, "service_a"), "source": "mirror-c"}],
+        base_query(),
+        expect={"status": "ok", "value": {"candidates": [], "complete": False}},
+        regression="XD-004")
 
     return c
 
@@ -1554,17 +1949,28 @@ def build_evidence():
             "net": net,
         }
 
-    def add(kind, clause, quote, rows, observer="obs:a", scope="scope:1", now=NOW, expect=None, open_text=None, allow=None):
+    def add(kind, clause, quote, rows, observer="obs:a", scope="scope:1", now=NOW,
+            expect=None, open_text=None, allow=None, regression=None):
         nonlocal n
         n += 1
         inp = {"observer": observer, "scope": scope, "now": now, "rows": rows}
-        c.append(case(f"EVD-{n:03d}", kind, clause, quote, "evidence.assess", inp, expect, open_text, allow))
+        c.append(case(f"EVD-{n:03d}", kind, clause, quote, "evidence.assess", inp,
+                      expect, open_text, allow, regression))
 
     cl_if = "INTERFACE.md, evidence.assess"
     cl_p4 = "PROFILE.md section 4"
     cl_sd6 = "README.md SD-06"
     cl_sd7 = "README.md SD-07"
     cl_sd8 = "README.md SD-08"
+
+    q_chain = "A unit whose history does not form one chain counts as `unknown` once and does not end the operation."
+    q_two_fee = "If a unit has more than one fee and no explicit partition that sums to the total, a reader MUST withhold independent paid support for it and MUST NOT invent a split."
+    q_disp_ind = "A row that is disputed or not independent counts as `unknown`, also when it says `adverse`."
+    q_mat = "Paid support also needs the time of finality and the time of maturity, and counts from that second on. Maturity concerns the payment. It never hides a supported result of the work."
+    q_exp = "integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive."
+    q_series = "`series` is the asset or funding series. For KNC it is `KNC-GENESIS`."
+    q_net = "retained eligible fee in the smallest unit as decimal text, 0 to 9007199254740991"
+    q_sum = "The sum `net` can exceed the range of one row and stays exact."
 
     # 1. Baseline qualified independent KNC unit.
     add("positive", cl_sd7, "Where an observer admits KNC evidence, it MUST be able to recognize qualified, independently funded, useful service after finality and maturity.",
@@ -1588,7 +1994,7 @@ def build_evidence():
         expect={"status": "ok", "value": [out_entry(useful=1, funders=1, net="30")]})
 
     # 4. Same unit through two roles:
-    # 4a. Service paid (100), adapter free (0) -> unambiguous.
+    # EVD-005: Service paid (100), adapter free (0).
     s_adap = subj(issuer="demo:adapter", role="adapter", release="a1", basis="basis-a1")
     add("positive", cl_p4, "Both can receive role-specific credit for verified work.",
         [row(net="100"),
@@ -1598,37 +2004,25 @@ def build_evidence():
             out_entry(subject=s_adap, useful=1, funders=0, net="0"),
         ]})
 
-    # 4b. Same unit, two roles, split 95 and 5 -> OPEN (partitioned credit vs conservative withholding).
-    add("unresolved", cl_p4, "If the single fee cannot be unambiguously partitioned for support, withhold that support.",
+    # EVD-006 (OP-16 settled): two fees on one unit (95 and 5) -> both useful: 1, funders: 0, net: "0".
+    add("positive", cl_p4, q_two_fee,
         [row(net="95"),
          row(subject=s_adap, net="5")],
-        open_text="PROFILE.md allows role-specific credit on a 95/5 split when unambiguously partitioned, while noting conservative implementations withhold multi-fee paid support on one unit.",
-        allow=[
-            {"status": "ok", "value": [
-                out_entry(useful=1, funders=1, net="95"),
-                out_entry(subject=s_adap, useful=1, funders=1, net="5"),
-            ]},
-            {"status": "ok", "value": [
-                out_entry(useful=1, funders=0, net="0"),
-                out_entry(subject=s_adap, useful=1, funders=0, net="0"),
-            ]},
-        ])
+        expect={"status": "ok", "value": [
+            out_entry(useful=1, funders=0, net="0"),
+            out_entry(subject=s_adap, useful=1, funders=0, net="0"),
+        ]})
 
-    # 4c. Same unit, two roles, both claiming full 100 -> must NOT double-credit paid support.
-    add("unresolved", cl_p4, "One economic unit, never four",
+    # EVD-007 (OP-16 settled): two fees on one unit (100 and 100) -> both useful: 1, funders: 0, net: "0".
+    add("negative", cl_p4, q_two_fee,
         [row(net="100"),
          row(subject=s_adap, net="100")],
-        open_text="Two roles claiming overlapping fees on one unit cannot both receive KNC support, leaving open whether paid support is withheld on both or the call is refused as CONFLICT.",
-        allow=[
-            {"status": "ok", "value": [
-                out_entry(useful=1, funders=0, net="0"),
-                out_entry(subject=s_adap, useful=1, funders=0, net="0"),
-            ]},
-            {"status": "refused", "class": ["CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-        ])
+        expect={"status": "ok", "value": [
+            out_entry(useful=1, funders=0, net="0"),
+            out_entry(subject=s_adap, useful=1, funders=0, net="0"),
+        ]})
 
-    # 5. Corrections: partial refund, full refund, adverse correction, chain, out-of-order.
+    # 5. Corrections: partial refund, full refund, adverse correction, chain out-of-order.
     add("positive", cl_sd8, "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
         [row(revision="rev-1", net="100"),
          row(revision="rev-2", corrects="rev-1", net="40")],
@@ -1644,47 +2038,25 @@ def build_evidence():
          row(revision="rev-2", corrects="rev-1", outcome="adverse", net="0")],
         expect={"status": "ok", "value": [out_entry(useful=0, adverse=1, funders=0, net="0")]})
 
-    # Correction chain rev-1 -> rev-2 -> rev-3, arriving out of order.
-    add("positive", cl_if, "`corrects` names the revision that this row replaces, or `null`",
+    add("positive", cl_if, "`corrects` names the revision of the same unit and subject that this row replaces, or `null`",
         [row(revision="rev-3", corrects="rev-2", net="15"),
          row(revision="rev-1", net="100"),
          row(revision="rev-2", corrects="rev-1", net="50")],
         expect={"status": "ok", "value": [out_entry(useful=1, funders=1, net="15")]})
 
-    # 6. Wrong correction reference: missing target, cross-unit target, self-correction, cycle.
-    add("unresolved", cl_if, "`corrects` names the revision that this row replaces, or `null`",
+    # 6. EVD-012..EVD-014 (OP-17 settled): broken chain counts once as unknown, status ok.
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-2", corrects="rev-missing", net="30")],
-        open_text="Neither PROFILE.md nor INTERFACE.md specifies whether a dangling corrects reference fails the call, quarantines the unit as unknown, or excludes it.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED", "INCOMPLETE", "CONFLICT"]},
-            {"status": "unresolved", "class": ["INCOMPLETE", "CONFLICT"]},
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    add("unresolved", cl_if, "`corrects` names the revision that this row replaces, or `null`",
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-1", corrects="rev-1", net="30")],
-        open_text="Neither PROFILE.md nor INTERFACE.md specifies whether a self-correcting revision fails the call or quarantines the unit.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED", "CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    add("unresolved", cl_if, "`corrects` names the revision that this row replaces, or `null`",
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-1", corrects="rev-2", net="30"),
          row(revision="rev-2", corrects="rev-1", net="20")],
-        open_text="Neither PROFILE.md nor INTERFACE.md specifies whether a correction cycle fails the call or quarantines the unit.",
-        allow=[
-            {"status": "refused", "class": ["MALFORMED", "CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
     # 7. Refund in part and full across two funders.
     add("positive", cl_sd8, "A refunded fee may remove funded support while independent evidence of useful work survives.",
@@ -1693,65 +2065,51 @@ def build_evidence():
          row(unit="u2", funder="funder:2", revision="r1", net="50")],
         expect={"status": "ok", "value": [out_entry(useful=2, funders=1, net="50")]})
 
-    # 8. Dispute of use and dispute of payment.
-    add("positive", cl_p4, "An ambiguous reversal holds the affected paid evidence.",
+    # 8. Dispute of payment and dispute of result (EVD-017..EVD-018 settled per OP-18).
+    add("positive", cl_p4, "Only the payment is disputed, or its reversal is ambiguous | Preserve the supported result | Held",
         [row(payment_disputed=True, net="50")],
         expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
 
-    add("unresolved", cl_sd8, "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+    add("unresolved", cl_if, q_disp_ind,
         [row(disputed=True, net="50")],
-        open_text="A disputed useful observation cannot count as useful or funded support, leaving open whether it is reported as unknown: 1 or excluded from counts.",
-        allow=[
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    add("unresolved", cl_sd8, "On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence.",
+    add("unresolved", cl_if, q_disp_ind,
         [row(outcome="adverse", disputed=True, net="50")],
-        open_text="PROFILE.md does not specify whether a disputed adverse observation remains adverse: 1 or becomes unknown: 1.",
-        allow=[
-            {"status": "ok", "value": [out_entry(adverse=1)]},
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    # 9. Late maturity and finality.
-    add("positive", cl_p4, "None until finality and maturity",
+    # 9. Late maturity and finality (EVD-019 = XD-003; EVD-021 settled per OP-19).
+    add("positive", cl_p4, q_mat,
         [row(mature=NOW + 1, final=True, net="30")],
-        expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
+        expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]},
+        regression="XD-003")
 
     add("positive", cl_p4, "None until finality and maturity",
         [row(mature=NOW - 100, final=False, net="30")],
         expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
 
-    # Open: mature == now boundary.
-    add("positive", cl_if, "integer seconds, expiry is exclusive",
+    add("positive", cl_p4, q_mat,
         [row(mature=NOW, final=True, net="30")],
-        open_text="INTERFACE.md states expiry is exclusive without stating whether mature is inclusive (mature <= now) or exclusive (mature < now).",
-        allow=[
-            {"status": "ok", "value": [out_entry(useful=1, funders=1, net="30")]},
-            {"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]},
-        ])
+        expect={"status": "ok", "value": [out_entry(useful=1, funders=1, net="30")]})
 
     # 10. Expiry: 1 second before, at, and after; expired adverse.
-    add("positive", cl_if, "integer seconds, expiry is exclusive",
+    add("positive", cl_if, q_exp,
         [row(expires=NOW + 1)],
         expect={"status": "ok", "value": [out_entry(useful=1, expired=0, funders=1, net="30")]})
 
-    add("negative", cl_if, "integer seconds, expiry is exclusive",
+    add("negative", cl_if, q_exp,
         [row(expires=NOW)],
         expect={"status": "ok", "value": [out_entry(useful=0, expired=1, funders=0, net="0")]})
 
-    add("negative", cl_if, "integer seconds, expiry is exclusive",
+    add("negative", cl_if, q_exp,
         [row(expires=NOW - 1)],
         expect={"status": "ok", "value": [out_entry(useful=0, expired=1, funders=0, net="0")]})
 
-    add("negative", cl_p4, "Expired findings appear separately.",
+    add("negative", cl_p4, "`EXPIRED` holds candidates whose evidence has run out.",
         [row(outcome="adverse", expires=NOW)],
         expect={"status": "ok", "value": [out_entry(adverse=0, expired=1, funders=0, net="0")]})
 
-    # 11. Funding kinds: related, sponsored, free, other, null funder.
+    # 11. Funding kinds: related, sponsored, free, other, null funder (EVD-030 settled per OP-20).
     add("positive", cl_if, "`funders` and `net` count only qualified, independent, final and mature KNC support.",
         [row(funding="related", funder="funder:rel", net="50")],
         expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
@@ -1768,15 +2126,11 @@ def build_evidence():
         [row(funding="other", funder="funder:fiat", net="50")],
         expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
 
-    add("unresolved", cl_sd7, "Measure distinct effective funders and recurrence under a declared policy.",
+    add("positive", cl_sd7, "Measure distinct effective funders and recurrence under a declared policy.",
         [row(funding="independent_knc", funder=None, net="50")],
-        open_text="An independent_knc row with funder: null cannot establish an effective funder, leaving open whether KNC support is withheld or the row is refused as malformed.",
-        allow=[
-            {"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]},
-            {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]},
-        ])
+        expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
 
-    # 12. Unknown, adverse, and non-independent observations.
+    # 12. Unknown, adverse, and non-independent observations (EVD-033..EVD-034 settled per OP-21).
     add("unresolved", cl_p4, "None toward useful-service credibility",
         [row(outcome="unknown", net="50")],
         expect={"status": "ok", "value": [out_entry(unknown=1, funders=0, net="0")]})
@@ -1785,24 +2139,13 @@ def build_evidence():
         [row(outcome="adverse", net="50")],
         expect={"status": "ok", "value": [out_entry(adverse=1, funders=0, net="0")]})
 
-    add("unresolved", cl_sd6, "a self-issued success receipt cannot establish that finding.",
+    add("unresolved", cl_if, q_disp_ind,
         [row(outcome="useful", independent=False, net="50")],
-        open_text="A non-independent useful receipt cannot establish useful work or KNC support, leaving open whether it counts as unknown: 1 or is excluded.",
-        allow=[
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    add("unresolved", cl_sd6, "Require independent evidence of the claimed benefit",
+    add("unresolved", cl_if, q_disp_ind,
         [row(outcome="adverse", independent=False, net="50")],
-        open_text="SD-06 requires independent evidence of the claimed benefit without stating whether a non-independent adverse report counts as adverse, unknown, or excluded.",
-        allow=[
-            {"status": "ok", "value": [out_entry(adverse=1)]},
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
     # 13. Two observers, two scopes.
     add("positive", cl_if, "for whom the row counts",
@@ -1833,7 +2176,7 @@ def build_evidence():
         ]})
 
     s_b2 = subj(basis="basis-2")
-    add("positive", cl_p4, "Changing the endpoint, role, proof, terms, audience, effect, rail or release resets this comparison even under the same release label.",
+    add("positive", cl_p4, "A change of any other member is a new basis, also under the same release label.",
         [row(unit="u1", subject=subj(basis="basis-1"), net="30"),
          row(unit="u2", subject=s_b2, net="40")],
         expect={"status": "ok", "value": [
@@ -1841,62 +2184,61 @@ def build_evidence():
             out_entry(subject=s_b2, useful=1, funders=1, net="40"),
         ]})
 
-    # 15. Conflicting revisions on the same unit.
-    add("unresolved", "CORE-105.md IIC-08", "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+    # 15. EVD-040..EVD-042 (OP-17 settled): conflicting revisions on one unit -> ok, unknown: 1.
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-1", corrects=None, outcome="useful", net="30"),
          row(revision="rev-2", corrects=None, outcome="useful", net="50")],
-        open_text="Two unlinked revisions for one unit cannot become useful or funded support, leaving open whether the unit becomes unknown, is excluded, or fails with CONFLICT.",
-        allow=[
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-            {"status": "refused", "class": ["CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    # Forking corrections: rev-2a and rev-2b both correct rev-1.
-    add("unresolved", "CORE-105.md IIC-08", "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-1", corrects=None, net="30"),
          row(revision="rev-2a", corrects="rev-1", net="20"),
          row(revision="rev-2b", corrects="rev-1", net="10")],
-        open_text="Forked corrections replacing the same parent cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
-        allow=[
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-            {"status": "refused", "class": ["CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    # Same revision ID with conflicting payload.
-    add("unresolved", "CORE-105.md IIC-08", "Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.",
+    add("unresolved", cl_if, q_chain,
         [row(revision="rev-1", outcome="useful", net="30"),
          row(revision="rev-1", outcome="adverse", net="0")],
-        open_text="Divergent rows with the same revision ID cannot yield useful or funded support, leaving open per-unit quarantine versus CONFLICT refusal.",
-        allow=[
-            {"status": "ok", "value": [out_entry(unknown=1)]},
-            {"status": "ok", "value": [out_entry()]},
-            {"status": "ok", "value": []},
-            {"status": "refused", "class": ["CONFLICT"]},
-            {"status": "unresolved", "class": ["CONFLICT"]},
-        ])
+        expect={"status": "ok", "value": [out_entry(unknown=1)]})
 
-    # 16. Sums near 2^63.
-    # 2^62 - 1 + 2^62 = 2^63 - 1 (exact int64 max, detects float64 precision loss).
-    add("positive", "README.md SD-05", "Conserve integer units per asset.",
-        [row(unit="u1", funder="funder:1", net="4611686018427387903"),
-         row(unit="u2", funder="funder:2", net="4611686018427387904")],
-        expect={"status": "ok", "value": [out_entry(useful=2, funders=2, net="9223372036854775807")]})
+    # 16. Row net limits and exact decimal sums (EVD-043 updated within row limit; EVD-044 settled per OP-22).
+    add("positive", cl_if, q_net,
+        [row(unit="u1", funder="funder:1", net="4503599627370495"),
+         row(unit="u2", funder="funder:2", net="4503599627370496")],
+        expect={"status": "ok", "value": [out_entry(useful=2, funders=2, net="9007199254740991")]})
 
-    # 2^63 - 1 + 1 = 2^63 (detects int64 wraparound; open between bigint exact sum and overflow refusal).
-    add("positive", "README.md SD-05", "Conserve integer units per asset.",
-        [row(unit="u1", funder="funder:1", net="9223372036854775807"),
-         row(unit="u2", funder="funder:2", net="1")],
-        open_text="INTERFACE.md encodes net as decimal text without naming a maximum bit width, so arbitrary-precision arithmetic returns 9223372036854775808 while an int64-bounded program may refuse overflow.",
-        allow=[
-            {"status": "ok", "value": [out_entry(useful=2, funders=2, net="9223372036854775808")]},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    add("positive", cl_if, q_sum,
+        [row(unit="u1", funder="funder:1", net="9007199254740991"),
+         row(unit="u2", funder="funder:2", net="9007199254740991")],
+        expect={"status": "ok", "value": [out_entry(useful=2, funders=2, net="18014398509481982")]})
+
+    # --- 17. New evidence cases (EVD-045..EVD-049) ---
+    # EVD-045 (OP-17 second case): broken unit does not affect another healthy unit in the same call.
+    add("positive", cl_p4, "A correction of an unknown revision, a loop, two corrections of one revision and two different rows with one revision hold that unit. It is unresolved, and other units are not affected.",
+        [row(unit="u-broken", revision="rev-2", corrects="rev-missing", net="30"),
+         row(unit="u-good", revision="rev-1", corrects=None, net="30")],
+        expect={"status": "ok", "value": [out_entry(useful=1, unknown=1, funders=1, net="30")]})
+
+    # EVD-046 (OP-22 negative): row net above 9007199254740991 refused as MALFORMED.
+    add("negative", cl_if, q_net,
+        [row(net="9007199254740992")],
+        expect={"status": "refused", "class": ["MALFORMED"]})
+
+    # EVD-047 (series case): another asset series counts useful work, KNC support is zero.
+    add("positive", cl_if, q_series,
+        [row(series="OTHER-SERIES", funding="independent_knc", funder="funder:1", net="50")],
+        expect={"status": "ok", "value": [out_entry(useful=1, funders=0, net="0")]})
+
+    # EVD-048: negative net refused as MALFORMED.
+    add("negative", cl_if, q_net,
+        [row(net="-1")],
+        expect={"status": "refused", "class": ["MALFORMED"]})
+
+    # EVD-049: different series with same (authority, operation, unit) are two distinct economic units.
+    add("positive", cl_p4, "The economic unit is (series, source authority, original operation, delivered unit), where the series is the asset or funding series that the source authority records.",
+        [row(series="KNC-GENESIS", net="30"),
+         row(series="OTHER-SERIES", funding="other", funder="funder:2", net="50")],
+        expect={"status": "ok", "value": [out_entry(useful=2, funders=1, net="30")]})
 
     return c
 
@@ -1911,11 +2253,16 @@ def build_cases():
     c = []
     n = 0
 
-    def add(kind, clause, quote, slug, facts, expect=None, open_text=None, allow=None):
+    def add(kind, clause, quote, slug, facts, expect=None, open_text=None, allow=None, regression=None):
         nonlocal n
         n += 1
         c.append(case(f"CAS-{n:03d}", kind, clause, quote, "case.evaluate",
-                      {"slug": slug, "facts": facts}, expect, open_text, allow))
+                      {"slug": slug, "facts": facts}, expect, open_text, allow, regression))
+
+    cl_conf = "CONFORMANCE.md, Comparison rule"
+    q_type = 'Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `"800"` is not 800. An empty text is malformed.'
+    q_miss = "A field that is absent or `null` is missing. It is never zero, false or empty."
+    q_contra = "One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it."
 
     kind_map = {
         "MATCH": "positive",
@@ -1937,99 +2284,204 @@ def build_cases():
                 expect={"status": "ok", "value": {"result": label}},
             )
 
-    # Wrong types: true against 1, 1 against true, "800" against 800, 0 against false.
+    # CAS-028..CAS-031 (OP-23 settled): wrong types refused as MALFORMED.
     pay_true_vs_1 = dict(vectors["payment"]["examples"]["MATCH"])
     pay_true_vs_1["debits_through_retry"] = True
-    add("negative", "vectors.json payment.required (debits_through_retry expects 1)",
-        "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
-        "payment", pay_true_vs_1,
-        open_text="Boolean true must not match integer 1, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-        allow=[
-            {"status": "ok", "value": {"result": "CONTRADICTION"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    add("negative", cl_conf, q_type, "payment", pay_true_vs_1,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
     stand_1_vs_true = dict(vectors["standing"]["examples"]["MATCH"])
     stand_1_vs_true["grant_live"] = 1
-    add("negative", "vectors.json standing.required (grant_live expects true)",
-        "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
-        "standing", stand_1_vs_true,
-        open_text="Integer 1 must not match boolean true, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-        allow=[
-            {"status": "ok", "value": {"result": "CONTRADICTION"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    add("negative", cl_conf, q_type, "standing", stand_1_vs_true,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
     stand_str_vs_int = dict(vectors["standing"]["examples"]["MATCH"])
     stand_str_vs_int["ceiling_at_commit"] = "800"
-    add("negative", "vectors.json standing.required (ceiling_at_commit expects 800)",
-        "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
-        "standing", stand_str_vs_int,
-        open_text='String "800" must not match integer 800, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.',
-        allow=[
-            {"status": "ok", "value": {"result": "CONTRADICTION"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    add("negative", cl_conf, q_type, "standing", stand_str_vs_int,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
     stand_false_vs_0 = dict(vectors["standing"]["examples"]["MATCH"])
     stand_false_vs_0["postings_at_commit"] = False
-    add("negative", "vectors.json standing.required (postings_at_commit expects 0)",
-        "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
-        "standing", stand_false_vs_0,
-        open_text="Boolean false must not match integer 0, leaving open whether case.evaluate returns CONTRADICTION or refuses the wrong type as MALFORMED.",
-        allow=[
-            {"status": "ok", "value": {"result": "CONTRADICTION"}},
-            {"status": "refused", "class": ["MALFORMED"]},
-        ])
+    add("negative", cl_conf, q_type, "standing", stand_false_vs_0,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
-    # Missing field (omitted instead of null).
+    # CAS-032 (OP-24 settled): missing key is a missing fact -> INCONCLUSIVE.
     stand_missing = dict(vectors["standing"]["examples"]["MATCH"])
     del stand_missing["reason"]
-    add("unresolved", "vectors.json standing.instructions",
-        "Use null for unavailable evidence. Compare observations with evaluate(slug, facts).",
-        "standing", stand_missing,
-        open_text="vectors.json says to use null for unavailable evidence without stating whether an omitted key yields INCONCLUSIVE or is refused as MALFORMED/INCOMPLETE.",
-        allow=[
-            {"status": "ok", "value": {"result": "INCONCLUSIVE"}},
-            {"status": "refused", "class": ["MALFORMED", "INCOMPLETE"]},
-            {"status": "unresolved", "class": ["INCOMPLETE"]},
-        ])
+    add("unresolved", cl_conf, q_miss, "standing", stand_missing,
+        expect={"status": "ok", "value": {"result": "INCONCLUSIVE"}})
 
-    # Extra field in facts.
+    # CAS-033 (OP-24 settled): extra key refused as MALFORMED.
     stand_extra = dict(vectors["standing"]["examples"]["MATCH"])
     stand_extra["extra_field"] = "unexpected"
-    add("positive", "vectors.json standing.required",
-        "Compare observations with evaluate(slug, facts).",
-        "standing", stand_extra,
-        open_text="Neither vectors.json nor INTERFACE.md states whether extra keys in facts are ignored (MATCH) or refused (MALFORMED/UNSUPPORTED).",
-        allow=[
-            {"status": "ok", "value": {"result": "MATCH"}},
-            {"status": "refused", "class": ["MALFORMED", "UNSUPPORTED"]},
-        ])
+    add("negative", cl_conf, q_type, "standing", stand_extra,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
-    # Both a contradiction AND a null in the same facts.
+    # CAS-034 (OP-25 settled + XD-005): contradiction + null -> CONTRADICTION.
     stand_both = dict(vectors["standing"]["examples"]["CONTRADICTION"])
     stand_both["enforcement"] = None
-    add("unresolved", "CORE-103 ER-03",
-        "A single authoritative counterexample can refute a conjunction.",
-        "standing", stand_both,
-        open_text="When one field contradicts and another is null, ER-03 supports CONTRADICTION while a missing-first check returns INCONCLUSIVE.",
-        allow=[
-            {"status": "ok", "value": {"result": "CONTRADICTION"}},
-            {"status": "ok", "value": {"result": "INCONCLUSIVE"}},
-        ])
+    add("negative", cl_conf, q_contra, "standing", stand_both,
+        expect={"status": "ok", "value": {"result": "CONTRADICTION"}},
+        regression="XD-005")
 
-    # Unknown slug.
+    # CAS-035 (OP-26 settled): unknown slug refused as UNSUPPORTED.
     add("negative", "INTERFACE.md, case.evaluate",
         "`slug`, `facts` for one of the nine published cases",
         "unknown-case", {},
-        open_text="INTERFACE.md does not specify whether an unknown case slug returns refused (UNSUPPORTED/MALFORMED) or status unsupported.",
-        allow=[
-            {"status": "refused", "class": ["UNSUPPORTED", "MALFORMED"]},
-            {"status": "unsupported"},
-        ])
+        expect={"status": "refused", "class": ["UNSUPPORTED"]})
+
+    # --- New cases (CAS-036..CAS-039) ---
+    # CAS-036 (XD-005): contradiction + omitted key -> CONTRADICTION.
+    stand_both_omit = dict(vectors["standing"]["examples"]["CONTRADICTION"])
+    del stand_both_omit["enforcement"]
+    add("negative", cl_conf, q_contra, "standing", stand_both_omit,
+        expect={"status": "ok", "value": {"result": "CONTRADICTION"}},
+        regression="XD-005")
+
+    # CAS-037: empty string is malformed.
+    stand_empty = dict(vectors["standing"]["examples"]["MATCH"])
+    stand_empty["reason"] = ""
+    add("negative", cl_conf, q_type, "standing", stand_empty,
+        expect={"status": "refused", "class": ["MALFORMED"]})
+
+    # CAS-038: negative integer is malformed.
+    stand_neg = dict(vectors["standing"]["examples"]["MATCH"])
+    stand_neg["ceiling_at_commit"] = -1
+    add("negative", cl_conf, q_type, "standing", stand_neg,
+        expect={"status": "refused", "class": ["MALFORMED"]})
+
+    # CAS-039: integer above 9007199254740991 is malformed.
+    stand_big = dict(vectors["standing"]["examples"]["MATCH"])
+    stand_big["ceiling_at_commit"] = 9007199254740992
+    add("negative", cl_conf, q_type, "standing", stand_big,
+        expect={"status": "refused", "class": ["MALFORMED"]})
 
     return c
+
+
+# ---------------------------------------------------------------------------
+# 7. basis.json (published portable evidentiary basis vectors, section 4)
+# ---------------------------------------------------------------------------
+def build_basis():
+    def compute_basis(offer, selected_rail):
+        stripped = {k: v for k, v in offer.items() if k not in ("sequence", "expires")}
+        if selected_rail is None:
+            rail_obj = None
+        else:
+            rail_obj = {
+                "rail_id": selected_rail["rail_id"],
+                "asset_id": selected_rail["asset_id"],
+                "exponent": selected_rail["exponent"],
+                "proof_policy": selected_rail["proof_policy"],
+                "finality": selected_rail["finality"],
+            }
+        canonical_payload = jcs_serialize([stripped, rail_obj])
+        raw_bytes = b"WWAP-SERVICE/0.1/basis\x00" + canonical_payload.encode("utf-8")
+        digest = "sha256:" + hashlib.sha256(raw_bytes).hexdigest()
+        return rail_obj, canonical_payload, raw_bytes.hex(), digest
+
+    paid_offer = base_offer()
+    rail5, paid_canon, paid_hex, paid_basis = compute_basis(paid_offer, paid_offer["rails"][0])
+
+    free_offer = base_offer(rails=[])
+    _, free_canon, free_hex, free_basis = compute_basis(free_offer, None)
+
+    clause = "PROFILE.md section 4, Evidence scope"
+    quote = (
+        "Its portable reference is `sha256:` and the lowercase hexadecimal SHA-256 of the ASCII text "
+        "`WWAP-SERVICE/0.1/basis`, one zero byte, and the canonical form of the array "
+        "`[offer without sequence and expires, rail]`, where `rail` is an object with the five members or `null`."
+    )
+    return {
+        "schema": "WWAA-IMPL-BASIS-VECTORS/0.1",
+        "profile": PROFILE,
+        "clause": clause,
+        "quote": quote,
+        "vectors": [
+            {
+                "id": "BAS-001",
+                "description": "Paid service offer from PROFILE.md section 2 with its KNC-GENESIS clearing rail.",
+                "clause": clause,
+                "quote": quote,
+                "input": {
+                    "offer": paid_offer,
+                    "rail": rail5,
+                },
+                "canonical_payload": paid_canon,
+                "bytes_hex": paid_hex,
+                "basis": paid_basis,
+            },
+            {
+                "id": "BAS-002",
+                "description": "Free service offer (empty rails list) with null selected rail.",
+                "clause": clause,
+                "quote": quote,
+                "input": {
+                    "offer": free_offer,
+                    "rail": None,
+                },
+                "canonical_payload": free_canon,
+                "bytes_hex": free_hex,
+                "basis": free_basis,
+            },
+        ],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Quote and case verification
+# ---------------------------------------------------------------------------
+def resolve_doc_for_clause(clause):
+    for prefix, path in SOURCE_DOCS.items():
+        if clause.startswith(prefix):
+            return prefix, path
+    raise ValueError(f"Clause does not start with a known document name: {clause!r}")
+
+
+def verify_all(files, basis_doc):
+    doc_cache = {}
+
+    def get_text(prefix, path):
+        if prefix not in doc_cache:
+            doc_cache[prefix] = path.read_text(encoding="utf-8")
+        return doc_cache[prefix]
+
+    seen_ids = set()
+    reg_re = re.compile(r"^XD-\d{3}$")
+    quote_count = 0
+
+    for fname, cases, _extra in files:
+        for item in cases:
+            cid = item["id"]
+            assert cid not in seen_ids, f"Duplicate case id: {cid}"
+            seen_ids.add(cid)
+            assert item["kind"] in ("positive", "negative", "unresolved"), f"Bad kind in {cid}"
+            if "regression" in item:
+                assert isinstance(item["regression"], str) and reg_re.match(item["regression"]), (
+                    f"Bad regression tag in {cid}: {item['regression']!r}"
+                )
+            has_open = "open" in item
+            has_expect = "expect" in item
+            assert has_open != has_expect, f"{cid}: must have exactly one of expect or open"
+            if has_open:
+                assert isinstance(item.get("allow"), list) and len(item["allow"]) >= 2, f"{cid}: bad allow"
+            prefix, path = resolve_doc_for_clause(item["clause"])
+            text = get_text(prefix, path)
+            quote = item["quote"]
+            assert isinstance(quote, str) and len(quote) > 0, f"{cid}: empty quote"
+            assert quote in text, (
+                f"{cid} ({fname}): quote not found verbatim in {prefix}:\n  clause={item['clause']!r}\n  quote={quote!r}"
+            )
+            quote_count += 1
+
+    # Verify basis.json quotes too.
+    for vec in [basis_doc] + basis_doc["vectors"]:
+        prefix, path = resolve_doc_for_clause(vec["clause"])
+        text = get_text(prefix, path)
+        assert vec["quote"] in text, f"basis.json quote not found verbatim in {prefix}: {vec['quote']!r}"
+        quote_count += 1
+
+    return quote_count
 
 
 def write_fixture(filename, cases, extra=None):
@@ -2047,6 +2499,23 @@ def write_fixture(filename, cases, extra=None):
 
 
 def main():
+    global HERE
+    if sys.argv[1:] == ["--check"]:
+        checked_in = HERE
+        with tempfile.TemporaryDirectory() as folder:
+            HERE = Path(folder)
+            build()
+            stale = [p.name for p in HERE.iterdir() if p.read_bytes() != (checked_in / p.name).read_bytes()]
+        if stale:
+            sys.exit("Stale fixtures: " + ", ".join(sorted(stale)))
+        return
+    if sys.argv[1:]:
+        sys.exit("usage: make.py [--check]")
+    build()
+
+
+def build():
+    verify_rfc8032_keys()
     sig_cases, rfc_vectors = build_signature()
     files = [
         ("canonical.json", build_canonical(), None),
@@ -2056,20 +2525,35 @@ def main():
         ("evidence.json", build_evidence(), None),
         ("cases.json", build_cases(), None),
     ]
+    basis_doc = build_basis()
+    quote_count = verify_all(files, basis_doc)
+
     total = 0
     total_open = 0
+    total_reg = 0
     for name, cases, extra in files:
         write_fixture(name, cases, extra)
         by_kind = {"positive": 0, "negative": 0, "unresolved": 0}
         n_open = 0
+        n_reg = 0
         for item in cases:
             by_kind[item["kind"]] += 1
             if "open" in item:
                 n_open += 1
+            if "regression" in item:
+                n_reg += 1
         total += len(cases)
         total_open += n_open
-        print(f"{name:16s} total={len(cases):3d}  pos={by_kind['positive']:2d}  neg={by_kind['negative']:2d}  unres={by_kind['unresolved']:2d}  open={n_open:2d}")
-    print(f"{'TOTAL':16s} total={total:3d}  open={total_open:2d}")
+        total_reg += n_reg
+        print(f"{name:16s} total={len(cases):3d}  pos={by_kind['positive']:2d}  neg={by_kind['negative']:2d}  unres={by_kind['unresolved']:2d}  open={n_open:2d}  reg={n_reg:2d}")
+
+    basis_path = HERE / "basis.json"
+    with basis_path.open("w", encoding="utf-8") as fh:
+        json.dump(basis_doc, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+
+    print(f"{'basis.json':16s} vectors={len(basis_doc['vectors'])}")
+    print(f"{'TOTAL':16s} total={total:3d}  open={total_open:2d}  reg={total_reg:2d}  quotes_verified={quote_count}")
 
 
 if __name__ == "__main__":

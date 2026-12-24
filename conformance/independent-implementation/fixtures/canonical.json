@@ -117,149 +117,104 @@
     {
       "id": "CAN-008",
       "kind": "positive",
-      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
-      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
-        "raw": "{\"max\":9007199254740991,\"min\":-9007199254740991,\"zero\":0}"
+        "raw": "{\"max\":9007199254740991,\"zero\":0}"
       },
       "expect": {
         "status": "ok",
         "value": {
-          "bytes": "7b226d6178223a393030373139393235343734303939312c226d696e223a2d393030373139393235343734303939312c227a65726f223a307d"
+          "bytes": "7b226d6178223a393030373139393235343734303939312c227a65726f223a307d"
         }
       }
     },
     {
       "id": "CAN-009",
-      "kind": "unresolved",
-      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
-      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"n\":9007199254740992}"
       },
-      "open": "RFC 8785 serializes 2^53 as 9007199254740992, while I-JSON validation rejects integers outside [-(2^53)+1, (2^53)-1].",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "bytes": "7b226e223a393030373139393235343734303939327d"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAN-010",
-      "kind": "unresolved",
-      "clause": "PROFILE.md section 2, paragraph after table",
-      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"n\":1.0}"
       },
-      "open": "General RFC 8785 serializes 1.0 as 1, while applying the pilot no-floats rule inside canonical refuses it.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "bytes": "7b226e223a317d"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAN-011",
-      "kind": "unresolved",
-      "clause": "PROFILE.md section 2, paragraph after table",
-      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"n\":1e3}"
       },
-      "open": "General RFC 8785 serializes 1e3 as 1000, while applying the pilot no-floats rule inside canonical refuses it.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "bytes": "7b226e223a313030307d"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAN-012",
-      "kind": "unresolved",
-      "clause": "PROFILE.md section 2, paragraph after table",
-      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"n\":1.5}"
       },
-      "open": "General RFC 8785 serializes 1.5 as 1.5, while applying the pilot no-floats rule inside canonical refuses it.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "bytes": "7b226e223a312e357d"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAN-013",
-      "kind": "unresolved",
-      "clause": "wwaa-master-specification-v5.6.2.md ref [160]",
-      "quote": "I-JSON validation, ECMAScript number serialization and UTF-16 property ordering.",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"n\":-0}"
       },
-      "open": "RFC 8785 normalizes -0 to 0, while a strict integer-only pilot canonicalizer may refuse -0.",
-      "allow": [
-        {
-          "status": "ok",
-          "value": {
-            "bytes": "7b226e223a307d"
-          }
-        },
-        {
-          "status": "refused",
-          "class": [
-            "MALFORMED"
-          ]
-        }
-      ]
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
     },
     {
       "id": "CAN-014",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, paragraph after table",
-      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":1,\"a\":2}"
@@ -274,8 +229,8 @@
     {
       "id": "CAN-015",
       "kind": "negative",
-      "clause": "PROFILE.md section 2, paragraph after table",
-      "quote": "The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":1,\"\\u0061\":2}"
@@ -306,8 +261,8 @@
     {
       "id": "CAN-017",
       "kind": "negative",
-      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
-      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":1,}"
@@ -322,8 +277,8 @@
     {
       "id": "CAN-018",
       "kind": "negative",
-      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
-      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":"
@@ -338,8 +293,8 @@
     {
       "id": "CAN-019",
       "kind": "negative",
-      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
-      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":NaN}"
@@ -354,11 +309,75 @@
     {
       "id": "CAN-020",
       "kind": "negative",
-      "clause": "wwaa-master-specification-v5.6.2.md folio 108 and ref [160]",
-      "quote": "Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(sort_keys=True) is not a general JCS implementation; Unicode key ordering and numeric rules differ.",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
       "op": "canonical",
       "input": {
         "raw": "{\"a\":1} {\"b\":2}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-021",
+      "kind": "negative",
+      "clause": "INTERFACE.md, Operations (canonical)",
+      "quote": "`raw`: JSON text whose numbers follow the number rule of the profile",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":-1}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-022",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Canonical form and signature",
+      "quote": "The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"a\":{\"x\":1,\"x\":2}}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-023",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":01}"
+      },
+      "expect": {
+        "status": "refused",
+        "class": [
+          "MALFORMED"
+        ]
+      }
+    },
+    {
+      "id": "CAN-024",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2, Fields (Every number)",
+      "quote": "An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused.",
+      "op": "canonical",
+      "input": {
+        "raw": "{\"n\":+1}"
       },
       "expect": {
         "status": "refused",
