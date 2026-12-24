@@ -2,7 +2,7 @@
 
 **WWAA review proposal · 23 December 2026 · No release or production qualification**
 
-[Service profile](PROFILE.md) · [Nine integration examinations](CONFORMANCE.md) · [Combined review Markdown](WWAA-CORE-104-review.md) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md)
+[Service profile](PROFILE.md) · [Nine integration examinations](CONFORMANCE.md) · [Combined review Markdown](WWAA-CORE-104-review.md) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md)
 
 An agent needs a second opinion on a refund. It knows the question and the evidence it can disclose. It need not know the examiner's name, their software, or the name of a clearing provider. It asks for a capability, finds compatible offers, and compares the evidence for each. After the work, a different customer may learn that this examiner has correctly detected similar mistakes, within the first customer's disclosure limits.
 

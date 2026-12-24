@@ -87,6 +87,8 @@ def manifests():
                ("README", "INTEGRATION", "MATRIX", "RESEARCH", "CONFORMANCE")]
     entries.extend(proposal.parent / "service-discovery" / f"{name}.md" for name in
                    ("README", "PROFILE", "CONFORMANCE"))
+    entries.extend((proposal.parent / "independent-implementation").glob("*.md"))
+    entries.extend((SPEC / "conformance/independent-implementation").rglob("*.md"))
     for path in [*ROOT.glob("*.md"), *entries, proposal / "README.md", proposal / "CONFORMANCE.md",
                  ROOT / "downstream" / "EXCHANGE.md"]:
         for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
@@ -559,6 +561,7 @@ def main():
         run(SPEC, sys.executable, "-B", "composition/coverage/coverage.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--check")
         run(SPEC, sys.executable, "-B", "composition/test_service_discovery.py", "-q")
+        run(SPEC, sys.executable, "-B", "composition/test_independent_implementation.py", "-q")
         run(SPEC, sys.executable, "-B", "composition/build_reliance.py", "--services", "--check")
         run(SPEC, sys.executable, "-B", "composition/trace_requirements.py", "--check")
     rows, edges = read("register.json"), read("graph.json")

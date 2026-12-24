@@ -33,7 +33,7 @@ def local(path):
 
 
 def passed(data, result, row):
-    """L3 needs one result with every direction between two sources and nothing failed or open."""
+    """L3 needs one result with every direction between two sources and nothing failed or open, handovers included."""
     name = row["id"]
     wanted = set(row["implementations"])
     require(len(wanted) >= 2, f"{name}: L3 needs two implementations")
@@ -51,6 +51,10 @@ def passed(data, result, row):
         require(not signers or wanted <= signers, f"{name}: {who} did not read every signer")
         seen[who] = {(r["case_id"], r["signer"]) for r in mine}
     require(len({frozenset(v) for v in seen.values()}) == 1, f"{name}: the implementations had different cases")
+    if any(op.startswith("directory.") for op in row["operations"]):
+        for pair in ((a, b) for a in wanted for b in wanted if a != b):
+            states = [h["outcome"] for h in data["handovers"] if (h["from_impl"], h["to_impl"]) == pair]
+            require(states and set(states) == {"pass"}, f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
 
 
 def shown(data, dimension):

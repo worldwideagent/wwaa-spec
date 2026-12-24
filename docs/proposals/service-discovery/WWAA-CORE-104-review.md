@@ -1,34 +1,48 @@
-<a id="review-index"></a>
+<a id="candidate-index"></a>
 
-# WWAA / CORE-104 review working copy
+# WWAA / CORE-104 and CORE-105 review candidate
 
-**For integration review only.** This copy combines the v5.6.2 economic review draft with proposed changes. It creates no release or new wire authority.
+**For integration review only.** This copy combines the proposed integration edition v5.6.3, which holds CORE-101 to CORE-103, with the proposed CORE-104, the profile WWAP-SERVICE/0.1 and CORE-105. It creates no release, no ratified rule and no new wire authority.
 
-[Original Markdown](../../v5.6.2/wwaa-master-specification-v5.6.2.md) · [Original PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf)
+[Original Markdown](../../v5.6.3/wwaa-master-specification-v5.6.3.md) · [Original PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf)
 
-The original 815 folios keep their order and identifiers. PDF references open the original edition. Review inserts have separate labels and source links.
+The original 865 folios keep their order and identifiers. PDF references open the original edition. Review inserts have separate labels and source links.
 
 | After folio | Review insert | Source |
 | --- | --- | --- |
-| [37a](#page-37a) | [CORE-103 / Evidence and reliance](#insert-core-103) | [Markdown](../evidence-reliance/README.md) |
-| [37a](#page-37a) | [CORE-104 / Discover services and reward useful work](#insert-core-104) | [Markdown](README.md) |
-| [39a](#page-39a) | [Participant choice and bounded uncertainty](#insert-choice) | [Markdown](../uncertainty/README.md) |
-| [42b](#page-42b) | [Applying CORE-103 across the master specification](#insert-integration) | [Markdown](../evidence-reliance/INTEGRATION.md) |
-| [51a](#page-51a) | [CORE-102 / Temporal Standing](#insert-core-102) | [Markdown](../temporal-standing/README.md) |
+| [37m](#page-37m) | [CORE-104 / Discover services and reward useful work](#insert-core-104) | [Markdown](README.md) |
+| [37m](#page-37m) | [CORE-105 / Independent implementation and interoperability conformance](#insert-core-105) | [Markdown](../independent-implementation/README.md) |
+| [42e](#page-42e) | [Applying CORE-104 and CORE-105 across the master specification](#insert-independent-integration) | [Markdown](../independent-implementation/INTEGRATION.md) |
 | [265](#page-265) | [WWAP-SERVICE/0.1 / Service and settlement discovery](#insert-service-profile) | [Markdown](PROFILE.md) |
-| [395](#page-395) | [Private evidence and independent review](#insert-private-review) | [Markdown](../uncertainty/REVIEW.md) |
-| [438a](#page-438a) | [WWAP-RECONCILE/0.1-draft](#insert-partitions) | [Markdown](../../../research/partition-reconciliation/PROPOSAL.md) |
-| [553a](#page-553a) | [What can the next participant rely on?](#insert-matrix) | [Markdown](../evidence-reliance/MATRIX.md) |
-| [558a](#page-558a) | [Temporal Standing conformance histories](#insert-standing-cases) | [Markdown](../temporal-standing/CONFORMANCE.md) |
-| [558a](#page-558a) | [How to challenge a reliance decision](#insert-reliance-cases) | [Markdown](../evidence-reliance/CONFORMANCE.md) |
-| [558a](#page-558a) | [Nine ways to build on WWAP](#insert-service-cases) | [Markdown](CONFORMANCE.md) |
-| [748d](#page-748d) | [What a participant can establish](#insert-research) | [Markdown](../evidence-reliance/RESEARCH.md) |
+| [558h](#page-558h) | [Nine ways to build on WWAP](#insert-service-cases) | [Markdown](CONFORMANCE.md) |
+| [558h](#page-558h) | [Qualification matrix](#insert-qualification) | [Markdown](../../../conformance/independent-implementation/QUALIFICATION-MATRIX.md) |
 
 ---
 
+<a id="review-index"></a>
+
+# WWAA Master Specification v5.6.3 / Proposed integration edition
+
+Proposed for review only. This edition has not been ratified. [PDF, 865 pages](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf) · [Chapters](../../v5.6.3/chapters/README.md)
+
+| After | New folios | Insert |
+| --- | --- | --- |
+| [37b](#page-37b) | 37c | [Three shared rules for decisions that depend on others](#page-37c) |
+| [37b](#page-37b) | 37d–37h | [CORE-102 / Temporal Standing](#page-37d) |
+| [37b](#page-37b) | 37i–37m | [CORE-103 / Evidence and reliance](#page-37i) |
+| [39a](#page-39a) | 39b–39g | [Participant choice and bounded uncertainty](#page-39b) |
+| [42b](#page-42b) | 42c–42e | [Applying CORE-103 across the master specification](#page-42c) |
+| [395](#page-395) | 395a–395f | [Private evidence and independent review](#page-395a) |
+| [438a](#page-438a) | 438b–438e | [WWAP-RECONCILE/0.1-draft](#page-438b) |
+| [553a](#page-553a) | 553c–553g | [What can the next participant rely on?](#page-553c) |
+| [553a](#page-553a) | 553h–553l | [What evidence shows, for each consequence](#page-553h) |
+| [558a](#page-558a) | 558b–558e | [Temporal Standing conformance histories](#page-558b) |
+| [558a](#page-558a) | 558f–558h | [How to challenge a reliance decision](#page-558f) |
+| [748d](#page-748d) | 748e–748g | [What a participant can establish](#page-748e) |
+
 # WWAA Master Specification v5.6.2 / Economic review draft
 
-**21 December 2026** · VOUCH-LIQUIDITY/0.1 · Proposed only. [Integrated reading copy, 815 pages](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf)
+**21 December 2026** · VOUCH-LIQUIDITY/0.1 · Proposed only. [Integrated reading copy, 815 pages](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf)
 
 <a id="liquidity"></a>
 
@@ -75,7 +89,7 @@ The original 815 folios keep their order and identifiers. PDF references open th
 
 ## WWAA v5.6.2
 
-**Edition guide** · [Folio 0c](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=1) · v5.6.2 review
+**Edition guide** · [Folio 0c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=1) · v5.6.2 review
 
 **KNC liquidity and the economics of verified work**
 
@@ -107,7 +121,7 @@ A verifier can earn every unit that the next buyer needs. The system still has a
 
 ## How to read this revision
 
-**Edition guide** · [Folio 0d](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=2) · v5.6.2 review
+**Edition guide** · [Folio 0d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=2) · v5.6.2 review
 
 **This review carries the proposed compositional-correctness edition forward. It gives a monetary policy claim the same burden of proof as a booking, refund or other cross-authority decision.**
 
@@ -139,7 +153,7 @@ Each insert has a persistent folio in the PDF and a page anchor in Markdown. Ref
 
 Engineering Draft 0.1 · 21 December 2026 · Pending publisher incorporation
 
-[Inherited edition within the integrated reading copy](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf) · [Chapter files](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/README.md) · [Checksums](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/SHA256SUMS)
+[Inherited edition within the integrated reading copy](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf) · [Chapter files](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/README.md) · [Checksums](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/SHA256SUMS)
 
 This proposal retains the 748 numbered leaves of the [published v5.6 edition](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6/README.md). Lettered leaves insert the proposed text beside the applicable transitions. The original numbering and section keys remain stable. PDF links resolve to physical pages. The original publication remains authoritative for v5.6.
 
@@ -332,7 +346,7 @@ The map below uses the preserved v5.6 folio numbers.
 
 ## World Wide Agent Architecture
 
-<sub>Proposed v5.6.1 · Edition guide · [Folio 0a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=3) · section key `v561_0a`</sub>
+<sub>Proposed v5.6.1 · Edition guide · [Folio 0a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=3) · section key `v561_0a`</sub>
 
 ### WWAA Master Specification
 
@@ -361,7 +375,7 @@ Related folios · [1](#page-1) · [3](#page-3) · [37](#page-37) · [748](#page-
 
 ## Where decisions meet
 
-<sub>Proposed v5.6.1 · Edition guide · [Folio 0b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=4) · section key `v561_0b`</sub>
+<sub>Proposed v5.6.1 · Edition guide · [Folio 0b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=4) · section key `v561_0b`</sub>
 
 ### Reading the proposed text
 
@@ -389,7 +403,7 @@ Related folios · [37a](#page-37a) · [38a](#page-38a) · [39a](#page-39a) · [4
 
 ## World Wide Agent Architecture
 
-<sub>[PDF page 1](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=5) · section key `cover`</sub>
+<sub>[PDF page 1](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=5) · section key `cover`</sub>
 
 **Proposed v5.6.1 application** · [0a / World Wide Agent Architecture](#page-0a)
 
@@ -420,7 +434,7 @@ Proposed architecture and implementation blueprint. No production certification 
 
 ## Manifesto / return agency to the participants
 
-<sub>[PDF page 2](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=6) · section key `manifesto`</sub>
+<sub>[PDF page 2](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=6) · section key `manifesto`</sub>
 
 Make platform functions replaceable services, with participants controlling their terms, evidence and decisions.
 
@@ -445,7 +459,7 @@ This manifesto synthesizes the WWAA architecture and economic proposals \[[82](#
 
 ## The intent / decentralize the platform
 
-<sub>[PDF page 3](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=7) · section key `platform_intent`</sub>
+<sub>[PDF page 3](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=7) · section key `platform_intent`</sub>
 
 **Proposed v5.6.1 application** · [0a / World Wide Agent Architecture](#page-0a)
 
@@ -473,7 +487,7 @@ This is the project's economic direction. Fee observations, technical guarantees
 
 ## Four commitments / atoms, bits and fleets
 
-<sub>[PDF page 4](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=8) · section key `economic_four_laws`</sub>
+<sub>[PDF page 4](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=8) · section key `economic_four_laws`</sub>
 
 Reward demonstrated service, bind new royalties to use, price exclusive claims and fund the risks imposed on others.
 
@@ -496,7 +510,7 @@ WWAA-ECONOMICS/1.1 is the prospective charter profile, adding the explicit benef
 
 ## Reward the work; maintain the world
 
-<sub>[PDF page 5](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=9) · section key `economic_material_intent`</sub>
+<sub>[PDF page 5](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=9) · section key `economic_material_intent`</sub>
 
 The economic project extends from knowledge to the useful physical state that people and machines create, and the natural systems that make that activity possible.
 
@@ -519,7 +533,7 @@ The intended direction is a market in useful contributions with replaceable inte
 
 ## Human continuity / dignity beyond payroll
 
-<sub>[PDF page 6](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=10) · section key `social_continuity_intent`</sub>
+<sub>[PDF page 6](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=10) · section key `social_continuity_intent`</sub>
 
 A useful automated economy should sustain people through dependency, recovery, disability and old age, while paying the people who provide care.
 
@@ -542,7 +556,7 @@ The Human Continuity Endowment (HCE) extends the Commons purpose to nutrition, h
 
 ## Qualification / establish need, preserve continuity
 
-<sub>[PDF page 7](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=11) · section key `social_continuity_path`</sub>
+<sub>[PDF page 7](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=11) · section key `social_continuity_path`</sub>
 
 Use an accessible local process with independent checks, clear reasons and a durable support decision.
 
@@ -563,7 +577,7 @@ CARE-ELIGIBILITY/1.0 supplies the decision states and fixtures. WWAP-CARE/1.0 su
 
 ## Enterprise adoption / local policy, portable evidence
 
-<sub>[PDF page 8](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=12) · section key `enterprise_adoption_intent`</sub>
+<sub>[PDF page 8](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=12) · section key `enterprise_adoption_intent`</sub>
 
 An organization can adopt shared evidence and external obligations while retaining an explicit internal compensation model.
 
@@ -588,7 +602,7 @@ Historical execution portability is supported as a capability. The initial profi
 
 ## Portable work / carry evidence of contribution
 
-<sub>[PDF page 9](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=13) · section key `per_intent`</sub>
+<sub>[PDF page 9](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=13) · section key `per_intent`</sub>
 
 Confidential work should leave its contributor with useful, permitted evidence as the work occurs.
 
@@ -613,7 +627,7 @@ WWAP-PER/1.0 adds an optional lifecycle to WWAP-EXECUTION-ATTESTATION/1.0. WWAP-
 
 ## STREETS / a window into the living mesh
 
-<sub>[PDF page 10](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=14) · section key `streets_intent`</sub>
+<sub>[PDF page 10](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=14) · section key `streets_intent`</sub>
 
 One set of rights, evidence and obligations applies whether a counterparty is a person, a program or a cooperative.
 
@@ -638,7 +652,7 @@ The v5.1 audit below retains existing protections and adds the missing interface
 
 ## Primitives at the core / policy at the edge
 
-<sub>[PDF page 11](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=15) · section key `attest_intent`</sub>
+<sub>[PDF page 11](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=15) · section key `attest_intent`</sub>
 
 Communities can verify facts and accept finite responsibility without creating an official class of participants.
 
@@ -663,7 +677,7 @@ Core neutrality preserves authenticated principals, capability checks and tenant
 
 ## Branch choice / carry the obligations with the state
 
-<sub>[PDF page 12](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=16) · section key `fork_intent`</sub>
+<sub>[PDF page 12](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=16) · section key `fork_intent`</sub>
 
 A participant should be able to change compatible infrastructure while retaining usable evidence, accepted rights and access to actual resources.
 
@@ -687,7 +701,7 @@ The branch profiles concern operation continuity, allocation and recovery. Gover
 
 ## From a useful workflow to a verifiable network
 
-<sub>[PDF page 13](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=17) · section key `v53_intent`</sub>
+<sub>[PDF page 13](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=17) · section key `v53_intent`</sub>
 
 HIA, HireTenure and Virideon provide the proposed application path; explicit authority and cryptographic agility provide the engineering boundary.
 
@@ -712,7 +726,7 @@ Chapters 35–37 describe an integration design and its evidence requirements. R
 
 ## Resilience when a cryptographic assumption changes
 
-<sub>[PDF page 14](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=18) · section key `v54_intent`</sub>
+<sub>[PDF page 14](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=18) · section key `v54_intent`</sub>
 
 A useful network must be able to change its protection without losing its records, owners or obligations.
 
@@ -736,7 +750,7 @@ Chapter 38 governs the revised cryptographic deployment profiles. A deployment m
 
 ## Close the shelter / preserve the promise
 
-<sub>[PDF page 15](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=19) · section key `v55_intent`</sub>
+<sub>[PDF page 15](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=19) · section key `v55_intent`</sub>
 
 Holding money for a customer must protect the agreed claim without turning the hold into a private exemption.
 
@@ -760,7 +774,7 @@ Chapter 39 defines the accounting rules. Chapter 40 applies them to outstanding 
 
 ## Document map / concept and shared contracts
 
-<sub>[PDF page 16](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=20) · section key `guide`</sub>
+<sub>[PDF page 16](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=20) · section key `guide`</sub>
 
 One master for the full WWAA/P ecosystem, with proposed requirements, examples and explicit research boundaries.
 
@@ -799,7 +813,7 @@ Engineering Draft 0.1  /  CORE-01–100 and DEC-01–226. The PDF is authoritati
 
 ## Document map / services and technical execution
 
-<sub>[PDF page 17](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=21) · section key `guide_technical`</sub>
+<sub>[PDF page 17](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=21) · section key `guide_technical`</sub>
 
 Knowledge, compute, trade, care, natural systems and continuity share one implementation and recovery plan.
 
@@ -839,7 +853,7 @@ The PDF has linked contents and page bookmarks. Source references appear in brac
 
 ## Document map / the v5.3 additions
 
-<sub>[PDF page 18](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=22) · section key `guide_v53`</sub>
+<sub>[PDF page 18](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=22) · section key `guide_v53`</sub>
 
 Use this map to locate the workflow, cryptographic and model requirements introduced in v5.3.
 
@@ -870,7 +884,7 @@ The public repository includes a Markdown edition and a page index. The PDF carr
 
 ## Document map / v5.4 cryptographic resilience
 
-<sub>[PDF page 19](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=23) · section key `guide_v54`</sub>
+<sub>[PDF page 19](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=23) · section key `guide_v54`</sub>
 
 Follow the new target from source assessment through signing, confidentiality, hardware evidence and migration.
 
@@ -899,7 +913,7 @@ The versioned chapters retain earlier assurance labels and qualification limits.
 
 ## Document map / v5.5 conserved decay
 
-<sub>[PDF page 20](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=24) · section key `guide_v55`</sub>
+<sub>[PDF page 20](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=24) · section key `guide_v55`</sub>
 
 Follow the adopted asset from exact accounting to protected holds, public funds and one-time fee credits.
 
@@ -928,7 +942,7 @@ Chapters 36 and 38 define the v5.4 cryptographic profile. The accounting rules i
 
 ## Document map / audit and decomposition
 
-<sub>[PDF page 21](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=25) · section key `guide_agent`</sub>
+<sub>[PDF page 21](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=25) · section key `guide_agent`</sub>
 
 The same master supports concept review, service implementation and a consistency audit.
 
@@ -970,7 +984,7 @@ Appendices A–BF contain contracts and fixtures. Chapter 40 adds receipt exampl
 
 ## Five controls that become contestable services
 
-<sub>[PDF page 22](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=26) · section key `platform_chokepoints`</sub>
+<sub>[PDF page 22](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=26) · section key `platform_chokepoints`</sub>
 
 Defanging rent extraction means reducing the ability of any one operator to control the entire transaction.
 
@@ -992,7 +1006,7 @@ A marketplace UI can bundle these services for convenience. Its competitive posi
 
 ## Hosts, drivers and makers / one open market
 
-<sub>[PDF page 23](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=27) · section key `platform_blueprints`</sub>
+<sub>[PDF page 23](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=27) · section key `platform_blueprints`</sub>
 
 Common contract boundaries support distinct services without erasing their operational responsibilities.
 
@@ -1012,7 +1026,7 @@ These are proposed compositions, not transactions performed by this document. Na
 
 ## Compete on the complete cost of coordination
 
-<sub>[PDF page 24](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=28) · section key `platform_costs`</sub>
+<sub>[PDF page 24](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=28) · section key `platform_costs`</sub>
 
 Compare fees using the same transaction denominator, service scope and funding obligations.
 
@@ -1042,7 +1056,7 @@ A 2% coordination charge is not a 98% net margin. Compute includes hardware, ene
 
 ## Keep the replacement platform replaceable
 
-<sub>[PDF page 25](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=29) · section key `platform_exit`</sub>
+<sub>[PDF page 25](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=29) · section key `platform_exit`</sub>
 
 Open interfaces make dependence harder to sustain; concentration still requires active measurement and governance.
 
@@ -1065,7 +1079,7 @@ Monitor concentration in issuers, models, routing, custody, insurers, evidence a
 
 ## Different information needs different bargains
 
-<sub>[PDF page 26](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=30) · section key `publisher_choice`</sub>
+<sub>[PDF page 26](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=30) · section key `publisher_choice`</sub>
 
 Abundant public knowledge and information valued for timing, audience or exclusivity can coexist on the same network.
 
@@ -1087,7 +1101,7 @@ Digital bytes are often non-rival, while strategic utility can be congestion-sen
 
 ## Why should I care?
 
-<sub>[PDF page 27](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=31) · section key `why_care`</sub>
+<sub>[PDF page 27](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=31) · section key `why_care`</sub>
 
 Researchers, publishers, hosts, drivers, merchants and buyers gain different forms of control and utility.
 
@@ -1111,13 +1125,13 @@ Stewards and physical workers also need viable funded service, rights and eviden
 
 ## Trust and incentives reinforce the same service
 
-<sub>[PDF page 28](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=32) · section key `trust_value`</sub>
+<sub>[PDF page 28](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=32) · section key `trust_value`</sub>
 
 Evidence supports confidence; explicit authority limits action; funded obligations reward the work needed to maintain both.
 
 <a id="figure-1"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=32)** · Figure 1. Service, evidence and money are linked by durable identities. Endowments and optional KNC rewards are separate funding channels.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=32)** · Figure 1. Service, evidence and money are linked by durable identities. Endowments and optional KNC rewards are separate funding channels.
 
 | Kind of trust | Evidence the participant can inspect |
 | --- | --- |
@@ -1135,7 +1149,7 @@ The incentive is to supply expertise that remains useful and correctable. Publis
 
 ## VOUCH-COMMONS / shared capital and participation
 
-<sub>[PDF page 29](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=33) · section key `commons_vision`</sub>
+<sub>[PDF page 29](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=33) · section key `commons_vision`</sub>
 
 An optional institutional and monetary profile extends the clearing system with a reserve, grants and a proposed Knowledge Commons Unit (KNC).
 
@@ -1159,7 +1173,7 @@ The model parameters - 30/70 issuance tracks, a 35/45/20 reward allocation, 0.8%
 
 ## A commons needs an accountable steward
 
-<sub>[PDF page 30](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=34) · section key `commons_institutions`</sub>
+<sub>[PDF page 30](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=34) · section key `commons_institutions`</sub>
 
 Institutional trust makes custody, beneficiary rights and mission continuity reviewable alongside the protocol.
 
@@ -1183,7 +1197,7 @@ The Anthropic Public Benefit Fund and Long-Term Benefit Trust have different fun
 
 ## NANDA and the emerging agentic web
 
-<sub>[PDF page 31](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=35) · section key `nanda_story`</sub>
+<sub>[PDF page 31](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=35) · section key `nanda_story`</sub>
 
 WWAA enters an active field of discovery, portable agents, trust research and agent commerce; collaboration can accelerate the useful parts.
 
@@ -1205,7 +1219,7 @@ The World Wide Agentic Web initiative describes an open web where people and bus
 
 ## Compare contracts, versions and evidence
 
-<sub>[PDF page 32](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=36) · section key `nanda_comparison`</sub>
+<sub>[PDF page 32](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=36) · section key `nanda_comparison`</sub>
 
 This matrix compares the reviewed NANDA artifacts with the WWAA proposal; it does not claim an exhaustive absence of related work.
 
@@ -1226,13 +1240,13 @@ Terminology is kept consistent with this document: PCT is the proposed Pending C
 
 ## The bridge to build first
 
-<sub>[PDF page 33](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=37) · section key `nanda_bridge`</sub>
+<sub>[PDF page 33](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=37) · section key `nanda_bridge`</sub>
 
 Resolve an agent through an existing ecosystem, then negotiate and enforce the WWAA contract at the application boundary.
 
 <a id="figure-2"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=37)** · Figure 2. Discovery locates a candidate. Capability verification, accepted terms, external settlement and local admission remain explicit transitions.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=37)** · Figure 2. Discovery locates a candidate. Capability verification, accepted terms, external settlement and local admission remain explicit transitions.
 
 | Binding | Required bridge behavior |
 | --- | --- |
@@ -1250,7 +1264,7 @@ Current Index v2 signed-resolution acceptance criteria are proposed; an adapter 
 
 ## Build with existing infrastructure
 
-<sub>[PDF page 34](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=38) · section key `ecosystem`</sub>
+<sub>[PDF page 34](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=38) · section key `ecosystem`</sub>
 
 Partner candidates are selected by the boundary they can help implement, with a concrete first artifact for each conversation.
 
@@ -1271,7 +1285,7 @@ Availability is stated as observed on 19 November 2026. The x402 Foundation is o
 
 ## From manifesto to a credible demonstration
 
-<sub>[PDF page 35](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=39) · section key `opening_path`</sub>
+<sub>[PDF page 35](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=39) · section key `opening_path`</sub>
 
 Make each claim concrete with a small working artifact and a measured participant outcome.
 
@@ -1297,7 +1311,7 @@ For creators and operators, report net earnings and workload. For buyers, report
 
 ## Architecture / executive thesis
 
-<sub>[PDF page 36](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=40) · section key `summary`</sub>
+<sub>[PDF page 36](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=40) · section key `summary`</sub>
 
 A shared authority, evidence and obligation framework connects knowledge, work, care, computation, commerce and planetary stewardship.
 
@@ -1334,7 +1348,7 @@ Start with local utility and a three-tenant P1 mesh. Freeze shared contracts and
 
 ## Master v5.6 / purpose and reading contract
 
-<sub>[PDF page 37](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=41) · section key `master_charter`</sub>
+<sub>[PDF page 37](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=41) · section key `master_charter`</sub>
 
 **Proposed v5.6.1 application** · [0a / World Wide Agent Architecture](#page-0a) · [37a / CORE-COMPOSITION](#page-37a) · [39a / Qualify the enabled combination](#page-39a)
 
@@ -1366,7 +1380,7 @@ Capitalized MUST, MUST NOT, SHOULD and MAY have the BCP 14 interpretation within
 
 ## CORE-COMPOSITION
 
-<sub>Proposed v5.6.1 · Shared contracts · [Folio 37a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=42) · section key `v561_37a`</sub>
+<sub>Proposed v5.6.1 · Shared contracts · [Folio 37a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=42) · section key `v561_37a`</sub>
 
 ### CORE-101 / Preservation of guarantees across interacting systems
 
@@ -1390,165 +1404,11 @@ Related folios · [37](#page-37) · [38](#page-38) · [39](#page-39) · [42](#pa
 
 [Release notes](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/RELEASE.md) · [Rebuild and check](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/BUILD.md) · [Public input audit](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/docs/v5.6.1/BASELINE.md) · [Interaction register](https://github.com/worldwideagent/wwaa-spec/blob/883172921d555d7c9c12002237cd92ab3a8e4e06/composition/README.md)
 
-
----
-
-<a id="insert-core-103"></a>
-
-**Review insert after folio 37a** · [Source](../evidence-reliance/README.md) · [Index](#review-index)
-
-# CORE-103 / Evidence and reliance
-
-**Proposed shared requirement · 23 December 2026 · Integration review**
-
-[Complete review Markdown](../evidence-reliance/WWAA-CORE-103-review.md) · [Application across WWAA](#insert-matrix) · [Conformance](#insert-reliance-cases) · [Research](#insert-research) · [Integration and compatibility](#insert-integration)
-
-A guest and a payment processor see the same signed message from an inn. The guest can establish *the inn reported a cancellation*. The processor needs to know *whether a charge can still land*. Both can agree on the entire message and reasonably make different decisions. If the guest needs a place to sleep, separately funded help can proceed while the processor reconciles the charge.
-
-**Every participant must be able to distinguish what it observed, what follows from those observations, what it accepts on trust and what remains undecided. Before a decision affects someone else, the parties need an agreed response to each material gap.**
-
-Tim Zlomke's [Temporal Standing](#insert-core-102) asks whether an earlier grant still supports this act. The [downstream experiment](../../../composition/DOWNSTREAM.md) showed why a relying party also needs to understand a valid receipt's limits. WWAA proposes the following rule for every enabled profile, including a solo node. It applies to statements made to people as well as decisions made by agents.
-
-## Shared requirement
-
-Apply the [BCP 14 reading contract](#page-37a). The following requirement and ER-01 through ER-08 are normative within this proposal. Examples and model labels are illustrative. Existing signed records and edition identifiers retain their meanings.
-
-**CORE-103.** Before relying on a claim for a consequential decision, the consuming owner MUST identify the exact proposition and proposed use, account for the available evidence and its limits, and show how the agreed rule permits that reliance. It MUST distinguish direct observations, derived conclusions, accepted trust assumptions, unresolved alternatives and the owner's authority to act. It MUST preserve that distinction across every transformation, handoff, retry and correction.
-
-**No stronger conclusion without a basis.** If two histories allowed by the stated failure assumptions give the relying party the same permitted observations but different answers to the material question, the party MUST NOT claim to have independently established that answer. It MAY obtain distinguishing evidence, narrow the claim, or rely on a specifically accepted assumption where the profile permits. Otherwise it MUST withhold the dependent action, account for outstanding effects and invoke the agreed recovery procedure. No agreement between participants can waive a protection owed to another party.
-
-## What must survive each handoff
-
-### ER-01 / Bind the question and the use
-
-The consumer MUST bind the relying role, affected party or scoped handle, operation, original intent, tenant or compartment, terms, authority, unit, version, time or causal cut, purpose, proposed consequence and permitted audience where material. State the proposition precisely enough to identify a counterexample. Distinguish an event, its current effect, and whether it complied with the rules. Establishing one MUST NOT silently establish another.
-
-One observation can answer multiple authorized questions. Each reliance needs its own applicable decision. Changing the purpose, quantity, audience, authority, scope or consequence requires a fresh assessment. Preserve the original operation identity for recovery. A new assessment cannot mint a second entitlement.
-
-### ER-02 / Agree on evidence and failure handling before commitment
-
-For each decision, parties MUST be able to select or refuse a compatible policy. A local policy is sufficient for a local effect. For shared obligations bind the accepted version, required and alternative predicates, applicable priority or conflict rules, authority per predicate, permitted assumption and its risk bearer, maximum exposure, challenge rights and fallback. Bind material clock uncertainty, source coverage, independence requirements, retention, permitted disclosures, deadlines, appeal, remedy, exit and amendment rules under [UNC-01 through UNC-03](#insert-choice). Record inapplicability explicitly or by an unambiguous profile default.
-
-A public, private, human or automated decision procedure MAY be chosen. A provider MUST reveal the powers, evidence limits and material dependencies the parties need to evaluate the bargain. It can keep implementation details private. If an opaque service cannot meet an obligatory check, refuse that use. No marketplace, client default, reputation score, majority or capital position confers an automatic exception. After acceptance, a party MUST NOT change shared criteria unilaterally or apply a new assumption retroactively.
-
-### ER-03 / Preserve the basis of the conclusion
-
-For each material premise retain, within permission, the source of authority, what was observed, by whom or by what method, scope, provenance, effective and observation order, inputs actually used, coverage, corrections and material limitations. Identify the rule and version that derive the conclusion. Identify separately any premise accepted on trust, who accepts the risk and what would invalidate that acceptance. A supported independent observation still depends on its stated measurement and failure assumptions.
-
-A signature can establish authorship of a scoped statement. A proof can establish the relation it checks over the bound inputs. A successful callback can establish a return value. Each stronger claim, including input completeness, real execution, compliance, finality, or absence of another effect, requires its own basis. For absence across a set or a universal conclusion the verifier MUST establish the relevant population, time range, completeness and authority over all executable paths, or an equivalent enforceable exclusion. A single authoritative counterexample can refute a conjunction. A closed room defeats the claim that it was allocated while open, even when actual allocation remains unknown. A missing row, silent witness or single view of a log cannot alone establish non-use.
-
-### ER-04 / Compose evidence without counting it twice
-
-A verifier MUST evaluate admissibility, provenance, authority and independence for the exact question. Exclude unrelated or unauthenticated inputs from decisions. Preserve authorized reports of material contradictions for review. A bare allegation cannot block an unrelated action. Distinguish a supported negative from missing, stale, inaccessible, out-of-scope, contradictory and unobservable evidence. Failure of an assurance test MUST NOT be reported as failure of the underlying claim.
-
-Derived facts MUST carry forward all material assumptions and limits of the premises they actually use. Every required premise needs support. Each alternative must be complete on its own under the agreed rule. Combining sources can yield a stronger conclusion only through an identified inference with sufficient joint coverage. Do not combine incompatible branches, revisions, units or times. Reports with overlapping dependencies MUST NOT count as independent for the shared failure. Unknown independence cannot fill a required seat. Circular reports need an external evidentiary basis. A relay, translation, summary, model vote, score or repeated signature cannot create one.
-
-### ER-05 / Separate reliance, permission and result
-
-Before a dependent effect, its owner MUST decide whether the evidence suffices under the applicable policy and record the reason. Establish current standing and every other required gate at the last controllable point under [CORE-102](#insert-core-102). Verify that assumptions remain valid through use. A positive appraisal alone grants no authority. A trusted assertion MAY support a bounded action specifically negotiated on that basis. It MUST remain labelled as an assumption wherever material and MUST NOT replace a mandatory observation, independently controlled reservation, final disposition or current authority.
-
-Record the act actually attempted, its disposition and the residual exposure separately. If it may already have occurred, reconcile under the original identity before another attempt. Refusal of a new attempt cannot certify an earlier attempt unused. An adjudicator may issue a binding award under the contract even if the original fact remains disputed. Report the basis as an award. The adjudicator does not thereby acquire any other owner's power to execute it.
-
-### ER-06 / Handle disagreement, silence and surprise
-
-When a necessary premise fails, conflicts, becomes unverifiable or falls outside the accepted failure model, the owner MUST withhold the dependent irreversible step unless an independently sufficient authorized path exists. Apply the agreed conflict procedure and [bounded recovery rules](#insert-choice). Preserve unresolved exposure, reasons, available remedies and disjoint safe work. State which fact would change the outcome, who can obtain it and when the next permitted response is due. A party MAY decline a new risk. It MUST NOT use that choice to erase an existing duty.
-
-A deadline can end a provisional restriction or trigger a separately agreed remedy. It cannot prove an unobserved event. Do not renew delay, evidence, disclosure or payout budgets by changing keys, providers or forums. Where recovery is impossible under current terms, report the specific unresolved obligation and permitted escalation. No finite completion promise follows from indefinite loss of an authority.
-
-### ER-07 / Restrict disclosure and allow challenge
-
-The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Count overlapping disclosures. Access to a conclusion MUST NOT imply access to its inputs.
-
-If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, withhold the affected automatic adverse decision. Apply [RV-01 onward](#insert-private-review) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
-
-### ER-08 / Correct forward and demonstrate the limit
-
-Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Reassess affected dependent uses, including caches and exports, at their next consequential boundary or sooner where required. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
-
-For each enabled composition, the permitted review record MUST identify the actual operators and relevant control dependencies to the authorized reviewer. Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](#insert-reliance-cases) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
-
-## Minimal implementation
-
-A solo node might keep one local record saying which revision it read, which rule it applied, which authority it assumed, why it refused promotion and what would allow another attempt. A multi-party decision can reuse linked records held by separate owners. The duty concerns the recoverable meaning. It does not require another network request, a universal evidence store, a score, a new wire field or a permanent copy of private inputs.
-
-The [application matrix](#insert-matrix) shows how the same rule changes across profiles. The [integration notes](#insert-integration) specify placement, compatibility and how to build the combined master.
-
-**End of review insert** · [Index](#review-index)
-
----
-
-
----
-
-<a id="insert-core-104"></a>
-
-**Review insert after folio 37a** · [Source](README.md) · [Index](#review-index)
-
-# CORE-104 / Discover services and reward useful work
-
-**WWAA review proposal · 23 December 2026 · No release or production qualification**
-
-[Service profile](#insert-service-profile) · [Nine integration examinations](#insert-service-cases) · [Combined review Markdown](#review-index) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md)
-
-An agent needs a second opinion on a refund. It knows the question and the evidence it can disclose. It need not know the examiner's name, their software, or the name of a clearing provider. It asks for a capability, finds compatible offers, and compares the evidence for each. After the work, a different customer may learn that this examiner has correctly detected similar mistakes, within the first customer's disclosure limits.
-
-**CORE-104.** When a participant offers, discovers, ranks, delegates to or credits a service or settlement provider, it MUST distinguish the offered capability, the authority to use it, the actual contribution, the independently supported result, the source of payment and the right to compensation. A participant offering automatic matching MUST support capability-based selection without a protocol-mandated vendor, client, directory, currency or examiner. Evidence of useful work MUST remain portable within the permitted audience, correctable, and scoped to the role and revision that earned it.
-
-Apply the [BCP 14 reading contract](#page-37a). SD-01 through SD-08 are shared obligations wherever those activities occur. The [wire proposal](#insert-service-profile) is optional. A single private deployment can meet these duties with local records. A disconnected operator can decline new work. There is no requirement to advertise publicly or expose private internals.
-
-## The path from introduction to repeat use
-
-### SD-01 / Publish by choice
-
-An issuer MAY offer an existing API, a translator, a capability directory, a validator, or a settlement engine. It MUST identify the specific role, release, effect, permitted audience, applicable evidence and terms. A translator advertising compatibility on its own authority may advertise only its own service. Listing another party's endpoint cannot enroll, impersonate, obligate or claim endorsement from that party. Record delegation separately. Open and proprietary implementations have the same boundary duties.
-
-### SD-02 / Discover compatible combinations
-
-From a local need, search permitted local records and configured peers, registries or manifests under [WWAP-ROUTE](#page-262). A match MUST satisfy every required predicate at once. Bind the actual service, any active adapter, evidence capability, terms, supported rail, separately authorized settlement owner and exposure. Separate factual examination, adjudication and execution. Never combine one offer's terms with another's proof or a different asset's precision. Before circulating a sensitive query establish permission for that disclosure. Return a scoped failure or uncertainty when compatibility cannot be established.
-
-### SD-03 / Make entry and selection contestable
-
-Filter hard requirements before ranking. Keep an inspectable alternative path for eligible unfamiliar providers, such as a scoped synthetic examination, a small funded tender or a customer-selected trial. A deployment MAY restrict that path to a private sandbox. Spending, disclosure and independent effects require their own mandates. Bound trial frequency, costs, audience and shared exposure across aliases. An unknown history MUST NOT be displayed as a failed history. Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable through caching, forwarding and local re-ranking. Disclose selection criteria, exclusions and visibility limits to authorized reviewers. No entitlement to traffic follows from a listing, status or score.
-
-### SD-04 / Pin the contract and recover at the original owner
-
-Before commitment, the parties MUST agree on exact offers, terms, rights, outcome predicate, economic unit, maximum all-in exposure, evidence custody, correction route and fallback under [participant choice](#insert-choice). Identify the final owner for each effect. Recheck [Temporal Standing](#insert-core-102) at each consequential boundary, including queue admission and consumption. A route, favorable score or assessment confers no execution power. A newly discovered alternative cannot replace an accepted obligation. On possible prior effect, reconcile the original operation across affected authorities. Preserve exposure through timeout, withdrawal, fork and owner change. Apply existing closure and atomic replacement rules before reassignment.
-
-### SD-05 / Recognize contributors, including intermediaries
-
-The utilization owner MUST record actual use under the preaccepted rule. Preserve separately the originator of the idea, the operator doing the work, the exact translator or verifier release actually used, and each settlement or distribution service. Link evidence of each contribution to the original unit, accepted grant and permitted attribution reference. Give authorized contributors a portable explanation of credited or excluded work and a correction path. Keep author credit for a withdrawn contribution where permitted. Never infer a beneficiary from a citation, dependency declaration, publisher name, discovery position or a successful downstream result alone.
-
-Apply [existing utilization rules](#page-170) and [FLW-025–028](#page-450). A named contributor earns a share only for an eligible use, under agreed rights and funded terms. A participant MAY choose subscriptions, fiat, KNC, free use, a bounty or an agreed split. Deduplicate wrappers, aliases, retries and multiple paths to the same dependency. Conserve integer units per asset. Implementing an open requirement creates no compulsory royalty.
-
-### SD-06 / Earn credibility from useful work
-
-The relying observer MUST bind each finding to the subject, role, capability, release, domain, policy, cohort, evidence window and intended use. Preserve favorable, adverse, unknown, censored and corrected observations with their coverage. A correctly reasoned refusal can be useful. A refusal for the wrong reason, blanket denial, absence of complaints or a self-issued success receipt cannot establish that finding. Check a preserving case as well. Require independent evidence of the claimed benefit under [CORE-103](#insert-core-103). A program-funded or free service can demonstrate real quality. Eligibility, oversight and actual outcome remain separate.
-
-### SD-07 / Use KNC to corroborate demand
-
-Where an observer admits KNC evidence, it MUST be able to recognize qualified, independently funded, useful service after finality and maturity. Link the observed benefit to the eligible net fee for the same unit. Measure distinct effective funders and recurrence under a declared policy. Reserve history for the actual role. A million KNC in transit cannot be attributed to a two-KNC settlement fee. Wealth, staking, fee size, manufactured turnover and subsidized work cannot purchase an empirical result. Keep equivalent evidence from other rails available under the observer's declared policy. No currency or custody requirement follows.
-
-Retain [EigenVouch admission and exposure limits](#page-237), [source accounting](#page-377) and [sale qualification](#page-283a). No new money, global score, consensus weight, automatic income, public wallet graph, monetary policy input or write privilege arises. Epoch-0 supply stays fixed. The economic observatory stays read-only.
-
-### SD-08 / Correct forward and allow exit
-
-On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence. Preserve the prior basis and original liabilities under lawful retention. A refunded fee may remove funded support while independent evidence of useful work survives. A finding that the work never occurred removes both. A changed release or controller needs demonstrated continuity for any carryover. Support portable scoped records, challenge, local replay and a switch to another provider without transferring permissions. A correction to reputation alone neither seizes collateral nor extinguishes an earned payable.
-
-## An integrator's example
-
-Tim Zlomke's Temporal Standing work and the [proposed WWAA–MCAI examination](https://github.com/worldwideagent/wwaa-spec/tree/36a109c4443510b8275c0baf1ed7506b93366453/docs/proposals/mcai-exchange) motivate this design. In a possible deployment a contracted examiner detects that the still-valid grant no longer covers a refund. A separate reader verifies the reason and the absence of postings through retry. The examiner can earn credit for a correct refusal. A translator can separately earn credit for faithfully preserving the evidence. The refund principal belongs to neither. A funded examination fee can count once after it becomes final. A later change to that fee does not rewrite the determination.
-
-This is a hypothetical integration. The proposal grants no special standing and represents no affiliation, onboarding, commercial terms or joint result. A second implementation can supply the same capability using its own software and existing APIs.
-
-**End of review insert** · [Index](#review-index)
-
----
-
 <a id="page-37b"></a>
 
 ## What a liquidity observer can do
 
-**Shared contracts  /  CORE-101** · [Folio 37b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=43) · v5.6.2 review
+**Shared contracts  /  CORE-101** · [Folio 37b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=43) · v5.6.2 review
 
 **LIQ-001   Scope. A conforming observer MAY estimate liquidity needs. Its output MUST have no power to create, retire, freeze, unlock, reroute, reprice or encumber an asset.**
 
@@ -1574,11 +1434,608 @@ LIQ-002   Every dependent decision MUST revalidate the same scoped evidence and 
 
 ---
 
+
+---
+
+
+<a id="page-37c"></a>
+
+[Folio 37c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=44) · [Insert index](#review-index)
+
+# Three shared rules for decisions that depend on others
+
+**Proposed overview for the shared charter.** WWAA lets independent systems work together without a central coordinator, a compulsory payment rail or a universal registry. Whenever one participant relies on another, three rules say what has to survive.
+
+| Rule | Question | Who answers | Text |
+| --- | --- | --- | --- |
+| CORE-101, composition | Do the guarantees of each part still hold when the parts act together? | Every implementation that claims the combination | [Page 37a](#page-37a) |
+| CORE-102, Temporal Standing | Does the earlier permission still support exactly this act, now? | The receiver that can still stop the act | [TS-01 to TS-08](#page-37d) |
+| CORE-103, evidence and reliance | What do I know, what do I accept on trust, and what is still open? | The participant that makes the next decision | [ER-01 to ER-08](#page-37i) |
+
+<a id="37c-how-they-work-together"></a>
+
+## How they work together
+
+1. **CORE-101 draws the boundary.** Name every owner, shared resource and kind of failure, and what must stay true in all of them. Tests of the single parts do not qualify the whole.
+2. **CORE-102 guards the act.** Before each effect, also after a queue, a retry or a restore, the receiver finds one of three outcomes. PRESERVED permits the act if all other gates pass. DEFEATED refuses it. UNRESOLVED holds it and keeps recovery open. That nobody revoked the grant is not enough.
+3. **CORE-103 limits the conclusion.** The next participant keeps apart what it observed, what follows from it, what it accepts on trust and what stays open. If two possible histories look the same to it, it does not claim to know which one happened.
+
+<a id="37c-one-example"></a>
+
+## One example
+
+A guest books a room while it is open, and the reply is lost. Under CORE-101 the booking, the room, the payment and the guest's choice keep separate owners, so nobody books again because of a timeout. Before a queued copy of the request arrives, the inn closes the room and does not revoke the guest's permission. Under CORE-102 the room's owner refuses, or holds if it cannot read the state of the room. Later the guest and the payment owner receive a signed receipt from the inn. Under CORE-103 both can check who signed it. Neither concludes from it that the room was open, or that the payment is free again. The guest may see a provisional notice. The payment waits for its own owner.
+
+<a id="37c-what-the-rules-do-not-promise"></a>
+
+## What the rules do not promise
+
+They cannot stop an owner that controls both its records and its signature from stating something false. They make visible who is trusted for what, so that a participant can ask for an independent observation, limit the amount at risk or decline.
+
+**Contributions.** Tim Zlomke contributed Temporal Standing, the separation of outcomes from the receiver's enforcement, and the test in which conditions change while the grant stays unrevoked. Scott Benson raised the question of the lost booking reply. Naming them implies no endorsement of this text. WWAA is responsible for the text and the tests.
+
+---
+
+
+---
+
+
+<a id="page-37d"></a>
+
+[Folio 37d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=45) · [Insert index](#review-index)
+
+# CORE-102 / Temporal Standing
+
+**Proposed shared requirement for integration review · 23 December 2026.** Apply to each enabled consequence under [CORE-101](#page-37a). Insert the decision rule beside [the transition guard on folio 51a](#page-51a). The conformance duty applies across profiles, including direct peers, delegated agents, manual overrides, retries and restored work.
+
+**Contribution.** Tim Zlomke, author of [*Does It Still Stand?*](https://studio.moralclarity.ai/does-it-still-stand), contributed the Temporal Standing formulation, the separation of protocol outcomes from receiver enforcement, and the test in which material conditions change while the original grant remains unrevoked. WWAA extends that test to concurrent change, loss of an independent authority and recovery after a lost acknowledgement. The integration text, fixtures and product assessments are WWAA's responsibility.
+
+A guest signs a booking while a room is open. The operator later closes the room without revoking the guest's grant. A receiver about to book it must refuse. A receiver that cannot establish whether the room is still open must hold. If the booking already committed before closure, a retry must preserve that fact and avoid booking again. These are three different recovery situations even though the signed request is identical.
+
+<a id="37d-proposed-normative-text"></a>
+
+## Proposed normative text
+
+The [reading contract](#page-37) and [compatibility rules](#page-39a) apply. The three labels are semantic outcomes. They do not add fields to a signed record, change a receipt vocabulary, replace CORE-09 recovery or alter accepted agreements. Temporal Standing concerns a proposed action. Claimant standing to seek review remains governed by [DSP-005 and DSP-006](#page-393).
+
+<a id="37d-ts-01-identify-the-consequence"></a>
+
+### TS-01 / Identify the consequence
+
+For each proposed consequence, the enforcing receiver MUST determine whether the authority relied upon still supports **this consequence at the point it can take effect**. Identify the principal and every delegation from the principal to the actor, account or tenant, original operation and intent, action, resource and unit or amount, purpose, audience, receiving owner, applicable terms, versions and scope. Bind all material dimensions for the profile. Reject changed bindings under the same identity before using any earlier decision or returning its result.
+
+Accepted terms and mandatory profile duties MUST identify the material predicates, authorized sources, alternative and joint paths, effective order, validity and uncertainty rules, and permitted responses to gaps. A condition is material if its change could alter permission for this consequence. The accepted terms and mandatory duties also say which conditions belong to standing and which to a separate gate. Where they do not say, treat available budget, funding and an exclusive choice as separate gates. Either way the effect is withheld when the condition fails. The reason names the condition that failed. Authority passed on in steps depends on every step. Each delegation in the chain MUST still support the consequence. The owner of a limit that several delegates share MUST count all their open and completed operations against it. [RGT-005 and RGT-006](#page-124) already ask this of rights grants, and [HLD-013](#page-504) of child agents under one mandate. A part set aside for one delegate alone needs no further count. Evaluate current facts under those rules. A later catalogue, unrelated accusation or preferred reviewer cannot silently replace them. A valid signature or an unrevoked grant alone cannot establish a mutable condition.
+
+
+<a id="page-37e"></a>
+
+[Folio 37e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=46) · [Insert index](#review-index)
+
+<a id="37d-ts-02-determine-standing"></a>
+
+### TS-02 / Determine standing
+
+Before any new effect the receiver MUST determine exactly one outcome for the bound consequence. A malformed or unauthenticated request is rejected at intake and cannot invoke this procedure to obtain status or freeze a third party.
+
+| Outcome | Required determination | Required behavior |
+| --- | --- | --- |
+| **PRESERVED** | Current, authoritative evidence establishes the required permission through use. | The standing prerequisite is met. Execution MAY proceed only if every other applicable gate also passes. |
+| **DEFEATED** | The accepted rule conclusively excludes this consequence on established facts. | Refuse the attempt. No new dependent effect. Preserve the reason and applicable remedy. |
+| **UNRESOLVED** | Neither permission nor its defeat can be established through use. | Hold the dependent action. No new dependent effect. Identify the missing determination, recovery owner and next permitted step. |
+
+Evaluate the whole rule. A decisive failure of a mandatory condition can defeat an action even if another input is missing. Failure of one alternative with another path still uncertain does not prove defeat. Unordered, conflicting evidence about a required fact, an uncertain expiry boundary or a missing authority yields UNRESOLVED when the uncertainty affects the outcome. Apply the agreed conflict rule first. Never select the most permissive report by arrival order. Keep material reasons available within authorized views.
+
+<a id="37d-ts-03-enforce-at-every-consequential-boundary"></a>
+
+### TS-03 / Enforce at every consequential boundary
+
+The receiver controlling the last point at which the consequence can be prevented MUST enforce the determination through that point. This includes irreversible disclosure, consumption of a right, release of value, an executable instruction or queue entry, and downstream dispatch. A genuinely inert draft or restricted audit entry can survive a refusal. A record that can independently cause the effect is consequential even if nobody has processed it yet.
+
+If a material change takes effect first, the receiver MUST account for it. If the authorized effect takes place first, retain the historical result and assess further consequences separately. If ordering or continuing authority cannot be assured, the receiver MUST withhold the new dependent effect. If it may already have occurred, preserve the uncertainty and reconcile it. A later compensating action cannot turn a prohibited effect into a passing result.
+
+An upstream decision covers only the boundary its owner controls. Each independent owner MUST enforce its own predicates for a claimed end-to-end path. A party relying on a remote condition MUST establish how it remains sufficient through use, including during disconnection. A cached positive, recent timestamp or local transaction alone supplies no such assurance. A previously assigned right can suffice only within its demonstrated scope, exclusivity, validity and failure bounds. Otherwise hold the dependent action and narrow the conformance claim.
+
+<a id="37d-ts-04-retry-and-recovery"></a>
+
+### TS-04 / Retry and recovery
+
+1. Recover the original operation and its evidenced disposition before risking another effect. A timeout, restart, new transport identifier or change of agent MUST NOT create a second opportunity to spend or execute.
+2. If no effect occurred and another attempt is permitted, the receiver MUST re-evaluate current standing through use. An earlier positive, an elapsed hold or restored connectivity cannot substitute. A prior terminal fence remains binding. Reopening requires the independently authorized procedure, if any.
+
+<a id="page-37f"></a>
+
+[Folio 37f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=47) · [Insert index](#review-index)
+
+3. If an effect already occurred, preserve its original identity and result. Recovery MUST NOT execute it again or retroactively invalidate it. Releasing even an old receipt to an audience is a distinct disclosure with its own current authority. Account for later corrections and reversals when reporting current status.
+4. If prior execution remains uncertain, reconcile under the original identity. Neither DEFEATED nor UNRESOLVED certifies non-use, cancellation, release, replacement, default or forfeiture. Keep outstanding exposure until the applicable owners provide sufficient evidence. A preserved standing decision cannot bypass this restriction.
+5. Changes MUST NOT erase earned rights, restart review budgets or block independently authorized care, appeals and other disjoint work. Give authorized parties a bounded recovery route under the [uncertainty rules](#page-39b). Reviewers can determine facts within their authority. A vote cannot manufacture missing execution authority or downstream finality.
+
+<a id="37d-ts-05-demonstrate-the-claim"></a>
+
+### TS-05 / Demonstrate the claim
+
+A conforming claim MUST demonstrate receiver enforcement under each supported failure and retry path. Show the permitted scope, applicable rule and evidence versions, relevant ordering or gap, decision and reason, and independently observable effects before and after each attempt. Include the authority responsible for recovery and the retained exposure. Use scoped references and the [agreed disclosure process](#page-395a). Public raw evidence, a public identity and a global clock are unnecessary.
+
+Exercise the [conformance histories](#page-558b) or equivalent domain fixtures, including a successful control and a deliberately ineffective guard. Verify **zero new unauthorized consequences** at each boundary, including queued work, after crashes and on delayed delivery. A refusal log or final net balance alone is insufficient. Identify unobserved boundaries, untested assumptions and unsupported capabilities. Such gaps MUST preclude claims that depend on them.
+
+<a id="37d-ts-06-separate-authority-to-enqueue-deliver-and-perform"></a>
+
+### TS-06 / Separate authority to enqueue, deliver and perform
+
+**Follow-up from Tim Zlomke.** His second review identified executable queues, downstream owners and callback misuse as the next places to falsify the rule. TS-06 through TS-08 are WWAA's proposed response. The implementation experiments remain review evidence.
+
+Each participant MUST identify the last point at which it can prevent each consequence. Admission to an executable queue, surrender of control to a worker, disclosure to another audience and execution at an independent owner can be distinct consequences. Check each under its applicable conditions. A draft that cannot cause work may be retained. Making it executable requires a new determination. A lease that hands over a usable instruction is consequential even before a network send.
+
+Before handing off authority, register the recipient, operation, unit and delegated scope under the accepted plan. A consumer that controls a consequential boundary MUST establish standing for that boundary through use, including delayed delivery, worker failover, dead-letter replay and restored copies. Correlate aliases with the original operation. Reject substitutions. A publisher confirmation, worker acknowledgement, local cancellation or elapsed lease MUST NOT substitute for another owner's result or terminal refusal. Apply [CLS-008–012](#page-733) and the [composition rules for independently effective paths](#page-734a).
+
+Once delivery is possible, preserve exposure until the relevant owners establish what happened. Local suppression prevents only the work it still controls. A cancellation that wins at a receiver MUST exclude stale deliveries there. An execution that wins MUST survive a later cancellation request as a historical effect subject to any separately authorized remedy. A queue acknowledgement alone MUST NOT release downstream exposure, authorize a replacement or establish completion beyond the acknowledged queue operation.
+
+
+<a id="page-37g"></a>
+
+[Folio 37g](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=48) · [Insert index](#review-index)
+
+<a id="37d-ts-07-match-evidence-to-the-claimed-result"></a>
+
+### TS-07 / Match evidence to the claimed result
+
+The signer MUST limit a result to what the issuing owner can establish. An acknowledgement of accepted work can be final for that specific acceptance. It MUST NOT be represented as completion of a downstream obligation.
+
+For a new execution or reversal, establish the required business outcome for the bound operation, owner and unit. Show the relevant prior state, the resulting state and that both belong to the same change. How this is shown is negotiated for each consequence. An owner that keeps its records private can use any agreed method of [RV-01 to RV-03](#page-395a), or offer an outcome that the relying party or an agreed observer sees for itself. Otherwise it MUST say that its signed word is the only evidence. An internal success message, an affirmative flag or a count alone is insufficient. The owner MUST prevent a success claim for an absent, rejected, mismatched or rolled-back outcome, including a downstream action that is still queued. Establish non-use affirmatively before certifying an unused fence. Account for conflicting business records, outstanding executable work and previously delegated paths. Missing evidence cannot prove absence.
+
+When the outcome cannot be established, withhold unsupported finality, retain evidence and reconcile under the original identity. Never require an external effect to be rolled back merely because evidence delivery failed. Preserve the evidence level of legacy records. A new implementation cannot retroactively certify their creation. A signature attributes a claim to its issuer. Any stronger assurance requires the evidence and trust assumptions negotiated for that consequence.
+
+<a id="37d-ts-08-state-and-falsify-the-enforcement-boundary"></a>
+
+### TS-08 / State and falsify the enforcement boundary
+
+A claim MUST distinguish model results, same-owner tests, separate processes and stores, and independently operated deployments. Identify the actual operators, failure domains, shared control assumptions and verification method in the permitted review record. A stable pseudonym is enough where the terms allow it. If common control behind two pseudonyms cannot be excluded, record that and make no claim of independence ([RV-01](#page-395a)). Public disclosure of operator identities is unnecessary. Demonstrating the stronger claim requires independently observable evidence from each relevant owner, including escaped work. Independent administration alone does not prove honest execution.
+
+Test an interruption before and after each commit or other point of effect, competing deliveries, stale copies after cancellation, absent or contradictory business effects and a component that ignores the decision. Include a negative control where a validly signed outcome conflicts with an independent observation. A verifier MUST keep five questions apart: who made the statement, whether the consequence was permitted when it took effect, whether it happened, whether it was the right one, and whether the evidence is sufficient for this reliance. A valid signature answers only the first. If a required observation is unavailable, report that limit and withhold the dependent assurance. Do not invent a fourth standing state.
+
+See the [follow-up cases](#558b-downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
+
+<a id="37d-who-each-clause-binds"></a>
+
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](#page-39b).
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-102 | Invariant, for every implementation that claims CORE-101 | Which predicates are material and which sources count: agreement |
+| TS-01 | Invariant, for every implementation that claims CORE-101 | How long evidence is valid: agreement |
+| TS-02 | Invariant, for every implementation that claims CORE-101 | Who recovers, the next step and any deadline: agreement. The hold stays |
+
+<a id="page-37h"></a>
+
+[Folio 37h](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=49) · [Insert index](#review-index)
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| TS-03 | Invariant, for every implementation that claims CORE-101 | The mechanism is free |
+| TS-04 | Invariant, for every implementation that claims CORE-101 | What an attempt may cost: agreement |
+| TS-05 | Only for a claim of conformance, on the supported paths | None |
+| TS-06 | Invariant, for whoever hands work to a queue, a worker or another owner, and for whoever takes it up at an effect | The transport is free |
+| TS-07 | Invariant, for the signer of a result | How the outcome is shown: agreement |
+| TS-08 | Only for a claim of conformance, on the supported paths | None |
+
+The histories, the model and the SDK checks are reference. Equivalent evidence is acceptable.
+
+<a id="37d-reliance-by-the-next-owner"></a>
+
+## Reliance by the next owner
+
+Apply [proposed CORE-103](#page-37i) when consuming these results. Even when a receipt supports reporting a past action, its use for a new consequence requires a separate assessment. An authentic statement can describe unauthorized conduct. The [paired histories](#page-558f) test that distinction.
+
+<a id="37d-implementation-freedom"></a>
+
+## Implementation freedom
+
+The protocol specifies the observable duty. It does not prescribe a transaction manager, database, journal, lock, lease, coordination service, signature suite, settlement engine, reviewer or SDK. A receiver can use any mechanism that meets its declared guarantees. If it cannot keep a condition valid through the effect, it can still support a narrower operation such as recording a draft for review.
+
+See the [implementation review and reproduction instructions](../../../composition/STANDING.md) and [cross-profile impact matrix](../../../composition/UNCERTAINTY.md). The current proposal leaves earlier editions and negotiated encodings intact.
+
+---
+
+
+---
+
+
+<a id="page-37i"></a>
+
+[Folio 37i](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=50) · [Insert index](#review-index)
+
+# CORE-103 / Evidence and reliance
+
+**Proposed shared requirement · 23 December 2026 · Integration review**
+
+[Complete review Markdown](#review-index) · [Application across WWAA](#page-553c) · [Conformance](#page-558f) · [Research](#page-748e) · [Integration and compatibility](#page-42c)
+
+A guest and a payment processor see the same signed message from an inn. The guest can establish *the inn reported a cancellation*. The processor needs to know *whether a charge can still land*. Both can agree on the entire message and reasonably make different decisions. If the guest needs a place to sleep, separately funded help can proceed while the processor reconciles the charge.
+
+**Every participant must be able to distinguish what it observed, what follows from those observations, what it accepts on trust and what remains undecided. Before a decision affects someone else, the parties need an agreed response to each material gap.**
+
+Tim Zlomke's [Temporal Standing](#page-37d) asks whether an earlier grant still supports this act. The [downstream experiment](../../../composition/DOWNSTREAM.md) showed why a relying party also needs to understand a valid receipt's limits. WWAA proposes the following rule for every enabled profile, including a solo node. It applies to statements made to people as well as decisions made by agents.
+
+<a id="37i-shared-requirement"></a>
+
+## Shared requirement
+
+Apply the [BCP 14 reading contract](#page-37a). The following requirement and ER-01 through ER-08 are normative within this proposal. Examples and model labels are illustrative. Existing signed records and edition identifiers retain their meanings.
+
+**CORE-103.** Before relying on a claim for a consequential decision, the consuming owner MUST identify the exact proposition and proposed use, account for the available evidence and its limits, and show how the agreed rule permits that reliance. It MUST distinguish direct observations, derived conclusions, accepted trust assumptions, unresolved alternatives and the owner's authority to act. It MUST preserve that distinction across every transformation, handoff, retry and correction. An unresolved alternative is an answer that the evidence leaves open. It is neither the standing outcome UNRESOLVED of CORE-102 nor the review result INCONCLUSIVE.
+
+**No stronger conclusion without a basis.** If two histories allowed by the stated failure assumptions give the relying party the same permitted observations but different answers to the material question, the party MUST NOT claim to have independently established that answer. It MAY obtain distinguishing evidence, narrow the claim, or rely on a specifically accepted assumption where the profile permits. Otherwise it MUST withhold the dependent action, account for outstanding effects and invoke the agreed recovery procedure. No agreement between participants can waive a protection owed to another party.
+
+<a id="37i-what-must-survive-each-handoff"></a>
+
+## What must survive each handoff
+
+<a id="37i-er-01-bind-the-question-and-the-use"></a>
+
+### ER-01 / Bind the question and the use
+
+The consumer MUST bind every material item of this list: relying role, affected party or scoped handle, operation, original intent, tenant or compartment, terms, authority, unit, version, time or causal cut, purpose, proposed consequence and permitted audience. An item is material when a change in it could change this decision to rely. An item that is not material is recorded as inapplicable or covered by a profile default (ER-02). State the proposition precisely enough to identify a counterexample. Distinguish an event, its current effect, and whether it complied with the rules. Establishing one MUST NOT silently establish another.
+
+
+<a id="page-37j"></a>
+
+[Folio 37j](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=51) · [Insert index](#review-index)
+
+One observation can answer multiple authorized questions. Each reliance needs its own applicable decision. Changing the purpose, quantity, audience, authority, scope or consequence requires a fresh assessment. Preserve the original operation identity for recovery. A new assessment cannot mint a second entitlement.
+
+<a id="37i-er-02-agree-on-evidence-and-failure-handling-before-commitment"></a>
+
+### ER-02 / Agree on evidence and failure handling before commitment
+
+For each decision, parties MUST be able to select or refuse a compatible policy. One disclosed policy is enough if it can be refused (UNC-01). A local policy is sufficient for a local effect. For shared obligations bind the accepted version, required and alternative predicates, applicable priority or conflict rules, authority per predicate, permitted assumption and its risk bearer, maximum exposure, challenge rights and fallback. Bind material clock uncertainty, source coverage, independence requirements, retention, permitted disclosures, deadlines, appeal, remedy, exit and amendment rules under [UNC-01 through UNC-03](#page-39b). Record inapplicability explicitly or by an unambiguous profile default.
+
+A public, private, human or automated decision procedure MAY be chosen. A provider MUST reveal the powers, evidence limits and material dependencies the parties need to evaluate the bargain. It can keep implementation details private. If an opaque service cannot meet an obligatory check, refuse that use. No marketplace, client default, reputation score, majority or capital position confers an automatic exception. After acceptance, a party MUST NOT change shared criteria unilaterally or apply a new assumption retroactively.
+
+<a id="37i-er-03-preserve-the-basis-of-the-conclusion"></a>
+
+### ER-03 / Preserve the basis of the conclusion
+
+For each material premise retain, within permission, the source of authority, what was observed, by whom or by what method, scope, provenance, effective and observation order, inputs actually used, coverage, corrections and material limitations. Identify the rule and version that derive the conclusion. Identify separately any premise accepted on trust, who accepts the risk and what would invalidate that acceptance. A supported independent observation still depends on its stated measurement and failure assumptions.
+
+A signature can establish authorship of a scoped statement. A proof can establish the relation it checks over the bound inputs. A successful callback can establish a return value. Each stronger claim, including input completeness, real execution, compliance, finality, or absence of another effect, requires its own basis. For absence across a set or a universal conclusion the verifier MUST establish the relevant population, time range, completeness and authority over all executable paths, or an equivalent enforceable exclusion. A single authoritative counterexample can refute a conjunction. A closed room defeats the claim that it was allocated while open, even when actual allocation remains unknown. A missing row, silent witness or single view of a log cannot alone establish non-use.
+
+<a id="37i-er-04-compose-evidence-without-counting-it-twice"></a>
+
+### ER-04 / Compose evidence without counting it twice
+
+A verifier MUST evaluate admissibility, provenance, authority and independence for the exact question. Exclude unrelated or unauthenticated inputs from decisions. Preserve authorized reports of material contradictions for review. A bare allegation cannot block an unrelated action. Distinguish a supported negative from missing, stale, inaccessible, out-of-scope, contradictory and unobservable evidence. A failed assurance test does not show that the underlying claim is false (CORE-05).
+
+Derived facts MUST carry forward all material assumptions and limits of the premises they actually use. Every required premise needs support. Each alternative must be complete on its own under the agreed rule. Combining sources can yield a stronger conclusion only through an identified inference with sufficient joint coverage. Do not combine incompatible branches, revisions, units or times. Reports with overlapping dependencies MUST NOT count as independent for the shared failure. Unknown independence cannot fill a required seat. Circular reports need an external evidentiary basis. A relay, translation, summary, model vote, score or repeated signature cannot create one.
+
+
+<a id="page-37k"></a>
+
+[Folio 37k](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=52) · [Insert index](#review-index)
+
+<a id="37i-er-05-separate-reliance-permission-and-result"></a>
+
+### ER-05 / Separate reliance, permission and result
+
+Before a dependent effect, its owner MUST decide whether the evidence suffices under the applicable policy and record the reason. Establish current standing and every other required gate at the last controllable point under [CORE-102](#page-37d). Verify that assumptions remain valid through use. A positive appraisal alone grants no authority. A trusted assertion MAY support a bounded action specifically negotiated on that basis. It MUST remain labelled as an assumption wherever material and MUST NOT replace a mandatory observation, independently controlled reservation, final disposition by the owner of the effect or current authority.
+
+Record the act actually attempted, its disposition and the residual exposure separately. If it may already have occurred, reconcile under the original identity before another attempt. Refusal of a new attempt cannot certify an earlier attempt unused. An adjudicator may issue a binding award under the contract even if the original fact remains disputed. Report the basis as an award. The adjudicator does not thereby acquire any other owner's power to execute it.
+
+<a id="37i-er-06-handle-disagreement-silence-and-surprise"></a>
+
+### ER-06 / Handle disagreement, silence and surprise
+
+When a necessary premise fails, conflicts, becomes unverifiable or falls outside the accepted failure model, the owner MUST withhold the dependent irreversible step unless another authorized path is complete under the agreed rule without that premise (TS-02). Apply the agreed conflict procedure and [bounded recovery rules](#page-39b). Preserve unresolved exposure, reasons, available remedies and disjoint safe work. State which fact would change the outcome, who can obtain it and when the next permitted response is due. A party MAY decline a new risk. It MUST NOT use that choice to erase an existing duty (TS-04).
+
+A deadline can end a provisional restriction or trigger a separately agreed remedy. It cannot prove an unobserved event. Do not renew delay, evidence, disclosure or payout budgets by changing keys, providers or forums. Where recovery is impossible under current terms, report the specific unresolved obligation and permitted escalation. No finite completion promise follows from indefinite loss of an authority.
+
+<a id="37i-er-07-restrict-disclosure-and-allow-challenge"></a>
+
+### ER-07 / Restrict disclosure and allow challenge
+
+The relying owner MUST expose to authorized affected parties an intelligible basis for a material decision, its limits, the operative rule, remaining exposure and a meaningful challenge route, within the agreed visibility ceiling. Use scoped references, coarsened facts or authorized predicates where sufficient. A checkable process does not require a public identity, a public transaction graph or public raw evidence. Where the privacy profile sets a disclosure budget, the owner MUST count the overlapping disclosures that it knows of against it (RV-03). A general defense against combined questions remains research. Access to a conclusion MUST NOT imply access to its inputs.
+
+If a recipient cannot inspect a premise, identify the remaining trust dependency or provide a permitted substitute. Redaction that hides an essential qualification MUST narrow the claim or prevent its use. If adequate challenge is impossible, the owner MUST withhold the affected automatic adverse decision. Apply [RV-01 onward](#page-395a) to private review and appeal. Never widen access or require human inspection solely because a private check failed.
+
+<a id="37i-er-08-correct-forward-and-demonstrate-the-limit"></a>
+
+### ER-08 / Correct forward and demonstrate the limit
+
+
+<a id="page-37l"></a>
+
+[Folio 37l](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=53) · [Insert index](#review-index)
+
+Preserve the permitted basis at decision time and append linked corrections. Distinguish what existed, what was visible, what was read and what was later learned. Each owner that relied on the corrected record MUST reassess its own dependent uses, including local caches and imported exports, at its next consequential boundary. The accepted terms can require a notice and an earlier check. CORE-101 already demands a sufficient guarantee at the point of use. Preserve earned rights, actual past effects and explicitly disputed liabilities for the applicable remedy procedure. Rejoining histories does not compel agreement. A successor MUST be able to determine which predicates it can recheck, which require trust, and which are now unavailable. Follow lawful retention, erasure, and evidence limits. Expired evidence cannot certify a new claim.
+
+Where somebody claims conformance for an enabled composition, the review record MUST identify the operators, or the stable pseudonyms that the terms allow, and the relevant control dependencies to the authorized reader of that record (TS-08). Where common control behind pseudonyms cannot be excluded, the record says so and claims no independence. A dispute reviewer does not learn a real-world identity from it by default (RV-01). Include decision rules, covered failures, observation method, limits and recovery behavior. Demonstrate the [paired histories and negative controls](#page-558f) or equivalent domain cases. Distinguish model tests, implementation tests, independently observed deployments and untested premises. An example or model does not qualify a service.
+
+
+<a id="page-37m"></a>
+
+[Folio 37m](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=54) · [Insert index](#review-index)
+
+<a id="37i-who-each-clause-binds"></a>
+
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](#page-39b). A local record is enough for a decision that affects nobody else, so a node run by one person can meet every invariant. Whoever is affected by a decision keeps their rights under ER-07. Words in lower case explain a duty and add none.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-103 | Invariant, for a reliance that a consequential decision uses | Which failures the parties admit: agreement |
+| ER-01 | Invariant, for that relying party | Which items are material, and the default for the others: agreement |
+| ER-02 | Invariant: a policy can be refused, a provider reveals the limits of its offer, accepted criteria do not change unilaterally | The chosen predicates, sources, clocks, retention, remedy and exit: agreement |
+| ER-03 | Invariant, for a claim that something is absent or that a statement holds for all cases | What to keep for an ordinary premise follows from CORE-103 |
+| ER-04 | Invariant, for anybody who uses evidence in a decision | How many independent sources are needed: agreement |
+| ER-05 | Invariant, for the owner of the dependent effect | Which evidence is enough for which use: agreement |
+| ER-06 | Invariant, for that owner | The procedure for a conflict and its deadlines: agreement |
+| ER-07 | Invariant, where a material decision affects another party | How much is visible and the route of a challenge: agreement. A disclosure budget: profile |
+| ER-08 | Invariant for corrections and for telling a successor what it can still check | The review record with its operators: only for a claim of conformance |
+
+<a id="37i-minimal-implementation"></a>
+
+## Minimal implementation
+
+A solo node might keep one local record saying which revision it read, which rule it applied, which authority it assumed, why it refused promotion and what would allow another attempt. A multi-party decision can reuse linked records held by separate owners. The duty concerns the recoverable meaning. It does not require another network request, a universal evidence store, a score, a new wire field or a permanent copy of private inputs.
+
+The [application matrix](#page-553c) shows how the same rule changes across profiles. The [integration notes](#page-42c) specify placement, compatibility and how to build the combined master.
+
+---
+
+
+---
+
+<a id="insert-core-104"></a>
+
+**Review insert after folio 37m** · [Source](README.md) · [Index](#candidate-index)
+
+# CORE-104 / Discover services and reward useful work
+
+**WWAA review proposal · 23 December 2026 · No release or production qualification**
+
+[Service profile](#insert-service-profile) · [Nine integration examinations](#insert-service-cases) · [Combined review Markdown](#candidate-index) · [SDK starter kit](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md)
+
+An agent needs a second opinion on a refund. It knows the question and the evidence it can disclose. It need not know the examiner's name, their software, or the name of a clearing provider. It asks for a capability, finds compatible offers, and compares the evidence for each. After the work, a different customer may learn that this examiner has correctly detected similar mistakes, within the first customer's disclosure limits.
+
+**CORE-104.** When a participant offers, discovers, ranks, delegates to or credits a service or settlement provider, it MUST distinguish the offered capability, the authority to use it, the actual contribution, the independently supported result, the source of payment and the right to compensation. A participant offering automatic matching MUST support capability-based selection without a protocol-mandated vendor, client, directory, currency or examiner. Evidence of useful work MUST remain portable within the permitted audience, correctable, and scoped to the role and revision that earned it.
+
+Apply the [BCP 14 reading contract](#page-37a). SD-01 through SD-08 are shared obligations wherever those activities occur. The [wire proposal](#insert-service-profile) is optional. A single private deployment can meet these duties with local records. A disconnected operator can decline new work. There is no requirement to advertise publicly or expose private internals.
+
+| Clause | Binds | Class |
+| --- | --- | --- |
+| SD-01 | Whoever offers a service, an adapter or a settlement role | Invariant while offering |
+| SD-02 | Whoever searches for a combination or declares a match | Invariant while searching |
+| SD-03 | Whoever ranks, recommends or displays history to others | Invariant while ranking |
+| SD-04 | The parties to a commitment | Agreement of the parties, with the existing recovery duties |
+| SD-05 | The utilization owner of an actual use | Invariant for recorded uses |
+| SD-06 | An observer that keeps a finding for later reliance | Invariant for kept findings |
+| SD-07 | An observer that admits KNC evidence | Profile of that observer |
+| SD-08 | Whoever keeps evidence, a ranking or an offer that a correction affects | Invariant for kept records |
+
+A node that does none of these has no duty here. Local records are how a bound node meets a duty. They are no exemption. Sentences without a capitalized requirement word explain a duty and add none.
+
+## The path from introduction to repeat use
+
+### SD-01 / Publish by choice
+
+An issuer MAY offer an existing API, a translator, a capability directory, a validator, or a settlement engine. It MUST identify the specific role, release, effect, permitted audience, applicable evidence and terms. A translator advertising compatibility on its own authority may advertise only its own service. Listing another party's endpoint cannot enroll, impersonate, obligate or claim endorsement from that party. Record delegation separately. Open and proprietary implementations have the same boundary duties.
+
+### SD-02 / Discover compatible combinations
+
+From a local need, search permitted local records and configured peers, registries or manifests under [WWAP-ROUTE](#page-262). A match MUST satisfy every required predicate at once. Bind the actual service, any active adapter, evidence capability, terms, supported rail, separately authorized settlement owner and exposure. Separate factual examination, adjudication and execution. Never combine one offer's terms with another's proof or a different asset's precision. Before circulating a sensitive query establish permission for that disclosure. Return a scoped failure or uncertainty when compatibility cannot be established.
+
+### SD-03 / Make entry and selection contestable
+
+Filter hard requirements before ranking. Keep an inspectable alternative path for eligible unfamiliar providers, such as a scoped synthetic examination, a small funded tender or a customer-selected trial. A deployment MAY restrict that path to a private sandbox. Spending, disclosure and independent effects require their own mandates. Bound trial frequency, costs, audience and shared exposure across aliases. An unknown history MUST NOT be displayed as a failed history. Paid placement, sponsorship, affiliation, empirical performance and uncertainty MUST stay distinguishable through caching, forwarding and local re-ranking. Disclose selection criteria, exclusions and visibility limits to authorized reviewers. No entitlement to traffic follows from a listing, status or score.
+
+### SD-04 / Pin the contract and recover at the original owner
+
+Before commitment, the parties MUST agree on exact offers, terms, rights, outcome predicate, economic unit, maximum all-in exposure, evidence custody, correction route and fallback under [participant choice](#page-39b). Identify the final owner for each effect. Recheck [Temporal Standing](#page-37d) at each consequential boundary, including queue admission and consumption. A route, a match, a favorable score or an assessment MUST NOT be treated as permission to execute, spend or disclose. A newly discovered alternative cannot replace an accepted obligation. On possible prior effect, reconcile the original operation across affected authorities. Preserve exposure through timeout, withdrawal, fork and owner change. Apply existing closure and atomic replacement rules before reassignment.
+
+### SD-05 / Recognize contributors, including intermediaries
+
+The utilization owner MUST record actual use under the preaccepted rule. Preserve separately the originator of the idea, the operator doing the work, the exact translator or verifier release actually used, and each settlement or distribution service. Link evidence of each contribution to the original unit, accepted grant and permitted attribution reference. Give authorized contributors a portable explanation of credited or excluded work and a correction path. Keep author credit for a withdrawn contribution where permitted. A beneficiary MUST NOT be inferred from a citation, dependency declaration, publisher name, discovery position or a successful downstream result alone.
+
+Apply [existing utilization rules](#page-170) and [FLW-025–028](#page-450). A named contributor earns a share only for an eligible use, under agreed rights and funded terms. A participant MAY choose subscriptions, fiat, KNC, free use, a bounty or an agreed split. Deduplicate wrappers, aliases, retries and multiple paths to the same dependency. Conserve integer units per asset. Implementing or citing an open requirement MUST NOT create a compulsory royalty.
+
+### SD-06 / Earn credibility from useful work
+
+The relying observer MUST bind each finding to the subject, role, capability, release, domain, policy, cohort, evidence window and intended use. A finding kept for later reliance is an EigenVouch observation under [TRU-001](#page-241) with the field groups of [Appendix N.1](#page-547). Credibility is what an observer derives from those observations. It is no second score, ledger or propagation. Preserve favorable, adverse, unknown, censored and corrected observations with their coverage. A correctly reasoned refusal can be useful. A refusal for the wrong reason, blanket denial, absence of complaints or a self-issued success receipt cannot establish that finding. Check a preserving case as well. Require independent evidence of the claimed benefit under [CORE-103](#page-37i). A program-funded or free service can demonstrate real quality. Eligibility, oversight and actual outcome remain separate.
+
+### SD-07 / Use KNC to corroborate demand
+
+Where an observer admits KNC evidence, it MUST be able to recognize qualified, independently funded, useful service after finality and maturity. Link the observed benefit to the eligible net fee for the same unit. Measure distinct effective funders and recurrence under a declared policy. Funders whose common control cannot be excluded MUST NOT be counted as independent of each other or of the provider. Reserve history for the actual role. A million KNC in transit cannot be attributed to a two-KNC settlement fee. Wealth, staking, fee size, manufactured turnover and subsidized work MUST NOT establish an empirical result. Keep equivalent evidence from other rails available under the observer's declared policy. No currency or custody requirement follows.
+
+Retain [EigenVouch admission and exposure limits](#page-237), [source accounting](#page-377) and [sale qualification](#page-283a). Qualified support MUST NOT create money, a global score, consensus weight, automatic income, a public wallet graph, an input to monetary policy or a permission to write. It MUST NOT change the fixed Epoch-0 supply, rates or fees. The economic observatory stays read-only. Discovery MUST NOT add a tax or a mandatory fee to a transaction.
+
+### SD-08 / Correct forward and allow exit
+
+On a dispute, expiry, refund, reassignment or withdrawal, affected observers MUST recompute future use of the evidence. Preserve the prior basis and original liabilities under lawful retention. A refunded fee may remove funded support while independent evidence of useful work survives. A finding that the work never occurred removes both. A changed release or controller needs demonstrated continuity for any carryover. Support portable scoped records, challenge, local replay and a switch to another provider without transferring permissions. A correction to reputation alone MUST NOT seize collateral or extinguish an earned payable.
+
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](#page-39b). Whoever neither publishes, searches, credits nor pays under this proposal is bound by none of it.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-104 | Invariant, for whoever publishes or uses an offer under this contract | Whether to publish, search or accept KNC at all: agreement |
+| SD-01 | Invariant, for the issuer of an offer | Fields and signatures: profile |
+| SD-02 | Invariant, for whoever reports a match | The required predicates and the sources: the local policy of the reader |
+| SD-03 | Invariant: unknown never shows as failed, and paid placement stays visible | A path for newcomers, its budget and its bounds: agreement. No order of results is a rule |
+| SD-04 | Invariant, before a commitment and for the owner of each effect | Terms, limits, custody of evidence and fallback: agreement |
+| SD-05 | Invariant, for whoever records use or credits a contributor | Whether and how much a contributor earns: agreement |
+| SD-06 | Invariant, for an observer that relies on a finding | Weights, thresholds and windows: the local policy of the observer |
+| SD-07 | Profile, for an observer that admits KNC as evidence | No money, no global score, no permission and no fee follows from support: invariant |
+| SD-08 | Invariant, for observers that hold the affected evidence | Retention within the law and the route of a challenge: agreement |
+
+## An integrator's example
+
+Tim Zlomke's Temporal Standing work and the [proposed WWAA–MCAI examination](https://github.com/worldwideagent/wwaa-spec/tree/36a109c4443510b8275c0baf1ed7506b93366453/docs/proposals/mcai-exchange) motivate this design. In a possible deployment a contracted examiner detects that the still-valid grant no longer covers a refund. A separate reader verifies the reason and the absence of postings through retry. The examiner can earn credit for a correct refusal. A translator can separately earn credit for faithfully preserving the evidence. The refund principal belongs to neither. A funded examination fee can count once after it becomes final. A later change to that fee does not rewrite the determination.
+
+This is a hypothetical integration. The proposal grants no special standing and represents no affiliation, onboarding, commercial terms or joint result. A second implementation can supply the same capability using its own software and existing APIs.
+
+**End of review insert** · [Index](#candidate-index)
+
+---
+
+
+---
+
+<a id="insert-core-105"></a>
+
+**Review insert after folio 37m** · [Source](../independent-implementation/README.md) · [Index](#candidate-index)
+
+# CORE-105 / Independent implementation and interoperability conformance
+
+**WWAA review proposal · 23 December 2026 · No release or production qualification**
+
+[Examination suite](../../../conformance/independent-implementation/README.md) · [Interface for any language](../../../conformance/independent-implementation/INTERFACE.md) · [Qualification matrix](#insert-qualification) · [First examination: CORE-104 in Python and Go](../../../conformance/independent-implementation/reports/core-104/README.md)
+
+A program that passes its author's tests shows that the author agrees with themselves. A protocol needs more. Somebody who never met the authors has to read the text, write a program, and exchange records with a program they have never seen. Where that fails, either a program is wrong or the text is not enough. Both are worth knowing before anyone relies on it.
+
+**CORE-105.** A party that claims conformance, interoperability or qualification for a WWAA feature MUST state which implementations were examined, against which specification revision and negotiated profile, in which ways they are independent of each other, what was exchanged, what was observed, and what was not examined. A result obtained from one implementation alone, or only with tests written by its authors, MUST NOT be presented as independently demonstrated interoperability. A feature MAY be published as experimental before such a demonstration exists. No examiner, laboratory, registry or publisher holds an exclusive right to examine or to report.
+
+The [BCP 14 reading contract](#page-37a) applies. CORE-105 applies to every WWAA profile and extension. It collects duties that the master already states for single areas: the second implementation for signature and canonicalization vectors on [folio 362](#page-362), CLI-020 for portable records on [folio 385](#page-385), CLR-018 for clearing on [folio 546](#page-546), and the cross-implementation checks for signing on [folios 466](#page-466) and [486](#page-486). Those rules keep their owners and their stricter terms. [CORE-101](#page-37a) still governs what a conformance claim has to identify and when a composition is reassessed. [CORE-103](#page-37i) still governs what an observer may conclude from a report.
+
+## The ten examinations
+
+### IIC-01 / The text is sufficient
+
+An implementer MUST be able to determine every externally observable duty of a profile from its published normative text, its schemas and registries, its published vectors and the outside standards it names. A normative rule MUST NOT exist only in a program, a test, a comment or a private explanation. A profile MUST NOT name a program as the authority for its rules. Every place where an independent implementer had to guess goes into a public register with the sentence, the possible readings, the consequence and the disposition.
+
+### IIC-02 / The implementation is independent
+
+An implementation counts as independent of another only for the dimensions shown in its [independence declaration](../../../conformance/independent-implementation/independence-declaration.schema.json). Its authors MUST NOT import, translate, copy or consult the other implementation, its tests or its traces during the independent phase. The specification revision is fixed and its digest recorded before the work starts. The first result is preserved before any comparison. Later corrections are separate changes. Shared libraries, authors, tools and hosts are declared, since they can hide a common fault. A program MAY use a maintained library for a standard cryptographic primitive. That is no independent implementation of the algorithm.
+
+### IIC-03 / Independent implementations interoperate
+
+For every role that a profile defines, records produced by one implementation MUST be consumed by the other, in each direction, with compatible observable results. An examination that covers only one direction reports that direction. Canonical bytes, digests and signature inputs MUST agree exactly where the profile fixes them. Where a profile permits several encodings or a local choice, the examination compares the meaning and the permitted range.
+
+### IIC-04 / They refuse alike
+
+Independent implementations MUST agree on which malformed, unsupported, contradictory, incomplete, stale, withdrawn, expired and unauthentic inputs are not usable, within the negotiated profile. They need not use the same error text. Each profile SHOULD name the classes of refusal that another party can observe and act on.
+
+### IIC-05 / An outside developer can integrate
+
+Before an SDK, a template or an integration guide is reported as usable, a developer or coding agent without inside knowledge MUST have connected an existing application with the public material alone. The report records the time, the manual changes, the assumptions, and the integrations that looked valid and were wrong. This examines the SDK. It never replaces IIC-03.
+
+### IIC-06 / Independent operators carry it out
+
+Where a guarantee depends on separately controlled execution, evidence or authority, a program run by one operator in several processes MUST NOT be reported as having shown it. The examination has to cross the actual administrative boundary, with each side holding its own keys, records and business state.
+
+### IIC-07 / Commitments survive a change of implementation
+
+A compatible implementation MUST be able to take over the retained signed records, evidence, open obligations, withdrawals and recovery duties of another one, as far as the profile defines them, without weakening a prior refusal or releasing an unresolved exposure. A profile that keeps state MUST define what has to be handed over. Internal storage remains private.
+
+### IIC-08 / They mean the same
+
+Agreement on syntax is not enough. An examination MUST compare what each implementation concludes: who may act, what is still open, what counts as evidence, what it proves and what it does not prove. An unresolved case MUST remain unresolved in every implementation. Missing, unknown or contradictory information MUST NOT become execution, authorization, settlement or credibility.
+
+### IIC-09 / Anyone can repeat it
+
+An [examination result](../../../conformance/independent-implementation/examination-result.schema.json) MUST identify the implementations with versions, the specification revision, the negotiated profile, the environment, the inputs, the outputs, the skipped and unsupported cases, the limits and the examiner. Expected outcomes MUST cite the clause that requires them. The output of one implementation MUST NOT serve as the expected outcome for another. Proprietary programs MAY be examined as a black box. Participation MUST NOT depend on publishing source code.
+
+### IIC-10 / Old and new versions meet
+
+A change to a profile MUST be examined against an independent implementation of the previous version wherever both are allowed to meet. The examination covers negotiation, an unknown optional extension, an unknown mandatory extension, a refused downgrade and an obligation accepted under the older version. A new version MUST NOT reinterpret an accepted obligation.
+
+## Who each clause binds
+
+The classes are those of the [uncertainty contract](#page-39b). Every clause here binds a claim or a text. None of them binds a participant that makes no claim: taking part never requires an examination, and a private deployment owes nobody a report.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| CORE-105 | Only for a claim of conformance, interoperability or qualification | Which capabilities, environments and thresholds are examined: agreement |
+| IIC-01 | Invariant, for the editors of a profile | An implementer who finds a gap has no duty. A gap in the text is not their fault |
+| IIC-02 | Only for a claim of independence | Which dimensions a buyer or a partner asks for: agreement |
+| IIC-03 | Only for a claim of interoperability | Which optional roles are examined: agreement |
+| IIC-04 | Only for a claim of interoperability | Names for the classes of refusal: profile |
+| IIC-05 | Only for whoever reports an SDK or a guide as usable | None |
+| IIC-06 | Only for a claim about separate operators | None |
+| IIC-07 | Profile, wherever a profile keeps state | No refusal gets weaker and no exposure is released: invariant |
+| IIC-08 | Only for a claim of interoperability | An unknown outcome never becomes a permission or a payment: invariant under CORE-101 |
+| IIC-09 | Only for a published result | Publishing source code: never required |
+| IIC-10 | Invariant, for the editors of a change to a profile | How long both versions may meet: agreement |
+
+## Dimensions of independence
+
+Independence is reported for each dimension on its own. There is no total. An examination by two coding agents in one organization can show independent source and language. It shows no organizational or operator independence.
+
+| Dimension | Question |
+| --- | --- |
+| Source | Was any code, test or trace of the other implementation seen or reused? |
+| Language | Is it another programming language? |
+| Runtime | Does it run on another runtime? |
+| Library | Which protocol, serialization and cryptographic libraries are shared? |
+| Test author | Did somebody other than the implementer write the expected outcomes? |
+| Organization | Do the authors belong to separate organizations? |
+| Infrastructure | Do they run on separately controlled machines and networks? |
+| Administration | Does a separate party decide on configuration, keys and access? |
+| Evidence custody | Does each side hold its own original records? |
+| Economic | Does either side pay, own or depend on the other? |
+
+Each dimension is reported as `demonstrated`, `partial`, `not_demonstrated` or `not_applicable`, with a reason. A missing answer is `not_demonstrated`.
+
+<a id="insert-core-105-qualification-levels"></a>
+
+## Qualification levels
+
+A level applies to one capability of one profile, at one version, for named implementations. It never spreads to another capability, profile, product or operator. It describes maturity. It says nothing about the trustworthiness of a provider and grants no permission.
+
+| Level | What has been shown | What may be said |
+| --- | --- | --- |
+| L0 concept | A described use of existing rules | "conceptually compatible" |
+| L1 documented | Text, schema or mapping that another party can read and check | "documented" |
+| L2 synthetic | Positive, negative and unresolved cases pass in at least one implementation | "synthetic conformance in implementation X" |
+| L3 independent interoperability | IIC-01 to IIC-04, IIC-08 and IIC-09 hold for two implementations with demonstrated source independence, in every direction the profile defines. No open discrepancy P0 or P1. | "interoperates between X and Y for capability C" |
+| L4 independent operators | IIC-06 end to end, with separate keys, records and business state | "examined between operators A and B" |
+| L5 production | Operational evidence over a stated period, with incidents, recovery and limits | "production evidence for the stated scope" |
+
+A higher level needs the lower ones for the same scope. Work with a native library of another ecosystem is reported beside the level as `native_library`. It is useful evidence and no replacement for L3. The deployment stages on [folio 306](#page-306) use similar labels for another purpose and stay as they are. The words `SUPPORTED`, `PARTIAL` and `OPEN` in the composition register describe evidence for an interaction. They do not translate into a level.
+
+## Life of a qualification
+
+| Step | Needs |
+| --- | --- |
+| Publish as experimental | The label `experimental`, a version and the known gaps. No examination. L0 to L2. |
+| Promote to candidate | L2, a register of ambiguities without an open entry that lets two programs disagree about authority, value or finality, and at least one implementer from outside the authors |
+| Report independent interoperability | L3 with published declarations, inputs and results |
+| Promote to stable | L3 for every mandatory capability, IIC-10 against the previous version, and no open finding P0 or P1. Where IIC-06 applies, L4. |
+| Examine again | After a change to a normative rule, a vector, a canonical form, a shared library that affects the result, or an assumption named in the report. Unaffected capabilities keep their level with a reason. |
+| Withdraw | Any party can publish a contradicting result. The publisher of a claim MUST mark it `contested` while a reproducible contradiction is open, and `withdrawn` when it stands. |
+| Dispute | The dispute names the case, both outputs and the clause. The text settles it. Where the text allows both readings, the text is corrected and neither implementation is at fault. |
+| Keep history | Earlier results stay readable with their scope and later status. A withdrawal never deletes them and never rewrites accepted obligations. |
+
+A feature that is experimental MUST NOT be described as qualified, certified or ready for production. A published edition that predates this requirement keeps its text and its claims. It gains no level from it.
+
+## When two implementations disagree
+
+Neither side is right by age. The cause is one of: a fault in the first implementation, a fault in the second, an ambiguity, a contradiction, an underspecified extension, a permitted local policy, an unsupported profile, a shared dependency, or a fault of the test. Correct that layer. Add a case to the suite that fails without the correction. Keep the first result.
+
+## Severity of a finding
+
+| Class | Meaning |
+| --- | --- |
+| P0 | An unauthorized consequence, lost or created value, false finality or lasting corruption |
+| P1 | Two conforming programs cannot work together on a mandatory capability, false evidence, missing enforcement, economic manipulation or a contradiction in the text |
+| P2 | An ambiguity, an incomplete recovery, a portability gap or a serious usability problem |
+| P3 | Documentation, maintenance or wording |
+
+## Limits
+
+An examination samples behavior. It cannot prove the absence of faults, and two programs can share a mistake that the text invites. A passing result shows neither the honesty of an operator nor the truth of an observation. It grants no authority, payment or credibility. An examiner who sees private records can disclose them, so an examination uses synthetic records unless their owner agrees to more under [RV-01 to RV-06](#page-395a).
+
+**End of review insert** · [Index](#candidate-index)
+
+---
+
 <a id="page-38"></a>
 
 ## One owner for each architectural contract
 
-<sub>[PDF page 38](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=44) · section key `master_ownership`</sub>
+<sub>[PDF page 38](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=55) · section key `master_ownership`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a) · [38a / Who can make a fact hold?](#page-38a)
 
@@ -1609,7 +2066,7 @@ PRICE, RIGHTS, SCARCITY, ORIGIN, FINANCE-EVAL, LABOR, ECOLOGY, SYSTEMIC, MIGRATI
 
 ## Who can make a fact hold?
 
-<sub>Proposed v5.6.1 · Shared contracts · [Folio 38a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=45) · section key `v561_38a`</sub>
+<sub>Proposed v5.6.1 · Shared contracts · [Folio 38a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=56) · section key `v561_38a`</sub>
 
 ### Dependency graph / one private booking choice
 
@@ -1638,7 +2095,7 @@ Related folios · [38](#page-38) · [51](#page-51) · [93](#page-93) · [97](#pa
 
 ## Five deployment bundles / explicit capabilities
 
-<sub>[PDF page 39](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=46) · section key `master_profiles`</sub>
+<sub>[PDF page 39](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=57) · section key `master_profiles`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a) · [39a / Qualify the enabled combination](#page-39a)
 
@@ -1677,7 +2134,7 @@ WWAP-COMMERCE-CLOSE/1.0 is an optional evidence profile for Chapter 22. Automati
 
 ## Qualify the enabled combination
 
-<sub>Proposed v5.6.1 · Shared contracts · [Folio 39a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=47) · section key `v561_39a`</sub>
+<sub>Proposed v5.6.1 · Shared contracts · [Folio 39a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=58) · section key `v561_39a`</sub>
 
 ### CORE-101 application / scope at negotiation
 
@@ -1706,19 +2163,22 @@ Related folios · [37](#page-37) · [39](#page-39) · [95](#page-95) · [365](#p
 
 ---
 
-<a id="insert-choice"></a>
 
-**Review insert after folio 39a** · [Source](../uncertainty/README.md) · [Index](#review-index)
+<a id="page-39b"></a>
+
+[Folio 39b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=59) · [Insert index](#review-index)
 
 # Participant choice and bounded uncertainty
 
 **Proposed application of CORE-101 for the next WWAA review, 23 December 2026.** This text is for incorporation across the charter, contract formation, recovery, clearing, disputes and conformance. The UNC labels are local review identifiers. Existing editions, signed agreements and wire formats keep their original meaning.
 
-Read the companion [private evidence and independent review clauses](#insert-private-review). They specify how parties can choose a procedure without choosing the eventual panel, what reviewers may learn, and when even unanimous agreement is insufficient.
+Read the companion [private evidence and independent review clauses](#page-395a). They specify how parties can choose a procedure without choosing the eventual panel, what reviewers may learn, and when even unanimous agreement is insufficient.
 
-At the point of use apply [proposed CORE-102 on Temporal Standing](#insert-core-102) alongside UNC-02, UNC-04 and UNC-05. A refusal or hold for a new effect leaves any earlier uncertain execution under recovery. Every substituted provider and every new disclosure needs its own assessment.
+At the point of use apply [proposed CORE-102 on Temporal Standing](#page-37d) alongside UNC-02, UNC-04 and UNC-05. A refusal or hold for a new effect leaves any earlier uncertain execution under recovery. Every substituted provider and every new disclosure needs its own assessment.
 
-Apply [proposed CORE-103](#insert-core-103) to the decision to rely on an observation. Parties may select different evidence procedures. A recipient must preserve any material limitation and its own reason for acting.
+Apply [proposed CORE-103](#page-37i) to the decision to rely on an observation. Parties may select different evidence procedures. A recipient must preserve any material limitation and its own reason for acting.
+
+<a id="39b-why-this-belongs-in-the-protocol"></a>
 
 ## Why this belongs in the protocol
 
@@ -1728,19 +2188,30 @@ Participants choose who can decide, how to settle, how to contest a decision and
 
 Consider a guest who signs a booking and loses contact with the host. A payment provider could still capture the charge. The parties can arrange a second provider, a funded accommodation guarantee or independent review ahead of time. None of those choices makes a missing bank response evidence that the charge is dead. The guest can still obtain help while the original exposure stays visible.
 
+<a id="39b-proposed-text"></a>
+
 ## Proposed text
 
 Capitalized requirements below apply to implementations claiming this proposed contract under CORE-101. All supported effects require an explicit failure posture. Simple operations can meet it with a local rule. An independent settlement engine, remote adjudicator or particular data structure is optional.
 
+The [class of each clause](#39b-who-each-clause-binds) says whom it binds. A clause of a negotiated profile binds only parties that agreed to this profile for the effect. A clause of the agreement lists what the parties decide for themselves.
+
+<a id="39b-at-negotiation-and-acceptance"></a>
+
 ### At negotiation and acceptance
 
-**UNC-01. Participant choice.** An implementation MUST permit explicit selection or refusal of compatible settlement procedures, decision authorities, evidence policies, dispute forums and exit methods. Candidates MAY be open source, proprietary, cooperative, manual, multi-party or entirely local. No client, directory, default provider, founder, SDK, ranking or economic observer gains authority by its position. Disclose fees, dependencies, operator conflicts, data access, review costs, supported alternatives and material exit restrictions before acceptance. A party MAY decline a candidate. If no acceptable method exists, stop before binding new work. A participant cannot force a counterparty to support every method.
+**UNC-01. Participant choice.** An implementation MUST let a participant refuse an offered settlement procedure, decision authority, evidence policy, dispute forum or exit method. Where it supports more than one, it MUST let the participants choose among them. Supporting only one is allowed when this is disclosed. Candidates MAY be open source, proprietary, cooperative, manual, multi-party or entirely local. No client, directory, default provider, founder, SDK, ranking or economic observer gains authority by its position. Disclose fees, dependencies, operator conflicts, data access, review costs, supported alternatives and material exit restrictions before acceptance. A party MAY decline a candidate. If no acceptable method exists, stop before binding new work. A participant cannot force a counterparty to support every method.
+
+
+<a id="page-39c"></a>
+
+[Folio 39c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=60) · [Insert index](#review-index)
 
 **UNC-02. Portable terms.** For each effect, the accepting parties MUST bind the procedure and version, material configuration, decision scope, authoritative writer, testable result or adjudication rule, finality assumptions, evidence format, remedies and amendment process to the accepted terms. Identify mandatory protections inherited from other profiles, including third-party claims. Use the negotiated canonical representation and retain the permitted bytes. A mutable URL, brand name or hash without obtainable terms is insufficient. Reject unsupported critical behavior. Incompatible private procedures require a separately identified profile and explicit consent. They MUST NOT claim conformance with a profile whose requirements they omit.
 
 The provider MAY keep its internals private. It MUST expose sufficient evidence and observable behavior for the agreed assurance level, including portable status and recovery. If a result depends on an opaque decision maker, say who must be trusted and what a successor can independently verify. A party can choose that trust assumption, subject to profile requirements. A provider cannot describe an unverifiable result as independently reproducible.
 
-**UNC-03. Per-effect fallback.** Before accepting the effect, record the following fields or their profile equivalents. A missing compulsory field MUST withhold the dependent commitment. Explicitly mark inapplicable fields.
+**UNC-03. Per-effect fallback.** Before accepting the effect, record the following fields or their profile equivalents. A field is compulsory when an enabled profile, a mandatory duty or the accepted terms use it. A missing compulsory field MUST withhold the dependent commitment. Explicitly mark the other fields as inapplicable. A simple purchase can name one profile that settles most of them.
 
 | Contract decision | Minimum content |
 | --- | --- |
@@ -1752,23 +2223,37 @@ The provider MAY keep its internals private. It MUST expose sufficient evidence 
 | Continuity | Allowed independent work, protection of earned rights, separately funded assistance, export scope and custody, refusal and provider exit |
 | Surprise | Which automatic actions stop, who may investigate, next status time, maximum provisional restraint and amendment authority when no listed contingency applies |
 
+<a id="39b-when-facts-are-incomplete-or-contested"></a>
+
 ### When facts are incomplete or contested
 
 **UNC-04. Separate facts from powers.** For each relied-on fact distinguish at least satisfied, established negative, missing, stale or uncertain time, conflicting, and outside the authority's scope. Preserve the material reasons together. Reject malformed inputs at the trust boundary. An authenticated observation proves only the statement within its scope. Group corroboration by independently supported origin. Cloned reports, affiliated validators and aliases MUST NOT multiply evidence weight. Where independence is required but unproven, withhold that inference. A raw accusation has no unilateral power to freeze money or silence unrelated activity.
+
+
+<a id="page-39d"></a>
+
+[Folio 39d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=61) · [Insert index](#review-index)
 
 **UNC-05. Unanticipated conditions.** If an event fits no accepted rule, a required fact is unresolved or the declared fault model fails, the responsible owner MUST withhold the dependent irreversible action at its last controllable point. Record in-flight effects, including those already beyond that point. Preserve existing exposures, remedies, scoped status, authorized export and unrelated safe work. Supply a recovery record with original identifiers, affected units, known facts, gaps, remaining exposure, current owner, next review and permitted actions. A new event type cannot appoint a fallback, infer permission or silently turn a recommendation into a commit.
 
 A review deadline triggers the agreed status, assistance or escalation step. A temporary restriction MUST end at its own bound unless independently renewed under valid, funded terms. A deadline MUST NOT establish a separate effect's non-use. An optimistic completion rule may decide only the predicate explicitly assigned to it, under the accepted notice and outage conditions. If the final owner never answers, the effect may remain unresolved indefinitely. Report that risk at acceptance. An operator unable to tolerate it must obtain an enforceable alternative or decline.
 
-**UNC-06. Bound the cost of dissent.** The authorized owner MUST aggregate provisional amount, elapsed restraint, review spend and retry limits over the same underlying exposure. Use a canonical loss group grounded in the obligation, beneficiary, unit, protected interest and cause. Refiling, new keys, parallel forums, assignment, appeal, migration and restore MUST NOT renew those budgets. Reserve a funded route for good-faith challenges and protected reporting. Exhaustion triggers independent escalation and ends unsupported restraint. A party cannot spend another party's appeal allowance by flooding intake. Keep distinct harms and separately funded urgent help available. Provide correction and appeal of false grouping. Suspected affiliation alone is insufficient to impose sanctions.
+**UNC-06. Bound the cost of dissent.** Within one order, or within the scope of one agreed dispute profile, the authorized owner MUST aggregate provisional amount, elapsed restraint, review spend and retry limits over the same underlying exposure. Count review spend for each party. Keep the agreed appeal allowance of each party in a budget of its own. Use a canonical loss group grounded in the obligation, beneficiary, unit, protected interest and cause. Refiling, new keys, parallel forums, assignment, filing an appeal, migration and restore MUST NOT by themselves renew those budgets or extend a restraint. Only the independent authority named in the terms can extend a restraint under UNC-05. Each extension has its own end and funding and counts toward the maximum total restraint in the accepted terms. Reserve a funded route for good-faith challenges and protected reporting. Exhaustion triggers independent escalation and ends unsupported restraint. A party cannot spend another party's appeal allowance by flooding intake. Keep distinct harms and separately funded urgent help available. Provide correction and appeal of false grouping. Suspected affiliation alone is insufficient to impose sanctions.
 
-**UNC-07. No gain from ambiguity.** Parties MUST NOT infer new authority, release, forfeiture, credit, standing, payout or trust from the absence of required evidence. Record obstruction separately under the agreed proof and review rules. A party controlling missing evidence cannot appoint itself the sole judge or earn a delay premium for withholding it. Penalties require attributable conduct, a covered duty, notice, decision and bounded recourse. A reversed decision or honest disagreement alone is insufficient. Preserve confidential reporting and independent assistance even if an economic claim is denied.
+**UNC-07. No gain from ambiguity.** Parties MUST NOT infer new authority, release, forfeiture, credit, standing, payout or trust from the absence of required evidence. An outcome that the parties signed in advance for this case is a term of their agreement and is not inferred. It can say, for example, what happens to the payment of one order when a named event or decision has not arrived by a stated time. It applies only to the amounts and rights that the agreement names. It MUST NOT be read as evidence that an independent effect did not occur. Record obstruction separately under the agreed proof and review rules. A party controlling missing evidence cannot appoint itself the sole judge or earn a delay premium for withholding it. Penalties require attributable conduct, a covered duty, notice, decision and bounded recourse. A reversed decision or honest disagreement alone is insufficient. Preserve confidential reporting and independent assistance even if an economic claim is denied.
+
+<a id="39b-money-rejoining-and-exit"></a>
 
 ### Money, rejoining and exit
 
-**UNC-08. One loss and one recoverable amount.** Before an automatic compensating draw, an authoritative owner MUST reserve against the same loss across refunds, chargebacks, insurance, warranties, awards, subrogation and pending external instructions. Use an exclusive writer or enforceably disjoint sublimits. Link aliases and correlated receipts to the original fact. A copied journal or unsigned forecast cannot enforce exclusivity. Disclose any unenforceable cross-rail overlap. If disjointness cannot be established, withhold the draw or obtain independently funded, separately authorized assistance.
+**UNC-08. One loss and one recoverable amount.** Before an automatic compensating draw, an authoritative owner MUST reserve against the same loss across every source that it controls, can observe or has been told of. Consider refunds, chargebacks, insurance, warranties, awards, subrogation and pending external instructions. State before acceptance which of these sources the owner cannot observe. The accepted terms MUST say who reports a recovery from such a source and who returns an excess. Use an exclusive writer or enforceably disjoint sublimits. Link aliases and correlated receipts to the original fact. A copied journal or unsigned forecast cannot enforce exclusivity. Disclose any unenforceable cross-rail overlap. If the observable sources cannot be shown to be disjoint, withhold the draw or obtain independently funded, separately authorized assistance. A source that nobody disclosed and the owner could not observe does not by itself block a draw.
 
-For one asset and one compensatory loss, let L be the adjudicated eligible loss, R verified net prior recoveries from all sources, U pending draws that can still succeed and F independent available backing after settling prior payments and reserving U. The next additional automatic draw MUST obey
+
+<a id="page-39e"></a>
+
+[Folio 39e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=62) · [Insert index](#review-index)
+
+For one asset and one compensatory loss, let L be the adjudicated eligible loss, R verified net prior recoveries from all observed or reported sources, U pending draws from those sources that can still succeed and F independent available backing after settling prior payments and reserving U. The next additional automatic draw MUST obey
 
 ```text
 0 <= additional_draw <= min(F, max(0, L - R - U))
@@ -1776,37 +2261,74 @@ For one asset and one compensatory loss, let L be the adjudicated eligible loss,
 
 Serialize this comparison with reservation and event identity. Count each payment once. A late independent credit MUST remain visible even when it creates excess. Report actual excess and potential overlap separately, stop further duplicative awards and open authorized reconciliation. Do not silently claw back, discard an external fact or finance the difference from protected reserves. Distinct contractual damages need a distinct basis and funding.
 
-**UNC-09. Preserve allocation semantics.** Pin the asset, exponent, eligible pool, graph, beneficiary identities and ordering, weights, zero-weight policy, rounding boundary, tie rule, residual recipient and algorithm version at use. Verify accepted test vectors before claiming equivalent deterministic engines. A method permitting multiple valid outcomes MUST specify the admissible set and the binding selection event. Once selected, replay that event. If engines disagree, retain original earned claims and quarantine the disputed delta where safely separable. Prevent selection after observing the more favorable answer.
+**UNC-09. Preserve allocation semantics.** Pin the asset, exponent, eligible pool, graph, beneficiary identities and ordering, weights, zero-weight policy, rounding boundary, tie rule, residual recipient and algorithm version at use. Verify accepted test vectors before claiming equivalent deterministic engines. Before an engine divides an amount automatically, it MUST check that it implements the complete rule that the accepted terms bind. If the rule is missing, unknown or different, the engine MUST NOT post any part of the division. The whole amount stays reserved, and the parties see why. Equal weights, or equal results for a round amount, do not show equal rules. A method permitting multiple valid outcomes MUST specify the admissible set and the binding selection event. Once selected, replay that event. If engines disagree, retain original earned claims and quarantine the disputed delta where safely separable. Prevent selection after observing the more favorable answer.
 
-**UNC-10. Rejoin without compulsory agreement.** Exchange only permitted evidence. Preserve concurrent histories, exact view and write frontier, causal gaps, authority at decision time and later corrections. Record receipt, visibility, actual use, notice and local recognition separately. A converged document does not confer admission, retrospective consent, a collectible debt or authority to reverse an earlier payment. A recognized common finding still needs member-specific effect authority. See [REC-01 through REC-10](#insert-partitions). Automerge is one possible implementation.
+**UNC-10. Rejoin without compulsory agreement.** Exchange only permitted evidence. Preserve concurrent histories, exact view and write frontier, causal gaps, authority at decision time and later corrections. Record receipt, visibility, actual use, notice and local recognition separately. A converged document does not confer admission, retrospective consent, a collectible debt or authority to reverse an earlier payment. A recognized common finding still needs member-specific effect authority. See [REC-01 through REC-10](#page-438b). Automerge is one possible implementation.
 
 **UNC-11. Exit and substitution.** Participants MUST be able to export permitted canonical state, pinned terms, operation and evidence references, outstanding rights, obligations, review budgets, accepted rulings and unresolved effects. Retain recoverable bytes or disclose availability dependencies before acceptance. A proprietary extension MUST NOT be the sole means of exercising a promised portable right. Test recovery with an independent reader. Protect privacy and third-party rights throughout.
 
 A replacement requires the pre-authorized choice or a valid amendment by all required parties. Check scope, status, equivalent semantics, destination acceptance, unsettled effects, any required external approvals and exclusive writer cutover. Serialize the generation change with the owner and recheck before dispatch. If the incumbent is unavailable, a successor MAY reconstruct permitted history. It MUST NOT spend from a copied balance or reissue a live authorization. An unfenced writer leaves the affected operation read-only. New work can use a different contract and disjoint resources. No party acquires a unilateral right to abandon debt or rewrite settled terms.
 
-**UNC-12. Evidence for a claim.** For each enabled composition, owners MUST demonstrate at least a permitted trace, denial, missing and conflicting evidence, unexpected input, reordered and duplicated delivery, withdrawal before use, recovery across a writer change and an exit attempt. Include a refusal or counterexample when a necessary premise is removed. Name every remaining trusted party and excluded failure. A test of a helper, an observed signature or a model replay alone cannot qualify a deployment.
+
+<a id="page-39f"></a>
+
+[Folio 39f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=63) · [Insert index](#review-index)
+
+**UNC-12. Evidence for a claim.** For each enabled composition, owners MUST demonstrate at least a permitted trace, denial, missing and conflicting evidence, unexpected input, and reordered and duplicated delivery. Where the composition has these functions, they MUST also demonstrate withdrawal before use, recovery across a writer change and an exit attempt. Otherwise the claim names the function that is absent. Include a refusal or counterexample when a necessary premise is removed. Name every remaining trusted party and excluded failure. A test of a helper, an observed signature or a model replay alone cannot qualify a deployment.
+
+<a id="39b-a-worked-contract-and-the-limits-of-the-promise"></a>
 
 ## A worked contract and the limits of the promise
 
-In the [booking fixture](../uncertainty/booking.json), the parties choose engine A, pre-approve B and name separate review and appeal procedures. A different provider requires an amendment. Choosing no backup is also valid. These are symbolic inputs to a narrow model, not executable permissions. The clock starts at tick 100, review ends at 110, and the parties budget three review units and a four-unit interim hold. Refiling at 109 buys no extra time. At 110 the additional restraint ends. An unresolved rail instruction remains reserved.
+In the [booking fixture](../uncertainty/booking.json), the parties choose engine A, pre-approve B and name separate review and appeal procedures. A different provider requires an amendment. Choosing no backup is also valid. These are symbolic inputs to a narrow model, not executable permissions. The clock starts at tick 100, review ends at 110, and the terms give each party three review units, two units that only its own appeal can use, and a four-unit interim hold in total. An appeal is possible until 120. Refiling at 109 buys no extra time. These terms allow no extension, so the additional restraint ends at 110. An unresolved rail instruction remains reserved.
 
 For a ten-unit recognized loss, six units of separately funded relief are in flight. A seven-unit bank refund arrives independently. Three units are now at risk of duplicate recovery. If the relief owner fences the six, at most three can be reserved again. If all six settle, the book shows thirteen received, three excess and zero new capacity. The protocol can prevent a second authorized draw under one writer. It cannot make two independent rails share a transaction by naming them in a contract.
 
 For a second example see the [allocation comparison](../../../composition/INTEGRATION.md). At three units, two implementations of a nominal 70/28/2 split conserve the same total but disagree about one beneficiary. A provider change must preserve the accepted allocation rule even when the new provider would choose differently for new business.
+
+<a id="39b-who-each-clause-binds"></a>
+
+## Who each clause binds
+
+**Invariant** binds every implementation that claims this contract. **Profile** binds parties that negotiated the named capability. **Agreement** is decided by the parties in their terms. **Reference** describes the programs in this repository, which bind nobody. **Research** is not yet proposed as a requirement.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| UNC-01 | Invariant | Which methods are offered, their fees and disclosures: agreement |
+| UNC-02 | Profile, for terms that another party must be able to carry on | Rejecting unsupported critical behavior and claiming only what was met: invariant |
+| UNC-03 | Agreement | Withholding when a compulsory field is missing: invariant |
+| UNC-04 | Invariant | The list of reasons is a minimum for profiles with a diagnosis. Others need only satisfied, established negative and unresolved |
+| UNC-05 | Invariant | Fields of the recovery record: profile. Deadlines and optimistic completion: agreement |
+| UNC-06 | Profile, for provisional restraint and paid review | Amounts, times and routes: agreement |
+| UNC-07 | Invariant | Assistance and the outcome of silence: agreement |
+| UNC-08 | Profile, for automatic compensating draws | One exclusive writer for each reserve and never discarding a late credit: invariant |
+
+<a id="page-39g"></a>
+
+[Folio 39g](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=64) · [Insert index](#review-index)
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| UNC-09 | Profile, for allocations to several beneficiaries | Keeping the accepted settlement rule after the result is known: invariant |
+| UNC-10 | Profile, for histories that rejoin after a partition | A shared document creates no authority: invariant. REC-01 to REC-10 have their own classes |
+| UNC-11 | Profile, for a portable service | No spending from a copied balance and no second writer: invariant |
+| UNC-12 | Profile, only for the capabilities that a bundle enables | Naming trusted parties and excluded failures: invariant |
+
+`uncertainty.py`, `review_policy.py` and the booking fixture are reference. The [review clauses](#395a-who-each-review-clause-binds) have their own table.
+
+<a id="39b-insertion-map-for-the-publisher"></a>
 
 ## Insertion map for the publisher
 
 | Existing text | Proposed application |
 | --- | --- |
 | [CORE-101, 37a–39a](#page-37a), [CORE-47, 65](#page-65) | UNC-01–03 at negotiation and UNC-12 at conformance |
-| [BDR-011, 177](#page-177), [DSP-001–018, 392–395](#page-392) | UNC-04–07 for unknown events, process abuse and independent clocks |
+| [BDR-011, 192](#page-192), [DSP-001–018, 392–395](#page-392) | UNC-04–07 for unknown events, process abuse and independent clocks |
 | [CLR-018, 546](#page-546), [payment race, 735a](#page-735a) | UNC-08–09 for competing recoveries and portable attribution |
 | [Client exit, 385](#page-385), [portability tests, 611](#page-611) | UNC-10–11 for partitioned views, portability and substitution |
 | [Audit and release, 553a and 558a](#page-553a) | [28 interaction reviews](../../../composition/UNCERTAINTY.md) and [executable examples](../../../composition/test_uncertainty.py) |
 
 No new consensus mechanism, central tribunal, compulsory engine, wire-version upgrade or change to fixed Epoch-0 supply is proposed.
-
-**End of review insert** · [Index](#review-index)
 
 ---
 
@@ -1814,7 +2336,7 @@ No new consensus mechanism, central tribunal, compulsory engine, wire-version up
 
 ## Shared identifiers, money and signed meaning
 
-<sub>[PDF page 40](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=48) · section key `master_identifiers`</sub>
+<sub>[PDF page 40](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=65) · section key `master_identifiers`</sub>
 
 Use one registry for common fields while preserving the identifiers and states specific to each service.
 
@@ -1842,7 +2364,7 @@ Use RFC 8785/JWS only through compatible implementations and cross-language vect
 
 ## Core requirements / authority and evidence
 
-<sub>[PDF page 41](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=49) · section key `master_invariants`</sub>
+<sub>[PDF page 41](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=66) · section key `master_invariants`</sub>
 
 These shared requirements apply to every enabled service profile within its declared operating scope.
 
@@ -1863,7 +2385,7 @@ A conformance report names deployment, profile, implementation version, requirem
 
 ## Core requirements / obligations and recovery
 
-<sub>[PDF page 42](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=50) · section key `master_economic_invariants`</sub>
+<sub>[PDF page 42](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=67) · section key `master_economic_invariants`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a) · [42a / Four decisions on interacting effects](#page-42a) · [51a / What must still hold at commit?](#page-51a)
 
@@ -1892,7 +2414,7 @@ Chapter 40 separates the buyer’s budget reservation, the service commitment, c
 
 ## Four decisions on interacting effects
 
-<sub>Proposed v5.6.1 · Reconciliation register · [Folio 42a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=51) · section key `v561_42a`</sub>
+<sub>Proposed v5.6.1 · Reconciliation register · [Folio 42a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=68) · section key `v561_42a`</sub>
 
 <a id="dec-227"></a>
 
@@ -1926,7 +2448,7 @@ Related folios · [42](#page-42) · [51](#page-51) · [37a](#page-37a) · [728](
 
 ## Six proposed decisions
 
-**Reconciliation register** · [Folio 42b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=52) · v5.6.2 review
+**Reconciliation register** · [Folio 42b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=69) · v5.6.2 review
 
 **These entries give reviewers a choice they can ratify separately. The Epoch-0 node calls its fixed profile Decision 183. The master already assigns DEC-183 and DEC-184. Preserve those namespaces. [R1–R4]**
 
@@ -1952,27 +2474,30 @@ The existing clock/usage comparator on 156 remains a historical model. Do not ad
 
 ---
 
-<a id="insert-integration"></a>
 
-**Review insert after folio 42b** · [Source](../evidence-reliance/INTEGRATION.md) · [Index](#review-index)
+<a id="page-42c"></a>
+
+[Folio 42c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=70) · [Insert index](#review-index)
 
 # Applying CORE-103 across the master specification
 
-**Change record for review · 23 December 2026.** [CORE-103](#insert-core-103) is proposed as a shared charter rule for every enabled profile. The local decision labels below reserve no published DEC numbers. [CORE-101](#page-37a), [CORE-102](#insert-core-102) and CORE-103 have distinct jobs.
+**Change record for review · 23 December 2026.** [CORE-103](#page-37i) is proposed as a shared charter rule for every enabled profile. The local decision labels below reserve no published DEC numbers. [CORE-101](#page-37a), [CORE-102](#page-37d) and CORE-103 have distinct jobs.
 
 | Review question | Existing duty | CORE-103 contribution |
 | --- | --- | --- |
 | What did the verifier check? | [CORE-05](#page-41) records predicate, profile, freshness, result and limits | Explain what the consumer can infer from that result and the assumptions it must accept |
 | Can the operations work together? | CORE-101 preserves every applicable invariant across owners | Show how each premise reaches the next decision without losing a material qualification |
 | Can the receiver act now? | CORE-102 evaluates current standing for that exact consequence | Keep the basis for reliance separate from standing, occurrence, compliance and disposition |
-| Who chooses the procedure? | [UNC](#insert-choice) binds terms, exposure, fallback and exit | Require disclosure of the decision basis and the remaining risk to each authorized relying party |
-| What if the parties disagree? | [RV](#insert-private-review) constrains selection, evidence use, decision and appeal | Separate an agreed ruling from an observed event and from power to enforce a remedy |
+| Who chooses the procedure? | [UNC](#page-39b) binds terms, exposure, fallback and exit | Require disclosure of the decision basis and the remaining risk to each authorized relying party |
+| What if the parties disagree? | [RV](#page-395a) constrains selection, evidence use, decision and appeal | Separate an agreed ruling from an observed event and from power to enforce a remedy |
+
+<a id="42c-decisions-for-incorporation"></a>
 
 ## Decisions for incorporation
 
-**R1 · Use the evidence already owned by each profile.** Reuse the existing operation and intent, accepted terms, source records, owner receipts, cut and case references. A local decision can be reconstructed from pinned policy and permitted journal entries. A remote party may request an agreed scoped result. Unsupported critical requirements prevent the dependent commitment. No extra universal service, network round trip, user identifier or global confidence scale is introduced.
+**Decision A · Use the evidence already owned by each profile.** Reuse the existing operation and intent, accepted terms, source records, owner receipts, cut and case references. A local decision can be reconstructed from pinned policy and permitted journal entries. A remote party may request an agreed scoped result. Unsupported critical requirements prevent the dependent commitment. No extra universal service, network round trip, user identifier or global confidence scale is introduced.
 
-**R2 · Carry the reason across a boundary.** The following table defines the information an authorized successor needs. Each row can be satisfied by existing records or agreed references. The example is synthetic. The guest has agreed to tolerate an incorrect provisional status at its own risk. The choice owner has not agreed to release budget on that basis.
+**Decision B · Carry the reason across a boundary.** The following table defines the information an authorized successor needs. Each row can be satisfied by existing records or agreed references. The example is synthetic. The guest has agreed to tolerate an incorrect provisional status at its own risk. The choice owner has not agreed to release budget on that basis.
 
 | Required meaning under ER-01 through ER-08 | Example of a permitted private view |
 | --- | --- |
@@ -1983,15 +2508,24 @@ The existing clock/usage comparator on 156 remains a historical model. Do not ad
 | Counterevidence, coverage and material gap | The guest cannot observe either the durable slot or an independently ordered closure. An omitted or unauthorized allocation remains possible |
 | Choice, standing, action and separate exposure | Disclosure is permitted to this guest. Display the provisional report with its qualification. Eight units remain bound pending payment reconciliation |
 | Review, retention and exit | Guest can challenge with the agreed reviewer. Inventory reconciles the original slot at the next status interval. Retain scoped references through the agreed contest period |
+
+<a id="page-42d"></a>
+
+[Folio 42d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=71) · [Insert index](#review-index)
+
+| Required meaning under ER-01 through ER-08 | Example of a permitted private view |
+| --- | --- |
 | Change that requires reassessment | A subsequent inspector establishes the slot and a prior closure. Append the adverse finding. Preserve the historical display, report the breach and seek an authorized remedy. No automatic debit |
 
 The same facts can justify different uses. A second service requiring independent evidence must withhold the affirmative label. If the status policy also authorized settlement, the payment owner would still have to establish every mandatory closure condition. A new provider may decline unobservable future work but cannot erase the earlier case.
 
-**R3 · Keep private information scoped.** In a public view disclose procedures, aggregate performance where safe and documented limits. In the authorized case view supply the proposition, reasons, preserved gaps and contest route. Permit direct observation, a scoped substitute, or disclosed reliance on another party where the contract allows it. If even the reason would expose a protected fact, use the accepted confidential challenge route or withhold the adverse automation. No blanket reviewer access follows.
+**Decision C · Keep private information scoped.** In a public view disclose procedures, aggregate performance where safe and documented limits. In the authorized case view supply the proposition, reasons, preserved gaps and contest route. Permit direct observation, a scoped substitute, or disclosed reliance on another party where the contract allows it. If even the reason would expose a protected fact, use the accepted confidential challenge route or withhold the adverse automation. No blanket reviewer access follows.
 
-**R4 · Preserve meaning when rejoining.** The [partition proposal](#insert-partitions) can supply the decision cut and repair notice. Preserve the separate first observation, actual read, later correction and subsequent local decision. Authorized branches can legitimately have different views. Incompatible final statements for the same owner, scope, epoch and sequence require scoped conflict handling. A new branch cannot duplicate an established obligation or erase an earlier risk.
+**Decision D · Preserve meaning when rejoining.** The [partition proposal](#page-438b) can supply the decision cut and repair notice. Preserve the separate first observation, actual read, later correction and subsequent local decision. Authorized branches can legitimately have different views. Incompatible final statements for the same owner, scope, epoch and sequence require scoped conflict handling. A new branch cannot duplicate an established obligation or erase an earlier risk.
 
-**R5 · No new authority.** The protocol must preserve the distinction between an assurance decision and a protective action. An app may choose a proprietary reviewer, a co-op or a local procedure under the accepted terms. An automatic hold, provisional aid, award, cancellation, reversal or release still requires its own lawful, bounded authority and financing where applicable. If none exists, report the unresolved obligation and authorized next step. The terms cannot create an independently controlled fact.
+**Decision E · No new authority.** The protocol must preserve the distinction between an assurance decision and a protective action. An app may choose a proprietary reviewer, a co-op or a local procedure under the accepted terms. An automatic hold, provisional aid, award, cancellation, reversal or release still requires its own lawful, bounded authority and financing where applicable. If none exists, report the unresolved obligation and authorized next step. The terms cannot create an independently controlled fact.
+
+<a id="42c-placement-and-impact"></a>
 
 ## Placement and impact
 
@@ -2004,13 +2538,24 @@ The same facts can justify different uses. A second service requiring independen
 | [Bonded reliance, 617](#page-617), [coverage, 621](#page-621) | Keep the existing reliance_request, owner acknowledgements, coverage_reservation and subsequent use receipt distinct and acyclic. A claim of reliability cannot allocate a bond |
 | [Commerce, 552](#page-552), [charge races, 735a](#page-735a) | A checkout video cannot adjudicate liability. A single receipt cannot close a different owner's path. Reconcile each slice before replacement |
 | [Observer, 37b](#page-37b), [observations, 531b](#page-531b) | Economic observations remain read-only. Agreement among built-in workers cannot establish external demand. No change to Epoch-0 supply, issuance powers, rates, reserves or protected funds |
+
+<a id="page-42e"></a>
+
+[Folio 42e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=72) · [Insert index](#review-index)
+
+| Area of the inherited specification | Application of the proposed rule |
+| --- | --- |
 | [Research, 480](#page-480), [qualification, 558a](#page-558a) | Reproducible checks show the test result. Neither a passing artifact nor an advisory authorizes deployment, migration, certification or bypass of independent review |
+
+<a id="42c-compatibility-and-review-scope"></a>
 
 ## Compatibility and review scope
 
 Accepted contracts retain their original rules. No historical receipt gains stronger meaning, and no assertion is upgraded by translating it. A legacy peer can still participate under a compatible existing profile. When a new assurance is indispensable, negotiate its version and proof of support before reliance, use a permitted narrower service or decline. Deployed products and public SDK APIs require separate implementation review.
 
-The [application matrix](#insert-matrix) maps every currently registered interaction and adds cross-profile examples. The [baseline trace](../../../composition/REQUIREMENTS.md) locates 1,013 candidate requirements from v5.6. Only 89 have direct challenge references there. The remaining 924 have review routing only. The proposed rule applies to all enabled uses, including the later economic proposals, irrespective of whether a dedicated challenge exists. Neither a route nor a passing model test certifies a production implementation.
+The [application matrix](#page-553c) maps every currently registered interaction and adds cross-profile examples. The [baseline trace](../../../composition/REQUIREMENTS.md) locates 1,013 candidate requirements from v5.6. Only 89 have direct challenge references there. The remaining 924 have review routing only. The proposed rule applies to all enabled uses, including the later economic proposals, irrespective of whether a dedicated challenge exists. Neither a route nor a passing model test certifies a production implementation.
+
+<a id="42c-reading-copy"></a>
 
 ## Reading copy
 
@@ -2022,7 +2567,90 @@ python3 -B composition/build_reliance.py --check
 python3 -B composition/check.py fast
 ```
 
-**End of review insert** · [Index](#review-index)
+---
+
+
+---
+
+<a id="insert-independent-integration"></a>
+
+**Review insert after folio 42e** · [Source](../independent-implementation/INTEGRATION.md) · [Index](#candidate-index)
+
+# Applying CORE-104 and CORE-105 across the master specification
+
+**Change record for review · 23 December 2026.** [CORE-104](#insert-core-104) and [CORE-105](#insert-core-105) are proposed. The published v5.6.2 folios stay as they are. This page says where the two proposals touch them, who keeps the duty, and how a reader resolves an overlap. The local labels I1 to I9 reserve no published DEC numbers.
+
+## Where it applies
+
+| Area | Published folio | What changes for a claim under this proposal |
+| --- | --- | --- |
+| Shared contracts | [37a](#page-37a), CORE-101 | A conformance claim names tested versions, combination, failure model, exclusions and evidence. CORE-105 adds which implementations, how they are independent, and in which directions they exchanged records. |
+| Negotiated scope | [39a](#page-39a) | IIC-10 examines negotiation between versions. A refused option stays refused. |
+| Discovery interface | [116](#page-116) | `service_catalog` is an optional member of the manifest. |
+| Clearing | [152](#page-152) and [546](#page-546) | CLR-018 keeps its stricter evidence. It meets IIC-03, IIC-04 and IIC-09 for clearing when two independent programs ran it. |
+| Gateway | [196](#page-196) | Unchanged. A MATCH in discovery is no mandate at the gateway. |
+| Routing and discovery | [261](#page-261) to [273](#page-273) | WWAP-ROUTE finds. WWAP-SERVICE describes. One sequence for both when both exist. |
+| Outcome trust | [237](#page-237) to [241](#page-241) and [547](#page-547) | A finding about a service is an observation under TRU-001. No second score. |
+| Economic recognition | [178b](#page-178b), [283a](#page-283a) and [450](#page-450) | Unchanged owners and amounts. SD-07 only says what an observer may count. |
+| Paid placement | [378](#page-378) | NET-013 to 016 keep the disclosure. The flag in an offer does not replace it. |
+| Portable records | [385](#page-385) and [399](#page-399) | CLI-020 already demands an independent implementation. IIC-07 extends the idea to open duties and withdrawals. |
+| Signing suites | [466](#page-466) and [486](#page-486) | Their cross-implementation vectors stay mandatory. IIC-02 separates an independent protocol program from an independent algorithm. |
+| Release and roadmap | [361](#page-361) to [363](#page-363) and [558a](#page-558a) | The life of a qualification in CORE-105 is a gate beside the existing ones. It opens none of them. |
+| Developer path | [350](#page-350) | IIC-05 examines the public path with an outside developer before each release of an SDK. |
+
+## Decisions for incorporation
+
+**I1 · The text is the authority.** WWAP-SERVICE/0.1 sent the reader to the SDK validator for its limits. That sentence is gone. Every rule of the validator that another party can observe is now in the profile or is named in the SDK as a local limit.
+
+**I2 · One canonical form.** The profile named “the rules of the negotiated envelope”. It now names RFC 8785. This agrees with [folio 108](#page-108) and the appendices.
+
+**I3 · Credibility has one home.** CORE-104 described findings without naming the existing record. They are observations under TRU-001 and Appendix N.1. EigenVouch keeps admission, exposure and propagation.
+
+**I4 · One sequence for one capability.** A route advertisement and an offer of the same issuer, capability and audience share a sequence. Disagreement is a conflict.
+
+**I5 · Unknown control is not independence.** The profile warned about unseen relationships and still counted the funders. They no longer count. This agrees with ER-04, RV-01 and the pseudonym rule of Temporal Standing.
+
+**I6 · A label is not a document.** A label in `release`, `terms` or `proof` can be compared. It can be accepted only with a mapping to a digest. This agrees with UNC-02.
+
+**I7 · Worked examples are not examinations.** The nine cases compare reported observations with published ones. They no longer count as evidence for SD-01 to SD-08.
+
+**I8 · Levels do not travel.** The level of a capability says nothing about another capability, the composition register, a provider or a permission.
+
+**I9 · No new gatekeeper.** Anyone can examine and publish. The suite in this repository is one examination among possible others. A participant without any examination keeps every right to take part.
+
+## What each stage needs
+
+| Stage | Text | Implementations | Examination | Allowed words |
+| --- | --- | --- | --- | --- |
+| Experimental profile | Version, scope, known gaps | None or one | None | experimental |
+| Candidate profile | IIC-01 with a register of ambiguities | One, and one outside reader who tried | L2 | candidate, synthetic conformance |
+| Qualified profile | No open ambiguity about authority, value or finality | Two with independent source | L3, IIC-05 for a published SDK | interoperates between X and Y for the capability |
+| Stable release | IIC-10 against the previous version | Two, for every mandatory capability | L3, and L4 where separate operators are part of the guarantee. No open P0 or P1. | stable, with the examined scope |
+
+The published editions v5.3, v5.6, v5.6.1 and v5.6.2 predate this. Their areas are listed in the [qualification matrix](#insert-qualification) with the evidence that exists today. Most have no examination with two independent implementations.
+
+## Migration
+
+1. New profiles and changes follow CORE-105 from their first review.
+2. For existing areas the order is: records that others have to verify (canonical form, signatures, receipts), then money and closure, then discovery and routing, then evidence and memory, then policy.
+3. For each area: export the text, let an outside implementer build it, keep the first version, exchange records, correct the layer that is at fault, add the cases.
+4. An area that has not been examined says so. No date turns an unexamined area into an examined one.
+
+## Terms
+
+| Term | Meaning here |
+| --- | --- |
+| Offer, withdrawal, record | The signed statements of WWAP-SERVICE/0.1. A record is either of the first two. |
+| Need | What a searching party requires, derived from its local contract |
+| Candidate | A combination that satisfies every hard requirement that can be checked now. It grants nothing. |
+| Basis | What a finding is about: the offer without sequence and expiry, and the selected rail |
+| Finding | An observation about a service that an observer keeps for later reliance |
+| Independent implementation | A program written from the published text without seeing the other one, for the dimensions that its declaration shows |
+| Examination | Running stated cases against stated programs and recording what happened |
+| Level | L0 to L5 for one capability of one profile version and named programs |
+| Contested | A claim with an open reproducible contradiction |
+
+**End of review insert** · [Index](#candidate-index)
 
 ---
 
@@ -2030,7 +2658,7 @@ python3 -B composition/check.py fast
 
 ## Core requirements / publisher choice and exit
 
-<sub>[PDF page 43](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=53) · section key `master_publisher_invariants`</sub>
+<sub>[PDF page 43](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=73) · section key `master_publisher_invariants`</sub>
 
 Flexible offers remain bounded by existing rights, accepted promises and each participant's authority.
 
@@ -2049,7 +2677,7 @@ RGT, SCA and FEV requirements refine the ten existing owners. These profiles do 
 
 ## Core requirements / use, risk and stewardship
 
-<sub>[PDF page 44](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=54) · section key `master_material_invariants`</sub>
+<sub>[PDF page 44](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=74) · section key `master_material_invariants`</sub>
 
 CORE-19–26 apply to enabled economic profiles and retain the authority and conservation rules of the existing master.
 
@@ -2070,7 +2698,7 @@ LAB, ECO, SYS and MIG requirements refine the existing ten owners. Proposed econ
 
 ## Shared contract / use before allocation
 
-<sub>[PDF page 45](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=55) · section key `master_utilization_contract`</sub>
+<sub>[PDF page 45](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=75) · section key `master_utilization_contract`</sub>
 
 New utilization-based allocations share one event identity while each service supplies its actual eligibility evidence.
 
@@ -2093,7 +2721,7 @@ Accepted consultation delivery, an observed installation milestone and contracte
 
 ## Core requirements / care and continuing support
 
-<sub>[PDF page 46](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=56) · section key `master_care_invariants`</sub>
+<sub>[PDF page 46](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=76) · section key `master_care_invariants`</sub>
 
 CORE-27–32 extend the shared charter for enabled care and continuity profiles.
 
@@ -2112,7 +2740,7 @@ CARE, ELG and HCE requirements refine COMMERCE/VOUCH and their existing dependen
 
 ## Shared contract / support, service and settlement
 
-<sub>[PDF page 47](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=57) · section key `master_care_contract`</sub>
+<sub>[PDF page 47](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=77) · section key `master_care_contract`</sub>
 
 Carry explicit immutable references between owners; a support entitlement is not a receipt for delivered care.
 
@@ -2136,7 +2764,7 @@ The exact shared field names and transaction boundaries are specified in Appendi
 
 ## Core requirements / enclaves and portable evidence
 
-<sub>[PDF page 48](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=58) · section key `master_enclave_invariants`</sub>
+<sub>[PDF page 48](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=78) · section key `master_enclave_invariants`</sub>
 
 CORE-33–38 refine optional enterprise and export profiles while preserving accepted rights and the common evidence kernel.
 
@@ -2155,7 +2783,7 @@ WWAA-ECONOMICS/1.1 remains the prospective charter. ENCL, BDR and EXP add option
 
 ## Shared contract / evidence, policy and the border
 
-<sub>[PDF page 49](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=59) · section key `master_enclave_contract`</sub>
+<sub>[PDF page 49](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=79) · section key `master_enclave_contract`</sub>
 
 Bind each decision to its actual owner; a corporate gateway is a coordinator with scoped authority.
 
@@ -2178,7 +2806,7 @@ Appendices AA–AC define exact records and fixtures. Private computation, outso
 
 ## Core requirements / evidence that survives departure
 
-<sub>[PDF page 50](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=60) · section key `master_per_invariants`</sub>
+<sub>[PDF page 50](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=80) · section key `master_per_invariants`</sub>
 
 CORE-39–43 bind receipt delivery, historical integrity, proof scope and funded reliance across the existing owners.
 
@@ -2196,7 +2824,7 @@ PER requirements supplement ENCL, BDR and EXP under their existing owners. The p
 
 ## State machines that must stay separate
 
-<sub>[PDF page 51](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=61) · section key `master_state_boundaries`</sub>
+<sub>[PDF page 51](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=81) · section key `master_state_boundaries`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a) · [38a / Who can make a fact hold?](#page-38a) · [42a / Four decisions on interacting effects](#page-42a) · [51a / What must still hold at commit?](#page-51a)
 
@@ -2224,7 +2852,7 @@ Keep grant, issuance, service, installation epoch, ecology observation, liabilit
 
 ## What must still hold at commit?
 
-<sub>Proposed v5.6.1 · Shared contracts · [Folio 51a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=62) · section key `v561_51a`</sub>
+<sub>Proposed v5.6.1 · Shared contracts · [Folio 51a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=82) · section key `v561_51a`</sub>
 
 ### CORE-101 application / transition guard
 
@@ -2246,110 +2874,11 @@ At a gap, quarantine the dependent transition. Show the affected right, last ver
 
 Related folios · [42](#page-42) · [51](#page-51) · [97](#page-97) · [119](#page-119) · [359](#page-359) · [553a](#page-553a) · [742a](#page-742a)
 
-
----
-
-<a id="insert-core-102"></a>
-
-**Review insert after folio 51a** · [Source](../temporal-standing/README.md) · [Index](#review-index)
-
-# CORE-102 / Temporal Standing
-
-**Proposed shared requirement for integration review · 23 December 2026.** Apply to each enabled consequence under [CORE-101](#page-37a). Insert the decision rule beside [the transition guard on folio 51a](#page-51a). The conformance duty applies across profiles, including direct peers, delegated agents, manual overrides, retries and restored work.
-
-**Contribution.** Tim Zlomke, author of [*Does It Still Stand?*](https://studio.moralclarity.ai/does-it-still-stand), contributed the Temporal Standing formulation, the separation of protocol outcomes from receiver enforcement, and the test in which material conditions change while the original grant remains unrevoked. WWAA extends that test to concurrent change, loss of an independent authority and recovery after a lost acknowledgement. The integration text, fixtures and product assessments are WWAA's responsibility.
-
-A guest signs a booking while a room is open. The operator later closes the room without revoking the guest's grant. A receiver about to book it must refuse. A receiver that cannot establish whether the room is still open must hold. If the booking already committed before closure, a retry must preserve that fact and avoid booking again. These are three different recovery situations even though the signed request is identical.
-
-## Proposed normative text
-
-The [reading contract](#page-37a) and [compatibility rules](#page-39a) apply. The three labels are semantic outcomes. They do not add fields to a signed record, change a receipt vocabulary, replace CORE-09 recovery or alter accepted agreements. Temporal Standing concerns a proposed action. Claimant standing to seek review remains governed by [DSP-005 and DSP-006](#page-393).
-
-### TS-01 / Identify the consequence
-
-For each proposed consequence, the enforcing receiver MUST determine whether the authority relied upon still supports **this consequence at the point it can take effect**. Identify the principal and delegation, account or tenant, original operation and intent, action, resource and unit or amount, purpose, audience, receiving owner, applicable terms, versions and scope. Bind all material dimensions for the profile. Reject changed bindings under the same identity before using any earlier decision or returning its result.
-
-Accepted terms and mandatory profile duties MUST identify the material predicates, authorized sources, alternative and joint paths, effective order, validity and uncertainty rules, and permitted responses to gaps. A condition is material if its change could alter permission for this consequence. Evaluate current facts under those rules. A later catalogue, unrelated accusation or preferred reviewer cannot silently replace them. A valid signature or an unrevoked grant alone cannot establish a mutable condition.
-
-### TS-02 / Determine standing
-
-Before any new effect the receiver MUST determine exactly one outcome for the bound consequence. A malformed or unauthenticated request is rejected at intake and cannot invoke this procedure to obtain status or freeze a third party.
-
-| Outcome | Required determination | Required behavior |
-| --- | --- | --- |
-| **PRESERVED** | Current, authoritative evidence establishes the required permission through use. | The standing prerequisite is met. Execution MAY proceed only if every other applicable gate also passes. |
-| **DEFEATED** | The accepted rule conclusively excludes this consequence on established facts. | Refuse the attempt. No new dependent effect. Preserve the reason and applicable remedy. |
-| **UNRESOLVED** | Neither permission nor its defeat can be established through use. | Hold the dependent action. No new dependent effect. Identify the missing determination, recovery owner and next permitted step. |
-
-Evaluate the whole rule. A decisive failure of a mandatory condition can defeat an action even if another input is missing. Failure of one alternative with another path still uncertain does not prove defeat. Unordered, conflicting evidence about a required fact, an uncertain expiry boundary or a missing authority yields UNRESOLVED when the uncertainty affects the outcome. Apply the agreed conflict rule first. Never select the most permissive report by arrival order. Keep material reasons available within authorized views.
-
-### TS-03 / Enforce at every consequential boundary
-
-The receiver controlling the last point at which the consequence can be prevented MUST enforce the determination through that point. This includes irreversible disclosure, consumption of a right, release of value, an executable instruction or queue entry, and downstream dispatch. A genuinely inert draft or restricted audit entry can survive a refusal. A record that can independently cause the effect is consequential even if nobody has processed it yet.
-
-If a material change takes effect first, the receiver MUST account for it. If the authorized effect takes place first, retain the historical result and assess further consequences separately. If ordering or continuing authority cannot be assured, the receiver MUST withhold the new dependent effect. If it may already have occurred, preserve the uncertainty and reconcile it. A later compensating action cannot turn a prohibited effect into a passing result.
-
-An upstream decision covers only the boundary its owner controls. Each independent owner MUST enforce its own predicates for a claimed end-to-end path. A party relying on a remote condition MUST establish how it remains sufficient through use, including during disconnection. A cached positive, recent timestamp or local transaction alone supplies no such assurance. A previously assigned right can suffice only within its demonstrated scope, exclusivity, validity and failure bounds. Otherwise hold the dependent action and narrow the conformance claim.
-
-### TS-04 / Retry and recovery
-
-1. Recover the original operation and its evidenced disposition before risking another effect. A timeout, restart, new transport identifier or change of agent MUST NOT create a second opportunity to spend or execute.
-2. If no effect occurred and another attempt is permitted, the receiver MUST re-evaluate current standing through use. An earlier positive, an elapsed hold or restored connectivity cannot substitute. A prior terminal fence remains binding. Reopening requires the independently authorized procedure, if any.
-3. If an effect already occurred, preserve its original identity and result. Recovery MUST NOT execute it again or retroactively invalidate it. Releasing even an old receipt to an audience is a distinct disclosure with its own current authority. Account for later corrections and reversals when reporting current status.
-4. If prior execution remains uncertain, reconcile under the original identity. Neither DEFEATED nor UNRESOLVED certifies non-use, cancellation, release, replacement, default or forfeiture. Keep outstanding exposure until the applicable owners provide sufficient evidence. A preserved standing decision cannot bypass this restriction.
-5. Changes MUST NOT erase earned rights, restart review budgets or block independently authorized care, appeals and other disjoint work. Give authorized parties a bounded recovery route under the [uncertainty rules](#insert-choice). Reviewers can determine facts within their authority. A vote cannot manufacture missing execution authority or downstream finality.
-
-### TS-05 / Demonstrate the claim
-
-A conforming claim MUST demonstrate receiver enforcement under each supported failure and retry path. Show the permitted scope, applicable rule and evidence versions, relevant ordering or gap, decision and reason, and independently observable effects before and after each attempt. Include the authority responsible for recovery and the retained exposure. Use scoped references and the [agreed disclosure process](#insert-private-review). Public raw evidence, a public identity and a global clock are unnecessary.
-
-Exercise the [conformance histories](#insert-standing-cases) or equivalent domain fixtures, including a successful control and a deliberately ineffective guard. Verify **zero new unauthorized consequences** at each boundary, including queued work, after crashes and on delayed delivery. A refusal log or final net balance alone is insufficient. Identify unobserved boundaries, untested assumptions and unsupported capabilities. Such gaps MUST preclude claims that depend on them.
-
-### TS-06 / Separate authority to enqueue, deliver and perform
-
-**Follow-up from Tim Zlomke.** His second review identified executable queues, downstream owners and callback misuse as the next places to falsify the rule. TS-06 through TS-08 are WWAA's proposed response. The implementation experiments remain review evidence.
-
-Each participant MUST identify the last point at which it can prevent each consequence. Admission to an executable queue, surrender of control to a worker, disclosure to another audience and execution at an independent owner can be distinct consequences. Check each under its applicable conditions. A draft that cannot cause work may be retained. Making it executable requires a new determination. A lease that hands over a usable instruction is consequential even before a network send.
-
-Before handing off authority, register the recipient, operation, unit and delegated scope under the accepted plan. A consumer MUST establish its own standing through use, including delayed delivery, worker failover, dead-letter replay and restored copies. Correlate aliases with the original operation. Reject substitutions. A publisher confirmation, worker acknowledgement, local cancellation or elapsed lease MUST NOT substitute for another owner's result or terminal refusal. Apply [CLS-008–012](../../v5.6/40-commerce-closure-and-replacement.md#page-733) and the [composition rules for independently effective paths](#page-734a).
-
-Once delivery is possible, preserve exposure until the relevant owners establish what happened. Local suppression prevents only the work it still controls. A cancellation that wins at a receiver MUST exclude stale deliveries there. An execution that wins MUST survive a later cancellation request as a historical effect subject to any separately authorized remedy. A queue acknowledgement alone MUST NOT release downstream exposure, authorize a replacement or establish completion beyond the acknowledged queue operation.
-
-### TS-07 / Match evidence to the claimed result
-
-The signer MUST limit a result to what the issuing owner can establish. An acknowledgement of accepted work can be final for that specific acceptance. It MUST NOT be represented as completion of a downstream obligation.
-
-For a new execution or reversal, establish the required business outcome for the bound operation, owner and unit. Demonstrate the relevant prior state, the resulting state and how those observations correspond to the same committed transition. A callback returning normally, an affirmative flag, a journal entry or a row count alone is insufficient. The owner MUST prevent a success claim for an absent, rejected, mismatched or rolled-back outcome, including a downstream action that is still queued. Establish non-use affirmatively before certifying an unused fence. Account for conflicting business records, outstanding executable work and previously delegated paths. Missing evidence cannot prove absence.
-
-When the outcome cannot be established, withhold unsupported finality, retain evidence and reconcile under the original identity. Never require an external effect to be rolled back merely because evidence delivery failed. Preserve the evidence level of legacy records. A new implementation cannot retroactively certify their creation. A signature attributes a claim to its issuer. Any stronger assurance requires the evidence and trust assumptions negotiated for that consequence.
-
-### TS-08 / State and falsify the enforcement boundary
-
-A claim MUST distinguish model results, same-owner tests, separate processes and stores, and independently operated deployments. Name the actual operators, failure domains, shared control assumptions and verification method in the permitted review record. Public disclosure of operator identities is unnecessary. Demonstrating the stronger claim requires independently observable evidence from each relevant owner, including escaped work. Independent administration alone does not prove honest execution.
-
-Test both sides of commit, competing deliveries, stale copies after cancellation, absent or contradictory business effects and callback misuse. Include a negative control where a validly signed outcome conflicts with an independent observation. A verifier MUST distinguish verified authorship from evidence sufficient to justify reliance. If a required observation is unavailable, report that limit and withhold the dependent assurance. Do not invent a fourth standing state.
-
-See the [follow-up cases](../temporal-standing/CONFORMANCE.md#downstream-and-queue-cases), [research and experiments](../../../composition/DOWNSTREAM.md) and [two-operator exercise](../../../composition/downstream/EXCHANGE.md).
-
-## Reliance by the next owner
-
-Apply [proposed CORE-103](#insert-core-103) when consuming these results. Even when a receipt supports reporting a past action, its use for a new consequence requires a separate assessment. An authentic statement can describe unauthorized conduct. The [paired histories](#insert-reliance-cases) test that distinction.
-
-## Implementation freedom
-
-The protocol specifies the observable duty. It does not prescribe a transaction manager, database, journal, lock, lease, coordination service, signature suite, settlement engine, reviewer or SDK. A receiver can use any mechanism that meets its declared guarantees. If it cannot keep a condition valid through the effect, it can still support a narrower operation such as recording a draft for review.
-
-See the [implementation review and reproduction instructions](../../../composition/STANDING.md) and [cross-profile impact matrix](../../../composition/UNCERTAINTY.md). The current proposal leaves earlier editions and negotiated encodings intact.
-
-**End of review insert** · [Index](#review-index)
-
----
-
 <a id="page-52"></a>
 
 ## Reconciliation register / source claims and decisions
 
-<sub>[PDF page 52](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=63) · section key `master_reconciliation`</sub>
+<sub>[PDF page 52](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=83) · section key `master_reconciliation`</sub>
 
 Each decision links a design goal to a contract implementers can audit.
 
@@ -2371,7 +2900,7 @@ Appendices M–O define the corresponding profile contracts. Appendix P requires
 
 ## Reconciliation register / evidence and money
 
-<sub>[PDF page 53](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=64) · section key `master_reconciliation_cont`</sub>
+<sub>[PDF page 53](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=84) · section key `master_reconciliation_cont`</sub>
 
 Economic incentives and signed observations help govern a market; they do not eliminate its failure modes.
 
@@ -2393,7 +2922,7 @@ No clause in this draft establishes a particular marketplace margin, guarantees 
 
 ## Reconciliation / rights, scarcity and evidence
 
-<sub>[PDF page 54](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=65) · section key `master_publisher_decisions`</sub>
+<sub>[PDF page 54](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=85) · section key `master_publisher_decisions`</sub>
 
 The publisher profiles are integrated through explicit corrections to the initial designs.
 
@@ -2414,7 +2943,7 @@ Retain the intended flexibility without silently restoring stronger claims in ex
 
 ## Reconciliation / forecasts and platform economics
 
-<sub>[PDF page 55](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=66) · section key `master_market_decisions`</sub>
+<sub>[PDF page 55](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=86) · section key `master_market_decisions`</sub>
 
 Economic ambition remains explicit while empirical and technical claims remain testable.
 
@@ -2435,7 +2964,7 @@ Apply DEC-01–34 during decomposition. Keep source claims traceable to the qual
 
 ## Reconciliation / labor and empirical value
 
-<sub>[PDF page 56](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=67) · section key `master_labor_reconciliation`</sub>
+<sub>[PDF page 56](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=87) · section key `master_labor_reconciliation`</sub>
 
 The new proposal removes credential-based advantage while retaining the records needed to distinguish service, rights and money.
 
@@ -2456,7 +2985,7 @@ The earlier master already distinguished signatures, permissions and empirical e
 
 ## Reconciliation / concentration and planetary value
 
-<sub>[PDF page 57](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=68) · section key `master_systemic_reconciliation`</sub>
+<sub>[PDF page 57](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=88) · section key `master_systemic_reconciliation`</sub>
 
 Concentration, scarcity and ecological loss require bounded measurements; graph shape cannot supply missing physical or financial facts.
 
@@ -2477,7 +3006,7 @@ Decentralization and ecological benefit are goals to test under explicit funding
 
 ## Reconciliation / resources and voluntary transition
 
-<sub>[PDF page 58](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=69) · section key `master_transition_reconciliation`</sub>
+<sub>[PDF page 58](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=89) · section key `master_transition_reconciliation`</sub>
 
 A shared protocol records commitments across institutions; it does not replace consent, causality, funding or physical control.
 
@@ -2498,7 +3027,7 @@ DEC-01–226 are cumulative reconciliation decisions. Existing contracts remain 
 
 ## Reconciliation / continuity and economic claims
 
-<sub>[PDF page 59](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=70) · section key `master_care_reconciliation`</sub>
+<sub>[PDF page 59](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=90) · section key `master_care_reconciliation`</sub>
 
 Preserve the social purpose while stating which consequences the proposed contracts can establish.
 
@@ -2519,7 +3048,7 @@ The HCE charter creates no automatic claim on outside wages, sovereign funds, co
 
 ## Reconciliation / eligibility, incentives and abuse
 
-<sub>[PDF page 60](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=71) · section key `master_care_review_decisions`</sub>
+<sub>[PDF page 60](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=91) · section key `master_care_review_decisions`</sub>
 
 Fraud resistance should improve the reliability of care while retaining evidence, agency and continuity.
 
@@ -2540,7 +3069,7 @@ DEC-59–74 supplement DEC-01–58. Changes are prospective and preserve earned 
 
 ## Reconciliation / internal sovereignty and public duties
 
-<sub>[PDF page 61](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=72) · section key `master_enclave_reconciliation`</sub>
+<sub>[PDF page 61](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=92) · section key `master_enclave_reconciliation`</sub>
 
 DEC-75–82 turn the autonomous-system analogy into explicit authority and accounting boundaries.
 
@@ -2561,7 +3090,7 @@ The external-first waterfall concerns protection of accepted claims before discr
 
 ## Reconciliation / portability, privacy and adoption
 
-<sub>[PDF page 62](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=73) · section key `master_execution_reconciliation`</sub>
+<sub>[PDF page 62](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=93) · section key `master_execution_reconciliation`</sub>
 
 DEC-83–90 define what a historical-execution proof can establish and what must remain an explicit assumption.
 
@@ -2582,7 +3111,7 @@ These decisions supplement DEC-01–74. The aim is usable enterprise adoption an
 
 ## Reconciliation / what a portable proof establishes
 
-<sub>[PDF page 63](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=74) · section key `master_per_claim_decisions`</sub>
+<sub>[PDF page 63](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=94) · section key `master_per_claim_decisions`</sub>
 
 DEC-91–97 preserve the ZK-PER proposal while qualifying its data, arithmetic and privacy claims.
 
@@ -2602,7 +3131,7 @@ The stated throughput and topology figures remain worked scenarios with stated a
 
 ## Reconciliation / delivery, history and economic reliance
 
-<sub>[PDF page 64](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=75) · section key `master_per_reliance_decisions`</sub>
+<sub>[PDF page 64](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=95) · section key `master_per_reliance_decisions`</sub>
 
 DEC-98–104 define the enforceable portability commitment and its limits across the whole ecosystem.
 
@@ -2622,7 +3151,7 @@ A new proof presentation is an evidence event, not a new service-use event, wage
 
 ## Core requirements / a recoverable continuous mesh
 
-<sub>[PDF page 65](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=76) · section key `master_streets_invariants`</sub>
+<sub>[PDF page 65](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=96) · section key `master_streets_invariants`</sub>
 
 CORE-44–51 bind the new interfaces to the existing owners and preserve prior obligations.
 
@@ -2643,7 +3172,7 @@ NET, CLI, RES and DSP requirements qualify the corresponding network/client/arch
 
 ## Reconciliation / identity, costs and client authority
 
-<sub>[PDF page 66](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=77) · section key `master_streets_cost_decisions`</sub>
+<sub>[PDF page 66](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=97) · section key `master_streets_cost_decisions`</sub>
 
 DEC-105–112 distinguish the intended outcome from the guarantees each mechanism can support.
 
@@ -2664,7 +3193,7 @@ This review covers the proposed STREETS interfaces and protocol requirements. It
 
 ## Reconciliation / custody, partitions and adjudication
 
-<sub>[PDF page 67](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=78) · section key `master_streets_recovery_decisions`</sub>
+<sub>[PDF page 67](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=98) · section key `master_streets_recovery_decisions`</sub>
 
 DEC-113–120 constrain failure handling and governance so the hardening layer does not recreate a central platform.
 
@@ -2685,7 +3214,7 @@ Existing CORE-10, care protections, finite recoveries and separate economic/disp
 
 ## Core requirements / community policy without inherited privilege
 
-<sub>[PDF page 68](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=79) · section key `master_attest_invariants`</sub>
+<sub>[PDF page 68](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=99) · section key `master_attest_invariants`</sub>
 
 CORE-52–58 add scoped attestation support while retaining the existing evidence, authority and funding boundaries.
 
@@ -2705,7 +3234,7 @@ SPINE-ATTEST is an optional profile under the existing owners. ATT, PRV and BND 
 
 ## Reconciliation / what an attestation can establish
 
-<sub>[PDF page 69](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=80) · section key `master_attest_primitive_decisions`</sub>
+<sub>[PDF page 69](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=100) · section key `master_attest_primitive_decisions`</sub>
 
 DEC-121–128 preserve the community-building intent while limiting claims to their actual evidence and authority.
 
@@ -2726,7 +3255,7 @@ These design decisions imply no finding of fraud by any guild or credential issu
 
 ## Reconciliation / unlinkability, uniqueness and time
 
-<sub>[PDF page 70](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=81) · section key `master_attest_privacy_decisions`</sub>
+<sub>[PDF page 70](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=101) · section key `master_attest_privacy_decisions`</sub>
 
 DEC-129–136 preserve privacy and configurable warranties without silently strengthening their guarantees.
 
@@ -2749,7 +3278,7 @@ The twelve-month illustration is configurable, not a universal protocol constant
 
 ## Core requirements / conservation across execution domains
 
-<sub>[PDF page 71](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=82) · section key `master_fork_invariants`</sub>
+<sub>[PDF page 71](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=102) · section key `master_fork_invariants`</sub>
 
 CORE-59–66 qualify optional branch profiles without imposing a new blockchain, asset, constitutional procedure or proof system on P1.
 
@@ -2770,7 +3299,7 @@ FRK, IBC and RLK specify these proposed requirements under the existing ten owne
 
 ## Reconciliation / replay, ancestor money and ordinary users
 
-<sub>[PDF page 72](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=83) · section key `master_fork_allocation_decisions`</sub>
+<sub>[PDF page 72](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=103) · section key `master_fork_allocation_decisions`</sub>
 
 DEC-137–143 preserve the intended conservation and usability while removing unsupported cross-branch atomicity.
 
@@ -2792,7 +3321,7 @@ The proposed BLAKE3/Poseidon formulas are not mandatory primitives for a Lean Co
 
 ## Reconciliation / what an inter-branch proof actually proves
 
-<sub>[PDF page 73](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=84) · section key `master_fork_bridge_decisions`</sub>
+<sub>[PDF page 73](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=104) · section key `master_fork_bridge_decisions`</sub>
 
 DEC-144–150 separate verification, rights, obligations and settlement rather than treating a bridge proof as universal authority.
 
@@ -2812,7 +3341,7 @@ WWAA-IBC is a proposed profile name. Using established inter-chain specification
 
 ## Reconciliation / physical assets and funded continuity
 
-<sub>[PDF page 74](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=85) · section key `master_fork_continuity_decisions`</sub>
+<sub>[PDF page 74](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=105) · section key `master_fork_continuity_decisions`</sub>
 
 DEC-151–156 preserve singular accepted rights and continuing obligations with explicit physical, financial and decision authorities.
 
@@ -2833,7 +3362,7 @@ Allocation, execution and continuity decisions are scoped to the accepting parti
 
 ## Cryptographic precedence / preserve history across profiles
 
-<sub>[PDF page 75](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=86) · section key `master_v53_assurance`</sub>
+<sub>[PDF page 75](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=106) · section key `master_v53_assurance`</sub>
 
 A master revision does not silently change earlier signatures, content identifiers, grants or payment instruments.
 
@@ -2857,7 +3386,7 @@ This is a proposed engineering target, not a claim of NIST module validation, de
 
 ## Core requirements / cryptographic scope and recovery
 
-<sub>[PDF page 76](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=87) · section key `master_v53_crypto_invariants`</sub>
+<sub>[PDF page 76](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=107) · section key `master_v53_crypto_invariants`</sub>
 
 CORE-67–71 govern the selected v5.3 PQ target and its interaction with existing owners.
 
@@ -2877,7 +3406,7 @@ CRY-001–040 develop the requirements. FRK execution domains and original-opera
 
 ## Core requirements / automation, disclosure and bounded models
 
-<sub>[PDF page 77](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=88) · section key `master_v53_workflow_invariants`</sub>
+<sub>[PDF page 77](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=108) · section key `master_v53_workflow_invariants`</sub>
 
 CORE-72–76 connect workflow evidence, economic effects and publication claims without weakening earlier safeguards.
 
@@ -2897,7 +3426,7 @@ FLW-001–028 and MOD-001–024 develop these requirements. Existing CARE, RIGHT
 
 ## Reconciliation / from HIA pilot to admitted workflow
 
-<sub>[PDF page 78](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=89) · section key `master_v53_workflow_decisions`</sub>
+<sub>[PDF page 78](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=109) · section key `master_v53_workflow_decisions`</sub>
 
 DEC-157–163 define the evidence needed to substantiate the proposed integration.
 
@@ -2917,7 +3446,7 @@ The homepage brief uses concrete operational language and links to the research 
 
 ## Reconciliation / conservative crypto without universal guarantees
 
-<sub>[PDF page 79](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=90) · section key `master_v53_crypto_decisions`</sub>
+<sub>[PDF page 79](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=110) · section key `master_v53_crypto_decisions`</sub>
 
 DEC-164–170 separate the research rationale, exact algorithms, proof path and operational cost.
 
@@ -2937,7 +3466,7 @@ The new profile targets known quantum attack classes and implementation hazards.
 
 ## Reconciliation / identity, sealed ordering and migration
 
-<sub>[PDF page 80](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=91) · section key `master_v53_recovery_decisions`</sub>
+<sub>[PDF page 80](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=111) · section key `master_v53_recovery_decisions`</sub>
 
 DEC-171–176 preserve account continuity and independent recovery while restricting the actual compromised capabilities.
 
@@ -2958,7 +3487,7 @@ Historical signature verification and current action permission remain different
 
 ## Reconciliation / equations require owned resources and assumptions
 
-<sub>[PDF page 81](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=92) · section key `master_v53_model_decisions`</sub>
+<sub>[PDF page 81](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=112) · section key `master_v53_model_decisions`</sub>
 
 DEC-177–182 give each model a precise meaning without converting a useful formula into an economic or physical guarantee.
 
@@ -2977,7 +3506,7 @@ Chapter 37 provides worked counterexamples, corrected models and a scoped formal
 
 ## v5.4 precedence / explicit targets and accepted history
 
-<sub>[PDF page 82](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=93) · section key `master_v54_precedence`</sub>
+<sub>[PDF page 82](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=113) · section key `master_v54_precedence`</sub>
 
 Versioned protection changes future admissions under actual authority; it does not rewrite an earlier contract.
 
@@ -2998,7 +3527,7 @@ A public algorithm advisory is evidence. Each responsible owner applies its acce
 
 ## Core requirements / research and signing transitions
 
-<sub>[PDF page 83](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=94) · section key `master_v54_auth_invariants`</sub>
+<sub>[PDF page 83](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=114) · section key `master_v54_auth_invariants`</sub>
 
 CORE-77–80 bind the new protection to actual evidence, custody and acceptance rules.
 
@@ -3017,7 +3546,7 @@ RCH, SIG and CHN requirements refine these rules. CORE-67–76, effect-time auth
 
 ## Core requirements / confidentiality and physical continuity
 
-<sub>[PDF page 84](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=95) · section key `master_v54_continuity_invariants`</sub>
+<sub>[PDF page 84](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=115) · section key `master_v54_continuity_invariants`</sub>
 
 CORE-81–84 preserve what a protocol version cannot repair by declaration.
 
@@ -3036,7 +3565,7 @@ The publication supplies prospective requirements and acceptance fixtures. It do
 
 ## Reconciliation / the finding and the signing proposal
 
-<sub>[PDF page 85](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=96) · section key `master_v54_decisions_a`</sub>
+<sub>[PDF page 85](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=116) · section key `master_v54_decisions_a`</sub>
 
 DEC-183–189 qualify the initial research interpretation and remove a snapshot-related regression.
 
@@ -3056,7 +3585,7 @@ These decisions aim to reduce structured-lattice reliance while keeping earlier 
 
 ## Reconciliation / confidential channels and inherited trust
 
-<sub>[PDF page 86](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=97) · section key `master_v54_decisions_b`</sub>
+<sub>[PDF page 86](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=117) · section key `master_v54_decisions_b`</sub>
 
 DEC-190–196 make exposure, secret establishment and continued hardware assurance explicit.
 
@@ -3076,7 +3605,7 @@ Source statuses and parameter choices are dated. They are not an assurance of au
 
 ## v5.5 precedence / claims, backing and adoption
 
-<sub>[PDF page 87](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=98) · section key `master_v55_precedence`</sub>
+<sub>[PDF page 87](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=118) · section key `master_v55_precedence`</sub>
 
 A protected entitlement and the asset position funding it are different records with different rules.
 
@@ -3097,7 +3626,7 @@ DEC-197 follows the existing DEC-183–196. Submitted aliases map as follows: IN
 
 ## Core requirements / indexed backing and funded floors
 
-<sub>[PDF page 88](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=99) · section key `master_v55_accounting_invariants`</sub>
+<sub>[PDF page 88](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=119) · section key `master_v55_accounting_invariants`</sub>
 
 CORE-85–89 bind private value, exact accounting, time and available cover.
 
@@ -3117,7 +3646,7 @@ IDX and HLD requirements supply the exact equations, records, transition conditi
 
 ## Core requirements / mandate, Commons and continuity
 
-<sub>[PDF page 89](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=100) · section key `master_v55_funding_invariants`</sub>
+<sub>[PDF page 89](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=120) · section key `master_v55_funding_invariants`</sub>
 
 CORE-90–94 preserve the user-approved ceiling and the boundaries of funded protection.
 
@@ -3137,7 +3666,7 @@ A finite reserve and a release policy have explicit failure limits. Beyond those
 
 ## Reconciliation / conservation and exact time
 
-<sub>[PDF page 90](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=101) · section key `master_v55_decisions_a`</sub>
+<sub>[PDF page 90](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=121) · section key `master_v55_decisions_a`</sub>
 
 DEC-197–202 turn the shelter argument into an implementable, scoped accounting contract.
 
@@ -3156,7 +3685,7 @@ The arithmetic reference distinguishes the ideal continuous example from the can
 
 ## Reconciliation / carry, cover and lifecycle
 
-<sub>[PDF page 91](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=102) · section key `master_v55_decisions_b`</sub>
+<sub>[PDF page 91](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=122) · section key `master_v55_decisions_b`</sub>
 
 DEC-203–208 preserve the party’s promise without relying on an unfunded future transfer.
 
@@ -3175,7 +3704,7 @@ These changes retain COM, BDR, LAB, BND, CARE and VOUCH authority boundaries. Cu
 
 ## Reconciliation / Commons, credits and migration
 
-<sub>[PDF page 92](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=103) · section key `master_v55_decisions_c`</sub>
+<sub>[PDF page 92](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=123) · section key `master_v55_decisions_c`</sub>
 
 DEC-209–214 separate public-purpose money from private cost relief.
 
@@ -3194,7 +3723,7 @@ Leaving to fiat or another asset remains possible under its actual fees, liquidi
 
 ## One ecosystem / a table, a model and a trade ring
 
-<sub>[PDF page 93](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=104) · section key `master_worked_path`</sub>
+<sub>[PDF page 93](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=124) · section key `master_worked_path`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a) · [38a / Who can make a fact hold?](#page-38a) · [93a / One consultation, several decisions](#page-93a)
 
@@ -3223,7 +3752,7 @@ The same table can carry accepted restoration work, active component state and l
 
 ## One consultation, several decisions
 
-<sub>Proposed v5.6.1 · Worked path · [Folio 93a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=105) · section key `v561_93a`</sub>
+<sub>Proposed v5.6.1 · Worked path · [Folio 93a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=125) · section key `v561_93a`</sub>
 
 ### Example / a licensed maintenance estimate
 
@@ -3249,7 +3778,7 @@ Related folios · [93](#page-93) · [97](#page-97) · [102a](#page-102a) · [117
 
 ## Follow one 10 KNC consultation
 
-**Worked path  /  Epoch-0** · [Folio 93b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=106) · v5.6.2 review
+**Worked path  /  Epoch-0** · [Folio 93b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=126) · v5.6.2 review
 
 **The pinned SDK splits a sponsored consultation into an 8 KNC compute service and a 2 KNC knowledge service. A future 12 KNC benchmark would measure a different service. [R3–R5]**
 
@@ -3281,13 +3810,13 @@ At issuance, the specification bounty pool holds 8 million KNC. A custodian trea
 
 ## WWAAA / the idea in one picture
 
-<sub>[PDF page 94](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=107) · section key `edge_picture`</sub>
+<sub>[PDF page 94](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=127) · section key `edge_picture`</sub>
 
 A local assistant organizes approved material, finds missing expertise and accounts for explicitly funded rewards.
 
 <a id="figure-3"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=107)** · Figure 3. WWAAA is the local application. SPINE governs memory; WWAP-ROUTE finds expertise; WWAP carries consultations; VOUCH records funded obligations.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=127)** · Figure 3. WWAAA is the local application. SPINE governs memory; WWAP-ROUTE finds expertise; WWAP carries consultations; VOUCH records funded obligations.
 
 Start with one useful local node. Select folders, inspect what was captured, review draft knowledge and ask questions. The node can use approved local memory immediately; it does not require a populated public marketplace.
 
@@ -3309,7 +3838,7 @@ When knowledge is missing, policy may permit a mesh consultation, a web/paper lo
 
 ## Why a knowledge service layer?
 
-<sub>[PDF page 95](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=108) · section key `problem`</sub>
+<sub>[PDF page 95](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=128) · section key `problem`</sub>
 
 **Proposed v5.6.1 application** · [39a / Qualify the enabled combination](#page-39a)
 
@@ -3338,7 +3867,7 @@ Start with high-value, changing knowledge whose owners already have a reason to 
 
 ## One ecosystem / separate authorities
 
-<sub>[PDF page 96](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=109) · section key `planes`</sub>
+<sub>[PDF page 96](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=129) · section key `planes`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -3346,7 +3875,7 @@ Memory, service execution, physical observations, trust and value share interfac
 
 <a id="figure-4"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=109)** · Figure 4. WWAAA composes the ecosystem. Accepted rights, scarce information, service capacity, evaluation and money retain distinct authorities.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=129)** · Figure 4. WWAAA composes the ecosystem. Accepted rights, scarce information, service capacity, evaluation and money retain distinct authorities.
 
 **Text in the figure**
 
@@ -3376,7 +3905,7 @@ A shared envelope provides correlation and verifiable linkage. It does not make 
 
 ## One request across the complete ecosystem
 
-<sub>[PDF page 97](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=110) · section key `ecosystem_workflow`</sub>
+<sub>[PDF page 97](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=130) · section key `ecosystem_workflow`</sub>
 
 **Proposed v5.6.1 application** · [38a / Who can make a fact hold?](#page-38a) · [51a / What must still hold at commit?](#page-51a) · [93a / One consultation, several decisions](#page-93a)
 
@@ -3403,7 +3932,7 @@ Link approved input/source evidence -&gt; request/quote/mandate -&gt; service ob
 
 ## Epistemic double-entry
 
-<sub>[PDF page 98](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=111) · section key `double_entry`</sub>
+<sub>[PDF page 98](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=131) · section key `double_entry`</sub>
 
 Every accepted exchange leaves accountable records on both sides: what arrived and what the recipient decided to do with it.
 
@@ -3429,7 +3958,7 @@ The term is an architectural analogy. Epistemic entries are paired evidence reco
 
 ## Boundaries and interoperability
 
-<sub>[PDF page 99](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=112) · section key `scope`</sub>
+<sub>[PDF page 99](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=132) · section key `scope`</sub>
 
 WWAA adds memory-admission and economic semantics to existing application integrations.
 
@@ -3462,7 +3991,7 @@ A sealed deployment controls corpus egress through models, embeddings, logs, bac
 
 ## SPINE: five classes of memory
 
-<sub>[PDF page 100](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=113) · section key `memory`</sub>
+<sub>[PDF page 100](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=133) · section key `memory`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a)
 
@@ -3492,7 +4021,7 @@ An ordinary operational query should search approved and currently eligible memo
 
 ## Identity, time and lineage
 
-<sub>[PDF page 101](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=114) · section key `temporal`</sub>
+<sub>[PDF page 101](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=134) · section key `temporal`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a)
 
@@ -3522,7 +4051,7 @@ Maintain the dependency edge set in the authority, even if Neo4j is used for exp
 
 ## Promotion is an explicit transaction
 
-<sub>[PDF page 102](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=115) · section key `promotion`</sub>
+<sub>[PDF page 102](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=135) · section key `promotion`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a) · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -3530,7 +4059,7 @@ An Episode is evidence for a new approved object; it is never silently converted
 
 <a id="figure-5"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=115)** · Figure 5. Local admission and promotion. Rejection preserves the received claim and its evaluation history.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=135)** · Figure 5. Local admission and promotion. Rejection preserves the received claim and its evaluation history.
 
 Before requesting promotion, the evaluator checks schema validity, signature bindings, purpose, classification, temporal validity, conflicting evidence and required tests. It prepares a decision referencing the exact source Episode, target object, expected head revision and invariant versions.
 
@@ -3548,7 +4077,7 @@ Notes use the same principle: a branch revision may be proposed, compared and ex
 
 ## Withdrawal races with promotion
 
-<sub>Proposed v5.6.1 · Chapter 2 / SPINE · [Folio 102a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=116) · section key `v561_102a`</sub>
+<sub>Proposed v5.6.1 · Chapter 2 / SPINE · [Folio 102a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=136) · section key `v561_102a`</sub>
 
 ### CORE-101 application / SPINE admission
 
@@ -3576,7 +4105,7 @@ Related folios · [100](#page-100) · [101](#page-101) · [102](#page-102) · [1
 
 ## Commitment and visibility
 
-<sub>[PDF page 103](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=117) · section key `consistency`</sub>
+<sub>[PDF page 103](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=137) · section key `consistency`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a)
 
@@ -3584,7 +4113,7 @@ Durable storage, searchable content and a current lineage graph are different ob
 
 <a id="figure-6"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=117)** · Figure 6. A read barrier uses a committed stream position. An out-of-date projection cannot satisfy that barrier merely because its time lag is small.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=137)** · Figure 6. A read barrier uses a committed stream position. An out-of-date projection cannot satisfy that barrier merely because its time lag is small.
 
 Expose three read modes: authoritative exact-ID reads; at_least(commit_token) reads against a required projection barrier; and eventual discovery with explicit visibility metadata. A strict read waits to its deadline, uses an appropriate authority fallback, or returns a retryable not-ready result. Never silently downgrade the requested guarantee.
 
@@ -3598,7 +4127,7 @@ Return durability, revision ID, commit token, per-projection readiness, watermar
 
 ## Reference storage and authority
 
-<sub>[PDF page 104](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=118) · section key `authority`</sub>
+<sub>[PDF page 104](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=138) · section key `authority`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a)
 
@@ -3626,7 +4155,7 @@ Celery/Redis may transport work, but correctness comes from the durable outbox a
 
 ## Withdrawal and downstream repair
 
-<sub>[PDF page 105](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=119) · section key `withdrawal`</sub>
+<sub>[PDF page 105](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=139) · section key `withdrawal`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a) · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -3634,7 +4163,7 @@ A correction changes the eligibility of recorded knowledge while preserving why 
 
 <a id="figure-7"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=119)** · Figure 7. A signed withdrawal propagates through declared lineage. Each recipient decides whether to revise, suspend or reaffirm its own result.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=139)** · Figure 7. A signed withdrawal propagates through declared lineage. Each recipient decides whether to revise, suspend or reaffirm its own result.
 
 A Withdrawal names the issuer, exact revision, reason, effective time, replacement and notification sequence. Verify and record invalidation before traversal. Critical action/promotion guards synchronously validate the declared dependency closure against authoritative invalidations, or deny while its invalidation barrier is unresolved. A direct tombstone alone does not block every descendant.
 
@@ -3652,7 +4181,7 @@ A descendant becomes stale because its justification changed. It is not automati
 
 ## Repair a derivative without erasing history
 
-<sub>Proposed v5.6.1 · Chapter 2 / SPINE · [Folio 105a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=120) · section key `v561_105a`</sub>
+<sub>Proposed v5.6.1 · Chapter 2 / SPINE · [Folio 105a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=140) · section key `v561_105a`</sub>
 
 ### CORE-101 application / withdrawal and serving
 
@@ -3684,7 +4213,7 @@ Related folios · [102](#page-102) · [105](#page-105) · [113](#page-113) · [1
 
 ## SPINE-ORIGIN / evidence for attribution
 
-<sub>[PDF page 106](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=121) · section key `origin_overview`</sub>
+<sub>[PDF page 106](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=141) · section key `origin_overview`</sub>
 
 Connect content similarity, earlier commitments and a documented work history to a reviewable provenance claim.
 
@@ -3692,7 +4221,7 @@ SPINE-ORIGIN/1.0 is the proposed origin-evidence profile. WWAAA extracts feature
 
 <a id="figure-8"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=121)** · Figure 8. Local capture, approved disclosure, evidence comparison and adjudication are separate transitions. A similarity result cannot directly post money or rewrite history.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=141)** · Figure 8. Local capture, approved disclosure, evidence comparison and adjudication are separate transitions. A similarity result cannot directly post money or rewrite history.
 
 | Question | Evidence from this profile |
 | --- | --- |
@@ -3707,7 +4236,7 @@ Similarity, priority and pedigree are corroborating evidence. They do not alone 
 
 ## Complementary evidence / three feature families
 
-<sub>[PDF page 107](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=122) · section key `origin_modalities`</sub>
+<sub>[PDF page 107](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=142) · section key `origin_modalities`</sub>
 
 Each representation reveals a different kind of overlap and has a different failure mode.
 
@@ -3729,7 +4258,7 @@ PAN 2026 studies retrieval of sources for generated scientific documents. Its re
 
 ## Canonicalization / preserve the scientific claim
 
-<sub>[PDF page 108](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=123) · section key `origin_normalization`</sub>
+<sub>[PDF page 108](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=143) · section key `origin_normalization`</sub>
 
 Use exact, narrow equality contracts and keep approximate retrieval features separate from the committed evidence.
 
@@ -3751,7 +4280,7 @@ Use a conforming RFC 8785 serializer and validation profile. Python json.dumps(s
 
 ## Commit locally; disclose under an explicit policy
 
-<sub>[PDF page 109](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=124) · section key `origin_commitment`</sub>
+<sub>[PDF page 109](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=144) · section key `origin_commitment`</sub>
 
 A private fingerprint contains sensitive information even when it contains no copied paragraph.
 
@@ -3774,7 +4303,7 @@ The original duplicate-last Merkle construction makes a three-leaf list and a fo
 
 ## Earlier evidence and longitudinal pedigree
 
-<sub>[PDF page 110](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=125) · section key `origin_time`</sub>
+<sub>[PDF page 110](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=145) · section key `origin_time`</sub>
 
 Record what a timestamp or history actually proves, including the issuer and the limits of its clock.
 
@@ -3796,7 +4325,7 @@ Represent temporal evidence with the commitment digest, provider/log/network ide
 
 ## Candidate retrieval and calibrated triage
 
-<sub>[PDF page 111](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=126) · section key `origin_matching`</sub>
+<sub>[PDF page 111](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=146) · section key `origin_matching`</sub>
 
 Index acceleration must preserve the promised search behavior, and a retrieval score must remain separate from a decision.
 
@@ -3819,13 +4348,13 @@ Count distinct aligned evidence spans or union coverage, with a stated denominat
 
 ## From a match to a governed dispute
 
-<sub>[PDF page 112](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=127) · section key `origin_disputes`</sub>
+<sub>[PDF page 112](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=147) · section key `origin_disputes`</sub>
 
 A report is an allegation with evidence. Any provisional hold, final decision and appeal has its own authority and scope.
 
 <a id="figure-9"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=127)** · Figure 9. Automated checks can validate evidence format and propose a case. A scoped decision controls claim, route and accounting effects through separate records.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=147)** · Figure 9. Automated checks can validate evidence format and propose a case. A scoped decision controls claim, route and accounting effects through separate records.
 
 | Transition | Required contract |
 | --- | --- |
@@ -3842,7 +4371,7 @@ No external oracle or voting mechanism is adopted implicitly. Separate mechanica
 
 ## Keep provenance, royalties and truth distinct
 
-<sub>[PDF page 113](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=128) · section key `origin_remedies`</sub>
+<sub>[PDF page 113](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=148) · section key `origin_remedies`</sub>
 
 **Proposed v5.6.1 application** · [105a / Repair a derivative without erasing history](#page-105a) · [131a / Who may use the input?](#page-131a)
 
@@ -3869,7 +4398,7 @@ A new publisher can have unknown evidence rather than zero legitimacy. Provide b
 
 ## Worked example / a disputed pressure result
 
-<sub>[PDF page 114](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=129) · section key `origin_example`</sub>
+<sub>[PDF page 114](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=149) · section key `origin_example`</sub>
 
 Trace the evidence and remedy through the same system used for consultation, computation and contributor payments.
 
@@ -3899,13 +4428,13 @@ Release evidence: signed/root mismatch rejection; private-feature egress rejecti
 
 ## A complete consultation on the wire
 
-<sub>[PDF page 115](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=130) · section key `wire_flow`</sub>
+<sub>[PDF page 115](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=150) · section key `wire_flow`</sub>
 
 A small set of durable transitions makes the successful path and its recovery behavior explicit.
 
 <a id="figure-10"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=130)** · Figure 10. The normal exchange. A consumer may retain an answer without promoting it; payment does not require local acceptance unless the quote explicitly purchases an outcome.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=150)** · Figure 10. The normal exchange. A consumer may retain an answer without promoting it; payment does not require local acceptance unless the quote explicitly purchases an outcome.
 
 For a knowledge-answer tariff, discover an eligible publisher and accept a scoped quote. Pin units, rights, expiry, refunds, royalties, upstream terms, maximum obligation and settlement conditions. Bind the exact result/dependency manifest before capture; consent records the use and accepting authority.
 
@@ -3917,7 +4446,7 @@ The receiving gateway verifies the envelope and appends an Episode. Evaluation a
 
 ## Discovery, rights and API shape
 
-<sub>[PDF page 116](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=131) · section key `discovery`</sub>
+<sub>[PDF page 116](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=151) · section key `discovery`</sub>
 
 Negotiate the service contract before accepting either content or economic liability.
 
@@ -3942,7 +4471,7 @@ Use ordinary HTTP statuses with a typed application code. A completed result use
 
 ## Identity and authorization
 
-<sub>[PDF page 117](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=132) · section key `authorization`</sub>
+<sub>[PDF page 117](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=152) · section key `authorization`</sub>
 
 **Proposed v5.6.1 application** · [93a / One consultation, several decisions](#page-93a) · [131a / Who may use the input?](#page-131a)
 
@@ -3972,7 +4501,7 @@ DPoP sender-constrains an OAuth token to a proof key. Validate the token and its
 
 ## What an attestation establishes
 
-<sub>[PDF page 118](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=133) · section key `proof_profiles`</sub>
+<sub>[PDF page 118](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=153) · section key `proof_profiles`</sub>
 
 Use named proof profiles so the recipient can see exactly which proposition was checked.
 
@@ -3999,7 +4528,7 @@ Define reasoning here as a bounded answer, structured claims, declared evidence,
 
 ## Commitments, privacy and history
 
-<sub>[PDF page 119](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=134) · section key `commitments`</sub>
+<sub>[PDF page 119](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=154) · section key `commitments`</sub>
 
 **Proposed v5.6.1 application** · [51a / What must still hold at commit?](#page-51a)
 
@@ -4043,7 +4572,7 @@ A useful first privacy profile supplies signed, access-controlled evidence and o
 
 ## Rights / choose the contract, not a preset
 
-<sub>[PDF page 120](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=135) · section key `rights_scope`</sub>
+<sub>[PDF page 120](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=155) · section key `rights_scope`</sub>
 
 Publishers can offer scarce, exclusive, open or specialized access without accepting a fixed ladder of prices or permissions.
 
@@ -4069,7 +4598,7 @@ Price and permission are separate axes. A public-interest publisher can allow br
 
 ## Discover, resolve and pin the terms
 
-<sub>[PDF page 121](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=136) · section key `rights_discovery`</sub>
+<sub>[PDF page 121](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=156) · section key `rights_discovery`</sub>
 
 A catalog advertises negotiable capabilities. The accepted contract and issued grant bind one specific exchange.
 
@@ -4095,7 +4624,7 @@ RFC 9309 states that robots rules are not access authorization. A crawler prefer
 
 ## Typed permissions / independent dimensions
 
-<sub>[PDF page 122](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=137) · section key `rights_permissions`</sub>
+<sub>[PDF page 122](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=157) · section key `rights_permissions`</sub>
 
 Define the requested action and its context before evaluating whether the available authority is sufficient.
 
@@ -4122,7 +4651,7 @@ An explicit denial returns DENY. Missing authority, an unsupported critical cond
 
 ## Composition / intersect scope, conserve value
 
-<sub>[PDF page 123](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=138) · section key `rights_composition`</sub>
+<sub>[PDF page 123](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=158) · section key `rights_composition`</sub>
 
 A synthesis must satisfy every applicable material-input obligation under a compatible selected basis.
 
@@ -4148,7 +4677,7 @@ An obligation must state whether a percentage applies to gross, a named upstream
 
 ## Delegation / attenuate each issued edge
 
-<sub>[PDF page 124](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=139) · section key `rights_delegation`</sub>
+<sub>[PDF page 124](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=159) · section key `rights_delegation`</sub>
 
 A child grant receives a subset of authority. Issuing it does not mutate the permission depth of every other branch.
 
@@ -4174,7 +4703,7 @@ A profile must define the maximum child term and whether existing grants survive
 
 ## Egress / check the actual outgoing artifact
 
-<sub>[PDF page 125](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=140) · section key `rights_egress`</sub>
+<sub>[PDF page 125](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=160) · section key `rights_egress`</sub>
 
 **Proposed v5.6.1 application** · [93a / One consultation, several decisions](#page-93a) · [131a / Who may use the input?](#page-131a)
 
@@ -4203,7 +4732,7 @@ A local release decision has a documented authorization point. A remote revocati
 
 ## Accepted rights / expiry, revocation and cure
 
-<sub>[PDF page 126](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=141) · section key `rights_lifecycle`</sub>
+<sub>[PDF page 126](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=161) · section key `rights_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -4230,7 +4759,7 @@ RGT-015: implementations MUST state their enforcement boundary. Controlled nodes
 
 ## Sentinels / gather evidence, avoid verdicts
 
-<sub>[PDF page 127](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=142) · section key `rights_detection`</sub>
+<sub>[PDF page 127](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=162) · section key `rights_detection`</sub>
 
 Resale investigations are bounded evidence collection. Topic overlap and watermark matches cannot supply automatic liability or a network-wide ban.
 
@@ -4255,7 +4784,7 @@ RGT-018: an investigation MUST separate intake, authenticated evidence, conteste
 
 ## Rights engine / explicit decisions and gates
 
-<sub>[PDF page 128](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=143) · section key `rights_execution`</sub>
+<sub>[PDF page 128](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=163) · section key `rights_execution`</sub>
 
 Start with a closed, typed contract and a controlled release path. Add federation and forensic experiments after the core decisions are auditable.
 
@@ -4293,7 +4822,7 @@ CLIENT term_cid supplements existing accepted rights; unknown critical terms fai
 
 ## Scarcity / specify the constrained resource
 
-<sub>[PDF page 129](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=144) · section key `scarcity_scope`</sub>
+<sub>[PDF page 129](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=164) · section key `scarcity_scope`</sub>
 
 An access protocol can limit authorized grants within a declared system. It cannot make already disclosed information physically uncopyable.
 
@@ -4317,7 +4846,7 @@ WWAP owns pool allocation state and request admission. SPINE owns approved polic
 
 ## One pool / one declared cap and coverage
 
-<sub>[PDF page 130](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=145) · section key `scarcity_policy`</sub>
+<sub>[PDF page 130](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=165) · section key `scarcity_policy`</sub>
 
 A buyer tenant, branch, reseller endpoint or revised document name must not silently create another copy of the same promised supply.
 
@@ -4337,7 +4866,7 @@ Changes to access rules, fees or evidence policy require a new approved policy r
 
 ## Reserve, fund, issue / keep uncertainty occupied
 
-<sub>[PDF page 131](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=146) · section key `scarcity_allocate`</sub>
+<sub>[PDF page 131](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=166) · section key `scarcity_allocate`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -4365,7 +4894,7 @@ For replacement, reconcile the original capacity command and every delegated all
 
 ## Who may use the input?
 
-<sub>Proposed v5.6.1 · Chapters 1 to 6 · [Folio 131a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=147) · section key `v561_131a`</sub>
+<sub>Proposed v5.6.1 · Chapters 1 to 6 · [Folio 131a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=167) · section key `v561_131a`</sub>
 
 ### CORE-101 applications / discovery to allocation
 
@@ -4393,7 +4922,7 @@ Related folios · [96](#page-96) · [117](#page-117) · [113](#page-113) · [125
 
 ## Partitions / delegate disjoint capacity only
 
-<sub>[PDF page 132](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=148) · section key `scarcity_partition`</sub>
+<sub>[PDF page 132](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=168) · section key `scarcity_partition`</sub>
 
 Offline availability consumes capacity in advance. An expired certificate does not establish that a disconnected issuer never used it.
 
@@ -4416,7 +4945,7 @@ Online fencing cannot revoke a genuinely disconnected credential after it has al
 
 ## Price / bounded marginal offers and paid options
 
-<sub>[PDF page 133](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=149) · section key `scarcity_price`</sub>
+<sub>[PDF page 133](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=169) · section key `scarcity_price`</sub>
 
 Depletion changes future offers. It neither reprices an accepted quote nor creates a reserve-backed redemption promise.
 
@@ -4449,7 +4978,7 @@ A hold-count limit, a unit cap per enrolled organization and a rate budget are s
 
 ## Auctions / a complete unit-demand rule
 
-<sub>[PDF page 134](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=150) · section key `scarcity_auction`</sub>
+<sub>[PDF page 134](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=170) · section key `scarcity_auction`</sub>
 
 The reference batch mechanism commits supply, eligible bids, pricing and recovery before anyone bids.
 
@@ -4478,7 +5007,7 @@ Freeze the price after award. Do not reprice other winners when one payment beco
 
 ## Edition evidence / prove the stated predicate
 
-<sub>[PDF page 135](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=151) · section key `scarcity_proof`</sub>
+<sub>[PDF page 135](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=171) · section key `scarcity_proof`</sub>
 
 Separate a mutable allocation map from an append-only issuance history and from the claim that every sale was disclosed.
 
@@ -4499,7 +5028,7 @@ For K = 5, sibling hashes alone occupy 96 raw bytes. Leaf data, encoding, signat
 
 ## Recipients / embargo, royalties and later evaluation
 
-<sub>[PDF page 136](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=152) · section key `scarcity_rights`</sub>
+<sub>[PDF page 136](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=172) · section key `scarcity_rights`</sub>
 
 A finite seat is a scoped grant. It does not silently authorize redistribution, training, public provenance or a new royalty policy.
 
@@ -4520,7 +5049,7 @@ A later commitment opening with trustworthy time evidence can establish that spe
 
 ## Build and qualify / enforce before advertising
 
-<sub>[PDF page 137](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=153) · section key `scarcity_build`</sub>
+<sub>[PDF page 137](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=173) · section key `scarcity_build`</sub>
 
 Keep the first implementation small enough that every issuance path shares one cap authority and one auditable recovery model.
 
@@ -4552,7 +5081,7 @@ SCA-017: qualify the last-seat race, all-or-none batches, changed-body retries, 
 
 ## VOUCH: one interface, explicit finality
 
-<sub>[PDF page 138](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=154) · section key `clearing`</sub>
+<sub>[PDF page 138](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=174) · section key `clearing`</sub>
 
 Normalize the accounting contract while preserving the trust and reversal properties of each rail.
 
@@ -4576,7 +5105,7 @@ The proposed millisecond and sub-cent figures are deployment aspirations, not un
 
 ## Payment lifecycle and recovery
 
-<sub>[PDF page 139](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=155) · section key `payment_lifecycle`</sub>
+<sub>[PDF page 139](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=175) · section key `payment_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a) · [735a / Which payment instruction can still settle?](#page-735a) · [743a / A refund of six leaves a fee of two](#page-743a)
 
@@ -4584,7 +5113,7 @@ Preserve uncertainty when an external side effect may have happened but its resp
 
 <a id="figure-11"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=155)** · Figure 11. Simplified economic transitions. Receipt history is append-only; reversals do not overwrite earlier states.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=175)** · Figure 11. Simplified economic transitions. Receipt history is append-only; reversals do not overwrite earlier states.
 
 Separate offer, earned service/use, funding reservation, allocation, capture, settlement, payout and adjustment. Labor task fees, ongoing state-bound shares, environmental service claims and refundable bonds have distinct earning/release conditions. A driver supports only its declared operations and finality. Care adds a finite program authorization and admitted service unit; recipient eligibility is separate from provider payment. Border funding and liability cover are also separate reservations.
 
@@ -4602,7 +5131,7 @@ Apply CLS-013–015 to the original financial operation. A current zero balance 
 
 ## Settlement driver and receipt contract
 
-<sub>[PDF page 140](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=156) · section key `driver`</sub>
+<sub>[PDF page 140](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=176) · section key `driver`</sub>
 
 A driver translates rail evidence into a typed economic observation; it does not authorize memory writes.
 
@@ -4627,7 +5156,7 @@ L402 carries a macaroon and payment preimage and can authorize reuse within an e
 
 ## Double-entry ledger execution
 
-<sub>[PDF page 141](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=157) · section key `ledger`</sub>
+<sub>[PDF page 141](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=177) · section key `ledger`</sub>
 
 Conservation, spend authority and repeatable recovery matter more than the number of tables.
 
@@ -4654,7 +5183,7 @@ Use a controlled posting routine with deferred aggregate validation. Row CHECK c
 
 ## Royalty conservation across lineage
 
-<sub>[PDF page 142](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=158) · section key `royalties`</sub>
+<sub>[PDF page 142](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=178) · section key `royalties`</sub>
 
 **Proposed v5.6.1 application** · [93a / One consultation, several decisions](#page-93a) · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -4662,7 +5191,7 @@ The 70 / 28 / 2 split is a proposed policy template. Recursion redistributes a f
 
 <a id="figure-12"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=158)** · Figure 12. The example allocation expressed in unambiguous integer units. The royalty base and fee responsibility must be fixed in the accepted quote.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=178)** · Figure 12. The example allocation expressed in unambiguous integer units. The royalty base and fee responsibility must be fixed in the accepted quote.
 
 The example knowledge tariff divides agreed G into 70% publisher, one total 28% upstream pool and 2% audit. New royalty accrual under the economic charter also needs eligible utilization_event_id/digest and accepted contribution/state rules. Bind feasible rights and floors; provenance, training labels or clock ticks create no automatic share.
 
@@ -4683,7 +5212,7 @@ Use deterministic integer largest-remainder allocation and stable ties. Keep cur
 
 ## Units, treasury and operating economics
 
-<sub>[PDF page 143](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=159) · section key `economics`</sub>
+<sub>[PDF page 143](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=179) · section key `economics`</sub>
 
 Common receipts do not erase conversion costs, funding risk or the cost of producing an answer.
 
@@ -4724,7 +5253,7 @@ Commons and the economic models are optional; existing payables remain protected
 
 ## VOUCH-CLEAR / settle accepted obligations
 
-<sub>[PDF page 144](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=160) · section key `clear_scope`</sub>
+<sub>[PDF page 144](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=180) · section key `clear_scope`</sub>
 
 Clear a consensual circulation of existing debts, then settle any residual through an explicitly selected funding arrangement.
 
@@ -4746,7 +5275,7 @@ AJPES reports EUR 57.85 million set off during 2025: 2.4% of submitted obligatio
 
 ## Eligible claims / asset, owner and consent
 
-<sub>[PDF page 145](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=161) · section key `clear_eligibility`</sub>
+<sub>[PDF page 145](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=181) · section key `clear_eligibility`</sub>
 
 A graph edge represents an outstanding beneficiary-owned obligation, not an arbitrary receipt value or a publisher's entire revenue pool.
 
@@ -4767,7 +5296,7 @@ The clearing book may contain accounts for several legal members under one narro
 
 ## Circulation / verify feasibility and optimality
 
-<sub>[PDF page 146](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=162) · section key `clear_math`</sub>
+<sub>[PDF page 146](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=182) · section key `clear_math`</sub>
 
 The mathematical contract is exact integer flow over the frozen eligible graph; deterministic encoding does not by itself make an optimum unique.
 
@@ -4798,7 +5327,7 @@ Production may accept any verified optimum bound to one signed proposal. A canon
 
 ## Four-node audit / three different volumes
 
-<sub>[PDF page 147](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=163) · section key `clear_example`</sub>
+<sub>[PDF page 147](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=183) · section key `clear_example`</sub>
 
 The example principal circulation is correct. Cash funding, gross transfer legs and service fees need separate totals.
 
@@ -4827,7 +5356,7 @@ If those fees need fresh funding, combined net principal-plus-fee funding is $5.
 
 ## Prepare, decide and recover / expiry is limited
 
-<sub>[PDF page 148](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=164) · section key `clear_commit`</sub>
+<sub>[PDF page 148](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=184) · section key `clear_commit`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -4853,7 +5382,7 @@ Use short SQL transactions plus application reservation records. Calling Postgre
 
 ## Residual settlement / name the funding risk
 
-<sub>[PDF page 149](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=165) · section key `clear_residual`</sub>
+<sub>[PDF page 149](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=185) · section key `clear_residual`</sub>
 
 A net position is a settlement instruction target. It is not evidence that the cash exists or that every creditor accepted a new debtor.
 
@@ -4882,7 +5411,7 @@ CLR-015: different payment rails can deliver the same accepted asset only throug
 
 ## Fee funding and reputation / preserve scarcity
 
-<sub>[PDF page 150](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=166) · section key `clear_fees_trust`</sub>
+<sub>[PDF page 150](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=186) · section key `clear_fees_trust`</sub>
 
 A fee can impose a cost under defined assumptions; circular clearing does not establish either fraud or independent economic demand.
 
@@ -4905,7 +5434,7 @@ The familiar C/0.02 = 50C recycling bound assumes an unrecovered 2% cost and ful
 
 ## Posting and records / retire the claim once
 
-<sub>[PDF page 151](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=167) · section key `clear_accounting`</sub>
+<sub>[PDF page 151](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=187) · section key `clear_accounting`</sub>
 
 The existing ledger remains monetary authority. Clearing adds obligation, consent, decision and reconciliation state.
 
@@ -4937,7 +5466,7 @@ A system-of-record claim cannot be reserved independently by two pools or throug
 
 ## Implementation scope and limits
 
-<sub>[PDF page 152](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=168) · section key `clear_execution`</sub>
+<sub>[PDF page 152](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=188) · section key `clear_execution`</sub>
 
 Decompose the engine by authority, then qualify each boundary before adding federation or external funding.
 
@@ -4971,13 +5500,13 @@ Benchmark eligibility, graph construction, solver, verifier, signature collectio
 
 ## Reserve accounting before monetary policy
 
-<sub>[PDF page 153](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=169) · section key `commons_balance`</sub>
+<sub>[PDF page 153](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=189) · section key `commons_balance`</sub>
 
 A reserve can support only the claims to which its actual assets are available. Custody balances and economic surplus are different quantities.
 
 <a id="figure-13"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=169)** · Figure 13. Separate contractual liabilities, restricted funding and residual reserve capital. Transfers require both a permitted purpose and balanced entries.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=189)** · Figure 13. Separate contractual liabilities, restricted funding and residual reserve capital. Transfers require both a permitted purpose and balanced entries.
 
 | Economic compartment | Treatment |
 | --- | --- |
@@ -4994,7 +5523,7 @@ Coverage R/N retains instrument definitions, valuation and priority. Index trans
 
 ## Measure the money that can move
 
-**Chapter 9  /  Monetary economics** · [Folio 153a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=170) · v5.6.2 review
+**Chapter 9  /  Monetary economics** · [Folio 153a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=190) · v5.6.2 review
 
 **A fixed stock does not mechanically imply falling service prices. A one-way transfer into a restricted pool reduces indexed balances. Whether prices fall depends on behavior, price flexibility, service mix and capacity.**
 
@@ -5027,7 +5556,7 @@ An offline certificate is a restriction of parent value. A cross-branch represen
 
 ## What the equation can tell us
 
-**Chapter 9  /  Monetary economics** · [Folio 153b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=171) · v5.6.2 review
+**Chapter 9  /  Monetary economics** · [Folio 153b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=191) · v5.6.2 review
 
 **Counting transactions answers a different question from sizing a safe balance. The quantity equation is an accounting identity once the perimeter and the definition of turnover have been fixed.**
 
@@ -5060,7 +5589,7 @@ Baumol’s inventory model gives average balances of sqrt(bT / 2i) under uniform
 
 ## What raises or lowers backing per unit?
 
-<sub>[PDF page 154](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=172) · section key `commons_math`</sub>
+<sub>[PDF page 154](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=192) · section key `commons_math`</sub>
 
 The intended endowment effect is real arithmetic under stated assumptions; it is not an irreversible floor.
 
@@ -5082,7 +5611,7 @@ Commons Stack bonding curves and Olympus market operations are mechanism precede
 
 ## The cost of an hour on hold
 
-**Chapter 9  /  Working capital** · [Folio 154a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=173) · v5.6.2 review
+**Chapter 9  /  Working capital** · [Folio 154a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=193) · v5.6.2 review
 
 **At 500,000 jobs per hour and 12 KNC per job, the network attempts to fund 6 million KNC per hour. A one-hour lock ties up 6 million on average before dedicated collateral or free balances.**
 
@@ -5115,7 +5644,7 @@ At 120 minutes even the entire 10 million stock cannot prefund 12 million of con
 
 ## Where the queue comes from
 
-**Chapter 9  /  Controlled experiment** · [Folio 154b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=174) · v5.6.2 review
+**Chapter 9  /  Controlled experiment** · [Folio 154b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=194) · v5.6.2 review
 
 **A 60-minute replay offers ten jobs per minute at 12 KNC. Only a funded job with capacity can enter. All admitted jobs later settle. Changing the bottleneck changes which remedy works.**
 
@@ -5149,7 +5678,7 @@ The reciprocal case assumes perfectly timed two-way demand, split equally at the
 
 ## What working systems actually did
 
-**Chapter 9  /  Field evidence** · [Folio 154c](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=175) · v5.6.2 review
+**Chapter 9  /  Field evidence** · [Folio 154c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=195) · v5.6.2 review
 
 **The strongest precedents change the distribution or timing of purchasing power. Each has a boundary that matters when transferring the design to an open network.**
 
@@ -5179,7 +5708,7 @@ LIQ-006   Before recommending a larger stock, compare the same intent trace unde
 
 ## Redemption, conversion and external liquidity
 
-<sub>[PDF page 155](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=176) · section key `commons_redemption`</sub>
+<sub>[PDF page 155](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=196) · section key `commons_redemption`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -5218,7 +5747,7 @@ A 1.5% exit fee is a source parameter, not a universal market cost. It increases
 
 ## Issuance scenario / separate budgets from earnings
 
-<sub>[PDF page 156](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=177) · section key `commons_supply`</sub>
+<sub>[PDF page 156](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=197) · section key `commons_supply`</sub>
 
 The prior clock/usage and tail expressions are preserved for comparison; they are not adopted v5.2 rules for new royalty accrual.
 
@@ -5252,7 +5781,7 @@ Stable-unit prices reduce invoice volatility but do not eliminate a holder's inc
 
 ## Three questions before issuance
 
-**Chapter 9  /  Policy alternatives** · [Folio 156a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=178) · v5.6.2 review
+**Chapter 9  /  Policy alternatives** · [Folio 156a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=198) · v5.6.2 review
 
 **Is purchasing power in the wrong hands, unavailable at the wrong time, or insufficient across the whole eligible market? A policy experiment must answer all three independently.**
 
@@ -5282,7 +5811,7 @@ LIQ-007   Rank scenarios by additional independently requested, successfully com
 
 ## What comes back into circulation?
 
-**Chapter 9  /  Demurrage** · [Folio 156b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=179) · v5.6.2 review
+**Chapter 9  /  Demurrage** · [Folio 156b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=199) · v5.6.2 review
 
 **Demurrage changes who can spend an existing unit. Retirement extinguishes a claim. Recycling assigns eligible value to a program. Only an actual payment or usable transfer changes the recipient’s balance.**
 
@@ -5315,7 +5844,7 @@ Chiemgauer’s published rules use a periodic extension charge. Historical compa
 
 ## Test competing signals together
 
-**Chapter 9  /  Control policy** · [Folio 156c](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=180) · v5.6.2 review
+**Chapter 9  /  Control policy** · [Folio 156c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=200) · v5.6.2 review
 
 **The submitted three bands make useful stress cases. A single price move cannot identify a change in money demand. A hardware shortage can raise the same observed price as excess purchasing power.**
 
@@ -5345,7 +5874,7 @@ Illustrative laboratory settings require three consecutive valid non-overlapping
 
 ## What a daily cap can accomplish
 
-**Chapter 9  /  Supply limits** · [Folio 156d](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=181) · v5.6.2 review
+**Chapter 9  /  Supply limits** · [Folio 156d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=201) · v5.6.2 review
 
 **A five-basis-point daily increase sounds small. It can be too large in a quiet year and too slow in a congestion event.**
 
@@ -5381,7 +5910,7 @@ Helium documents capped re-emission linked to prior burns. Filecoin’s specific
 
 ## When the indicators disagree
 
-**Chapter 9  /  Policy stress test** · [Folio 156e](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=182) · v5.6.2 review
+**Chapter 9  /  Policy stress test** · [Folio 156e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=202) · v5.6.2 review
 
 **Two independent triggers can fire in opposite directions. Consider an expanding order book during a power shortage. Demand for balances rises and the remaining providers also raise prices.**
 
@@ -5415,7 +5944,7 @@ The laboratory sequence starts a fresh three-day streak after seven complete coo
 
 ## Can worker grants reach the buyer?
 
-**Chapter 9  /  Who receives the benefit** · [Folio 156f](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=183) · v5.6.2 review
+**Chapter 9  /  Who receives the benefit** · [Folio 156f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=203) · v5.6.2 review
 
 **The proposed channel pays for public verification work. That can recruit supply, but the immediate beneficiary is a worker. A principal who cannot fund the next lease may receive nothing.**
 
@@ -5451,7 +5980,7 @@ Track privately funded follow-on use separately and with a lag. A participant ma
 
 ## Creator matching and operator service rewards
 
-<sub>[PDF page 157](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=184) · section key `commons_rewards`</sub>
+<sub>[PDF page 157](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=204) · section key `commons_rewards`</sub>
 
 Cash earnings, token grants and issuer obligations remain separate even when the interface shows them together.
 
@@ -5475,7 +6004,7 @@ Useful routing is not the same as a heartbeat or a cheap self-purchase. Combine 
 
 ## Commercial fees and a broader marketplace
 
-<sub>[PDF page 158](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=185) · section key `commons_commerce`</sub>
+<sub>[PDF page 158](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=205) · section key `commons_commerce`</sub>
 
 Reuse payment contracts while adding the fulfillment and dispute contracts required by the actual service or good.
 
@@ -5510,7 +6039,7 @@ KNC does not eliminate FX, evidence or coordination costs. Carrying charges, cus
 
 ## Institutional choices and the legal perimeter
 
-<sub>[PDF page 159](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=186) · section key `commons_legal`</sub>
+<sub>[PDF page 159](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=206) · section key `commons_legal`</sub>
 
 Select the actual holder rights and operating activities before choosing a legal label or claiming an exemption.
 
@@ -5532,7 +6061,7 @@ This section specifies issues and candidate structures for design review. It doe
 
 ## Commons implementation and release evidence
 
-<sub>[PDF page 160](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=187) · section key `commons_gates`</sub>
+<sub>[PDF page 160](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=207) · section key `commons_gates`</sub>
 
 The research profile needs economic, institutional and software evidence before it can make operational promises.
 
@@ -5566,7 +6095,7 @@ Preserve the existing Lean Core: one transactional authority, an outbox, explici
 
 ## Human Continuity / finance care directly
 
-<sub>[PDF page 161](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=188) · section key `hce_scope`</sub>
+<sub>[PDF page 161](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=208) · section key `hce_scope`</sub>
 
 Connect a funded social purpose to admitted care delivery without making recipients prove economic productivity.
 
@@ -5586,7 +6115,7 @@ A uniform 30–60% charity-overhead claim is unsupported by the cited evidence. 
 
 ## One program / distinct financial compartments
 
-<sub>[PDF page 162](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=189) · section key `hce_balances`</sub>
+<sub>[PDF page 162](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=209) · section key `hce_balances`</sub>
 
 A restricted purpose, a funded service reservation and an earned payable are different accounting states.
 
@@ -5609,7 +6138,7 @@ CMS distinguishes non-redeemable program ownership from private payouts and forb
 
 ## Protect the purpose before the split
 
-**Chapter 10  /  Human Continuity Endowment** · [Folio 162a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=190) · v5.6.2 review
+**Chapter 10  /  Human Continuity Endowment** · [Folio 162a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=210) · v5.6.2 review
 
 **The endowment is a restricted commitment. Its balance cannot double as an idle liquidity reserve. A service qualifies for a care payment only under the program’s own rules.**
 
@@ -5638,7 +6167,7 @@ New accrual 800 KNC. The prospective charter reserves 600 for care. A further 10
 
 ## Earmark realized inflows once
 
-<sub>[PDF page 163](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=191) · section key `hce_inflows`</sub>
+<sub>[PDF page 163](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=211) · section key `hce_inflows`</sub>
 
 Automation can broaden a participating revenue base, but actual receipts and permissible allocation determine the care budget.
 
@@ -5662,7 +6191,7 @@ Count realized index receipts and any additional settlement fee only once after 
 
 ## Spending policy / preserve a service horizon
 
-<sub>[PDF page 164](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=192) · section key `hce_spending`</sub>
+<sub>[PDF page 164](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=212) · section key `hce_spending`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -5694,7 +6223,7 @@ ASOP 56 treats intended purpose, suitable assumptions, validation and model-risk
 
 ## Annual example / positive inflows can still deplete cash
 
-<sub>[PDF page 165](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=193) · section key `hce_example`</sub>
+<sub>[PDF page 165](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=213) · section key `hce_example`</sub>
 
 An invented 100-person service cohort illustrates conservation and the difference between one funded year and perpetuity.
 
@@ -5729,7 +6258,7 @@ The $1,000 monthly care basket is an invented unit-cost assumption, not a market
 
 ## Stress the cash bridge before admitting more care
 
-<sub>[PDF page 166](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=194) · section key `hce_stress`</sub>
+<sub>[PDF page 166](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=214) · section key `hce_stress`</sub>
 
 Revenue, return, care inflation and currency exposure can deteriorate together.
 
@@ -5756,7 +6285,7 @@ This is a cash stress, not a complete asset-liability model. Separately simulate
 
 ## From support plan to recoverable payment
 
-<sub>[PDF page 167](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=195) · section key `hce_obligations`</sub>
+<sub>[PDF page 167](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=215) · section key `hce_obligations`</sub>
 
 Finance accepted care with the existing VOUCH machinery while keeping recipient decisions outside payment authority.
 
@@ -5781,7 +6310,7 @@ HCE-018: a dispatcher earns its accepted performed-coordination fee, not a perpe
 
 ## Accountable institutions / bounded automation
 
-<sub>[PDF page 168](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=196) · section key `hce_governance`</sub>
+<sub>[PDF page 168](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=216) · section key `hce_governance`</sub>
 
 Reduce repetitive administration while preserving the people, authority and resources needed to operate a reliable care program.
 
@@ -5804,7 +6333,7 @@ HCE-022: publish complete cost per accepted service and supported population, co
 
 ## Release a funded care program in stages
 
-<sub>[PDF page 169](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=197) · section key `hce_execution`</sub>
+<sub>[PDF page 169](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=217) · section key `hce_execution`</sub>
 
 A small working funding loop should establish service continuity, conservation and recoverability before broader promises.
 
@@ -5837,7 +6366,7 @@ The HCE is a VOUCH financing profile; WWAP-CARE supplies delivery, CARE-ELIGIBIL
 
 ## One economic discipline / explicit authority
 
-<sub>[PDF page 170](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=198) · section key `systemic_scope`</sub>
+<sub>[PDF page 170](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=218) · section key `systemic_scope`</sub>
 
 Reward demonstrated service, price occupied resources and require funded accountability without turning identity or capital into truth.
 
@@ -5858,7 +6387,7 @@ SPINE owns policy/evidence; WWAP and service profiles own admitted work and pric
 
 ## Utility / record the event before the royalty
 
-<sub>[PDF page 171](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=199) · section key `systemic_utilization`</sub>
+<sub>[PDF page 171](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=219) · section key `systemic_utilization`</sub>
 
 **Proposed v5.6.1 application** · [93a / One consultation, several decisions](#page-93a) · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -5892,7 +6421,7 @@ Digital bytes do not corrode like a weld, but software can lose compatibility, d
 
 ## Resist flooding / charge for real resource use
 
-<sub>[PDF page 172](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=200) · section key `systemic_publication`</sub>
+<sub>[PDF page 172](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=220) · section key `systemic_publication`</sub>
 
 A public discovery lease consumes resources. Private memory and rarely used public knowledge need not carry an admission tax.
 
@@ -5917,7 +6446,7 @@ Cost belongs to the public service actually consumed. Do not delete authoritativ
 
 ## Four charges / four different accounting bases
 
-<sub>[PDF page 173](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=201) · section key `systemic_balances`</sub>
+<sub>[PDF page 173](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=221) · section key `systemic_balances`</sub>
 
 Use one economic discipline without treating currency, storage, land custody and service risk as the same resource.
 
@@ -5944,7 +6473,7 @@ Total value remains 1,500; no external reserve R arrives. A fixed 500-unit benef
 
 ## Accrue exactly / keep transfers and policy fenced
 
-<sub>[PDF page 174](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=202) · section key `systemic_accrual`</sub>
+<sub>[PDF page 174](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=222) · section key `systemic_accrual`</sub>
 
 The earlier simple-accrual segment remains a legacy/service-fee reference; Chapter 39 defines the distinct indexed-asset recurrence.
 
@@ -5978,7 +6507,7 @@ Use integer arithmetic or validated exact decimal types; reject NaN, infinity an
 
 ## Economic graphs / evidence of connection
 
-<sub>[PDF page 175](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=203) · section key `systemic_clusters`</sub>
+<sub>[PDF page 175](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=223) · section key `systemic_clusters`</sub>
 
 Treasury convergence can be informative; an exchange, insurer or common software dependency is not proof of common ownership.
 
@@ -6001,7 +6530,7 @@ Use enrolled contractual risk groups for the initial admission profile. Probabil
 
 ## External utility / count service, not circulation
 
-<sub>[PDF page 176](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=204) · section key `systemic_velocity`</sub>
+<sub>[PDF page 176](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=224) · section key `systemic_velocity`</sub>
 
 A low-fee settlement loop must not manufacture a subsidy, erase concentration or create external demand.
 
@@ -6035,7 +6564,7 @@ A dynamic concentration overlay remains separate research with frozen assessment
 
 ## Capital at risk / model correlated loss
 
-<sub>[PDF page 177](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=205) · section key `systemic_risk`</sub>
+<sub>[PDF page 177](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=225) · section key `systemic_risk`</sub>
 
 A systemic footprint is the exposure to a shared failure, not the number of wallets or the owner's claimed prestige.
 
@@ -6069,7 +6598,7 @@ This capital buffer is not a guarantee that all modeled harm is payable. Each pr
 
 ## Asymmetry / more exposure, bounded remedies
 
-<sub>[PDF page 178](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=206) · section key `systemic_remedies`</sub>
+<sub>[PDF page 178](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=226) · section key `systemic_remedies`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -6095,7 +6624,7 @@ For an indie operator, pooled guarantees, earned history and smaller admitted jo
 
 ## Keep obligations distinct from postings
 
-<sub>Proposed v5.6.1 · Chapters 7 to 11 · [Folio 178a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=207) · section key `v561_178a`</sub>
+<sub>Proposed v5.6.1 · Chapters 7 to 11 · [Folio 178a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=227) · section key `v561_178a`</sub>
 
 ### CORE-101 applications / financial transitions
 
@@ -6125,7 +6654,7 @@ Related folios · [139](#page-139) · [142](#page-142) · [148](#page-148) · [1
 
 ## A sale must survive reconciliation
 
-**Chapters 7–11  /  Financial transitions** · [Folio 178b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=208) · v5.6.2 review
+**Chapters 7–11  /  Financial transitions** · [Folio 178b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=228) · v5.6.2 review
 
 **LIQ-012   An authority may record that an agent performed work before a payment finalizes. The demand series MUST wait for the relevant settlement, rights and delivery decisions and the declared maturity boundary.**
 
@@ -6156,7 +6685,7 @@ A counterparty receipt cannot decide an external payment race. Terminal evidence
 
 ## Worked composition / service before circulation
 
-<sub>[PDF page 179](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=209) · section key `systemic_examples`</sub>
+<sub>[PDF page 179](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=229) · section key `systemic_examples`</sub>
 
 The same records can describe a contractor, a robotics fleet or a compute cooperative without giving one identity class an economic pass.
 
@@ -6178,7 +6707,7 @@ The intended incentive is to make useful independent service and accountable res
 
 ## Release / falsify the economic mechanism
 
-<sub>[PDF page 180](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=210) · section key `systemic_release`</sub>
+<sub>[PDF page 180](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=230) · section key `systemic_release`</sub>
 
 An accounting invariant can be verified exactly. A claim about market structure needs observation and a counterfactual.
 
@@ -6207,7 +6736,7 @@ No synthetic market proves resource wars disappear, hoarding becomes impossible 
 
 ## Sovereign enclaves / preserve internal policy
 
-<sub>[PDF page 181](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=211) · section key `enclave_scope`</sub>
+<sub>[PDF page 181](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=231) · section key `enclave_scope`</sub>
 
 An organization can adopt evidence and settlement infrastructure while retaining its declared compensation and investment model.
 
@@ -6228,7 +6757,7 @@ The IGP/BGP analogy concerns administrative policy and inter-domain contracts. R
 
 ## Observation is separate from compensation
 
-<sub>[PDF page 182](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=212) · section key `enclave_evidence`</sub>
+<sub>[PDF page 182](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=232) · section key `enclave_evidence`</sub>
 
 Commit the record of what was reported, the evaluation applied and the policy used; none is a universal measure of human value.
 
@@ -6253,7 +6782,7 @@ Signed checkpoints and Merkle consistency checks can make certain changes or inc
 
 ## Programmable policy / change future terms explicitly
 
-<sub>[PDF page 183](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=213) · section key `enclave_policy`</sub>
+<sub>[PDF page 183](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=233) · section key `enclave_policy`</sub>
 
 Administrative control changes the declared internal contract within the organization's actual authority.
 
@@ -6277,7 +6806,7 @@ Existing LAB-021 already separates empirical outcome records from payroll, perso
 
 ## Internal credits / distinct assets and obligations
 
-<sub>[PDF page 184](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=214) · section key `enclave_balances`</sub>
+<sub>[PDF page 184](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=234) · section key `enclave_balances`</sub>
 
 A local accounting unit may help coordinate work without becoming public money or a claim against another participant.
 
@@ -6299,7 +6828,7 @@ Internal and external contexts are not automatically interchangeable assets. An 
 
 ## Worked margin / external duties precede discretion
 
-<sub>[PDF page 185](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=215) · section key `enclave_waterfall`</sub>
+<sub>[PDF page 185](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=235) · section key `enclave_waterfall`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -6336,7 +6865,7 @@ This is a cash-allocation example, not a complete income statement or prescribed
 
 ## Worked policy / fund R&amp;D before it earns
 
-<sub>[PDF page 186](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=216) · section key `enclave_weights`</sub>
+<sub>[PDF page 186](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=236) · section key `enclave_weights`</sub>
 
 A multiplier changes a finite internal planning allocation while the underlying evidence and external prices retain their original meanings.
 
@@ -6373,7 +6902,7 @@ Funding exploration is compatible with a utilization-bound public royalty: salar
 
 ## Private operation / explicit export boundaries
 
-<sub>[PDF page 187](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=217) · section key `enclave_private`</sub>
+<sub>[PDF page 187](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=237) · section key `enclave_private`</sub>
 
 Keep detailed organizational evidence local while exporting only the authorized facts necessary for a particular external relationship.
 
@@ -6397,7 +6926,7 @@ WWAP-BORDER binds external admission and funding. WWAP-EXECUTION-ATTESTATION sep
 
 ## Adoption thesis / let institutions prove their value
 
-<sub>[PDF page 188](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=218) · section key `enclave_adoption`</sub>
+<sub>[PDF page 188](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=238) · section key `enclave_adoption`</sub>
 
 Internal observability and configurable policy can lower migration costs; enterprise uptake and competitive convergence remain testable hypotheses.
 
@@ -6429,7 +6958,7 @@ Internal observability and configurable policy can lower migration costs; enterp
 
 ## WWAP-BORDER / preserve accepted external duties
 
-<sub>[PDF page 189](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=219) · section key `border_scope`</sub>
+<sub>[PDF page 189](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=239) · section key `border_scope`</sub>
 
 A sovereign compensation policy ends where it would rewrite another party's accepted rights or obligations.
 
@@ -6450,7 +6979,7 @@ NIST SP 800-207 rejects implicit trust based solely on network location or owner
 
 ## External obligations / follow the licensed action
 
-<sub>[PDF page 190](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=220) · section key `border_obligations`</sub>
+<sub>[PDF page 190](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=240) · section key `border_obligations`</sub>
 
 An import can create duties during internal use, before any answer, shipment or service leaves the enterprise.
 
@@ -6474,7 +7003,7 @@ An import can create duties during internal use, before any answer, shipment or 
 
 ## Admission / reserve before making the promise
 
-<sub>[PDF page 191](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=221) · section key `border_admission`</sub>
+<sub>[PDF page 191](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=241) · section key `border_admission`</sub>
 
 Bind proposed external terms first, obtain owner acknowledgements, then admit the funded service.
 
@@ -6496,7 +7025,7 @@ A database can serialize the transactions it governs when the application follow
 
 ## Recovery / retain the original effect
 
-<sub>[PDF page 192](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=222) · section key `border_recovery`</sub>
+<sub>[PDF page 192](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=242) · section key `border_recovery`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a) · [735a / Which payment instruction can still settle?](#page-735a)
 
@@ -6523,7 +7052,7 @@ Under the Chapter 40 profile, an owner may receive a close request before it see
 
 ## Corporate responsibility / bind the covered exposure
 
-<sub>[PDF page 193](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=223) · section key `border_liability`</sub>
+<sub>[PDF page 193](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=243) · section key `border_liability`</sub>
 
 One external accountable counterparty can simplify a contract without turning every related wallet into seizable property.
 
@@ -6548,7 +7077,7 @@ Preserve unrelated wages, upstream creator payables, customer property, HCE fund
 
 ## Boundary evidence / verify without publishing the firm
 
-<sub>[PDF page 194](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=224) · section key `border_disclosure`</sub>
+<sub>[PDF page 194](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=244) · section key `border_disclosure`</sub>
 
 Interoperable verification requires authorized evidence and precise predicates; it need not expose the private DAG.
 
@@ -6571,7 +7100,7 @@ The initial deployment can use signed bounded attestations, authorized audits an
 
 ## One receipt / protected duties before internal surplus
 
-<sub>[PDF page 195](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=225) · section key `border_example`</sub>
+<sub>[PDF page 195](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=245) · section key `border_example`</sub>
 
 This invented whole-USD example uses the enclave waterfall; it is a policy illustration, not a required tariff.
 
@@ -6600,7 +7129,7 @@ An 85% treasury / 15% incentive policy acts on the USD 200 available margin: USD
 
 ## Release the gateway / test the contractual boundary
 
-<sub>[PDF page 196](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=226) · section key `border_release`</sub>
+<sub>[PDF page 196](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=246) · section key `border_release`</sub>
 
 Start with one organization, a small set of external dependencies and observable recovery paths.
 
@@ -6634,7 +7163,7 @@ Start with one organization, a small set of external dependencies and observable
 
 ## Portable execution / let useful evidence travel
 
-<sub>[PDF page 197](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=227) · section key `execution_scope`</sub>
+<sub>[PDF page 197](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=247) · section key `execution_scope`</sub>
 
 A builder can carry an authorized record of contribution without exporting the employer's private dependency graph.
 
@@ -6655,7 +7184,7 @@ W3C Verifiable Credentials 2.0 supplies an issuer-holder-verifier data model, no
 
 ## Issue evidence during work / avoid an exit veto
 
-<sub>[PDF page 198](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=228) · section key `execution_issuance`</sub>
+<sub>[PDF page 198](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=248) · section key `execution_issuance`</sub>
 
 Make permitted portability part of the accepted relationship, then maintain holder-accessible evidence as it accrues.
 
@@ -6679,7 +7208,7 @@ The proposed default is periodic portability of minimal contribution evidence un
 
 ## Three quantities / observation, compensation, reputation
 
-<sub>[PDF page 199](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=229) · section key `execution_metrics`</sub>
+<sub>[PDF page 199](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=249) · section key `execution_metrics`</sub>
 
 A tenfold internal R&amp;D weight changes an internal allocation; it does not create ten times as much executed work.
 
@@ -6700,7 +7229,7 @@ Keep event identity stable across task retries, issuer copies and presentations.
 
 ## Disclosure tiers / choose the smallest sufficient proof
 
-<sub>[PDF page 200](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=230) · section key `execution_privacy`</sub>
+<sub>[PDF page 200](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=250) · section key `execution_privacy`</sub>
 
 Start with a minimal authorized assertion; add cryptographic complexity only for a measured disclosure requirement.
 
@@ -6723,7 +7252,7 @@ SD-JWT and BBS offer different security/privacy properties. BBS derived-proof un
 
 ## ZK research / specify exactly what is proved
 
-<sub>[PDF page 201](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=231) · section key `execution_relation`</sub>
+<sub>[PDF page 201](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=251) · section key `execution_relation`</sub>
 
 A proof can hide the witness while checking a declared relation; the relation must authenticate and constrain that witness.
 
@@ -6744,7 +7273,7 @@ This is a research relation, not a selected proof system or a performance claim.
 
 ## Historical validity / keep correction separate from exit
 
-<sub>[PDF page 202](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=232) · section key `execution_history`</sub>
+<sub>[PDF page 202](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=252) · section key `execution_history`</sub>
 
 Retain the signed past, its later corrections and the verifier's current acceptance decision as different records.
 
@@ -6766,7 +7295,7 @@ Bitstring Status List supports credential-status distribution under its stated p
 
 ## Worked example / fifty tasks are not fifty public wins
 
-<sub>[PDF page 203](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=233) · section key `execution_example`</sub>
+<sub>[PDF page 203](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=253) · section key `execution_example`</sub>
 
 An invented cohort shows how private contribution evidence and external execution claims can coexist without inflating either.
 
@@ -6795,7 +7324,7 @@ The external counterparty must attest the predicate it actually observed. A fund
 
 ## Adversarial portability / protect the evidence boundary
 
-<sub>[PDF page 204](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=234) · section key `execution_adversaries`</sub>
+<sub>[PDF page 204](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=254) · section key `execution_adversaries`</sub>
 
 The strongest attack may be a perfectly valid signature on a misleading population or an incorrect attribution.
 
@@ -6816,7 +7345,7 @@ The strongest attack may be a perfectly valid signature on a misleading populati
 
 ## Release sequence / portable records before private circuits
 
-<sub>[PDF page 205](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=235) · section key `execution_release`</sub>
+<sub>[PDF page 205](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=255) · section key `execution_release`</sub>
 
 Demonstrate useful authorized portability and correction before making a generalized zero-knowledge assurance claim.
 
@@ -6837,7 +7366,7 @@ Portability can lower an evidentiary barrier to moving between employers, guilds
 
 ## ZK-PER / prove the issued epoch claim
 
-<sub>[PDF page 206](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=236) · section key `per_proof_binding`</sub>
+<sub>[PDF page 206](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=256) · section key `per_proof_binding`</sub>
 
 An authorized local witness can support a fresh presentation after departure; the proof must preserve the meaning of the evidence it carries.
 
@@ -6860,7 +7389,7 @@ The proof establishes its pinned relation over authenticated assertions. It does
 
 ## ZK-PER / make portability an issued capability
 
-<sub>[PDF page 207](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=237) · section key `per_epoch_scope`</sub>
+<sub>[PDF page 207](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=257) · section key `per_epoch_scope`</sub>
 
 Issue authorized evidence while work is observable; a departing contributor should not need a new employer signature for an already permitted presentation.
 
@@ -6883,7 +7412,7 @@ Availability remains conditional: an offboarded holder may have sufficient histo
 
 ## Epochs / authenticate the covered history
 
-<sub>[PDF page 208](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=238) · section key `per_epoch_checkpoint`</sub>
+<sub>[PDF page 208](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=258) · section key `per_epoch_checkpoint`</sub>
 
 A signed checkpoint fixes a declared view; an independent witness can check that view without certifying the work itself.
 
@@ -6905,7 +7434,7 @@ RFC 9162 provides an Experimental precedent for Merkle inclusion and consistency
 
 ## Witness packages / custody, receipt and recovery
 
-<sub>[PDF page 209](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=239) · section key `per_witness_delivery`</sub>
+<sub>[PDF page 209](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=259) · section key `per_witness_delivery`</sub>
 
 Replace ambiguous "blinded shards" with an authorized, encrypted, contributor-specific package and explicit custody evidence.
 
@@ -6929,7 +7458,7 @@ RFC 9180 HPKE is one possible encryption building block, not a required PER suit
 
 ## Border readiness / gate new work prospectively
 
-<sub>[PDF page 210](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=240) · section key `per_epoch_admission`</sub>
+<sub>[PDF page 210](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=260) · section key `per_epoch_admission`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -6956,7 +7485,7 @@ Delivery, truthful evidence, service performance and payment are separate states
 
 ## Employer privacy / retain the trust test
 
-<sub>[PDF page 211](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=241) · section key `per_issuer_privacy`</sub>
+<sub>[PDF page 211](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=261) · section key `per_issuer_privacy`</sub>
 
 A hidden employer is compatible with verification only when the verifier can still enforce its actual source and conflict policy.
 
@@ -6981,7 +7510,7 @@ RFC 9901 is Standards Track selective disclosure, not general unlinkability. W3C
 
 ## Local synthesis / control the disclosure budget
 
-<sub>[PDF page 212](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=242) · section key `per_local_privacy`</sub>
+<sub>[PDF page 212](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=262) · section key `per_local_privacy`</sub>
 
 Self-custody removes a fresh exit-signature dependency only when the holder already has sufficient authorized evidence and a supported verifier profile.
 
@@ -7006,7 +7535,7 @@ A qualified signed threshold assertion may satisfy the use case more cheaply tha
 
 ## Durable history / separate exit from correction
 
-<sub>[PDF page 213](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=243) · section key `per_durable_history`</sub>
+<sub>[PDF page 213](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=263) · section key `per_durable_history`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -7030,7 +7559,7 @@ Bitstring Status List is a status-distribution mechanism; its availability, fres
 
 ## Portable throughput / a defined money measure
 
-<sub>[PDF page 214](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=244) · section key `per_economic_metrics`</sub>
+<sub>[PDF page 214](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=264) · section key `per_economic_metrics`</sub>
 
 A historical amount can describe accepted service economics without pricing a contributor's causal impact.
 
@@ -7066,7 +7595,7 @@ Invented history. State interval boundaries, refund lag, coverage and disclosure
 
 ## SLA claims / choose the denominator first
 
-<sub>[PDF page 215](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=245) · section key `per_reliability_metrics`</sub>
+<sub>[PDF page 215](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=265) · section key `per_reliability_metrics`</sub>
 
 The stated 99.994% figure cannot be the exact unweighted binary success ratio of 40,000 calls.
 
@@ -7101,7 +7630,7 @@ p_upper = 1 - alpha**(1/n)            # about 0.0000748905
 
 ## Clean history and graph position / bounded claims
 
-<sub>[PDF page 216](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=246) · section key `per_history_graph`</sub>
+<sub>[PDF page 216](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=266) · section key `per_history_graph`</sub>
 
 No observed forfeiture and a high depth percentile describe selected records; neither establishes innocence, originality or irreplaceability.
 
@@ -7125,7 +7654,7 @@ A useful alternative is a portfolio of independently assessed task outcomes, ope
 
 ## Lower personal escrow / show who covers the rest
 
-<sub>[PDF page 217](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=247) · section key `per_underwriting`</sub>
+<sub>[PDF page 217](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=267) · section key `per_underwriting`</sub>
 
 Portable evidence can inform a scoped underwriting decision while preserving the full protection promised to counterparties.
 
@@ -7153,7 +7682,7 @@ Risk models may produce different reserves for different prospective jobs, with 
 
 ## Portable evidence / conserve influence and retain choice
 
-<sub>[PDF page 218](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=248) · section key `per_reputation_mobility`</sub>
+<sub>[PDF page 218](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=268) · section key `per_reputation_mobility`</sub>
 
 Carry useful history into a new assessment without multiplying a single event into unlimited reputation or promising costless exit.
 
@@ -7179,7 +7708,7 @@ Track verification cost, time to a first accepted outside task, issuer obstructi
 
 ## One ecosystem / receipts connect distinct obligations
 
-<sub>[PDF page 219](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=249) · section key `per_unified_ecosystem`</sub>
+<sub>[PDF page 219](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=269) · section key `per_unified_ecosystem`</sub>
 
 Portable evidence reuses the common kernel without collapsing service, money, rights and institutional authority into a single score.
 
@@ -7211,7 +7740,7 @@ This map incorporates the final unification proposal without replacing the earli
 
 ## Economic precedents / mechanisms to borrow
 
-<sub>[PDF page 220](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=250) · section key `model_precedents`</sub>
+<sub>[PDF page 220](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=270) · section key `model_precedents`</sub>
 
 Borrow explicit mechanisms while retaining their assumptions; the following five-year scenario is an earlier comparative model.
 
@@ -7230,7 +7759,7 @@ For WWAAA, measure eligible funded claims, successful claim conversion, retained
 
 ## Model transition / remove timer-created earnings
 
-<sub>[PDF page 221](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=251) · section key `model_utilization_transition`</sub>
+<sub>[PDF page 221](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=271) · section key `model_utilization_transition`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -7267,7 +7796,7 @@ Recompute the five-year capital, supply, payout and redemption model before adop
 
 ## Five-year scenario / explicit inputs
 
-<sub>[PDF page 222](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=252) · section key `model_inputs`</sub>
+<sub>[PDF page 222](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=272) · section key `model_inputs`</sub>
 
 Historical scenario inputs remain reproducible. Current utilization, carrying and stewardship policies require a separately recomputed adoption model.
 
@@ -7297,7 +7826,7 @@ The redemption vector is inferred from the source's combined burn/exit column; i
 
 ## Annual order / preserve every dollar and unit
 
-<sub>[PDF page 223](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=253) · section key `model_equations`</sub>
+<sub>[PDF page 223](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=273) · section key `model_equations`</sub>
 
 A unit grant changes claims; an earned fee changes capital; a payout changes both assets and the claim being retired.
 
@@ -7341,7 +7870,7 @@ CLEAR is a discharge method, not another sale or new reserve cash. Qualify each 
 
 ## Scenario example / commerce and capital flows
 
-<sub>[PDF page 224](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=254) · section key `model_cashflows`</sub>
+<sub>[PDF page 224](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=274) · section key `model_cashflows`</sub>
 
 Keep gross service revenue, beneficiary allocations and reserve financing visible as different flows.
 
@@ -7372,7 +7901,7 @@ Each row assumes the accepted tariff has earned the allocations and sufficient e
 
 ## Scenario example / supply and reserve reference
 
-<sub>[PDF page 225](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=255) · section key `model_stocks`</sub>
+<sub>[PDF page 225](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=275) · section key `model_stocks`</sub>
 
 Outstanding unit claims include committed locked awards. They are not the same quantity as freely circulating or immediately redeemable units.
 
@@ -7404,13 +7933,13 @@ Gross new issuance totals 218 million units: 76.3 million creator units, 98.1 mi
 
 ## Sensitivity / what funds the outcome?
 
-<sub>[PDF page 226](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=256) · section key `model_sensitivity`</sub>
+<sub>[PDF page 226](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=276) · section key `model_sensitivity`</sub>
 
 Changing donations or demand materially changes the same arithmetic. These cases isolate assumptions rather than model market equilibrium.
 
 <a id="figure-14"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=256)** · Figure 14. Same initial $5M / 100M-unit position. Each line is conditional on the stated scenario; the right panel expands the two lower paths.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=276)** · Figure 14. Same initial $5M / 100M-unit position. Each line is conditional on the stated scenario; the right panel expands the two lower paths.
 
 | Scenario | 2031 reserve<br>($M) | 2031 R/N<br>($/unit) |
 | --- | --- | --- |
@@ -7428,7 +7957,7 @@ The zero-activity case falls below the initial $0.05 reference despite retained 
 
 ## Worked example / a creator claims funded value
 
-<sub>[PDF page 227](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=257) · section key `model_creator`</sub>
+<sub>[PDF page 227](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=277) · section key `model_creator`</sub>
 
 A cash allocation and a separately awarded KNC match create different rights, timing and valuation exposure.
 
@@ -7455,7 +7984,7 @@ Marks are not realized returns. Redemption examples assume accepted eligibility,
 
 ## Worked example / operator economics
 
-<sub>[PDF page 228](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=258) · section key `model_operator`</sub>
+<sub>[PDF page 228](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=278) · section key `model_operator`</sub>
 
 Evaluate useful service margins and reward concentration before treating average node revenue as an adoption engine.
 
@@ -7483,7 +8012,7 @@ In 2031, publisher cash is 97.59% of publisher cash plus the operator emission m
 
 ## Stress example / a 60% redemption batch
 
-<sub>[PDF page 229](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=259) · section key `model_run`</sub>
+<sub>[PDF page 229](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=279) · section key `model_run`</sub>
 
 Balance-sheet solvency, accepted quote obligations and cash available today must be tested separately.
 
@@ -7515,7 +8044,7 @@ These examples do not establish immunity to runs or comparison with a specific f
 
 ## What the examples teach us to test
 
-<sub>[PDF page 230](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=260) · section key `model_experiments`</sub>
+<sub>[PDF page 230](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=280) · section key `model_experiments`</sub>
 
 The next evidence should link contributor incentives to independent useful demand, sustainable delivery and enforceable liquidity.
 
@@ -7552,13 +8081,13 @@ The collusion example illustrates a condition to test; it does not claim that th
 
 ## WWAP-PRICE: governed pricing
 
-<sub>[PDF page 231](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=261) · section key `pricing`</sub>
+<sub>[PDF page 231](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=281) · section key `pricing`</sub>
 
 Price the permitted use of expertise while keeping strategic control outside the model's discretion.
 
 <a id="figure-15"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=261)** · Figure 15. WWAP-PRICE is a quotation and consumption-control extension joining SPINE policy, WWAP access and VOUCH clearing.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=281)** · Figure 15. WWAP-PRICE is a quotation and consumption-control extension joining SPINE policy, WWAP access and VOUCH clearing.
 
 Publishers may offer free, subscription, per-use, wholesale, finite-edition, auction or outcome-conditioned terms. WWAP-PRICE implements the chosen permitted mechanism, including declared costs, taxes and beneficiaries. SCARCITY adds supply state where selected. A score or market label cannot create a charge. \[[30](#ref-30)\] \[[203](#ref-203)\]
 
@@ -7574,7 +8103,7 @@ An agent can recommend cohort classification, forecast demand or explain a quote
 
 ## A dimensionally sound tariff
 
-<sub>[PDF page 232](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=262) · section key `tariff`</sub>
+<sub>[PDF page 232](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=282) · section key `tariff`</sub>
 
 This extraction-pressure tariff is one selectable policy; other use cases can select fixed, subscription, scarcity or auction terms.
 
@@ -7607,7 +8136,7 @@ Reserve a bounded usage interval atomically. Transfer reservations into consumpt
 
 ## Quotes, cohorts and concurrency
 
-<sub>[PDF page 233](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=263) · section key `quote_control`</sub>
+<sub>[PDF page 233](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=283) · section key `quote_control`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -7637,7 +8166,7 @@ The guest may already have signed a binding action. A shorter acceptance period 
 
 ## Bound evidence, budgets and price
 
-<sub>Proposed v5.6.1 · Chapters 12 to 16 · [Folio 233a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=264) · section key `v561_233a`</sub>
+<sub>Proposed v5.6.1 · Chapters 12 to 16 · [Folio 233a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=284) · section key `v561_233a`</sub>
 
 ### CORE-101 applications / changing trust boundaries
 
@@ -7667,7 +8196,7 @@ Related folios · [185](#page-185) · [192](#page-192) · [210](#page-210) · [2
 
 ## Define the service before its price
 
-**Chapter 16  /  Price measurement** · [Folio 233b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=265) · v5.6.2 review
+**Chapter 16  /  Price measurement** · [Folio 233b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=285) · v5.6.2 review
 
 **The Standard Verification Unit, SVU-REF/0, is a proposed benchmark for one complete verification round. The 12 KNC reference is a hypothesis to test with matched external transactions.**
 
@@ -7697,7 +8226,7 @@ A posted 10 KNC tariff, a 12 KNC simulator, sponsor-paid demand, thin books, bin
 
 ## Worked pricing and aggregation
 
-<sub>[PDF page 234](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=266) · section key `pricing_example`</sub>
+<sub>[PDF page 234](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=286) · section key `pricing_example`</sub>
 
 A transparent example exposes what the tariff accomplishes and where its deterrence claim stops.
 
@@ -7724,7 +8253,7 @@ A bulk-service contract can deliberately make declared bulk use cheaper than the
 
 ## Funding and sweep signals
 
-<sub>[PDF page 235](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=267) · section key `signals`</sub>
+<sub>[PDF page 235](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=287) · section key `signals`</sub>
 
 Use observable evidence with confidence and scope. Neither a payment path nor a broad query identifies intent perfectly.
 
@@ -7754,7 +8283,7 @@ Query/evidence retention stays scoped. A prohibited release cannot be bought at 
 
 ## Abuse reports, bounties and watermarks
 
-<sub>[PDF page 236](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=268) · section key `abuse`</sub>
+<sub>[PDF page 236](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=288) · section key `abuse`</sub>
 
 Keep evidence collection, protective action and financial adjudication separate.
 
@@ -7787,7 +8316,7 @@ This design makes no automatic statutory-damages claim. Consumer misuse is handl
 
 ## EigenVouch: qualified service evidence
 
-<sub>[PDF page 237](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=269) · section key `vouch_admission`</sub>
+<sub>[PDF page 237](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=289) · section key `vouch_admission`</sub>
 
 Rank evidence about a service in a particular domain. Keep identity, payment, local acceptance and observed utility distinct.
 
@@ -7812,7 +8341,7 @@ Free usage can produce operational quality telemetry. It is labeled separately f
 
 ## Observer-relative trust computation
 
-<sub>[PDF page 238](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=270) · section key `trust_math`</sub>
+<sub>[PDF page 238](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=290) · section key `trust_math`</sub>
 
 Propagate bounded evidence from explicit seeds, then evaluate the result under a local acceptance policy.
 
@@ -7844,7 +8373,7 @@ Keep misconduct findings, coverage, risk associations, uncertainty and quarantin
 
 ## SPINE-BOM and declared completeness
 
-<sub>[PDF page 239](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=271) · section key `lineage_trust`</sub>
+<sub>[PDF page 239](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=291) · section key `lineage_trust`</sub>
 
 A result should disclose the limits of the dependency evidence on which its acceptance depends.
 
@@ -7871,7 +8400,7 @@ The design proposes a minimum upstream EigenVouch score. That minimum must be ti
 
 ## Attack economics and correction incentives
 
-<sub>[PDF page 240](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=272) · section key `incentives`</sub>
+<sub>[PDF page 240](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=292) · section key `incentives`</sub>
 
 Make manipulation costly and observable without claiming that every valuable attack becomes irrational.
 
@@ -7900,7 +8429,7 @@ Track independently substantiated corrections and harm. No reward per fabricated
 
 ## EigenVouch consensus / evaluate outcomes in context
 
-<sub>[PDF page 241](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=273) · section key `consensus_scope`</sub>
+<sub>[PDF page 241](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=293) · section key `consensus_scope`</sub>
 
 EIGENVOUCH-CONSENSUS/2.0 extends observer-relative evidence policy; it does not establish one authoritative truth across the mesh.
 
@@ -7925,7 +8454,7 @@ The proposed profile adds diverse evaluation, measured outcomes, bounded evaluat
 
 ## Diverse evaluation / inspect the dependence
 
-<sub>[PDF page 242](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=274) · section key `consensus_diversity`</sub>
+<sub>[PDF page 242](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=294) · section key `consensus_diversity`</sub>
 
 A useful quorum exposes disagreement and common failure modes; a model-name count is insufficient evidence of independence.
 
@@ -7951,7 +8480,7 @@ Krum and Bulyan concern aggregation of training gradients under specified Byzant
 
 ## Observed success / distinguish evidence from causation
 
-<sub>[PDF page 243](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=275) · section key `consensus_outcomes`</sub>
+<sub>[PDF page 243](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=295) · section key `consensus_outcomes`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -7977,7 +8506,7 @@ Append delayed labels, revised telemetry or a withdrawn measurement as new event
 
 ## Evaluator incentives / blinded work with finite budgets
 
-<sub>[PDF page 244](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=276) · section key `consensus_audits`</sub>
+<sub>[PDF page 244](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=296) · section key `consensus_audits`</sub>
 
 Make inspection worthwhile while keeping synthetic failures outside the authority to take live actions.
 
@@ -7999,7 +8528,7 @@ Reserve a named audit budget before assignment. Qualified evaluation, appeals an
 
 ## Plurality support / a bounded ranking feature
 
-<sub>[PDF page 245](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=277) · section key `consensus_plurality`</sub>
+<sub>[PDF page 245](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=297) · section key `consensus_plurality`</sub>
 
 The proposed formula is an arithmetic mean multiplied by an entropy bonus, not a harmonic mean or a probability of truth.
 
@@ -8040,7 +8569,7 @@ The optional index does not replace the budgeted EigenVouch transition T_ij = b_
 
 ## House equity / separate collateral from expected income
 
-<sub>[PDF page 246](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=278) · section key `consensus_collateral`</sub>
+<sub>[PDF page 246](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=298) · section key `consensus_collateral`</sub>
 
 A recoverable commitment can back an agreed remedy. Future popularity and asset appreciation cannot guarantee honest conduct.
 
@@ -8074,7 +8603,7 @@ EigenLayer's unique-stake design is a useful precedent for allocating slashable 
 
 ## Correction, review and scoped consequences
 
-<sub>[PDF page 247](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=279) · section key `consensus_remedies`</sub>
+<sub>[PDF page 247](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=299) · section key `consensus_remedies`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -8109,7 +8638,7 @@ A globally enforced ban, automatic loss of all royalties, truth by majority and 
 
 ## FINANCE-EVAL / different publishers, explicit claims
 
-<sub>[PDF page 248](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=280) · section key `finance_scope`</sub>
+<sub>[PDF page 248](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=300) · section key `finance_scope`</sub>
 
 A financial-research vertical composes the existing ten modules; it needs additional domain contracts and tested adapters, not a new core plane.
 
@@ -8134,7 +8663,7 @@ FINANCE-EVAL/1.0 links private research, priced access, delayed evaluation and o
 
 ## Point-in-time evidence / availability before hindsight
 
-<sub>[PDF page 249](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=281) · section key `finance_time`</sub>
+<sub>[PDF page 249](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=301) · section key `finance_time`</sub>
 
 The economic period described by a datum, its release, its local arrival and the forecast horizon are different times.
 
@@ -8156,7 +8685,7 @@ An independent timestamp can support existence by a stated time under its trust 
 
 ## Track-record completeness / declare the population first
 
-<sub>[PDF page 250](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=282) · section key `finance_completeness`</sub>
+<sub>[PDF page 250](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=302) · section key `finance_completeness`</sub>
 
 An append-only root binds a submitted history. It cannot reveal forecasts, accounts or branches that were never submitted.
 
@@ -8178,7 +8707,7 @@ Merkle inclusion and consistency proofs support specified membership and append-
 
 ## Score a forecast / do not substitute investment returns
 
-<sub>[PDF page 251](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=283) · section key `finance_scoring`</sub>
+<sub>[PDF page 251](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=303) · section key `finance_scoring`</sub>
 
 A probability score evaluates a stated event distribution; a trading metric evaluates a separately specified strategy and execution history.
 
@@ -8203,7 +8732,7 @@ Each event is the same predeclared instrument/benchmark total-return comparison 
 
 ## Research fees / separately funded outcome obligations
 
-<sub>[PDF page 252](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=284) · section key `finance_contracts`</sub>
+<sub>[PDF page 252](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=304) · section key `finance_contracts`</sub>
 
 A flat fee pays for the accepted research service. A contingent payment requires a complete, finite contract and available backing.
 
@@ -8227,7 +8756,7 @@ Scarcity reservations, disclosure-consumed slots, outcome reserves and audit bud
 
 ## Research receipt / independent authority to trade
 
-<sub>[PDF page 253](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=285) · section key `finance_authority`</sub>
+<sub>[PDF page 253](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=305) · section key `finance_authority`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -8252,7 +8781,7 @@ If performance is marketed by an adviser within the rule's scope, hypothetical r
 
 ## Delayed evidence / bounded routing and review
 
-<sub>[PDF page 254](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=286) · section key `finance_trust`</sub>
+<sub>[PDF page 254](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=306) · section key `finance_trust`</sub>
 
 Financial outcomes add scoped observations to EigenVouch; they do not create one global ranking of truth or skill.
 
@@ -8286,7 +8815,7 @@ The reference implementation should first evaluate synthetic and historical repl
 
 ## VOUCH-MULTI and proof eligibility
 
-<sub>[PDF page 255](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=287) · section key `weigh`</sub>
+<sub>[PDF page 255](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=307) · section key `weigh`</sub>
 
 The v3.1 update extends rail choice into reputation, pricing and checkpoint verification. It needs an explicit trust policy at each boundary.
 
@@ -8312,7 +8841,7 @@ The proposed scalar cost-of-forgery weights are research hypotheses. PoW chainwo
 
 ## Verifier profiles and evidence assessment
 
-<sub>[PDF page 256](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=288) · section key `verifier_profiles`</sub>
+<sub>[PDF page 256](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=308) · section key `verifier_profiles`</sub>
 
 Use a verified implementation for a named network; avoid treating an arbitrary RPC response as consensus evidence.
 
@@ -8333,7 +8862,7 @@ Primary antecedents: Bitcoin verification and work \[[37](#ref-37), [38](#ref-38
 
 ## Colored OmniRoots and authorized views
 
-<sub>[PDF page 257](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=289) · section key `omniroot`</sub>
+<sub>[PDF page 257](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=309) · section key `omniroot`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -8341,7 +8870,7 @@ Commit to multiple visibility compartments while giving each verifier only the o
 
 <a id="figure-16"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=289)** · Figure 16. A Colored OmniRoot is a compartment commitment. Multiple anchors attest to the same finalized checkpoint; disconnected branches use separately authorized identities.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=309)** · Figure 16. A Colored OmniRoot is a compartment commitment. Multiple anchors attest to the same finalized checkpoint; disconnected branches use separately authorized identities.
 
 Define a versioned Merkle-of-Merkles encoding. Each compartment leaf commits to an opaque label, schema, revision root and independent random blinding material. The top-level digest binds the layout and authorized branch. A public verifier receives the public opening; a restricted verifier receives its permitted opening. Policy keys certify which views and branches are legitimate.
 
@@ -8357,7 +8886,7 @@ A commitment does not enforce access control by itself. Gateway authorization an
 
 ## Anchoring and portable conflict evidence
 
-<sub>[PDF page 258](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=290) · section key `anchors`</sub>
+<sub>[PDF page 258](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=310) · section key `anchors`</sub>
 
 Portable detection is achievable. Simultaneous punishment on every ledger is a separate enforcement system.
 
@@ -8390,7 +8919,7 @@ An outbound diode can export approved commitments. Without an authorized return/
 
 ## Partitioned operation and reconciliation
 
-<sub>[PDF page 259](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=291) · section key `partitions`</sub>
+<sub>[PDF page 259](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=311) · section key `partitions`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -8418,7 +8947,7 @@ A partition must not spend the same shared credit or single-user allowance in tw
 
 ## Pricing across payment rails
 
-<sub>[PDF page 260](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=292) · section key `crossrail_pricing`</sub>
+<sub>[PDF page 260](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=312) · section key `crossrail_pricing`</sub>
 
 The publisher can aggregate its own service usage even when the payment networks cannot see one another.
 
@@ -8441,7 +8970,7 @@ Reputation eligibility and merchant acceptance may differ. A merchant can accept
 
 ## Usage passports and private quota proofs
 
-<sub>[PDF page 261](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=293) · section key `passports`</sub>
+<sub>[PDF page 261](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=313) · section key `passports`</sub>
 
 A privacy-preserving allowance requires a trusted issuance and anti-reuse design, not only a zero-knowledge counter.
 
@@ -8476,7 +9005,7 @@ Privacy Pass provides an architectural precedent for privacy-preserving authoriz
 
 ## WWAP-ROUTE / discover expertise
 
-<sub>[PDF page 262](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=294) · section key `route_overview`</sub>
+<sub>[PDF page 262](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=314) · section key `route_overview`</sub>
 
 Route a capability or topic to candidate publishers before negotiating access, payment or local use.
 
@@ -8484,7 +9013,7 @@ WWAP-ROUTE/1.0 is the proposed routing and discovery family added by this update
 
 <a id="figure-17"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=294)** · Figure 17. Routing finds candidates. Publisher verification, quote acceptance, clearing and local admission remain separate decisions.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=314)** · Figure 17. Routing finds candidates. Publisher verification, quote acceptance, clearing and local admission remain separate decisions.
 
 A router combines an Attested Answer Store (AAS), Pending Consultation Table (PCT) and Expertise Forwarding Base (EFIB). These are logical responsibilities, not a promise of three physical tables. The EFIB can rank structured prefixes and optional public topic synopses; it never supplies authority to mutate SPINE.
 
@@ -8496,7 +9025,7 @@ A router combines an Attested Answer Store (AAS), Pending Consultation Table (PC
 
 ## Precedents and evidence boundaries
 
-<sub>[PDF page 263](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=295) · section key `route_sources`</sub>
+<sub>[PDF page 263](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=315) · section key `route_sources`</sub>
 
 Borrow mechanisms with their assumptions intact; research results do not become WWAA service guarantees.
 
@@ -8518,7 +9047,7 @@ DAWN framework revision -09, dated 20 October 2026, supersedes the earlier -05 r
 
 ## Bootstrap and namespace authority
 
-<sub>[PDF page 264](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=296) · section key `route_bootstrap`</sub>
+<sub>[PDF page 264](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=316) · section key `route_bootstrap`</sub>
 
 A mesh can avoid a central runtime registry while retaining explicit initial trust and connectivity.
 
@@ -8543,13 +9072,13 @@ DNS and public web search are optional bootstrap sources in the deployment profi
 
 ## Structured prefix control plane
 
-<sub>[PDF page 265](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=297) · section key `route_prefix`</sub>
+<sub>[PDF page 265](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=317) · section key `route_prefix`</sub>
 
 Separate signed capability publication from next-hop reachability and fast per-request selection.
 
 <a id="figure-18"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=297)** · Figure 18. Origin evidence survives propagation; each router derives and expires its own local next-hop candidates.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=317)** · Figure 18. Origin evidence survives propagation; each router derives and expires its own local next-hop candidates.
 
 An advertisement binds mesh, namespace, canonical component path, issuer, authorized branch/key history, sequence, capability/proof profiles, endpoint locators, export audience and expiry. The advertisement is immutable signed evidence. A local candidate additionally records the incoming peer, hop cost, measurement age and validation policy. A forwarded advertisement is not a newly delegated namespace.
 
@@ -8566,23 +9095,33 @@ Work/stewardship capabilities and approved resource metadata are scoped hints. T
 
 <a id="insert-service-profile"></a>
 
-**Review insert after folio 265** · [Source](PROFILE.md) · [Index](#review-index)
+**Review insert after folio 265** · [Source](PROFILE.md) · [Index](#candidate-index)
 
 # WWAP-SERVICE/0.1 / Service and settlement discovery
 
-**Negotiated review profile · No dependency on a particular registry or SDK**
+**Negotiated review profile · Experimental · No dependency on a particular registry or SDK**
 
 A directory can resolve a question such as “Who can independently examine a refused refund under these disclosure rules, and which accepted operator can settle their fee?” The requester needs a compatible combination. Discovering an examiner with no compatible way to pay it is a partial result.
+
+This text is complete for the trial. No program adds a rule to it. The rules marked with an AMB number were made exact after [an independent implementer had to guess them](../../../conformance/independent-implementation/reports/core-104/SPECIFICATION-AMBIGUITY-REGISTER.md).
 
 ## 1. Ownership and negotiation
 
 Use existing [WWAP discovery](#page-116), [origin advertisements](#page-265), [manifest](#page-514) and [settlement driver](#page-140) contracts. WWAP owns the offer and accepted terms. WWAP-ROUTE finds candidates. The principal owns consent. Each receiver enforces its own effects. SPINE records authorized history. The utilization owner and SPINE-BOM identify actual dependencies. VOUCH alone records funded settlement. EigenVouch supplies observer-scoped evidence.
 
-A publisher MAY add `service_catalog`, an array of signed origin records, to `GET /wwap/manifest` or provide those same records in a scoped feed. A legacy catalog without this section offers no evidence under this profile. When available, use the existing `/.well-known/wwap.json` alias or a bounded [Interest-Consult](#page-524) to locate it. A directory MAY forward an intact record. It cannot sign for the origin without delegation. Do not scrape or enroll another service by default. Refuse missing required semantics. No WebSocket opcode, published identifier or accepted v5.6 contract changes.
+This profile speaks signed offers, signed withdrawals and `GET /wwap/manifest`. It has no message for a quote, a consultation, a reservation, a capture or a refund. Those stay with their existing contracts. (AMB-037)
+
+A publisher MAY add `service_catalog`, an array of signed records, to the JSON object served at `GET /wwap/manifest`, or provide a JSON array of the same records in a scoped feed. The order of the array has no meaning. A consumer ignores the other members of the manifest for this profile. A manifest without `service_catalog` is valid and offers no evidence under this profile. A publisher MAY serve the same document at the existing `/.well-known/wwap.json` alias. (AMB-015)
+
+A consumer contacts only origins that its operator approved. It MUST NOT follow a redirect to another origin, and it MUST NOT contact an endpoint or a locator learned from a record as part of matching. An [Interest-Consult](#page-524) can suggest an origin. The operator still has to approve it. (AMB-016)
+
+A directory MAY forward a record. It cannot sign for the origin without delegation, and this profile defines no delegation document. A record is intact when its canonical form and its signature are unchanged. White space, member order and escapes can change on the way and carry no meaning. (AMB-017) Do not scrape or enroll another service by default. An offer binds only the issuer named in it. It neither enrolls the operator of `endpoint` nor claims their endorsement. (AMB-034)
+
+When an issuer publishes both a WWAP-ROUTE advertisement and an offer for the same capability and audience, both MUST use one sequence. A withdrawal of either withdraws both. A consumer that sees them disagree treats the offer as in conflict. No WebSocket opcode, published identifier or accepted v5.6 contract changes.
 
 ## 2. Signed offer
 
-For this profile use the canonical JSON rules of the negotiated envelope. A single advertisement has the body below plus exactly one `signature` string. Sign the ASCII profile followed by a zero byte and the canonical unsigned body. The agreed authentication profile binds the algorithm, verification authority, allowed signer roles, audience, key status and endpoint policy outside this record. Never take the verifying authority from its own advertisement. Preserve the original signed bytes and source. The example contains synthetic identifiers and omits the signature.
+A record is one JSON object: the body below and exactly one more member, `signature`, a nonempty string. The example contains synthetic identifiers and omits the signature.
 
 ```json
 {
@@ -8612,30 +9151,78 @@ For this profile use the canonical JSON rules of the negotiated envelope. A sing
 }
 ```
 
+### Canonical form and signature
+
+- The canonical form is [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) in UTF-8. Text that is not valid UTF-8, a duplicate member name at any depth and trailing data MUST be refused. (AMB-001)
+- The signing input is the ASCII value of `profile`, one zero byte, and the canonical form of the record without `signature`. There is no line end after it. (AMB-002)
+- The agreed authentication profile lies outside the record and is chosen before the record is read. It binds the algorithm, the text encoding of `signature`, the verification authority, the allowed signer roles, the audience, the key status and the endpoint policy. The verifying authority MUST NOT come from the record. A valid signature by a key that the authentication profile does not bind to this `issuer`, `role`, `capability` and `audience` does not authenticate the record. Ask again at every use, since keys expire and are withdrawn. (AMB-003)
+- Whether a record is authentic and whether the local policy wants to use its offer are two questions. A refusal by local policy never makes an authentic record vanish.
+
+### Fields
+
+Every member shown in the example is required. There are no defaults. `null` is never allowed. A body, a withdrawal and a rail with a member that this profile does not name MUST be refused. (AMB-004, AMB-009)
+
 | Field | Required behavior |
 | --- | --- |
-| Issuer, audience, capability and role | Stable authority in an agreed namespace. Use `service`, `adapter` or `settlement` and a nonexclusive capability identifier. Names identify claims, never title to a market. A distributor explicitly authorized for one audience cannot reuse the offer in another. |
-| Release, terms and proof | Resolve immutable versioned references before acceptance. Bind actual release digest, permitted use, licenses, duties, data boundary, delivery test, negative evidence, fees, limits, recovery, dispute, correction and exit. An opaque label needs a separately verified mapping. |
-| Transport, endpoint and effect | `MCP`, `A2A` and `HTTPS` are adapter choices over an authorized HTTPS endpoint in this pilot. A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`. Supporting a descriptor cannot establish tool or protocol compatibility. Protect disclosure and resources even on a read. |
-| Sequence and expiry | Positive monotone sequence per (issuer, role, capability, audience). Expiry is exclusive integer Unix seconds. Enforce freshness, status authority, skew and rotation independently. Never reuse an old sequence after key replacement. |
-| Sponsorship | Explicit Boolean. Every paid inclusion or ranking influence needs separate [NET-013–016](#page-378) disclosure. An origin flag does not attest to relay neutrality. |
-| Rails | Each alternative binds rail including network/domain, exact asset and exponent, proof policy, finality, operations and allowed issuers. An empty list on a service means no fee for this offering. It cannot authorize a later charge. |
-| Operations | A service names required operations and nonempty accepted issuer set. A settlement operator advertises supported operations with an empty allowed-issuer list. Include status and reconciliation. Price, beneficiary, refund capability and deadlines are validated again at quote. |
+| Every text value | An identifier: 1 to 256 characters, each from U+0021 to U+007E. Comparison is by exact bytes. There is no normalization. (AMB-005) |
+| Every number | An integer written with digits only, without sign, fraction, exponent or leading zero, from 0 to 9007199254740991. Any other number, a number in quotes, and a Boolean in place of a number MUST be refused. (AMB-005) |
+| Issuer, audience, capability and role | Stable authority in an agreed namespace. The role is `service`, `adapter` or `settlement`. The capability identifier is nonexclusive. Names identify claims, never title to a market. A distributor explicitly authorized for one audience cannot reuse the offer in another. (AMB-008) |
+| Release, terms and proof | Labels. Discovery compares them as text. Before acceptance each label MUST be resolved, outside the offer, to the digest of an immutable document. The documents fix permitted use, licenses, duties, data boundary, delivery test, negative evidence, fees, limits, recovery, dispute, correction and exit. Without such a mapping acceptance stays unresolved. A label that already is a digest, written `sha256:` and 64 lowercase hexadecimal digits, needs no separate mapping. New offers SHOULD use this form. (AMB-026) |
+| Transport and effect | The transport is `MCP`, `A2A` or `HTTPS`, an adapter choice over an authorized HTTPS endpoint. A service or adapter declares `observe` or `execute`. A settlement operator declares `settle`. Supporting a descriptor cannot establish tool or protocol compatibility. Protect disclosure and resources even on a read. (AMB-008) |
+| Endpoint | Begins with the lowercase text `https://`, followed by a host, optionally a colon and a port from 1 to 65535, and optionally a path that begins with `/`. It contains none of the characters `@`, `?`, `#` and `\`, and no `%` before the path. So it carries no credentials, query or fragment. (AMB-004) |
+| Sequence | At least 1. The next record for the same (issuer, role, capability, audience) has any higher number. A change of key does not restart it. (AMB-011) |
+| Expires | Unix seconds, exclusive. The offer is usable while the reader's clock is below this value. The profile grants no tolerance for clock differences. A reader that knows its clock to be uncertain uses the latest time that it could be. A clock that has gone back is uncertain. (AMB-011) |
+| Sponsored | `true` or `false`. Every paid inclusion or ranking influence needs separate [NET-013–016](#page-378) disclosure. The flag does not replace it and does not attest to the neutrality of a relay. It MUST NOT count as a sign of quality. (AMB-010) |
+| Rails | At most 16. The five members `rail_id`, `asset_id`, `exponent`, `proof_policy` and `finality` identify a rail, and no two rails of one offer agree in all five. The rail identifier includes network or domain. The exponent is 0 to 18, and exactly 6 for `KNC-GENESIS`. An empty list on a service or adapter means no fee for this offering. It cannot authorize a later charge. A settlement offer has at least one rail. (AMB-006, AMB-007) |
+| Operations and allowed issuers | Lists of distinct identifiers, at most 32 each. `operations` MUST contain `status` and `reconcile`. For a service or adapter it names the operations that a settler has to support, and `allowed_issuers` names at least one accepted settler. For a settlement offer it names the supported operations, and `allowed_issuers` is empty. Price, beneficiary, refund capability and deadlines are validated again at quote. (AMB-007) |
 
-The pilot rejects extra fields, duplicate keys, floats, ambiguous identifiers, credentials in URLs, non-HTTPS locators and unknown critical versions. Identifiers are 1–256 printable non-space ASCII characters. Counters use safe unsigned JSON integers. Exponent is 0–18, exactly 6 for KNC-GENESIS. Each offer carries at most 16 unique rail tuples and at most 32 distinct identifiers per operation or issuer list. Use [the SDK validator](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/wwaa_core/services.py) for the trial subset. This restricts the pilot representation, without narrowing existing WWAA assets.
+The canonical form of a record has at most 131072 bytes. A larger one MUST be refused. This is a rule like the others of this section: an authentic record above the limit still takes part in the order of arrival below. The limit restricts the pilot representation, without narrowing existing WWAA assets.
+
+A reader has to be able to process a manifest of 1048576 bytes and a catalog of 32 records. It MAY stop beyond that. Then it reports the source as incompletely read.
 
 ### Updates and withdrawal
 
-The signed tombstone body contains only profile, issuer, role, capability, audience, a higher sequence and `withdrawn: true`. Keep the latest authenticated sequence and conflicts through restart. A stale mirror, expired successor, unsupported signed successor in this profile or withdrawal MUST NOT restore a predecessor. Quarantine divergent bodies at the same sequence. Repeated signatures on one body count once. Resolve by authenticated forward correction under the conflict policy. Never evict a controlling tombstone merely to free cache space. A new discovery path does not supersede status, charge or recovery obligations under a prior contract.
+The body of a withdrawal has exactly the members `profile`, `issuer`, `role`, `capability`, `audience`, `sequence` and `withdrawn`, with the value `true`. It has no expiry. It is valid state even when the consumer never saw an earlier offer. (AMB-012)
+
+For each (issuer, role, capability, audience) a consumer holds the latest authenticated sequence. A record that arrives is handled in this order. (AMB-013)
+
+1. It has to be readable as JSON and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything.
+2. A lower sequence than the held one is stale. Nothing changes.
+3. The same sequence and the same canonical body is the same record. Several valid signatures over it count once. The record stays usable while one of them is accepted. A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. When it dropped a signature and accepts none of those it kept, its answer is incomplete.
+4. The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives. Keep at least two of the different bodies as evidence.
+5. A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.
+
+For step 5 an unsupported record has to be recognizable. Every version of this profile keeps a `profile` value of the form `WWAP-SERVICE/` with a version number, the members `issuer`, `role`, `capability`, `audience` and `sequence` with the rules above, the signing input and the member `signature`. When one of those is missing or malformed, the record is refused and changes nothing.
+
+Keep the latest sequence, its record and any conflict through a restart. Never evict them to free space. When space runs out, refuse new keys and report the answer as incomplete. (AMB-014) A new discovery path does not supersede status, charge or recovery obligations under a prior contract.
+
+### Handing over to another implementation
+
+The state of this profile is portable. It consists of the held signed records: for each key the latest record with its accepted signatures, or the conflicting records. A successor reads them like records that arrive, in any order, with the same authentication profile, and reaches the same state. If a key has been retired since, the successor also needs the sequence of each key as a floor, from an authenticated checkpoint of the predecessor. Without it the successor MUST report its answers as incomplete. The same holds when the predecessor had to refuse a key or drop a signature: it says so with the records, and the successor reports its answers as incomplete until it has read the sources again. Records that come without such a statement are everything that the predecessor held, and a handover alone makes no answer incomplete. A restart follows the same rule. Internal storage stays private.
 
 ## 3. Automatic search and safe selection
 
-1. Derive a need from the local contract. Bind the role, exact capability, scope, audience, effect, authority, terms, required evidence, operations, acceptable settlement domains and exposure. Validate before any private lookup. Keep a manual choice and an explicit no-match path.
-2. Search permitted caches or approved origins within existing contact, byte, hop, fee and disclosure budgets. Verify issuer authority before considering an offer. A registry descriptor or translated record can suggest an origin. Never follow an untrusted URL or invoke an advertised endpoint as part of matching.
-3. For each paid candidate join only matching tuples of rail, asset, exponent, proof policy and finality. Intersect the caller and seller issuer sets. Require the settler to cover the union of required operations. Check current status, actual payee support, coverage, limits, rail details and proof before binding a quote. A missing refund mechanism cannot be synthesized by a wrapper. For a free path check that the caller does not require a paid facility.
-4. Match adapters separately. Bind their input/output types, principal, release, rights, source and downstream target in accepted terms. The service cannot donate its history to an adapter. An endpoint that accepts the same JSON is insufficient evidence of compatible meaning.
-5. Return eligible alternatives, sponsorship labels, local reasons, query and policy references, coverage, age and truncation. A remote response MUST follow NET-013–016. A local shortlist need not be published. Distinguish an unsearched or stale source from no compatible candidates in the searched set. Quarantine disagreement. A private client can recalculate order on permitted inputs.
-6. Before committing, revalidate the exact selected records and negotiate the quote under existing policy. Persist original intent and funding reservation. Do not issue a command while resolving a route. An outcome of `PAYMENT_UNKNOWN` requires original-owner recovery. A sponsored trial requires independent authority and cost bounds even if local ranking permits it.
+1. Derive a need from the local contract. A need names a role, an exact capability and an audience. It can add release, terms, proof, effect, asset, rail, exponent, proof policy, finality, operations, acceptable issuers, acceptable settlement operators, scope, authority and exposure. Validate it before any private lookup. A requirement that the reader cannot check, for example a scope, which is no field of an offer, makes the result unresolved. It MUST NOT be dropped silently. Keep a manual choice and an explicit no-match path. (AMB-018)
+2. Search permitted caches or approved origins within existing contact, byte, hop, fee and disclosure budgets. This profile sets no numbers for them. A sensitive query MUST NOT leave the local system without permission for that disclosure. Verify issuer authority before considering an offer. A registry descriptor or translated record can suggest an origin.
+3. A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name. If the need names no settlement operators, the caller has set no restriction, and the answer says so. Before commitment the caller has to accept the operator by name. Check current status, actual payee support, coverage, limits, rail details and proof before binding a quote. A missing refund mechanism cannot be synthesized by a wrapper. (AMB-019)
+4. An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service. (AMB-020)
+5. Match adapters separately, with the role `adapter`. Bind their input and output types, principal, release, rights, source and downstream target in the document behind `terms`. The service cannot donate its history to an adapter. An endpoint that accepts the same JSON is insufficient evidence of compatible meaning. (AMB-021)
+6. Return eligible alternatives, sponsorship labels, local reasons, query and policy references, coverage, age and truncation. Apply every hard requirement before ranking and before truncation. Name each source as `searched`, `stale`, `unreachable`, `incomplete` or `unsearched`. An empty answer from a searched source differs from an unsearched one. A known conflict, a failed source, a refused key or an authentic newer record that the reader cannot use makes an answer incomplete when it could hide a candidate. A record that has expired, was withdrawn or is not wanted by the local policy does not. A settlement record can hide a candidate for a service or an adapter only when a usable offer meets the need and one of its rails fits the need and allows the settlement issuer. A candidate that joins two offers is sponsored when one of them is. A remote response MUST follow NET-013–016. A local shortlist need not be published. A private client can recalculate order on permitted inputs. (AMB-022, AMB-030)
+7. Before committing, revalidate the exact selected records and negotiate the quote under existing policy. An offer is no quote. A commitment needs a quote with price, asset, exponent, beneficiary, refund capability and deadlines, bound to the exact records. Until then the negotiation is unresolved, reserves nothing and commands nothing. Persist original intent and funding reservation. An outcome of `PAYMENT_UNKNOWN` requires original-owner recovery. A sponsored trial requires independent authority and cost bounds even if local ranking permits it. (AMB-023, AMB-031)
+
+### Classes of refusal
+
+Another party can act on these. The words are for reports and tests. They are no wire message.
+
+| Class | Meaning |
+| --- | --- |
+| `MALFORMED` | Not JSON under the rules above, or a member is missing, extra, of the wrong type or outside its limits |
+| `UNSUPPORTED` | Another version of this profile, any other `profile` value that is a valid identifier, or a requirement that the reader cannot check |
+| `UNAUTHENTIC` | No accepted signature for this issuer, role, capability and audience |
+| `STALE`, `WITHDRAWN`, `EXPIRED` | Superseded by a held record, withdrawn by the issuer, or past its expiry |
+| `CONFLICT` | Different bodies at the held sequence |
+| `INCOMPATIBLE` | An established fact fails a hard requirement |
+| `INCOMPLETE` | A needed fact is missing. The result is unresolved. |
 
 ## 4. Evidence that can improve future selection
 
@@ -8648,19 +9235,47 @@ Use at least two independent questions. Did the provider deliver the agreed util
 | Buyer paid but the result was wrong, missing or unobservable | Adverse or unresolved | None toward useful-service credibility |
 | One result reported by a relay, an adapter and two mirrors | One result. Assess active contributors under their separate predicates | One economic unit, never four |
 | Service remains valid, fee refunded in full | Preserve the supported result | Zero for the reversed amount |
+| The result itself is disputed | Unresolved until the dispute ends | Held |
+| Only the payment is disputed, or its reversal is ambiguous | Preserve the supported result | Held |
+| The work never occurred | None | None |
 | External payment outcome unknown | Evaluate actual work independently | None until finality and maturity |
 
-**Private accounting.** Group by (series, source authority, original operation, delivered unit) before considering role. Carry the unit across revisions, splits and branches. Under [LIQ-012](#page-178b) and LIQ-017, first reconcile the whole sale. Partition retained service fees into nonoverlapping qualified, sponsored, related, unresolved and other excluded amounts. Remove refunds, recapture and offsets once. Exclude principal, working capital, bonds, internal quotas, grants, circular trades and buyer-controlled funding from independent paid support. An ambiguous reversal holds the affected paid evidence. Re-evaluate control links and corrections before use. An unseen relationship is possible even after these checks.
+**Private accounting.** The economic unit is (series, source authority, original operation, delivered unit), where the series is the asset or funding series that the source authority records. Group by it before considering role. If one of the four is missing, hold the amount and invent no new unit. (AMB-027) Carry the unit across revisions, splits and branches. A correction names the revision that it replaces and stays with the same observer, scope, unit and subject. Nothing in this profile reverses a correction that leads to another unit or subject. The histories that it breaks stay broken, and new evidence needs a new unit. (AMB-040) A correction of an unknown revision, a loop, two corrections of one revision and two different rows with one revision hold that unit. It is unresolved, and other units are not affected. The rules under “Counting” say what that means for each number. Under [LIQ-012](#page-178b) and LIQ-017, first reconcile the whole sale. Partition retained service fees into nonoverlapping qualified, sponsored, related, unresolved and other excluded amounts. Remove refunds, recapture and offsets once. Exclude principal, working capital, bonds, internal quotas, grants, circular trades and buyer-controlled funding from independent paid support. Re-evaluate control links and corrections before use. Funders whose common control cannot be excluded are not counted as independent. Record that limit. A label such as “independent” in a record is a statement of whoever wrote it, and a reader cannot verify it from the record.
 
-**Allocation example.** An examination funded with 100 micro-KNC may pay 95 to the examiner and 5 to the adapter under an agreed license. Both can receive role-specific credit for verified work. That makes one sale and 100 total micro-KNC. If the single fee cannot be unambiguously partitioned for support, withhold that support. A separately contracted settlement service may earn its own fee on a separately admitted unit. The customer principal, logo, introduction and upstream idea cannot automatically claim a cut.
+**Counting.** Two readers with the same rows have to reach the same numbers. An assessment is made for one observer, one scope and one time. It uses the rows of that observer and scope that were observed up to that time.
 
-**Illustrative local selection.** The SDK first excludes observed adverse candidates and requires current independent utility on each selected role for its OBSERVED list. Unfamiliar or incomplete candidates require explicit TRIAL inclusion. Expired findings appear separately. Label and segregate sponsored offers. Within a category order by useful units capped at eight, then distinct qualified KNC funding groups capped at three, then the same comparison for the settlement role, then deterministic record references. The policy counts group diversity, never balances or raw fee magnitude. The caps are examples, not network constants. This local ordering makes no universal probability or EigenVouch propagation claim. If propagating, enforce [aggregation, caps, expiry and pre-normalization budgets](#page-238). Prevent duplicate influence across roles and avoid using self-generated selection volume as independent merit.
+1. A history is all rows of one unit with one role. It is intact when exactly one row corrects nothing, every other row corrects the row before it, no row is corrected twice, and all rows name one subject. An exact copy counts once. Two subjects in one role of one unit contradict each other, since one of them delivered it. Revision names belong to their unit and role. A name that the history does not hold is an unknown revision, also when another unit uses the same name. A reference that identifies one row anywhere, for example by a digest, can lead to a row of another history. Then both histories are broken.
+2. A correction may change the outcome, the marks for independence, dispute and finality, lower the amount, set an earlier expiry, and set a later observation or maturity. It MUST NOT change the funder or the class of funding, raise the amount, set an earlier observation or maturity, or set a later expiry. A row that does so breaks the history. New money or a longer validity needs a new unit with its own evidence, otherwise a late row could turn sponsored support into independent support.
+3. An intact history counts once, by its last row. A broken history counts as unknown once for each subject that it names. When every row of a broken history has expired, it counts as expired, since it makes no present claim.
+4. As long as a unit has a broken history with a row that has not expired, its money is not reconciled. No role of that unit has independent paid support. The supported work of another role stays.
+5. A unit has more than one fee when more than one of its roles has an amount above 0. The last row of an intact history decides, any row of a broken one. An expired fee is still a fee.
+6. A funder is not independent when it is the issuer of a subject in the unit, or when the rows show a circle. Whoever took part in a unit stays a party of it, also when that part has expired. (AMB-041) Each history with an amount above 0 is a payment from its funder to its issuer. The last row of an intact history counts, every row of a broken one, also when it is disputed, sponsored or not final. A history that has expired no longer counts here, so an old purchase in the other direction does not cancel a current fee for ever. When the payments in the series `KNC-GENESIS` lead from the issuer back to the funder, the support of that history counts for nobody. A circle through another series, through a party outside the rows or with a part that has expired stays invisible to this rule. Whoever relies on the number has to look for it separately.
 
-**Evidence scope.** The example binds the canonical unsigned offer except sequence and expiry, plus the selected rail tuple. Changing the endpoint, role, proof, terms, audience, effect, rail or release resets this comparison even under the same release label. Retain the historical reference. Renewal alone cannot extend evidence validity. Require requalification across control change. Record distinct prior revisions and who supplied every premise. No public history, participant identifier or raw case data is required.
+**Allocation example.** An examination funded with 100 micro-KNC may pay 95 to the examiner and 5 to the adapter under an agreed license. Both can receive role-specific credit for verified work. That makes one sale and 100 total micro-KNC. If a unit has more than one fee and no explicit partition that sums to the total, a reader MUST withhold independent paid support for it and MUST NOT invent a split. (AMB-028) A separately contracted settlement service may earn its own fee on a separately admitted unit. The customer principal, logo, introduction and upstream idea cannot automatically claim a cut. Four records stay separate: who had the idea, who did the work, which translator or verifier release was used, and which settlement service. (AMB-036)
 
-**Implementation limits.** The SDK models one paid fee per economic unit and one subject per role. It conservatively withholds ambiguous multi-fee credit. Rich allocations retain the full VOUCH rules. Its callbacks and caller-verified observations require external trust anchors and complete scoped history. It cannot establish control independence, actual usefulness, checkpoint durability, global search coverage or real settlement by itself.
+**A finding for later use** records subject, role, capability, release, domain, policy, cohort, evidence window and intended use. It has no current utility without them, outside its window, or when its only source is its subject. An outcome is censored when it could not be observed in full, for example since the window closed first. It counts as unknown, never as useful or adverse, and the finding keeps the reason. Paid support also needs the time of finality and the time of maturity, and counts from that second on. Maturity concerns the payment. It never hides a supported result of the work. This profile sets no default for the maturity delay. (AMB-032) Totals that another party reads are decimal text, since a sum can exceed the range of a safe JSON integer.
 
-**End of review insert** · [Index](#review-index)
+**Illustrative local selection.** This is one possible policy. No part of it is a network rule, and another observer may rank in another way. Exclude observed adverse candidates. `OBSERVED` needs current independent utility on each selected role. `EXPIRED` holds candidates whose evidence has run out. `TRIAL` holds unfamiliar or incomplete candidates and needs explicit permission. Show `EXPIRED` even when trials are off, and never label it like a newcomer. Keep sponsored offers in a separate labelled list. Within a list, order by descending useful units, capped at eight, then descending distinct qualified KNC funding groups, capped at three, then the same two for the settlement role, then any stable order. The policy counts group diversity, never balances or raw fee magnitude. This local ordering makes no universal probability or EigenVouch propagation claim. If propagating, enforce [aggregation, caps, expiry and pre-normalization budgets](#page-238). Prevent duplicate influence across roles and avoid using self-generated selection volume as independent merit. A result MUST NOT merge unknown history, adverse history, sponsorship, affiliation, observed utility and unresolved evidence into one number. Affiliation that was not stated is unknown. (AMB-024, AMB-035)
+
+**Evidence scope.** The evidentiary basis is the unsigned offer without `sequence` and `expires`, together with the five identifying members of the selected rail, or `null` for a free offer. A change of any other member is a new basis, also under the same release label. Its portable reference is `sha256:` and the lowercase hexadecimal SHA-256 of the ASCII text `WWAP-SERVICE/0.1/basis`, one zero byte, and the canonical form of the array `[offer without sequence and expires, rail]`, where `rail` is an object with the five members or `null`. (AMB-025) Retain the historical reference. Renewal alone cannot extend evidence validity. Require requalification across control change. This profile defines no record that shows continuity, so nothing carries over. (AMB-038) Record distinct prior revisions and who supplied every premise. No public history, participant identifier or raw case data is required.
+
+## 5. What this profile leaves open
+
+These points need a new wire version or an economic decision. They are proposals for a later version. Nothing here is in force.
+
+| Point | Why it is not in 0.1 |
+| --- | --- |
+| Require digests in `release`, `terms` and `proof` | Refuses offers that are valid today. In 0.1 the digest form is recommended, and acceptance needs a mapping. |
+| Fields for input and output types of an adapter | A new member. In 0.1 they are part of the terms document. |
+| One signed form for a delegation | Belongs to the authority chapters, and other profiles need it too. |
+| A wire format for findings and their exchange | Appendix N.1 of the master owns the observation record. A second format here would compete with it. |
+| A signed disclosure for paid placement next to an offer | NET-013 owns it. |
+| A latest permitted `expires`, and an end for a withdrawal | Without a limit, a withdrawal has to be kept forever. A limit needs one reference time for every reader. This is being worked out together with the rules for directories. |
+| A signed form for the checkpoint of section 2 | Predecessor and successor agree on it. It must name the keys, their sequences, the time and whether the list is complete. Without an agreed one the successor reports its answers as incomplete. |
+| How an offer travels inside another signed envelope | This version signs its own record. A binding to another envelope must keep one signer, one sequence and one expiry for both. |
+| Whether the caps of the illustrative policy are useful | An open question of research. They are local. |
+
+**End of review insert** · [Index](#candidate-index)
 
 ---
 
@@ -8668,7 +9283,7 @@ Use at least two independent questions. Did the provider deliver the agreed util
 
 ## Semantic discovery without corpus export
 
-<sub>[PDF page 266](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=298) · section key `route_semantic`</sub>
+<sub>[PDF page 266](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=318) · section key `route_semantic`</sub>
 
 Publish an explicitly approved description of expertise, then treat similarity as a candidate-generation signal.
 
@@ -8694,7 +9309,7 @@ An overlay may explore semantic neighborhoods and learn useful shortcuts, but re
 
 ## E-ASF / constrain, then rank
 
-<sub>[PDF page 267](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=299) · section key `route_forwarding`</sub>
+<sub>[PDF page 267](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=319) · section key `route_forwarding`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -8729,7 +9344,7 @@ Probe alternatives within separate request, byte, compute and monetary budgets. 
 
 ## AAS / rights and freshness at the edge
 
-<sub>[PDF page 268](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=300) · section key `route_cache`</sub>
+<sub>[PDF page 268](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=320) · section key `route_cache`</sub>
 
 Cache reuse is an independently authorized delivery of an exact signed result.
 
@@ -8753,7 +9368,7 @@ NDN Data freshness measures time since arrival at a cache; it is not the WWAA wi
 
 ## PCT / coalesce work, preserve obligations
 
-<sub>[PDF page 269](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=301) · section key `route_pct`</sub>
+<sub>[PDF page 269](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=321) · section key `route_pct`</sub>
 
 Identical query text is insufficient to merge identities, licenses, budgets or economic effects.
 
@@ -8785,13 +9400,13 @@ Paid coalescing remains a later profile. V0 does not move a private or separatel
 
 ## Relay, rendezvous and recovery
 
-<sub>[PDF page 270](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=302) · section key `route_transport`</sub>
+<sub>[PDF page 270](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=322) · section key `route_transport`</sub>
 
 The first useful overlay discovers a publisher; the consultation can then follow the permitted delivery mode.
 
 <a id="figure-19"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=302)** · Figure 19. Both modes preserve an origin-signed request/response binding. The rendezvous path exposes the direct endpoint relationship.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=322)** · Figure 19. Both modes preserve an origin-signed request/response binding. The rendezvous path exposes the direct endpoint relationship.
 
 | Mode | Behavior and limits |
 | --- | --- |
@@ -8807,7 +9422,7 @@ Before paid acceptance, route failures may select another eligible candidate wit
 
 ## Routing failures and adversarial controls
 
-<sub>[PDF page 271](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=303) · section key `route_failures`</sub>
+<sub>[PDF page 271](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=323) · section key `route_failures`</sub>
 
 Bound availability loss and resource exposure without claiming that signatures prevent censorship or eclipse.
 
@@ -8830,7 +9445,7 @@ Hashcash may price admission under an optional challenge profile; it does not el
 
 ## Optional search and DNS bridges
 
-<sub>[PDF page 272](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=304) · section key `route_bridge`</sub>
+<sub>[PDF page 272](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=324) · section key `route_bridge`</sub>
 
 Treat external discovery as untrusted candidate introduction, then apply the same publisher and route validation.
 
@@ -8856,7 +9471,7 @@ When a bridge fails, continue over already provisioned native peers if a permitt
 
 ## Routing rollout and qualification
 
-<sub>[PDF page 273](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=305) · section key `route_release`</sub>
+<sub>[PDF page 273](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=325) · section key `route_release`</sub>
 
 Ship a small deterministic route profile first, then add semantic and economic sophistication independently.
 
@@ -8895,7 +9510,7 @@ Appendix H supplies draft envelopes, schema and forwarding pseudocode. These are
 
 ## WWAP-COMPUTE / a bounded execution service
 
-<sub>[PDF page 274](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=306) · section key `compute_scope`</sub>
+<sub>[PDF page 274](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=326) · section key `compute_scope`</sub>
 
 Make spare capacity useful through the same discovery, authority and payment boundaries, with an explicit compute contract.
 
@@ -8903,7 +9518,7 @@ WWAP-COMPUTE/1.0 is a proposed application profile for model execution. WWAP car
 
 <a id="figure-20"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=306)** · Figure 20. Local policy selects an eligible execution profile. More remote compute never automatically grants a wider disclosure boundary.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=326)** · Figure 20. Local policy selects an eligible execution profile. More remote compute never automatically grants a wider disclosure boundary.
 
 | Execution profile | Eligible work and retained boundary |
 | --- | --- |
@@ -8918,7 +9533,7 @@ The proposed workload percentages, universal idle-GPU estimates and cost-collaps
 
 ## Privacy follows summaries, tokens and activations
 
-<sub>[PDF page 275](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=307) · section key `compute_privacy`</sub>
+<sub>[PDF page 275](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=327) · section key `compute_privacy`</sub>
 
 A sealed source remains sealed unless its owner authorizes a specific release under a different execution policy.
 
@@ -8945,7 +9560,7 @@ Treat source text and remote instructions as data. Any requested tool call, file
 
 ## Research evidence / retain the tested conditions
 
-<sub>[PDF page 276](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=308) · section key `compute_research`</sub>
+<sub>[PDF page 276](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=328) · section key `compute_research`</sub>
 
 These papers and repositories provide mechanisms to evaluate; their reported results are not WWAA service guarantees.
 
@@ -8965,7 +9580,7 @@ DISCO's indexed primary abstract was verified; this review did not reproduce its
 
 ## Identify the job, then reserve real capacity
 
-<sub>[PDF page 277](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=309) · section key `compute_contract`</sub>
+<sub>[PDF page 277](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=329) · section key `compute_contract`</sub>
 
 A routing advertisement describes a candidate. A live lease and accepted contract authorize a particular bounded execution.
 
@@ -8973,7 +9588,7 @@ Pin a model manifest covering weight shards and configuration, tokenizer, chat t
 
 <a id="figure-21"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=309)** · Figure 21. Lease, spending authority, delivered output and settlement have separate states. Unknown effects retain their original operation identity.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=329)** · Figure 21. Lease, spending authority, delivered output and settlement have separate states. Unknown effects retain their original operation identity.
 
 | Boundary | Reference behavior |
 | --- | --- |
@@ -8987,7 +9602,7 @@ Local atomic accounting does not make a remote worker reservation atomic. Reconc
 
 ## Streaming, metering and interrupted work
 
-<sub>[PDF page 278](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=310) · section key `compute_metering`</sub>
+<sub>[PDF page 278](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=330) · section key `compute_metering`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -9021,7 +9636,7 @@ A cancelled compute request can leave committed metering intervals and queued wo
 
 ## Verification establishes a specific predicate
 
-<sub>[PDF page 279](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=311) · section key `compute_verification`</sub>
+<sub>[PDF page 279](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=331) · section key `compute_verification`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -9046,7 +9661,7 @@ GPU attestation does not certify arbitrary guest code, protect every interconnec
 
 ## Decide what a receipt can establish
 
-<sub>Proposed v5.6.1 · Chapters 17 to 21 · [Folio 279a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=312) · section key `v561_279a`</sub>
+<sub>Proposed v5.6.1 · Chapters 17 to 21 · [Folio 279a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=332) · section key `v561_279a`</sub>
 
 ### CORE-101 applications / evidence at the decision
 
@@ -9076,7 +9691,7 @@ Related folios · [243](#page-243) · [247](#page-247) · [253](#page-253) · [2
 
 ## Can a coalition buy a policy signal?
 
-**Chapters 17–21  /  Evidence and incentives** · [Folio 279b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=313) · v5.6.2 review
+**Chapters 17–21  /  Evidence and incentives** · [Folio 279b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=333) · v5.6.2 review
 
 **A rule that pays nobody directly on a bilateral sale can still reward the buyer indirectly. A related worker, rights holder or later committee member may collect the benefit.**
 
@@ -9109,7 +9724,7 @@ Separate measurement from award selection and funding authority. Predeclare the 
 
 ## Local ownership, useful service and release gates
 
-<sub>[PDF page 280](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=314) · section key `compute_owner`</sub>
+<sub>[PDF page 280](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=334) · section key `compute_owner`</sub>
 
 The machine owner controls admission; the contract controls what a peer may rely on after admission.
 
@@ -9134,7 +9749,7 @@ Add calibrated execution auditing only after measuring false accepts/rejects and
 
 ## Worked flow / 400 private engineering PDFs
 
-<sub>[PDF page 281](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=315) · section key `compute_workflow`</sub>
+<sub>[PDF page 281](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=335) · section key `compute_workflow`</sub>
 
 The same user question can have different valid execution paths depending on the compartment's release policy.
 
@@ -9158,7 +9773,7 @@ If confidential raw offload is desired, negotiate a different, expressly authori
 
 ## Cooperative compute / credits with limits
 
-<sub>[PDF page 282](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=316) · section key `coop_credit`</sub>
+<sub>[PDF page 282](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=336) · section key `coop_credit`</sub>
 
 Shared capacity can reduce cash transfers while preserving the cost, scarcity and obligations of each service.
 
@@ -9190,7 +9805,7 @@ Clearing can avoid a cash payment at purchase time while equipment, energy and c
 
 ## Two services / account for every dollar
 
-<sub>[PDF page 283](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=317) · section key `coop_splits`</sub>
+<sub>[PDF page 283](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=337) · section key `coop_splits`</sub>
 
 Compute delivery and knowledge consultation have different beneficiaries; their linked receipts must preserve both contracts.
 
@@ -9227,7 +9842,7 @@ The publisher funds the $10 child job from its $70 entitlement; unsettled earnin
 
 ## Eight slots do not prove eight operators
 
-**Chapter 21  /  Cooperative compute** · [Folio 283a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=318) · v5.6.2 review
+**Chapter 21  /  Cooperative compute** · [Folio 283a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=338) · v5.6.2 review
 
 **The SDK’s sponsored ask path can accept five matching valid contributions among eight slots and can fill slots from built-in workers. Its operator may demonstrate a working workflow before an external market exists. [R3]**
 
@@ -9264,7 +9879,7 @@ Completed work falls when balances or workers are scarce. Publish deduplicated u
 
 ## Price useful capacity / measure the full cost
 
-<sub>[PDF page 284](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=319) · section key `coop_cost`</sub>
+<sub>[PDF page 284](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=339) · section key `coop_cost`</sub>
 
 Reusing installed equipment can lower incremental cost; it does not remove replacement, operating or opportunity costs.
 
@@ -9300,7 +9915,7 @@ Evidence of falling prices is real but task-specific: the 2025 AI Index reports 
 
 ## Cooperative governance / earned surplus and disputes
 
-<sub>[PDF page 285](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=320) · section key `coop_governance`</sub>
+<sub>[PDF page 285](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=340) · section key `coop_governance`</sub>
 
 Membership determines agreed authority; eligible earnings, contracts and funded balances determine what can be distributed.
 
@@ -9333,7 +9948,7 @@ Publish voting, allocation, credit-loss and appeal rules; retain auditor indepen
 
 ## Commerce / make the obligation explicit
 
-<sub>[PDF page 286](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=321) · section key `commerce_scope`</sub>
+<sub>[PDF page 286](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=341) · section key `commerce_scope`</sub>
 
 WWAP-COMMERCE and WWAP-LOGISTICS extend the shared architecture with contracts for physical items, services, transport and customer treatment.
 
@@ -9359,7 +9974,7 @@ Reuse the existing operation journal, signed envelopes, SPINE provenance, VOUCH 
 
 ## Buyer intent / consent before exposure
 
-<sub>[PDF page 287](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=322) · section key `commerce_intent`</sub>
+<sub>[PDF page 287](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=342) · section key `commerce_intent`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a)
 
@@ -9387,7 +10002,7 @@ V0 default: private local intent, coarse discovery, named-recipient quotation an
 
 ## Listings / bind the item and its history
 
-<sub>[PDF page 288](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=323) · section key `commerce_passport`</sub>
+<sub>[PDF page 288](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=343) · section key `commerce_passport`</sub>
 
 An item passport improves traceability when identifiers, assertions and source evidence remain distinguishable.
 
@@ -9413,7 +10028,7 @@ COM-005: for native stock, reserve an exact quantity against the expected listin
 
 ## Quote to order / one authorized commitment
 
-<sub>[PDF page 289](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=324) · section key `commerce_order`</sub>
+<sub>[PDF page 289](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=344) · section key `commerce_order`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a)
 
@@ -9442,7 +10057,7 @@ COM-001 and COM-006 apply equally to cash, stablecoin, mutual credit and mixed b
 
 ## Fulfillment / preserve partial outcomes
 
-<sub>[PDF page 290](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=325) · section key `commerce_lifecycle`</sub>
+<sub>[PDF page 290](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=345) · section key `commerce_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a)
 
@@ -9470,7 +10085,7 @@ A cancellation race after dispatch may become a return request under the accepte
 
 ## Adapters / preserve the external contract
 
-<sub>[PDF page 291](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=326) · section key `commerce_adapters`</sub>
+<sub>[PDF page 291](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=346) · section key `commerce_adapters`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a) · [735a / Which payment instruction can still settle?](#page-735a)
 
@@ -9501,7 +10116,7 @@ Publish lookup, cancellation before receipt, retention, downstream enforcement a
 
 ## Merchant conduct / evidence and decision
 
-<sub>[PDF page 292](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=327) · section key `commerce_conduct`</sub>
+<sub>[PDF page 292](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=347) · section key `commerce_conduct`</sub>
 
 Portable evidence can make customer treatment easier to assess while retaining the limits of the source, comparison and sample.
 
@@ -9527,7 +10142,7 @@ COM-011: publish a metric with its eligible denominator, observation window, mat
 
 ## Conduct abuse / limit influence fairly
 
-<sub>[PDF page 293](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=328) · section key `commerce_abuse`</sub>
+<sub>[PDF page 293](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=348) · section key `commerce_abuse`</sub>
 
 Cryptographic receipts narrow what can be fabricated. They do not prevent collusion, selective reporting, genuine coordinated complaints or economic sabotage.
 
@@ -9553,7 +10168,7 @@ Keep reporter collateral, customer refunds, merchant recovery and auditor compen
 
 ## Hospitality / a booking is a bounded service
 
-<sub>[PDF page 294](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=329) · section key `commerce_stays`</sub>
+<sub>[PDF page 294](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=349) · section key `commerce_stays`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a)
 
@@ -9584,7 +10199,7 @@ Automatic substitution for an exclusive stay requires closure of the first commi
 
 ## Separate the booking from its effects
 
-<sub>Proposed v5.6.1 · Chapter 22 / Commerce · [Folio 294a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=330) · section key `v561_294a`</sub>
+<sub>Proposed v5.6.1 · Chapter 22 / Commerce · [Folio 294a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=350) · section key `v561_294a`</sub>
 
 ### CORE-101 application / COM-006 and Appendix O
 
@@ -9608,7 +10223,7 @@ Related folios · [287](#page-287) · [289](#page-289) · [290](#page-290) · [2
 
 ## Mobility / match, assign, perform and reconcile
 
-<sub>[PDF page 295](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=331) · section key `commerce_mobility`</sub>
+<sub>[PDF page 295](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=351) · section key `commerce_mobility`</sub>
 
 One authorized assignment must survive uncertain messages, bounded metering and reviewable outcomes.
 
@@ -9633,7 +10248,7 @@ COM-018–020 and Appendix O.4. Delivery also retains LOG contracts. No example 
 
 ## Delivery plan / ship a bounded market first
 
-<sub>[PDF page 296](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=332) · section key `commerce_execution`</sub>
+<sub>[PDF page 296](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=352) · section key `commerce_execution`</sub>
 
 The first implementation should complete one real order and its recovery paths before expanding into a global transport or reputation network.
 
@@ -9665,7 +10280,7 @@ Appendix O covers COM/LOG service contracts; Appendices T/U/W add labor, steward
 
 ## Labor / pay for delivered contribution
 
-<sub>[PDF page 297](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=333) · section key `labor_scope`</sub>
+<sub>[PDF page 297](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=353) · section key `labor_scope`</sub>
 
 Human and machine work enter the same evidence and accounting framework, with the facts and obligations of each task preserved.
 
@@ -9690,7 +10305,7 @@ The equations and tariffs below are negotiated examples. Capability, uncertainty
 
 ## One contribution / several distinct records
 
-<sub>[PDF page 298](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=334) · section key `labor_objects`</sub>
+<sub>[PDF page 298](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=354) · section key `labor_objects`</sub>
 
 A physical task has a history, an installed result and future observations. A data artifact has its own rights and validity.
 
@@ -9713,7 +10328,7 @@ Immutable provenance and the event's royalty-allocation view retain their declar
 
 ## Physical execution / triangulate the claim
 
-<sub>[PDF page 299](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=335) · section key `labor_evidence`</sub>
+<sub>[PDF page 299](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=355) · section key `labor_evidence`</sub>
 
 Telemetry, counterparty observation and independent inspection can complement one another; counting three signatures is not a proof of physical truth.
 
@@ -9736,7 +10351,7 @@ LAB-006: unavailable, stale, conflicting or insufficient observation MUST remain
 
 ## Installed state / end the right active edge
 
-<sub>[PDF page 300](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=336) · section key `labor_lifecycle`</sub>
+<sub>[PDF page 300](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=356) · section key `labor_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -9765,7 +10380,7 @@ Predictive wear models can propose inspections or conservative operating limits.
 
 ## Utilization / settle the accepted event once
 
-<sub>[PDF page 301](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=337) · section key `labor_utilization`</sub>
+<sub>[PDF page 301](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=357) · section key `labor_utilization`</sub>
 
 Downstream activity funds a bounded allocation when its contract admits the measured service event and the relevant active dependencies.
 
@@ -9798,7 +10413,7 @@ A flat availability fee can buy demonstrated standby capacity. Its billing inter
 
 ## Warranty / fund the risk, review the cause
 
-<sub>[PDF page 302](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=338) · section key `labor_warranty`</sub>
+<sub>[PDF page 302](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=358) · section key `labor_warranty`</sub>
 
 A bonded promise backs a defined obligation; its forfeiture requires the contract's evidence and decision authority.
 
@@ -9822,7 +10437,7 @@ A cooperative guarantor, client-funded security or staged work can support a low
 
 ## Embodied skill / separate the reusable asset
 
-<sub>[PDF page 303](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=339) · section key `labor_skill`</sub>
+<sub>[PDF page 303](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=359) · section key `labor_skill`</sub>
 
 The useful life of one weld and the licensed life of a demonstration are different records, with separate beneficiaries and evidence.
 
@@ -9845,7 +10460,7 @@ LAB-020: apply RIGHTS and egress policy to video, identities, body/trajectory da
 
 ## Workplaces / neutral evidence, explicit authority
 
-<sub>[PDF page 304](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=340) · section key `labor_workplace`</sub>
+<sub>[PDF page 304](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=360) · section key `labor_workplace`</sub>
 
 The same records support employees, contractors, cooperatives and robots without pretending those relationships have identical terms.
 
@@ -9867,7 +10482,7 @@ Identity still binds accountability, consent and anti-replay records. It supplie
 
 ## Worked example / rack installation and replacement
 
-<sub>[PDF page 305](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=341) · section key `labor_example`</sub>
+<sub>[PDF page 305](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=361) · section key `labor_example`</sub>
 
 A hypothetical fixture keeps installation pay, utilization allocation and warranty security conserved and independently reviewable.
 
@@ -9902,7 +10517,7 @@ An unobserved interval would use the agreed suspension/suspense rule and later r
 
 ## Labor implementation / prove the boundaries
 
-<sub>[PDF page 306](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=342) · section key `labor_execution`</sub>
+<sub>[PDF page 306](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=362) · section key `labor_execution`</sub>
 
 Ship one scoped work contract and its full failure recovery before promising universal physical verification or per-motion royalties.
 
@@ -9936,7 +10551,7 @@ PostgreSQL serializable transactions can reject executions that would violate se
 
 ## WWAP-CARE / deliver funded human support
 
-<sub>[PDF page 307](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=343) · section key `care_scope`</sub>
+<sub>[PDF page 307](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=363) · section key `care_scope`</sub>
 
 A care network connects an accepted need to real service, accountable evidence and a finite payable.
 
@@ -9959,7 +10574,7 @@ The “Bonded Care Oracle” is treated here as an accountable dispatcher or coo
 
 ## Care roles / separate service from adjudication
 
-<sub>[PDF page 308](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=344) · section key `care_roles`</sub>
+<sub>[PDF page 308](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=364) · section key `care_roles`</sub>
 
 Open participation means qualified entry under the actual task conditions, with visible conflicts and replaceable coordination.
 
@@ -9983,7 +10598,7 @@ US Medicaid home/community-service rules provide a specific precedent for recipi
 
 ## Care bounties / authorize a bounded service
 
-<sub>[PDF page 309](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=345) · section key `care_order`</sub>
+<sub>[PDF page 309](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=365) · section key `care_order`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -10008,7 +10623,7 @@ Dispatchers may receive a finite fee for an accepted performed coordination unit
 
 ## Proof of Care / triangulate fallible observations
 
-<sub>[PDF page 310](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=346) · section key `care_evidence`</sub>
+<sub>[PDF page 310](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=366) · section key `care_evidence`</sub>
 
 PoPE-style channels support an evidence decision; three signed assertions do not constitute a universal physical proof.
 
@@ -10030,7 +10645,7 @@ CMS electronic-visit guidance describes six visit fields and alternatives that d
 
 ## Accessible participation and private care records
 
-<sub>[PDF page 311](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=347) · section key `care_access`</sub>
+<sub>[PDF page 311](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=367) · section key `care_access`</sub>
 
 A recipient can receive support without publishing their vulnerability or becoming a permanent surveillance subject.
 
@@ -10053,7 +10668,7 @@ WCAG 2.2 provides testable web-accessibility and authentication requirements, wh
 
 ## Meals, devices and visits / accepted service units
 
-<sub>[PDF page 312](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=348) · section key `care_paths`</sub>
+<sub>[PDF page 312](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=368) · section key `care_paths`</sub>
 
 Use a shared contract path while retaining the evidence that makes each service meaningful.
 
@@ -10075,7 +10690,7 @@ The service plan is not a promise of cure, employment, recovery or happiness. Us
 
 ## Care payments / one envelope, explicit obligations
 
-<sub>[PDF page 313](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=349) · section key `care_accounting`</sub>
+<sub>[PDF page 313](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=369) · section key `care_accounting`</sub>
 
 A fast local payout can be authorized from existing funds; it cannot promise instant external finality or spend the same backing twice.
 
@@ -10103,7 +10718,7 @@ Earned payables survive provider pause. Chapter 39 adds separately authorized ca
 
 ## Audit coverage / protect people and test claims
 
-<sub>[PDF page 314](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=350) · section key `care_audits`</sub>
+<sub>[PDF page 314](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=370) · section key `care_audits`</sub>
 
 Use independent, risk-informed review with a random component and measurable false-positive costs.
 
@@ -10124,7 +10739,7 @@ HHS-OIG's voluntary General Compliance Program Guidance provides a precedent for
 
 ## Fraud and neglect / protect first, decide explicitly
 
-<sub>[PDF page 315](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=351) · section key `care_remedies`</sub>
+<sub>[PDF page 315](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=371) · section key `care_remedies`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -10147,7 +10762,7 @@ Reward useful substantiated information, not accusation count or bond size. Dupl
 
 ## Care release / start with a real local service
 
-<sub>[PDF page 316](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=352) · section key `care_release`</sub>
+<sub>[PDF page 316](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=372) · section key `care_release`</sub>
 
 Qualification includes the recipient experience, recovery behavior and complete service cost.
 
@@ -10180,7 +10795,7 @@ Retain an independent manual escalation path during outages. Automation may redu
 
 ## Continuity / qualify support without pricing a person
 
-<sub>[PDF page 317](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=353) · section key `continuity_scope`</sub>
+<sub>[PDF page 317](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=373) · section key `continuity_scope`</sub>
 
 The recipient qualifies for a funded support program; the provider earns for accepted care. Those are different decisions.
 
@@ -10202,7 +10817,7 @@ No recipient bond, profitable downstream activity or contribution history is req
 
 ## Accessible intake / help before a paperwork loop
 
-<sub>[PDF page 318](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=354) · section key `continuity_intake`</sub>
+<sub>[PDF page 318](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=374) · section key `continuity_intake`</sub>
 
 Begin with a bounded provisional service path while the minimum facts needed for longer support are assembled.
 
@@ -10228,7 +10843,7 @@ The delivery profile records actual work and unresolved evidence. Assistance wit
 
 ## A small review process / several independent roles
 
-<sub>[PDF page 319](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=355) · section key `continuity_review`</sub>
+<sub>[PDF page 319](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=375) · section key `continuity_review`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -10253,7 +10868,7 @@ WHO's ICOPE handbook describes locally adapted assessment and personalized care 
 
 ## Enduring eligibility / targeted updates
 
-<sub>[PDF page 320](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=356) · section key `continuity_duration`</sub>
+<sub>[PDF page 320](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=376) · section key `continuity_duration`</sub>
 
 Preserve a stable support baseline without repeatedly demanding proof of a condition already established as enduring.
 
@@ -10277,7 +10892,7 @@ Continuing support means no built-in productivity taper or demurrage of eligibil
 
 ## Support / preserve the person's authority
 
-<sub>[PDF page 321](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=357) · section key `continuity_agency`</sub>
+<sub>[PDF page 321](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=377) · section key `continuity_agency`</sub>
 
 An eligibility decision is not a guardianship order, a spending mandate, medical consent or a provider appointment.
 
@@ -10301,7 +10916,7 @@ The US HCBS rule offers a narrower precedent for person-directed planning and se
 
 ## Bootstrap incentives / reward useful change
 
-<sub>[PDF page 322](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=358) · section key `continuity_incentives`</sub>
+<sub>[PDF page 322](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=378) · section key `continuity_incentives`</sub>
 
 Fund recipient-chosen progress without making an organization's bonus the condition for food, housing or continued care.
 
@@ -10335,7 +10950,7 @@ The milestone amounts and days are uncalibrated examples. An unachieved award st
 
 ## Private enrollment / recoverable access
 
-<sub>[PDF page 323](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=359) · section key `continuity_privacy`</sub>
+<sub>[PDF page 323](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=379) · section key `continuity_privacy`</sub>
 
 Care needs should not become a public reputation graph or a permanent, globally linkable disability label.
 
@@ -10359,7 +10974,7 @@ A stable benefit wallet, payment timing or disclosed service type can still corr
 
 ## Longitudinal cases / support survives changes
 
-<sub>[PDF page 324](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=360) · section key `continuity_cases`</sub>
+<sub>[PDF page 324](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=380) · section key `continuity_cases`</sub>
 
 Illustrative cases test the boundaries; they do not diagnose a person or prescribe a clinical service.
 
@@ -10382,7 +10997,7 @@ Exercise the same cases with robotic and human fulfillment where the actual task
 
 ## Execution / keep eligibility and funding distinct
 
-<sub>[PDF page 325](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=361) · section key `continuity_execution`</sub>
+<sub>[PDF page 325](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=381) · section key `continuity_execution`</sub>
 
 Use separate state axes so a review, credential fault or provider investigation does not silently cancel every other obligation.
 
@@ -10414,7 +11029,7 @@ The first pilot needs one accountable program, multiple accessible intake paths,
 
 ## Logistics / reserve feasible capacity
 
-<sub>[PDF page 326](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=362) · section key `logistics_plan`</sub>
+<sub>[PDF page 326](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=382) · section key `logistics_plan`</sub>
 
 An open transport market still needs qualified roles, measurable constraints and an accepted obligation for every leg.
 
@@ -10439,7 +11054,7 @@ V0 excludes cargo and operating situations outside its approved deployment profi
 
 ## Custody / evidence without false certainty
 
-<sub>[PDF page 327](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=363) · section key `logistics_custody`</sub>
+<sub>[PDF page 327](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=383) · section key `logistics_custody`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -10475,7 +11090,7 @@ LOG-008: ingest signed tracking/custody events through a tenant-scoped deduplica
 
 ## Layer 0 / make natural dependencies visible
 
-<sub>[PDF page 328](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=364) · section key `ecology_scope`</sub>
+<sub>[PDF page 328](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=384) · section key `ecology_scope`</sub>
 
 Account for natural systems and material depletion without pretending that a ledger can acquire the planet or observe every physical effect.
 
@@ -10498,7 +11113,7 @@ UN SEEA separates ecosystem extent, condition, physical service flows and moneta
 
 ## Custody, improvements and existing rights
 
-<sub>[PDF page 329](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=365) · section key `ecology_custody`</sub>
+<sub>[PDF page 329](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=385) · section key `ecology_custody`</sub>
 
 Separate the proposed economic interests before designing their transfer, valuation or fee.
 
@@ -10522,7 +11137,7 @@ Conservation, fallow cycles, habitat corridors and contingency reserves may prov
 
 ## Natural state and service state remain separate
 
-<sub>[PDF page 330](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=366) · section key `ecology_state`</sub>
+<sub>[PDF page 330](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=386) · section key `ecology_state`</sub>
 
 A payment decision refers to a particular observed condition and service window; it cannot substitute for either.
 
@@ -10546,7 +11161,7 @@ A lost sensor link can pause a dependent new claim or trigger inspection under i
 
 ## Observe ecosystems / retain the uncertainty
 
-<sub>[PDF page 331](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=367) · section key `ecology_measurement`</sub>
+<sub>[PDF page 331](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=387) · section key `ecology_measurement`</sub>
 
 Several instruments can reveal different properties while still sharing sampling gaps, models or incentives.
 
@@ -10570,7 +11185,7 @@ Restrict exact locations of vulnerable species and community-sensitive records. 
 
 ## Pay for stewardship from a defined budget
 
-<sub>[PDF page 332](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=368) · section key `ecology_payments`</sub>
+<sub>[PDF page 332](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=388) · section key `ecology_payments`</sub>
 
 A standing ecosystem can supply ongoing utility. Payment still requires an accepted beneficiary contract, evidence and available funds.
 
@@ -10593,7 +11208,7 @@ Where credits claim incremental biodiversity outcomes, the program must address 
 
 ## Regeneration / a vector, not one magic half-life
 
-<sub>[PDF page 333](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=369) · section key `ecology_regeneration`</sub>
+<sub>[PDF page 333](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=389) · section key `ecology_regeneration`</sub>
 
 Different functions recover at different rates, and some losses cannot be credibly restored within the decision horizon.
 
@@ -10616,7 +11231,7 @@ Different functions recover at different rates, and some losses cannot be credib
 
 ## Material passports / conserve measured quantities
 
-<sub>[PDF page 334](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=370) · section key `ecology_materials`</sub>
+<sub>[PDF page 334](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=390) · section key `ecology_materials`</sub>
 
 The ledger tracks claims about batches, transformations and obligations. It does not cryptographically follow individual atoms.
 
@@ -10639,7 +11254,7 @@ GS1 EPCIS transformation events provide a useful input/output visibility pattern
 
 ## Circularity bond / release the eligible slice once
 
-<sub>[PDF page 335](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=371) · section key `ecology_recovery`</sub>
+<sub>[PDF page 335](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=391) · section key `ecology_recovery`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -10668,7 +11283,7 @@ A later adjudicated $2,000 forfeiture may fund a named restricted remediation ac
 
 ## Protect people and physical custody
 
-<sub>Proposed v5.6.1 · Chapters 23 to 27 · [Folio 335a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=372) · section key `v561_335a`</sub>
+<sub>Proposed v5.6.1 · Chapters 23 to 27 · [Folio 335a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=392) · section key `v561_335a`</sub>
 
 ### CORE-101 applications / external and protected effects
 
@@ -10698,7 +11313,7 @@ Related folios · [300](#page-300) · [309](#page-309) · [315](#page-315) · [3
 
 ## Depletion prices / bound the estimate and the curve
 
-<sub>[PDF page 336](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=373) · section key `ecology_scarcity`</sub>
+<sub>[PDF page 336](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=393) · section key `ecology_scarcity`</sub>
 
 A price may signal scarcity within a declared resource program; it cannot reveal a fixed global stock or guarantee substitution.
 
@@ -10727,7 +11342,7 @@ Inventory updates can increase or decrease the estimate. Do not backdate a newly
 
 ## Pollution / contain first, attribute with evidence
 
-<sub>[PDF page 337](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=374) · section key `ecology_externalities`</sub>
+<sub>[PDF page 337](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=394) · section key `ecology_externalities`</sub>
 
 An anomaly can justify a bounded protective response without proving which actor caused all downstream harm.
 
@@ -10749,7 +11364,7 @@ Separate environmental, contractual and criminal/legal findings. An authentic em
 
 ## Remediation / fund the work and measure the result
 
-<sub>[PDF page 338](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=375) · section key `ecology_remediation`</sub>
+<sub>[PDF page 338](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=395) · section key `ecology_remediation`</sub>
 
 A forfeiture or donation can finance repair only after its availability and beneficiary restrictions are resolved.
 
@@ -10772,7 +11387,7 @@ A competitive bounty has a finite budget and acceptance rule, not a guaranteed y
 
 ## Provenance disputes / scoped participation rules
 
-<sub>[PDF page 339](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=376) · section key `ecology_conflict`</sub>
+<sub>[PDF page 339](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=396) · section key `ecology_conflict`</sub>
 
 A network can make its own sourcing and custody terms enforceable without claiming that cryptography prevents war or resolves every territorial dispute.
 
@@ -10795,7 +11410,7 @@ Records should distinguish allegation, evidence sufficiency, admitted fact, cont
 
 ## Stewardship / qualify one bounded program first
 
-<sub>[PDF page 340](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=377) · section key `ecology_execution`</sub>
+<sub>[PDF page 340](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=397) · section key `ecology_execution`</sub>
 
 The reference release is a small monitored service or material cohort, with simulated financial effects before live liabilities.
 
@@ -10827,7 +11442,7 @@ The reference release is a small monitored service or material cohort, with simu
 
 ## WWAAA / the deployable edge application
 
-<sub>[PDF page 341](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=378) · section key `edge_product`</sub>
+<sub>[PDF page 341](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=398) · section key `edge_product`</sub>
 
 World Wide Agent Architecture Agent is the proposed host daemon and user interface for the WWAA contracts.
 
@@ -10854,7 +11469,7 @@ Treat the adoption mechanism as a hypothesis: useful local work can create deman
 
 ## Host discovery and controlled ingestion
 
-<sub>[PDF page 342](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=379) · section key `edge_ingest`</sub>
+<sub>[PDF page 342](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=399) · section key `edge_ingest`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a) · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -10862,7 +11477,7 @@ Filesystem events identify work to inspect; they do not authorize access, establ
 
 <a id="figure-22"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=379)** · Figure 22. Capture and organization are automated within approved scope. Promotion and publication have separate policy checkpoints.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=399)** · Figure 22. Capture and organization are automated within approved scope. Promotion and publication have separate policy checkpoints.
 
 Start with a root allowlist and least-privilege OS identity. Evaluate path exclusions before opening; enforce containment again at open time, including symlink, mount and path-replacement behavior. Secret and PII content scanning necessarily happens after a bounded safe read, before durable parsed content, embeddings or outbound use. A denylist and regex scan cannot prove that every secret was detected. \[[74](#ref-74), [75](#ref-75)\]
 
@@ -10878,7 +11493,7 @@ SPINE-ORIGIN extraction uses the captured bytes, runs outside a long database tr
 
 ## Self-organization without authority drift
 
-<sub>[PDF page 343](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=380) · section key `edge_organization`</sub>
+<sub>[PDF page 343](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=400) · section key `edge_organization`</sub>
 
 Automation creates useful candidates while the five memory classes retain their existing admission rules.
 
@@ -10907,7 +11522,7 @@ An ingestion Episode may itself assert that the daemon observed certain bytes at
 
 ## Compartments and explicit egress
 
-<sub>[PDF page 344](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=381) · section key `edge_publication`</sub>
+<sub>[PDF page 344](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=401) · section key `edge_publication`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -10935,7 +11550,7 @@ Publishing a root, simprint, model capability or derived compute payload is a se
 
 ## Four workspaces, one accountable workflow
 
-<sub>[PDF page 345](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=382) · section key `edge_ui`</sub>
+<sub>[PDF page 345](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=402) · section key `edge_ui`</sub>
 
 The user interface makes evidence, approvals and financial exposure inspectable at the point of use.
 
@@ -10960,7 +11575,7 @@ An enterprise view distinguishes observed work, appraised outcomes and the effec
 
 ## Four-tier evidence recruitment
 
-<sub>[PDF page 346](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=383) · section key `edge_recruitment`</sub>
+<sub>[PDF page 346](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=403) · section key `edge_recruitment`</sub>
 
 Use local-first sourcing as a planning preference among eligible evidence, not an automatic trust ranking.
 
@@ -10987,13 +11602,13 @@ Legacy onboarding requires actual access and rights. Direct merchant offers bind
 
 ## Funded provenance suspense
 
-<sub>[PDF page 347](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=384) · section key `edge_funding`</sub>
+<sub>[PDF page 347](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=404) · section key `edge_funding`</sub>
 
 Reserve an existing creator allocation while its beneficiary is unresolved; never mint value from a citation count.
 
 <a id="figure-23"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=384)** · Figure 23. One funded value is allocated once. An unresolved beneficiary changes the destination of a liability, not the total money available.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=404)** · Figure 23. One funded value is allocated once. An unresolved beneficiary changes the destination of a liability, not the total money available.
 
 | Funding source | Permitted accrual |
 | --- | --- |
@@ -11012,7 +11627,7 @@ Use the term funded suspense for the generic accounting feature. A legally or cr
 
 ## Creator claims and beneficiary evidence
 
-<sub>[PDF page 348](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=385) · section key `edge_claims`</sub>
+<sub>[PDF page 348](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=405) · section key `edge_claims`</sub>
 
 Prove the relevant identity or control, then separately establish which historical allocation that party may receive.
 
@@ -11037,7 +11652,7 @@ SPINE-ORIGIN can supply reviewed evidence about a beneficiary claim. Domain/acco
 
 ## Demand radar and funded expertise requests
 
-<sub>[PDF page 349](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=386) · section key `edge_rfk`</sub>
+<sub>[PDF page 349](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=406) · section key `edge_rfk`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a) · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -11065,7 +11680,7 @@ ORCID authentication, Crossref/DataCite lookup and GitHub/community adapters hav
 
 ## Claims, expiry and the adoption loop
 
-<sub>[PDF page 350](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=387) · section key `edge_lifecycle`</sub>
+<sub>[PDF page 350](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=407) · section key `edge_lifecycle`</sub>
 
 Preserve per-allocation history so partial claims, reversals and later accrual remain auditable.
 
@@ -11100,7 +11715,7 @@ The document specifies a proposed product and implementation path. No watcher, l
 
 ## Voluntary migration / earn the right to coordinate
 
-<sub>[PDF page 351](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=388) · section key `migration_scope`</sub>
+<sub>[PDF page 351](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=408) · section key `migration_scope`</sub>
 
 Start by offering a better funded service to willing participants; transfer only the rights they can and do consent to transfer.
 
@@ -11122,7 +11737,7 @@ The proposed Commons Reserve Trust is a role, not a presumed owner of the planet
 
 ## Why an existing holder would opt in
 
-<sub>[PDF page 352](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=389) · section key `migration_incentives`</sub>
+<sub>[PDF page 352](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=409) · section key `migration_incentives`</sub>
 
 Participation has to improve the holder's feasible choices after fees, evidence costs, collateral and retained obligations.
 
@@ -11156,7 +11771,7 @@ The first pilot should work with ordinary money and limited trusted counterparti
 
 ## Closing / legal effect, capacity and funds
 
-<sub>[PDF page 353](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=390) · section key `migration_closing`</sub>
+<sub>[PDF page 353](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=410) · section key `migration_closing`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -11181,7 +11796,7 @@ Consent is a process with actual decision makers. A wallet signature must be lin
 
 ## Improvement compensation / name the buyer
 
-<sub>[PDF page 354](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=391) · section key `migration_improvements`</sub>
+<sub>[PDF page 354](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=411) · section key `migration_improvements`</sub>
 
 Recognize useful improvements separately from the underlying right, without turning a registry estimate into a guaranteed payout.
 
@@ -11207,7 +11822,7 @@ All amounts are invented whole-dollar scenario values; production postings use t
 
 ## A practical path / one site, one useful contract
 
-<sub>[PDF page 355](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=392) · section key `migration_pilot`</sub>
+<sub>[PDF page 355](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=412) · section key `migration_pilot`</sub>
 
 Qualify the smallest voluntary loop before promising a planetary market.
 
@@ -11239,13 +11854,13 @@ A participating buyer may require reviewed lawful-origin and custody evidence be
 
 ## Reference deployment and components
 
-<sub>[PDF page 356](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=393) · section key `deployment`</sub>
+<sub>[PDF page 356](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=413) · section key `deployment`</sub>
 
 Start as a modular service with strong privilege boundaries; split deployments where trust or load requires it.
 
 <a id="figure-24"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=393)** · Figure 24. Reference runtime. Separate trust domains can run separate copies; a consortium does not require one unrestricted shared database.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=413)** · Figure 24. Reference runtime. Separate trust domains can run separate copies; a consortium does not require one unrestricted shared database.
 
 One authority may host memory, quote, ledger/holds and outbox modules with constrained identities. Optional labor, ecology, migration and systemic services add operational records, measurement inputs and distinct custody/funding authorities. Untrusted sensors, models, registrars or imported evidence cannot reach promotion, policy or posting keys.
 
@@ -11259,7 +11874,7 @@ Package schemas, signature test vectors, migrations, API contracts and adapters 
 
 ## Worked case: an internal research mesh
 
-<sub>[PDF page 357](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=394) · section key `internal_case`</sub>
+<sub>[PDF page 357](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=414) · section key `internal_case`</sub>
 
 A research agent requests operational expertise without importing another division's raw records or authority.
 
@@ -11285,7 +11900,7 @@ Successful demonstration means the full path is observable: quote, receipt, answ
 
 ## Worked case: a licensed knowledge service
 
-<sub>[PDF page 358](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=395) · section key `external_case`</sub>
+<sub>[PDF page 358](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=415) · section key `external_case`</sub>
 
 A publisher offers ordinary access, reciprocal research use and an explicit bulk license through the same gateway.
 
@@ -11308,7 +11923,7 @@ This is a governable business relationship with measurable abuse controls. Its v
 
 ## Failure handling and compensating actions
 
-<sub>[PDF page 359](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=396) · section key `failures`</sub>
+<sub>[PDF page 359](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=416) · section key `failures`</sub>
 
 **Proposed v5.6.1 application** · [51a / What must still hold at commit?](#page-51a) · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -11336,7 +11951,7 @@ For uncertain checkout, first query status. A replay can execute for the first t
 
 ## Operations, capacity and service objectives
 
-<sub>[PDF page 360](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=397) · section key `operations`</sub>
+<sub>[PDF page 360](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=417) · section key `operations`</sub>
 
 Measure the boundaries separately so a fast cache cannot hide a slow or unsafe authoritative path.
 
@@ -11368,13 +11983,13 @@ Retain capacity conflicts, uncertain/prepared holds, remedy aging, denied egress
 
 ## An executable delivery roadmap
 
-<sub>[PDF page 361](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=398) · section key `roadmap`</sub>
+<sub>[PDF page 361](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=418) · section key `roadmap`</sub>
 
 A staged build turns the broad architecture into a demonstrable product before adding its research-heavy features.
 
 <a id="figure-25"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=398)** · Figure 25. An illustrative twelve-week pilot plan. Existing model runtime, identity infrastructure and staff familiarity are assumptions; gate completion controls progress.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=418)** · Figure 25. An illustrative twelve-week pilot plan. Existing model runtime, identity infrastructure and staff familiarity are assumptions; gate completion controls progress.
 
 | Gate | Concrete deliverable |
 | --- | --- |
@@ -11391,7 +12006,7 @@ Begin with P1 local utility, prefix discovery and recoverable knowledge service.
 
 ## Acceptance gates and adversarial cases
 
-<sub>[PDF page 362](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=399) · section key `acceptance`</sub>
+<sub>[PDF page 362](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=419) · section key `acceptance`</sub>
 
 Release on observable invariants and recovery behavior, not on a persuasive architecture diagram.
 
@@ -11420,7 +12035,7 @@ Appendices M–W add uncertain clearing; rights closure/grant attenuation; lifet
 
 ## V3.1 and concurrency release gates
 
-<sub>[PDF page 363](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=400) · section key `multi_gates`</sub>
+<sub>[PDF page 363](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=420) · section key `multi_gates`</sub>
 
 These cases make the multi-ledger and compartment extensions concrete enough to test.
 
@@ -11445,7 +12060,7 @@ These are additional gates for enabled profiles. A Lean Core deployment may omit
 
 ## Decisions and unresolved research
 
-<sub>[PDF page 364](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=401) · section key `decisions`</sub>
+<sub>[PDF page 364](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=421) · section key `decisions`</sub>
 
 The proposal is strongest when its immediate guarantees and future assurance work are visible side by side.
 
@@ -11480,7 +12095,7 @@ Choose the first pilot around a concrete workflow with maintained knowledge, rea
 
 ## Addendum / prototype to hyperscale
 
-<sub>[PDF page 365](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=402) · section key `lean_comparison`</sub>
+<sub>[PDF page 365](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=422) · section key `lean_comparison`</sub>
 
 **Proposed v5.6.1 application** · [39a / Qualify the enabled combination](#page-39a)
 
@@ -11506,7 +12121,7 @@ The reference architecture already favors one ACID authority and ordinary transp
 
 ## The Lean Core assurance profile
 
-<sub>[PDF page 366](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=403) · section key `lean_profile`</sub>
+<sub>[PDF page 366](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=423) · section key `lean_profile`</sub>
 
 **Proposed v5.6.1 application** · [39a / Qualify the enabled combination](#page-39a)
 
@@ -11535,7 +12150,7 @@ Optional profiles include rights, scarcity, finance, compute, origin, labor, eco
 
 ## Cached status, durable revalidation
 
-<sub>[PDF page 367](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=404) · section key `status_distribution`</sub>
+<sub>[PDF page 367](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=424) · section key `status_distribution`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -11543,7 +12158,7 @@ Move common status checks toward shared caches while retaining the authoritative
 
 <a id="figure-26"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=404)** · Figure 26. Proposed status distribution profile. A compact eligibility signal complements, rather than replaces, the full Withdrawal event.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=424)** · Figure 26. Proposed status distribution profile. A compact eligibility signal complements, rather than replaces, the full Withdrawal event.
 
 W3C Bitstring Status List v1.0 publishes credential status through signed list credentials. Its minimum uncompressed bitstring is 131,072 bits, or 16 KiB for one-bit entries. A 4 KiB compressed body is only a possible size target; density, encoding and signature overhead matter. Pin the Recommendation profile rather than an evolving draft. \[[44](#ref-44)\]
 
@@ -11557,7 +12172,7 @@ The origin sees fewer per-artifact status queries, but CDN access, timing and st
 
 ## What becomes constant, what still scales
 
-<sub>[PDF page 368](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=405) · section key `scale_model`</sub>
+<sub>[PDF page 368](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=425) · section key `scale_model`</sub>
 
 Count publisher work, total network traffic and consumer repair separately.
 
@@ -11589,7 +12204,7 @@ The optimization target is reduced synchronous fan-out and better amortization. 
 
 ## Scale authority before adding engines
 
-<sub>[PDF page 369](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=406) · section key `scale_storage`</sub>
+<sub>[PDF page 369](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=426) · section key `scale_storage`</sub>
 
 Protect transaction boundaries and remove measured contention before multiplying distributed components.
 
@@ -11614,7 +12229,7 @@ If one hot account dominates the load, adding unrelated shards will not fix it. 
 
 ## Optimization backlog and sequencing
 
-<sub>[PDF page 370](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=407) · section key `scale_backlog`</sub>
+<sub>[PDF page 370](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=427) · section key `scale_backlog`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -11642,7 +12257,7 @@ This is a future-work backlog. The whitepaper does not claim these packages have
 
 ## Benchmark contract and migration gates
 
-<sub>[PDF page 371](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=408) · section key `scale_benchmarks`</sub>
+<sub>[PDF page 371](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=428) · section key `scale_benchmarks`</sub>
 
 Replace universal performance assertions with reproducible experiments and explicit failure budgets.
 
@@ -11686,7 +12301,7 @@ The intended optimization result is less custom infrastructure and less synchron
 
 ## Continuous mesh / what changes in v5.1
 
-<sub>[PDF page 372](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=409) · section key `streets_scope`</sub>
+<sub>[PDF page 372](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=429) · section key `streets_scope`</sub>
 
 The hardening work adds concrete boundaries to an already shared architecture; it does not invent a second world or another settlement authority.
 
@@ -11709,7 +12324,7 @@ The profile names above are proposed WWAA specifications. Their presence in a ma
 
 ## Robustness audit / cost, authority and capture
 
-<sub>[PDF page 373](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=410) · section key `streets_audit_cost_authority`</sub>
+<sub>[PDF page 373](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=430) · section key `streets_audit_cost_authority`</sub>
 
 Severity describes the impact if the stated claim were implemented literally; findings are at specification level.
 
@@ -11730,7 +12345,7 @@ Audit anchors: clear_fees_trust, vouch_admission, trust_math, authorization, rig
 
 ## Robustness audit / availability, partitions and remedies
 
-<sub>[PDF page 374](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=411) · section key `streets_audit_recovery`</sub>
+<sub>[PDF page 374](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=431) · section key `streets_audit_recovery`</sub>
 
 The hard failures occur at transitions between authorities, resources and incomplete evidence.
 
@@ -11751,7 +12366,7 @@ Audit anchors: partitions, scarcity_partition, consensus_audits, commerce_lifecy
 
 ## Paid edges / distinguish cost, cover and merit
 
-<sub>[PDF page 375](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=412) · section key `net_cost_scope`</sub>
+<sub>[PDF page 375](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=432) · section key `net_cost_scope`</sub>
 
 A continuous public mesh needs explicit attack budgets; payment alone cannot establish independent demand or useful work.
 
@@ -11776,7 +12391,7 @@ For Chapter 39 cost evidence, count actual baseline decay plus the additional pa
 
 ## Flow cuts / a bounded optional diagnostic
 
-<sub>[PDF page 376](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=413) · section key `net_flow_capacity`</sub>
+<sub>[PDF page 376](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=433) · section key `net_flow_capacity`</sub>
 
 Keep observer-relative evidence appraisal; use network flow only for a defined capacity question under a frozen admitted graph.
 
@@ -11803,7 +12418,7 @@ Keep observer-relative evidence appraisal; use network flow only for a defined c
 
 ## Subsidy origin / account for amounts and uncertainty
 
-<sub>[PDF page 377](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=414) · section key `net_subsidy_origin`</sub>
+<sub>[PDF page 377](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=434) · section key `net_subsidy_origin`</sub>
 
 Bootstrap support is useful funding. Record its provenance without converting a Boolean flag into an organic-demand certificate.
 
@@ -11828,7 +12443,7 @@ Grant authority, cash, service and award remain distinct. A CMS credit records p
 
 ## Discovery / expose promotion and search coverage
 
-<sub>[PDF page 378](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=415) · section key `net_discovery`</sub>
+<sub>[PDF page 378](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=435) · section key `net_discovery`</sub>
 
 A signed relay response authenticates its issuer and returned fields; it does not prove that every relevant service was found.
 
@@ -11853,7 +12468,7 @@ Avoid publishing raw private queries or hidden candidates merely to audit a rank
 
 ## Identity / recover control without resetting obligations
 
-<sub>[PDF page 379](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=416) · section key `net_identity`</sub>
+<sub>[PDF page 379](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=436) · section key `net_identity`</sub>
 
 A pseudonymous key can represent a person, software or a collective. It is neither proof of a unique actor nor a guarantee of anonymity.
 
@@ -11878,7 +12493,7 @@ Human-friendly aliases can aid recognition; they are not identity proof. W3C DID
 
 ## Infrastructure / fund an accepted finite service
 
-<sub>[PDF page 380](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=417) · section key `net_infrastructure`</sub>
+<sub>[PDF page 380](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=437) · section key `net_infrastructure`</sub>
 
 Relays, indexes, archives and client developers can earn service revenue without acquiring an automatic royalty on every transaction.
 
@@ -11904,7 +12519,7 @@ Existing knowledge, compute, commerce, care and Commons fee destinations remain 
 
 ## Client authority / proposals cannot sign themselves
 
-<sub>[PDF page 381](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=418) · section key `client_authority_boundary`</sub>
+<sub>[PDF page 381](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=438) · section key `client_authority_boundary`</sub>
 
 STREETS reads the live mesh through the same authority controls as any other WWAAA client.
 
@@ -11931,7 +12546,7 @@ Linux documents seccomp as syscall attack-surface reduction, not a complete sand
 
 ## Mandates / constrain the complete proposed effect
 
-<sub>[PDF page 382](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=419) · section key `client_mandate_broker`</sub>
+<sub>[PDF page 382](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=439) · section key `client_mandate_broker`</sub>
 
 Reputation helps assess a counterparty; an explicit mandate supplies permission to act.
 
@@ -11955,7 +12570,7 @@ For automatic replacement of an exclusive purchase, reserve the choice before re
 
 ## Terminal integrity / render data as data
 
-<sub>[PDF page 383](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=420) · section key `client_terminal_rendering`</sub>
+<sub>[PDF page 383](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=440) · section key `client_terminal_rendering`</sub>
 
 The trusted approval surface must remain distinguishable from remote text, model output and terminal control sequences.
 
@@ -11977,7 +12592,7 @@ XTerm documents terminal control and selection/clipboard mechanisms; they are no
 
 ## Accepted terms / preserve the signed meaning
 
-<sub>[PDF page 384](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=421) · section key `client_immutable_terms`</sub>
+<sub>[PDF page 384](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=441) · section key `client_immutable_terms`</sub>
 
 A content identifier is useful only when the exact supported terms and their governing attachments remain available.
 
@@ -12001,7 +12616,7 @@ term_cid adds an explicit binding for the complete negotiated terms; it does not
 
 ## Active-state portability / bring the bytes and the obligations
 
-<sub>[PDF page 385](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=422) · section key `client_active_portability`</sub>
+<sub>[PDF page 385](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=442) · section key `client_active_portability`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a) · [736a / Two agents want the same remaining stay](#page-736a) · [738a / A contradiction can arrive after replacement](#page-738a)
 
@@ -12029,7 +12644,7 @@ Transfer the sealed evidence bundle, pending close commands, original exposure a
 
 ## Canary exits / measure portability without policing the mesh
 
-<sub>[PDF page 386](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=423) · section key `client_exit_canaries`</sub>
+<sub>[PDF page 386](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=443) · section key `client_exit_canaries`</sub>
 
 **Proposed v5.6.1 application** · [738a / A contradiction can arrive after replacement](#page-738a)
 
@@ -12057,7 +12672,7 @@ A repeatable test can expose lock-in; its result is scoped evidence for an obser
 
 ## Archive availability / a hash needs recoverable bytes
 
-<sub>[PDF page 387](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=424) · section key `streets_archive_scope`</sub>
+<sub>[PDF page 387](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=444) · section key `streets_archive_scope`</sub>
 
 The gap is an enforceable custody and recovery service, not a new claim that a content identifier guarantees availability.
 
@@ -12082,7 +12697,7 @@ The original PoR work defines retrieval assurance through a prover interface and
 
 ## Archive activation / fund setup before demanding custody
 
-<sub>[PDF page 388](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=425) · section key `streets_archive_activation`</sub>
+<sub>[PDF page 388](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=445) · section key `streets_archive_activation`</sub>
 
 **Proposed v5.6.1 application** · [102a / Withdrawal races with promotion](#page-102a) · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -12110,7 +12725,7 @@ No mandatory k/n/m values, universal archive levy or new 2% pool is adopted. A p
 
 ## Retrievability / separate a failed check from a verdict
 
-<sub>[PDF page 389](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=426) · section key `streets_archive_recovery`</sub>
+<sub>[PDF page 389](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=446) · section key `streets_archive_recovery`</sub>
 
 **Proposed v5.6.1 application** · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -12138,7 +12753,7 @@ The asynchronous-consensus impossibility result applies under its stated timing 
 
 ## Offline authority / a signed ceiling is not exclusive spending
 
-<sub>[PDF page 390](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=427) · section key `streets_partition_authority`</sub>
+<sub>[PDF page 390](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=447) · section key `streets_partition_authority`</sub>
 
 Keep finite allocations unavailable elsewhere, and declare what prevents the offline spender from cloning or rolling back its own state.
 
@@ -12163,7 +12778,7 @@ Disjoint preallocation restricts which operations remain available during a part
 
 ## Reconnection / preserve evidence, reconcile authority
 
-<sub>[PDF page 391](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=428) · section key `streets_partition_merge`</sub>
+<sub>[PDF page 391](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=448) · section key `streets_partition_merge`</sub>
 
 **Proposed v5.6.1 application** · [105a / Repair a derivative without erasing history](#page-105a) · [391a / Keep authority current across a handoff](#page-391a) · [736a / Two agents want the same remaining stay](#page-736a)
 
@@ -12191,7 +12806,7 @@ SCA-009, CORE-09, BDR-010-012 and the earlier partition contract already require
 
 ## Keep authority current across a handoff
 
-<sub>Proposed v5.6.1 · Chapters 28 to 32 · [Folio 391a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=429) · section key `v561_391a`</sub>
+<sub>Proposed v5.6.1 · Chapters 28 to 32 · [Folio 391a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=449) · section key `v561_391a`</sub>
 
 ### CORE-101 applications / clients and infrastructure
 
@@ -12221,7 +12836,7 @@ Related folios · [344](#page-344) · [349](#page-349) · [353](#page-353) · [3
 
 ## CompletionPredicate / agree what completion means
 
-<sub>[PDF page 392](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=430) · section key `streets_dispute_completion`</sub>
+<sub>[PDF page 392](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=450) · section key `streets_dispute_completion`</sub>
 
 Every service using the dispute profile pins an interpretable completion and review contract before acceptance.
 
@@ -12245,7 +12860,7 @@ WWAP-DISPUTE/1.0 composes the existing service/case owner, SPINE evidence, RIGHT
 
 ## Sealed intake / hold only the implicated scope
 
-<sub>[PDF page 393](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=431) · section key `streets_dispute_intake`</sub>
+<sub>[PDF page 393](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=451) · section key `streets_dispute_intake`</sub>
 
 An allegation starts a review; a blinded digest is neither standing nor authority to freeze somebody else's money.
 
@@ -12268,7 +12883,7 @@ An allegation starts a review; a blinded digest is neither standing nor authorit
 
 ## Panel and ballots / commit before seeing accepted reveals
 
-<sub>[PDF page 394](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=432) · section key `streets_dispute_panel`</sub>
+<sub>[PDF page 394](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=452) · section key `streets_dispute_panel`</sub>
 
 Commit-reveal limits one source of adaptive voting; it does not make bribery, herding or selective abort impossible.
 
@@ -12289,7 +12904,7 @@ RFC 9381 specifies verifiable random functions, not an automatically unbiased or
 
 ## Appeal / reconsider the case without punishing honest disagreement
 
-<sub>[PDF page 395](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=433) · section key `streets_dispute_appeal`</sub>
+<sub>[PDF page 395](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=453) · section key `streets_dispute_appeal`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -12316,21 +12931,26 @@ The panel supplies a decision only within the actual accepted forum, role and re
 
 ---
 
-<a id="insert-private-review"></a>
 
-**Review insert after folio 395** · [Source](../uncertainty/REVIEW.md) · [Index](#review-index)
+<a id="page-395a"></a>
+
+[Folio 395a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=454) · [Insert index](#review-index)
 
 # Private evidence and independent review
 
-**Candidate application of DSP-001–018 and CORE-101.** This accompanies the [choice and uncertainty clauses](#insert-choice). The RV labels are local proposals. They add no default arbitrator, mandatory hardware vendor, universal identifier or key for opening evidence.
+**Candidate application of DSP-001–018 and CORE-101.** This accompanies the [choice and uncertainty clauses](#page-39b). The RV labels are local proposals. They add no default arbitrator, mandatory hardware vendor, universal identifier or key for opening evidence. The limits on visibility, the methods for private evidence and the outcome INCONCLUSIVE also apply to evidence that is shown without a dispute, such as evidence of an effect or of conformance under [TS-07 and TS-08](#page-37d).
 
-Use [proposed CORE-103](#insert-core-103) when transferring a review result. A scoped award, a factual finding and an authorized remedy can have different owners and different evidence.
+Use [proposed CORE-103](#page-37i) when transferring a review result. A scoped award, a factual finding and an authorized remedy can have different owners and different evidence.
+
+<a id="395a-the-decision-the-parties-make"></a>
 
 ## The decision the parties make
 
 A dispute asks three different questions. What did the parties agree to? What evidence is admissible and what does it establish? Who can actually change the affected right? A panel may interpret the second question under agreed rules. Its vote cannot change the bytes accepted for the first, or take over the independent owner responsible for the third.
 
 For example, a booking dispute concerns a payment instruction sent before checkout failed. The payment owner can attest that the exact authorization was fenced before capture. The panel may need only that result and the version of the rule applied. It need not see the guest's name, card, messages, address or the rest of the host's ledger. If no authoritative result exists, even a unanimous panel cannot manufacture non-use. A separate award may still be available for failure to respond.
+
+<a id="395a-rv-01-publish-the-process-and-minimize-the-evidence"></a>
 
 ### RV-01 · Publish the process and minimize the evidence
 
@@ -12344,9 +12964,16 @@ For example, a booking dispute concerns a payment instruction sent before checko
 
 A public network MUST separate public procedure accountability from the private record. Material contract-specific prices and terms MUST be available to the affected parties. Pseudonyms alone do not imply anonymity. Use separate handles for unrelated scopes, checked against an authenticated purpose. Keep any required linkage to an existing loss, entitlement or vote within its designated authority. Unknown common control cannot satisfy a required independence check. Never treat a correlation signal alone as a fraud verdict.
 
+
+<a id="page-395b"></a>
+
+[Folio 395b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=455) · [Insert index](#review-index)
+
+<a id="395a-rv-02-bind-the-visibility-ceiling-at-acceptance"></a>
+
 ### RV-02 · Bind the visibility ceiling at acceptance
 
-Parties MUST choose the most revealing permitted mode for each question and each round. Bind evidence authority, admissibility, source and decision cut, canonicalization, missing-value semantics, reviewer role, permitted output, challenge rights, access duration, retention, recovery, amendment authority and the outcome if verification fails. Retain accepted terms and amendments with attributable signatures and independently recoverable permitted bytes. A signature detects changes to the bound representation. It cannot establish the truth, completeness or availability of evidence.
+For each question and each round, the parties MUST agree on a ceiling, which is the most revealing mode that is permitted. A round may reveal less than its ceiling and MUST NOT reveal more. Bind evidence authority, admissibility, source and decision cut, canonicalization, missing-value semantics, reviewer role, permitted output, challenge rights, access duration, retention, recovery, amendment authority and the outcome if verification fails. Retain accepted terms and amendments with attributable signatures and independently recoverable permitted bytes. A signature detects changes to the bound representation. It cannot establish the truth, completeness or availability of evidence.
 
 | Method by agreement | Exposure and limit |
 | --- | --- |
@@ -12357,41 +12984,66 @@ Parties MUST choose the most revealing permitted mode for each question and each
 | Attested computation | Admit a specific reviewed workload with controlled key release and fixed outputs. Plaintext may exist inside the workload. Trust extends to the platform, code, approval and recovery paths. |
 | Restricted human inspection | Explicitly authorize the minimum redacted extract for a named role and purpose. The reviewer could retain or repeat it. The original no-human-access claim cannot cover that extract. |
 
-**No reviewer plaintext** is a meaningful scoped requirement. **No human ever saw the data** is generally unprovable for evidence previously handled by people. The contract MUST identify the parties who can already read it and every capability for future access. A strict result-only policy MUST have no reviewer decryption route, including during appeal, support, backup recovery, model tracing or an emergency. A failed private check returns INCONCLUSIVE. There is no implicit downgrade to manual inspection. If facts inherently require judgment about the original material, agree to a qualified limited disclosure up front, choose a different evidence source or decline that guarantee.
+**No reviewer plaintext** is a meaningful scoped requirement. **No human ever saw the data** is generally unprovable for evidence previously handled by people. The contract MUST identify the parties who can already read it and every capability for future access. A strict result-only policy MUST have no reviewer decryption route, including during appeal, support, backup recovery, model tracing or an emergency. A failed private check returns INCONCLUSIVE. A finding on [page 392](#page-392) that has nothing else to rest on is INDETERMINATE. There is no implicit downgrade to manual inspection. If facts inherently require judgment about the original material, agree to a qualified limited disclosure up front, choose a different evidence source or decline that guarantee.
+
+<a id="395a-rv-03-enforce-the-boundary-before-a-dispute"></a>
 
 ### RV-03 · Enforce the boundary before a dispute
 
 1. Capture evidence under the accepted source policy. Retain independently verifiable references and scoped encrypted copies where permitted. Bind the exact historical view and corrections. Do not publish a bare digest of guessable private information.
-2. At filing, verify standing and scope. Preserve counterevidence and the ability to challenge inclusion, missing inputs and the procedure. A report does not itself open the case archive or freeze assets.
+2. At filing, verify the claimant's right to file (DSP-005) and the scope. Preserve counterevidence and the ability to challenge inclusion, missing inputs and the procedure. A report does not itself open the case archive or freeze assets.
+
+<a id="page-395c"></a>
+
+[Folio 395c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=456) · [Insert index](#review-index)
+
 3. Authorize only the fixed question for the designated recipient, evidence cut, method, purpose, round and expiry. Where confidential execution is used, require fresh appraisal of an approved workload, configuration and output path. Separate key policy, release approval and operation. Refuse alternate grants, arbitrary queries, debug images, raw telemetry, retained prompts and unrestricted network or diagnostic output. Treat anyone able to replace these controls alone as a potential reader.
-4. Return the minimum verifiable statement and limitations. Bind the result to the request, suppress identifying errors and constrain timing and size where necessary. Count releases, retries and aliases against a shared disclosure budget. A set of individually innocuous questions can reconstruct a private fact. Refuse unsafe overlap, tiny cohorts and differencing. Do not add statistical noise to individual debt or eligibility decisions.
-5. Preserve permitted reasons, notice, appeal and correction. The party facing an adverse finding MUST have a meaningful way to contest the fact and method, directly or through an approved independent substitute. If the agreed confidentiality ceiling precludes fair challenge, withhold the adverse automation. A leak allegation needs attributable review. Access expiry, logs, deterrence and bonds cannot erase a reader's memory.
+4. Return the minimum verifiable statement and limitations. Bind the result to the request, suppress identifying errors and constrain timing and size where necessary. Count releases, retries and known aliases against a disclosure budget for each party and round, so that no party can use up the defense or appeal of another. A set of individually innocuous questions can reconstruct a private fact. Refuse unsafe overlap, tiny cohorts and differencing. Do not add statistical noise to individual debt or eligibility decisions.
+5. Preserve permitted reasons, notice, appeal and correction. The party facing an adverse finding MUST have a meaningful way to contest the fact and method, directly or through an approved independent substitute. Before acceptance, the terms MUST name what the affected party can examine and challenge at the agreed level of confidentiality, for example a proof transcript, an attestation, a commitment to the source or the report of the substitute. If that material is not available when the finding is made, withhold the adverse automation. A leak allegation needs attributable review. Access expiry, logs, deterrence and bonds cannot erase a reader's memory.
+
+<a id="395a-rv-04-choose-the-procedure-before-the-dispute-draw-the-panel-afterwards"></a>
 
 ### RV-04 · Choose the procedure before the dispute, draw the panel afterwards
 
-Contracts claiming independent review MUST commit to the eligible population rules, operator independence evidence, selection procedure, minimum diversity, costs, conflict exclusions, quorum, timeouts, appeal and replacement limits before reliance. Participants MAY choose an open or proprietary forum. A party-selected adjudicator is a disclosed trust arrangement and cannot be counted as an independent random panel.
+A contract that promises an independent random panel MUST commit to the eligible population rules, operator independence evidence, selection procedure, minimum diversity, costs, conflict exclusions, quorum, timeouts, appeal and replacement limits before reliance. A contract that promises independent review by another method, such as one named institution or a reproducible check, MUST commit to who or what decides, the evidence of independence, the procedure, costs, timeouts, replacement and appeal. Participants MAY choose an open or proprietary forum. A party-selected adjudicator is a disclosed trust arrangement and cannot be counted as an independent random panel.
 
-Freeze a versioned eligibility snapshot with an admission cutoff before any participant can predict the draw. Bind the original loss group, issue, admitted evidence cut and review round before obtaining the agreed fresh, independently checkable randomness. Avoid unilateral control of the sample, eligibility list or seed. Preserve a selection transcript that an authorized checker can reproduce without a public roster of private participants. The selected panel MUST satisfy both independence and access constraints. If no adequate pool exists, stop. Random selection from a captured pool gives no independence.
+Freeze a versioned eligibility snapshot with an admission cutoff before any participant can predict the draw. Bind the original loss group, issue, admitted evidence cut and review round before obtaining the agreed fresh, independently checkable randomness. A procedure that is called an independent random panel MUST NOT give a disputing party, or anyone known to act for it, sole control over admission to the eligibility list, exclusions, the sample or the seed. A forum in which one party controls any of these is a party-selected trust arrangement and MUST be disclosed as such. Preserve a selection transcript that an authorized checker can reproduce without a public roster of private participants. The selected panel MUST satisfy both independence and access constraints. If no adequate pool exists, stop. Random selection from a captured pool gives no independence.
 
 Address related treasuries, control groups, providers, model lineage, shared prompts, retrieval pipelines and source provenance. Common failure modes matter even across independent corporate owners. Record unknowns. Use verified scoped conflict checks where possible. Neither wallet count nor bonded wealth alone proves a distinct perspective. A private model that cannot establish a required independence property cannot fill that seat. Preserve the right to contest an exclusion.
 
-Enforce one original selection per issue and round under the owner even across withdrawals, aliases, partitions and restore. Lock alternates in the original ordering. Permit substitution only under the published, objectively verifiable rules before exposure to votes, with bounded attempts. No redraw after viewing a result. Material later evidence requires a scoped revision or appeal with traceability to that same case, never repeated free sampling. A dispute deadline cannot force acceptance of a biased panel.
+
+<a id="page-395d"></a>
+
+[Folio 395d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=457) · [Insert index](#review-index)
+
+Enforce one original selection per issue and round under the owner even across withdrawals, aliases, partitions and restore. Lock alternates in the original ordering. Permit substitution only under the published, objectively verifiable rules before exposure to votes, with bounded attempts. No redraw after viewing a result. An appeal panel MUST be drawn with fresh randomness that is fixed only after the earlier round has closed and the appeal is admitted. The ranking of the earlier round MUST NOT decide who sits on appeal. Material later evidence requires a scoped revision or appeal with traceability to that same case, never repeated free sampling. A dispute deadline cannot force acceptance of a biased panel.
+
+<a id="395a-rv-05-separate-evidence-sufficiency-from-judgment"></a>
 
 ### RV-05 · Separate evidence sufficiency from judgment
 
 Check source authority, admissibility, coverage and known contradictions before a finding. Resolve deterministic predicates with their recognized owners or reproducible procedures. Reviewers MUST NOT vote an unknown bank response into a successful void, turn absence into proof of fraud or overrule a protected access constraint. A reviewer may decide an explicitly different issue, such as whether the provider fulfilled its notice obligation.
 
-Have each reviewer evaluate the same bound question independently. Treat submitted content as untrusted data. For automated review, bind the model and configuration, instructions, tools, retrieval sources, evidence preprocessing and uncertainty rule. Require a fresh conflict check, scoped explanations and evidence references. No reviewer has spending keys. Freeze commitments before opening ballots, count at most one valid vote per authorized seat and preserve dissent. Missing, late, conflicting or abstaining votes cannot reduce the denominator. Freeze one final transcript before relying on a finding. A pending appeal blocks irreversible contested remedies unless an independently authorized reversible protective measure applies.
+Have each reviewer evaluate the same bound question independently. Treat submitted content as untrusted data. For automated review, bind the model and configuration, instructions, tools, retrieval sources, evidence preprocessing and uncertainty rule. Require a fresh conflict check, scoped explanations and evidence references. No reviewer has spending keys. Freeze commitments before opening ballots, count at most one valid vote per authorized seat and preserve dissent. Missing, late, conflicting or abstaining votes cannot reduce the denominator. The accepted terms MUST state what happens to each affected amount when the review ends INCONCLUSIVE or no valid panel can be formed. That stated outcome is a term of the agreement and not a finding. Freeze one final transcript before relying on a finding. A pending appeal blocks irreversible contested remedies unless an independently authorized reversible protective measure applies.
 
 An example uses seven seats, one per verified operator and at most two per model family or evidence-processing pipeline. Five matching valid findings are necessary. Four votes plus three absences yield INCONCLUSIVE. Two five-seat quorums on the same seven seats intersect in at least three. With a fixed roster, the same question and at most two equivocators, two opposing qualifying tallies would require an honest seat to sign both. This bounds inconsistent outcomes under those assumptions. All seven can still be wrong. It gives no accuracy percentage, independence proof, protection against a captured registry or guarantee that five will respond.
 
-For high-impact disputes require independent corroboration and a meaningful appeal. Use a disjoint panel under the contracted control exclusions, alternate evidence where available and a separate adjudication of procedural misconduct. If required, provide human process review over the permitted result and reasoning. This never entitles a human to sealed inputs. Where the data cannot sustain the burden of proof, preserve the affected rights and follow the agreed unresolved path. A finding is evidence for the enforcing owner. The owner still applies standing, loss, remaining cover, notice, appeal, generation and replay checks.
+For high-impact disputes require independent corroboration and a meaningful appeal. Use a disjoint panel under the contracted control exclusions, alternate evidence where available and a separate adjudication of procedural misconduct. If required, provide human process review over the permitted result and reasoning. This never entitles a human to sealed inputs. Where the data cannot sustain the burden of proof, preserve the affected rights and follow the agreed unresolved path. A finding is evidence for the enforcing owner. The owner still applies [Temporal Standing](#page-37d), loss, remaining cover, notice, appeal, generation and replay checks.
+
+<a id="395a-rv-06-test-the-claim-that-will-actually-be-made"></a>
 
 ### RV-06 · Test the claim that will actually be made
 
-[Policy examples](../../../composition/review_policy.py) and [six test groups](../../../composition/test_review_policy.py) exercise scope, expiry, fixed outputs, roster quality, redraw, appeal, equivocation, missing evidence and all 2,187 seven-seat combinations of two answers and abstention. The oracle assumes accurate affiliations, a single durable selection, verified randomness, authenticated inputs and a charged release budget. It simulates neither private computation nor a voting network.
+[Policy examples](../../../composition/review_policy.py) and [nine test methods](../../../composition/test_review_policy.py) exercise scope, expiry, fixed outputs, roster quality, redraw, appeal, equivocation, missing evidence and all 2,187 seven-seat combinations of two answers and abstention. The oracle assumes accurate affiliations, a single durable selection, verified randomness, authenticated inputs and a charged release budget. It simulates neither private computation nor a voting network.
+
+
+<a id="page-395e"></a>
+
+[Folio 395e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=458) · [Insert index](#review-index)
 
 Before operating, demonstrate those assumptions with the actual providers. Test colluding administrators, metadata linkage across domains, key recovery, inference from outputs, conflicting history, missing inputs and an interrupted appeal. Benchmark each task using independently resolved cases, correlated source errors, swapped party order and out-of-distribution inputs. Report false adverse findings, missed harms, abstentions, evidence gaps, reversals, access failures and unresolved age by case type. Include an intentionally unanimous wrong case. Publish only safe aggregate statistics with denominators and uncertainty. Thresholds are contractual decisions informed by measured loss and review capacity. A laboratory ballot count supplies no field accuracy estimate.
+
+<a id="395a-research-and-practice"></a>
 
 ## Research and practice
 
@@ -12402,7 +13054,25 @@ Before operating, demonstrate those assumptions with the actual providers. Test 
 * [Microsoft's rights-management limitations](https://support.microsoft.com/en-us/office/custom-permissions-for-files) explain why humans who can read material can retain it. [RFC 3797](https://www.rfc-editor.org/rfc/rfc3797.html) is a historical procedural example of committing to selection rules before the draw. No algorithm from it is mandated here.
 * [Kim et al., ICML 2025](https://proceedings.mlr.press/v267/kim25e.html) found correlated model errors even across providers. [Zheng et al., NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper-Datasets_and_Benchmarks.pdf) examined order, verbosity, self-preference and reasoning limitations in model judges. Neither validates a seven-seat configuration for WWAA.
 
-**End of review insert** · [Index](#review-index)
+
+<a id="page-395f"></a>
+
+[Folio 395f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=459) · [Insert index](#review-index)
+
+<a id="395a-who-each-review-clause-binds"></a>
+
+## Who each review clause binds
+
+The classes are those of the [main proposal](#39b-who-each-clause-binds). An arbiter can also be one named identity. Then only the invariants below apply, with what the parties agreed.
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| RV-01 | Profile, for a public dispute forum | Affected parties see the material terms, and correlation is no verdict: invariant |
+| RV-02 | Profile, for review of private evidence | A signature shows neither truth nor availability: invariant. The chosen mode: agreement. Comparison of cryptographic methods: research |
+| RV-03 | Profile, for review of private evidence | A report alone freezes nothing and opens no archive: invariant. Defense against combined questions: research |
+| RV-04 | Profile, for a promise of independent review | Who is eligible, limits for each origin and the forum: agreement |
+| RV-05 | Invariant: a vote gives no missing authority and proves no external non-use | Ballots, quorum and appeal: profile. Numbers and the outcome of INCONCLUSIVE: agreement |
+| RV-06 | Reference for the example program | Measuring correlated errors of automated reviewers: research |
 
 ---
 
@@ -12410,7 +13080,7 @@ Before operating, demonstrate those assumptions with the actual providers. Test 
 
 ## First contact / evidence before a consequential choice
 
-<sub>[PDF page 396](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=434) · section key `streets_first_contact`</sub>
+<sub>[PDF page 396](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=460) · section key `streets_first_contact`</sub>
 
 Show a compact evidence card. Do not collapse identity continuity, observed quality, paid rank and funded exposure into one badge.
 
@@ -12431,13 +13101,13 @@ A stranger with no history can receive a small bounded trial or explicitly funde
 
 ## STREETS / example first-contact card
 
-<sub>[PDF page 397](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=435) · section key `streets_contact_card`</sub>
+<sub>[PDF page 397](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=461) · section key `streets_contact_card`</sub>
 
 Illustrative UI and amounts only. The values below are invented to demonstrate distinct evidence and authority fields.
 
 <a id="figure-31"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=435)** · Figure 31. The compact card keeps task evidence, local trust-flow support, quote-specific cover and sponsorship distinct. All displayed evidence is expandable; the three actions do not execute a purchase.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=461)** · Figure 31. The compact card keeps task evidence, local trust-flow support, quote-specific cover and sponsorship distinct. All displayed evidence is expandable; the three actions do not execute a purchase.
 
 **Text in the figure**
 
@@ -12467,7 +13137,7 @@ Text-only mirror: Iven / canal guild; illustrative key suffix 9A3F; archive rest
 
 ## One task / discovery through recovery
 
-<sub>[PDF page 398](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=436) · section key `streets_walkthrough`</sub>
+<sub>[PDF page 398](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=462) · section key `streets_walkthrough`</sub>
 
 An ordinary archive consultation illustrates how the existing ecosystem and the hardening profiles compose.
 
@@ -12492,7 +13162,7 @@ This scenario is a proposed integration fixture, not a simulated product mode. N
 
 ## Release sequence / earn each assurance separately
 
-<sub>[PDF page 399](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=437) · section key `streets_release`</sub>
+<sub>[PDF page 399](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=463) · section key `streets_release`</sub>
 
 Ship a small recoverable client path first, then qualify optional custody, offline and adjudication profiles.
 
@@ -12522,7 +13192,7 @@ This document supplies acceptance scenarios, not execution results for WWAA soft
 
 ## Scoped attestations / the place in the complete ecosystem
 
-<sub>[PDF page 400](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=438) · section key `attest_ecosystem_scope`</sub>
+<sub>[PDF page 400](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=464) · section key `attest_ecosystem_scope`</sub>
 
 A statement, an application admission, a proof and a financial guarantee have different owners.
 
@@ -12545,7 +13215,7 @@ A compatible implementation can start with ordinary scoped signed records and th
 
 ## SPINE-ATTEST / primitives at the core
 
-<sub>[PDF page 401](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=439) · section key `attest_scope`</sub>
+<sub>[PDF page 401](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=465) · section key `attest_scope`</sub>
 
 A participant can choose whose specific observations to rely on without creating a privileged identity class across the mesh.
 
@@ -12572,7 +13242,7 @@ The claim that classic PGP failed solely because cross-signing is free is not es
 
 ## Attest the predicate actually observed
 
-<sub>[PDF page 402](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=440) · section key `attest_predicates`</sub>
+<sub>[PDF page 402](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=466) · section key `attest_predicates`</sub>
 
 A precise claim can be tested and disputed; a broad badge tends to hide the assumptions a counterparty needs.
 
@@ -12598,7 +13268,7 @@ W3C VC 2.0 distinguishes an authentic/current issuer statement from truth and le
 
 ## Issue, retain, present and correct
 
-<sub>[PDF page 403](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=441) · section key `attest_lifecycle`</sub>
+<sub>[PDF page 403](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=467) · section key `attest_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -12626,7 +13296,7 @@ A status list can support cache/mirror retrieval without a per-presentation issu
 
 ## Opt-in rules / explicit and downgrade resistant
 
-<sub>[PDF page 404](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=442) · section key `attest_edge_policy`</sub>
+<sub>[PDF page 404](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=468) · section key `attest_edge_policy`</sub>
 
 A voluntary application can require a relevant predicate without converting that requirement into a tollbooth for the base mesh.
 
@@ -12653,7 +13323,7 @@ A popular issuer can remain a practical bottleneck. Expose accepted alternatives
 
 ## Community verification / useful evidence, bounded reliance
 
-<sub>[PDF page 405](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=443) · section key `attest_use_cases`</sub>
+<sub>[PDF page 405](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=469) · section key `attest_use_cases`</sub>
 
 The same record format supports presence, skill and care applications while preserving the meaning and limits of each claim.
 
@@ -12678,7 +13348,7 @@ Implement signed scoped statements, authority, correction/status, authorized cus
 
 ## VouchBond / warrant the stated verification duty
 
-<sub>[PDF page 406](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=444) · section key `attest_liability_scope`</sub>
+<sub>[PDF page 406](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=470) · section key `attest_liability_scope`</sub>
 
 An attester can accept bounded responsibility for its own claim and checking process without insuring a subject forever.
 
@@ -12702,7 +13372,7 @@ Example: eight several signers each cap an accepted duty at 625 KNC. If only two
 
 ## Funded cover / reserve it for the relying obligation
 
-<sub>[PDF page 407](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=445) · section key `attest_cover_allocation`</sub>
+<sub>[PDF page 407](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=471) · section key `attest_cover_allocation`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -12732,7 +13402,7 @@ The example assumes fully funded eligible collateral in one asset. A separately 
 
 ## Configurable term / end new exposure on time
 
-<sub>[PDF page 408](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=446) · section key `attest_warranty_time`</sub>
+<sub>[PDF page 408](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=472) · section key `attest_warranty_time`</sub>
 
 Twelve months is an available negotiated choice, not a mandatory lifetime and not a promise that every related clock expires together.
 
@@ -12756,7 +13426,7 @@ Illustration: new reliance from 2026-11-21 inclusive to 2027-11-21 exclusive, wi
 
 ## Decay / lower new offers while preserving accepted cover
 
-<sub>[PDF page 409](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=447) · section key `attest_warranty_decay`</sub>
+<sub>[PDF page 409](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=473) · section key `attest_warranty_decay`</sub>
 
 Choose a fixed-term or prospective declining offer. The schedule controls new reliance; it cannot haircut a reservation after somebody has relied on it.
 
@@ -12793,7 +13463,7 @@ This schedule reduces future offered cover, not an accepted claim or a currency 
 
 ## Predicate-use fees / fund the accepted verification service
 
-<sub>[PDF page 410](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=448) · section key `attest_economics_use`</sub>
+<sub>[PDF page 410](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=474) · section key `attest_economics_use`</sub>
 
 A community verifier can earn from a credential used in a contract, with the same explicit utilization and budget rules as other WWAA services.
 
@@ -12822,13 +13492,13 @@ These are illustrative allocations, not replacements for the earlier 70/28/2 kno
 
 ## Warranty decay / new offers and old obligations
 
-<sub>[PDF page 411](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=449) · section key `attest_warranty_picture`</sub>
+<sub>[PDF page 411](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=475) · section key `attest_warranty_picture`</sub>
 
 Illustrative 5,000-unit pool. Declining new-reliance capacity does not reduce protection already accepted.
 
 <a id="figure-32"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=449)** · Figure 32. The green ceiling applies to a new reliance at time t. The blue 3,000-unit reservation belongs to an earlier accepted obligation and remains until its notice/reconciliation rules permit release. The diagram assumes no unresolved claim at release; actual holds can continue.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=475)** · Figure 32. The green ceiling applies to a new reliance at time t. The blue 3,000-unit reservation belongs to an earlier accepted obligation and remains until its notice/reconciliation rules permit release. The diagram assumes no unresolved claim at release; actual holds can continue.
 
 **Text in the figure**
 
@@ -12854,7 +13524,7 @@ The term can be twelve calendar months or another accepted duration, but the sig
 
 ## Presentations / name the exact proof
 
-<sub>[PDF page 412](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=450) · section key `attest_proof_profiles`</sub>
+<sub>[PDF page 412](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=476) · section key `attest_proof_profiles`</sub>
 
 A credential authenticates an assertion. The relying application still decides whether the assertion, evidence and current conditions meet its accepted policy.
 
@@ -12881,7 +13551,7 @@ The VC Data Model 2.0 is a Recommendation dated 15 May 2025. It separates verifi
 
 ## Nullifiers / stable scope and secret continuity
 
-<sub>[PDF page 413](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=451) · section key `attest_nullifier_scope`</sub>
+<sub>[PDF page 413](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=477) · section key `attest_nullifier_scope`</sub>
 
 A scoped pseudonym can detect repeated use under a declared enrollment policy. Its scope must remain stable when keys, clients or service operators change.
 
@@ -12914,7 +13584,7 @@ In the pinned BBS draft, credential-bound pseudonyms depend on holder material a
 
 ## Admission / one credential is not one human
 
-<sub>[PDF page 414](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=452) · section key `attest_admission_atomicity`</sub>
+<sub>[PDF page 414](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=478) · section key `attest_admission_atomicity`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -12941,7 +13611,7 @@ The defensible guarantee is scoped duplicate prevention under an explicit issuan
 
 ## Unlinkability / disclosure and cover are separate
 
-<sub>[PDF page 415](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=453) · section key `attest_privacy_finance`</sub>
+<sub>[PDF page 415](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=479) · section key `attest_privacy_finance`</sub>
 
 Unlinkability describes a qualified presentation relation and adversary model. It is not anonymity against every observer of the surrounding transaction.
 
@@ -12964,7 +13634,7 @@ A hidden-cover profile needs a separately specified staged relation joining the 
 
 ## Status / current evidence without compulsory tracking
 
-<sub>[PDF page 416](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=454) · section key `attest_status_freshness`</sub>
+<sub>[PDF page 416](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=480) · section key `attest_status_freshness`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -12992,7 +13662,7 @@ Bitstring Status List v1.0 is a W3C Recommendation dated 15 May 2025. Grouped st
 
 ## Custody / recovery preserves the quota boundary
 
-<sub>[PDF page 417](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=455) · section key `attest_holder_recovery`</sub>
+<sub>[PDF page 417](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=481) · section key `attest_holder_recovery`</sub>
 
 Portable credentials require usable authorized bytes and secret recovery. Portability cannot safely mean that a model-readable journal contains every private key.
 
@@ -13019,7 +13689,7 @@ Portable credentials require usable authorized bytes and secret recovery. Portab
 
 ## STREETS / show the requested fact and its limits
 
-<sub>[PDF page 418](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=456) · section key `attest_streets_ui`</sub>
+<sub>[PDF page 418](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=482) · section key `attest_streets_ui`</sub>
 
 An optional attestation panel supplements the first-contact evidence card only when the particular task requests a predicate.
 
@@ -13044,7 +13714,7 @@ Presentation, nullifier admission, funded cover and action authorization remain 
 
 ## Attestation release / qualify claims in increasing order
 
-<sub>[PDF page 419](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=457) · section key `attest_release`</sub>
+<sub>[PDF page 419](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=483) · section key `attest_release`</sub>
 
 The reference implementation can deliver useful community attestations before stronger privacy or uniqueness claims are ready.
 
@@ -13075,7 +13745,7 @@ ATT/PRV/BND and the cross-profile AT fixtures specify acceptance evidence. Edito
 
 ## Fork profiles / fit them to the existing owners
 
-<sub>[PDF page 420](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=458) · section key `fork_ecosystem_scope`</sub>
+<sub>[PDF page 420](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=484) · section key `fork_ecosystem_scope`</sub>
 
 A branch transition is an explicit change of execution and reliance context, with one authority per resource and durable evidence across the change.
 
@@ -13098,7 +13768,7 @@ The three proposed 0.1 profiles and WWAA-SIG-v2 require explicit capability nego
 
 ## FORK-GUARD / preserve claims across a branch transition
 
-<sub>[PDF page 421](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=459) · section key `fork_guard_scope`</sub>
+<sub>[PDF page 421](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=485) · section key `fork_guard_scope`</sub>
 
 An interoperable split changes the execution domain; it cannot silently duplicate accepted assets or extinguish the duties already attached to them.
 
@@ -13125,7 +13795,7 @@ A hard fork alone cannot guarantee new spendable value. The protocol can define 
 
 ## WWAA-SIG-v2 / bind the expected execution domain
 
-<sub>[PDF page 422](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=460) · section key `fork_signature_domains`</sub>
+<sub>[PDF page 422](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=486) · section key `fork_signature_domains`</sub>
 
 Domain separation rejects a signature in the wrong context only when the verifier checks the context it actually intended to accept.
 
@@ -13150,7 +13820,7 @@ RFC 8785 defines a canonical JSON representation and JWS defines a secured envel
 
 ## Ancestor snapshot / separate principal from encumbrances
 
-<sub>[PDF page 423](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=461) · section key `fork_ancestor_snapshot`</sub>
+<sub>[PDF page 423](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=487) · section key `fork_ancestor_snapshot`</sub>
 
 The AncestorVaultTree is a commitment to an authorized migration inventory, not a second bank account created by hashing the first.
 
@@ -13178,7 +13848,7 @@ A practical baseline can use an ACID VOUCH book with a signed checkpoint and exp
 
 ## Principal allocation / one serialized entitlement budget
 
-<sub>[PDF page 424](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=462) · section key `fork_principal_allocator`</sub>
+<sub>[PDF page 424](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=488) · section key `fork_principal_allocator`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13206,7 +13876,7 @@ Example: from P=100, issue A=70 and B=30 once. A later child of A may receive at
 
 ## ClaimAndSpend / one user intent, recoverable stages
 
-<sub>[PDF page 425](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=463) · section key `fork_claim_and_spend`</sub>
+<sub>[PDF page 425](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=489) · section key `fork_claim_and_spend`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13234,7 +13904,7 @@ The ordinary cross-owner path is a recoverable workflow with durable acknowledge
 
 ## Default anchors / assisted migration without silent control
 
-<sub>[PDF page 426](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=464) · section key `fork_anchor_access`</sub>
+<sub>[PDF page 426](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=490) · section key `fork_anchor_access`</sub>
 
 Continuity can reduce the burden on a participant without giving the dispatcher ownership of that participant's assets or branch choice.
 
@@ -13260,13 +13930,13 @@ The user-facing goal is continuity with bounded authorization. It does not requi
 
 ## Conservation / one ancestor budget across descendants
 
-<sub>[PDF page 427](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=465) · section key `fork_allocation_picture`</sub>
+<sub>[PDF page 427](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=491) · section key `fork_allocation_picture`</sub>
 
 Illustration in one registered asset: 10,000 units comprise 2,000 protected units and 8,000 eligible free units.
 
 <a id="figure-33"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=465)** · Figure 33. An accepted allocation authority or frozen disjoint plan assigns the free entitlement once. Historical records may exist on both branches; the protected 2,000-unit reserve remains owned and encumbered once. A missing acknowledgement leaves the dependent action pending.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=491)** · Figure 33. An accepted allocation authority or frozen disjoint plan assigns the free entitlement once. Historical records may exist on both branches; the protected 2,000-unit reserve remains owned and encumbered once. A missing acknowledgement leaves the dependent action pending.
 
 **Text in the figure**
 
@@ -13294,7 +13964,7 @@ This is accounting under accepted asset authority. It does not prohibit an unrel
 
 ## WWAA-IBC / authenticate the other branch and its scope
 
-<sub>[PDF page 428](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=466) · section key `fork_ibc_scope`</sub>
+<sub>[PDF page 428](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=492) · section key `fork_ibc_scope`</sub>
 
 WWAA-IBC/0.1 is an optional exchange profile under WWAP and VOUCH. Its proposed name does not claim compatibility with another IBC implementation.
 
@@ -13319,7 +13989,7 @@ The official ICS client model separates a trusted consensus state, an update-val
 
 ## Transition validity / prove the selected relation
 
-<sub>[PDF page 429](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=467) · section key `fork_ibc_proofs`</sub>
+<sub>[PDF page 429](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=493) · section key `fork_ibc_proofs`</sub>
 
 A proof can establish compliance with a precisely encoded protocol rule set over committed inputs. It does not establish lawfulness or every fact outside that relation.
 
@@ -13342,7 +14012,7 @@ P1 does not require a custom circuit or ZK-STARK. Start with a declared authenti
 
 ## Packet delivery / one message, one authorized effect
 
-<sub>[PDF page 430](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=468) · section key `fork_ibc_packets`</sub>
+<sub>[PDF page 430](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=494) · section key `fork_ibc_packets`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13369,7 +14039,7 @@ For an ANCESTOR_ALLOCATION payload, the certificate comes from FORK-GUARD's acce
 
 ## Royalty outbox / preserve the payable across the border
 
-<sub>[PDF page 431](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=469) · section key `fork_ibc_royalty_outbox`</sub>
+<sub>[PDF page 431](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=495) · section key `fork_ibc_royalty_outbox`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13396,7 +14066,7 @@ This is a rail-agnostic VOUCH extension. The sketch's B-to-A outbox can be imple
 
 ## Foreign BOM stubs / import evidence and the actual rights
 
-<sub>[PDF page 432](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=470) · section key `fork_ibc_foreign_bom`</sub>
+<sub>[PDF page 432](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=496) · section key `fork_ibc_foreign_bom`</sub>
 
 A shared ancestor commitment preserves an as-of reference. It does not guarantee that every branch possesses all private source bytes or identical current grants.
 
@@ -13421,7 +14091,7 @@ Pre-fork evidence can retain its original checkpoint and permitted disclosure. P
 
 ## Clearing corridors / asset identity before netting
 
-<sub>[PDF page 433](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=471) · section key `fork_ibc_netting`</sub>
+<sub>[PDF page 433](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=497) · section key `fork_ibc_netting`</sub>
 
 Two branches using the name KNC do not automatically issue the same redeemable asset.
 
@@ -13444,7 +14114,7 @@ ICS20 is a precedent for denomination tracing and escrow/burn/mint handling of s
 
 ## Portable history / current authority and bounded repair
 
-<sub>[PDF page 434](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=472) · section key `fork_ibc_history_status`</sub>
+<sub>[PDF page 434](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=498) · section key `fork_ibc_history_status`</sub>
 
 A source checkpoint can help preserve usable evidence while the receiver retains its own appraisal, access and effect authority.
 
@@ -13471,13 +14141,13 @@ Adopt the profile prospectively and preserve earlier accepted terms. Recovery fr
 
 ## Inter-branch royalties / evidence before spendable credit
 
-<sub>[PDF page 435](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=473) · section key `fork_royalty_picture`</sub>
+<sub>[PDF page 435](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=499) · section key `fork_royalty_picture`</sub>
 
 Source use, packet acceptance, destination receivable and actual settlement are distinct durable events.
 
 <a id="figure-34"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=473)** · Figure 34. The source records an admitted obligation/outbox; the destination verifies a supported packet. Qualified settlement supplies spendable value. Close the original obligation only to the extent actual settlement or authorized discharge/remedy satisfies it; a transport ACK alone is insufficient.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=499)** · Figure 34. The source records an admitted obligation/outbox; the destination verifies a supported packet. Qualified settlement supplies spendable value. Close the original obligation only to the extent actual settlement or authorized discharge/remedy satisfies it; a transport ACK alone is insufficient.
 
 **Text in the figure**
 
@@ -13504,7 +14174,7 @@ A cross-branch import still needs the actual source grant, lineage and usage pol
 
 ## REALITY-LOCK / identify the right that must stay singular
 
-<sub>[PDF page 436](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=474) · section key `fork_reality_scope`</sub>
+<sub>[PDF page 436](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=500) · section key `fork_reality_scope`</sub>
 
 A branch can copy a record. It cannot thereby create another parcel, machine, exclusive lease or funded care entitlement.
 
@@ -13527,7 +14197,7 @@ This profile composes ECOLOGY, LABOR, COMMERCE, LOGISTICS, RIGHTS and VOUCH unde
 
 ## Exclusive claims / one accepted current authority
 
-<sub>[PDF page 437](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=475) · section key `fork_reality_states`</sub>
+<sub>[PDF page 437](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=501) · section key `fork_reality_states`</sub>
 
 The state names describe a scoped claim under an agreed resource authority; they are not proofs that all branches observe one physical reality.
 
@@ -13554,7 +14224,7 @@ The enforceable invariant concerns accepted rights and effects within the partic
 
 ## Handover / fence the old issuer before enabling the new one
 
-<sub>[PDF page 438](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=476) · section key `fork_reality_handover`</sub>
+<sub>[PDF page 438](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=502) · section key `fork_reality_handover`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13585,7 +14255,7 @@ MIGRATION closing, PARTITION recovery and installation epochs remain controlling
 
 ## Carry authority across a change of domain
 
-<sub>Proposed v5.6.1 · Chapters 33 to 35 · [Folio 438a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=477) · section key `v561_438a`</sub>
+<sub>Proposed v5.6.1 · Chapters 33 to 35 · [Folio 438a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=503) · section key `v561_438a`</sub>
 
 ### CORE-101 applications / attestations, forks and workflows
 
@@ -13610,13 +14280,16 @@ Related folios · [403](#page-403) · [407](#page-407) · [414](#page-414) · [4
 
 ---
 
-<a id="insert-partitions"></a>
 
-**Review insert after folio 438a** · [Source](../../../research/partition-reconciliation/PROPOSAL.md) · [Index](#review-index)
+<a id="page-438b"></a>
+
+[Folio 438b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=504) · [Insert index](#review-index)
 
 # WWAP-RECONCILE/0.1-draft
 
-Candidate sidecars and ten amendments for comment, extracted from [the 23 December study](../../../research/partition-reconciliation/WWAA-Reconciliation.md). No stable IDs assigned.
+Candidate sidecars and ten amendments for comment, extracted from [the 23 December study](../../../research/partition-reconciliation/WWAA-Reconciliation.md). No stable IDs assigned. [Corrections](../../../research/partition-reconciliation/CORRECTIONS.md) lists where this text now differs from the study.
+
+<a id="438b-proposed-records-and-state-transitions"></a>
 
 ## Proposed records and state transitions
 
@@ -13631,53 +14304,95 @@ Use existing AJ offline certificates, AK case records and AR packet, proof, roya
 | MemberDisposition | Finding, original obligation, unit, beneficiary, exact amount, version, rights to notice and appeal, local mandate and recovery group. Proposed → locally recognized or rejected → independently checked. |
 | ObligationView | Source checkpoint, funding, asset, exponent, face, mutually exclusive positions, allocation and case references. A dated non-transferable statement. Refresh from the owner before relying. |
 
+<a id="438b-receiver-contract"></a>
+
 ### Receiver contract
 
 Bind domain, owner, epoch, sequence, predecessor, operation, policy, purpose, retention and issuer proof. References resolve to permitted canonical objects. One multi-document decision binds a closed set of DecisionCut records via its read-set root. Check envelope scope, authenticated issuers, status chain, missing ranges, grant applicability and exact sum equations before any interpretation.
 
-**Machine-readable proposal.** wire/records.schema.json and examples.json define six synthetic structural sketches. The validator accepts all six, rejects 21 malformed cases and exhibits one structurally valid but financially inconsistent record. The examples use symbolic references. Production encoding, key history and issuer verification require the underlying WWAP profiles. None of the six payloads is executable.
+**Machine-readable proposal.** [wire/records.schema.json](../../../research/partition-reconciliation/wire/records.schema.json) and [wire/examples.json](../../../research/partition-reconciliation/wire/examples.json) define six synthetic structural sketches. The validator accepts all six, rejects 21 malformed cases and exhibits two structurally valid but financially inconsistent records. Passing the schema is never acceptance: a receiver also checks that the five parts add up to the face amount and that nothing is open in a view with status SETTLED. The examples use symbolic references. Production encoding, key history and issuer verification require the underlying WWAP profiles. None of the six payloads is executable.
+
+<a id="438b-proposed-normative-amendments"></a>
 
 ## Proposed normative amendments
 
 These are candidate requirements for an optional composition profile. Capitalized MUST, SHOULD and MAY have BCP 14 meaning only if adopted. Existing profile owners retain their current responsibilities. REC numbers below are local proposal labels.
 
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| REC-01 | Profile, for histories that rejoin | An import gives no admission, payment or privilege: invariant |
+| REC-02 | Profile | Missing evidence is no proof of absence: invariant |
+
+<a id="page-438c"></a>
+
+[Folio 438c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=505) · [Insert index](#review-index)
+
+| Clause | Class | Part with a different class |
+| --- | --- | --- |
+| REC-03 | Profile | Which support is essential: agreement |
+| REC-04 | Invariant at each effect owner | Which predicates are compulsory: agreement |
+| REC-05 | Profile, for allocations to several beneficiaries | A recomputed difference is no authority to spend: invariant |
+| REC-06 | Invariant within one order | A recovery group across orders: only where the parties agreed on it |
+| REC-07 | Profile, for a recognized forum | An unrecognized ruling moves nothing: invariant. The right to file (DSP-005), notice and defenses are judged by the forum, not by a program |
+| REC-08 | Agreement, for the operator of a program | Reviewed by people. No program can decide whether a path is affordable |
+| REC-09 | Profile | A view is never money: invariant |
+| REC-10 | Profile, for recovery | A restored copy does not write before its authority is established: invariant |
+
+An invariant binds everybody who claims this optional profile, whatever the parties agreed. It is no duty for an implementation that does not claim the profile. In the [proposals for every implementation](#page-39b) the word reaches further. An agreement clause binds only parties that accepted it. The programs in [this research folder](../../../research/partition-reconciliation/README.md) are reference and bind nobody.
+
+<a id="438b-replication-admission-and-authority"></a>
+
 ### Replication, admission and authority
 
-**REC-01 • RES-015 and IBC.** A receiver MUST verify domain, disclosure, authority, identity, predecessor and applicable coverage before advancing a contiguous cursor. It MUST retain permitted contradictory evidence as distinct records. The same identity with different content MUST enter conflict review. An import MUST NOT confer local admission, payment or new privilege.
+**REC-01 • RES-015 and IBC.** A receiver MUST verify domain, disclosure, authority, identity, predecessor and applicable coverage before it treats a history as complete up to a point, for example by advancing a contiguous cursor or a verified set of heads. It MUST retain permitted contradictory evidence as distinct records. The same identity with different content MUST enter conflict review. An import MUST NOT confer local admission, payment or new privilege.
 
-**REC-02 • Decision evidence.** A relying implementation MUST bind the exact decision inputs, materialized view, rendering and masking profile, owner positions, temporal bounds and known gaps. It MUST distinguish receipt, visibility, consultation and enforceable notice. It MAY use a CRDT or another replayable representation. Missing evidence MUST NOT be interpreted as proof of absence.
+**REC-02 • Decision evidence.** A relying implementation MUST bind the exact decision inputs, owner positions, temporal bounds and known gaps. If it decided on a derived, rendered or masked view of these inputs, it MUST also bind that view and the profile that produced it. It MUST distinguish receipt, visibility, consultation and enforceable notice. It MAY use a CRDT or another replayable representation. Missing evidence MUST NOT be interpreted as proof of absence.
 
-**REC-03 • Repair.** A qualified withdrawal MUST block dependent automatic release at the responsible authority before deferred traversal. The admission owner MUST recheck essential dependencies, expected heads, support policy and freshness through commit. A repair MUST preserve witnesses on the exact revisions attested. An alternative support path SHOULD receive expedited review under a new admission decision.
+**REC-03 • Repair.** A qualified withdrawal MUST block new automatic actions that depend on the withdrawn item at the responsible authority, without waiting until its dependents have been found. It MUST NOT by itself withhold an amount that was already earned under the accepted terms, or change the state of an instruction already sent. The admission owner MUST recheck essential dependencies, their expected versions or heads, support policy and freshness through commit. A repair MUST preserve witnesses on the exact revisions attested. An alternative support path SHOULD receive expedited review under a new admission decision.
 
-**REC-04 • Scope.** Each effect owner MUST evaluate the accepted action, revision, purpose, territory where applicable, delegation chain, expiry, revocation and permitted uncertainty. It MUST keep an earlier earned obligation distinct from permission to act again. A missing compulsory predicate MUST withhold the dependent action and SHOULD identify the evidence needed to resume.
+**REC-04 • Scope.** This applies [CORE-102](#page-37d) after branches meet again. Each effect owner MUST evaluate the accepted action, revision, purpose, territory where applicable, delegation chain, expiry, revocation and permitted uncertainty. It MUST keep an earlier earned obligation distinct from permission to act again. A missing compulsory predicate MUST withhold the dependent action and SHOULD identify the evidence needed to resume.
+
+
+<a id="page-438d"></a>
+
+[Folio 438d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=506) · [Insert index](#review-index)
+
+<a id="438b-use-money-and-remedy"></a>
 
 ### Use, money and remedy
 
-**REC-05 • Attribution.** Each utilization MUST bind its original operation, delivered unit, terms, graph, allocation engine, beneficiary order, rounding boundaries and asset. A correction MUST preserve the original receipt and prior vector. A recomputed difference MUST NOT constitute spending authority.
+**REC-05 • Attribution.** Each utilization MUST bind its original operation, delivered unit, terms and asset. If its amount is divided among several beneficiaries, it MUST also bind the graph and every field that [UNC-09](#page-39b) requires for the allocation. A correction MUST preserve the original receipt and prior vector. A recomputed difference MUST NOT constitute spending authority.
 
-**REC-06 • Exclusive recovery.** The owner MUST serialize all competing routes and remedy draws against one authoritative slice or disjoint enforceable subrights. It MUST reject a reused identity with changed bytes. An ambiguous external result MUST remain reserved until authoritative execution or enforced non-use has been established.
+**REC-06 • Exclusive recovery.** Within one order, or within a recovery group that the accepted terms name, the owner MUST serialize all competing routes and remedy draws against one authoritative slice or disjoint enforceable subrights. It MUST reject a reused identity with changed bytes. An ambiguous external result MUST remain reserved until authoritative execution or enforced non-use has been established. For one order these are the duties of CORE-04, CORE-09 and UNC-08. The recovery group extends them to several orders.
+
+<a id="438b-recognition-exit-and-rollout"></a>
 
 ## Recognition, exit and rollout
 
-**REC-07 • RECOGNITION.** A common finding MUST bind the forum, precise issue, evidence scope, exceptions and status. Each applied remedy MUST also bind member-specific standing, accepted terms, notice, defenses, recognition, appeal status, enforceable limits and recovery group. An unrecognized ruling MUST remain non-executable in that domain.
+**REC-07 • RECOGNITION.** A common finding MUST bind the forum, precise issue, evidence scope, exceptions and status. Each applied remedy MUST also bind the member's right to file, accepted terms, notice, defenses, recognition, appeal status, enforceable limits and recovery group. An unrecognized ruling MUST remain non-executable in that domain.
 
 **REC-08 • ACCESS.** An adopting program MUST disclose review funding, conflict policy, affordable challenge path, accessible human escalation and care continuity. It SHOULD amortize common evidence, preserve private member exceptions and support assisted filing. An overturned ruling alone MUST NOT trigger forfeiture.
 
 **REC-09 • PORTABILITY.** An obligation view MUST identify its as-of status, source authority, reference, funding, outstanding amount, conversion terms if any and verification limits. It MUST NOT function as an assignment, bearer asset, settlement receipt or new supply. An authorized custodian MAY provide privacy-scoped exports to a replacement operator.
 
-**REC-10 • RECOVERY.** Restored writers MUST establish current authority against an accepted continuity witness or remain read-only. Implementations MUST retain conflicting external effects, expose shortfalls and preserve protected services. Conformance reports MUST identify fault assumptions, untested boundaries and evidence per supported composition.
+**REC-10 • RECOVERY.** Restored writers MUST establish current authority by the recovery procedure that the accepted terms name, for example against a continuity witness, or remain read-only. A writer whose own record is intact and that the terms name as the only writer needs no second witness. Implementations MUST retain conflicting external effects, expose shortfalls and preserve protected services. Conformance reports MUST identify fault assumptions, untested boundaries and evidence per supported composition.
+
+
+<a id="page-438e"></a>
+
+[Folio 438e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=507) · [Insert index](#review-index)
+
+<a id="438b-build-sequence-and-exit-gates"></a>
 
 ### Build sequence and exit gates
 
 | Phase / owner | Deliver only after review | Required demonstration |
 | --- | --- | --- |
 | 0 • Specification | Agree on status vocabulary, fixtures, authority matrix, amendment IDs and exclusions. | Another team reproduces wire refusals and the rounding disagreement. |
-| 1 • SDK and SPINE | Read-only cut importer, witness retention and dependency work queue. | Two stores, alternate support path, restore, retraction during commit and EC-01/04 in both orders. |
+| 1 • SDK and SPINE | Read-only cut importer, witness retention and dependency work queue. | Two stores, alternate support path, restore, retraction during commit, and [EC-01 and EC-04](../../../research/partition-reconciliation/challenges/README.md) in both orders. |
 | 2 • WWAP and IBC | Negotiate optional sidecars, sparse checkpoint exchange, checkpoint continuity and scoped replay. | Two independently administered peers survive link loss, gaps, key rotation and asymmetric recognition. |
 | 3 • VOUCH and DSP | Shadow obligations, recognized exceptions, per-loss caps and all-route reservation. | Competing source owners, simulated and real sandbox rail finality, no double discharge or care diversion. |
 | 4 • OpenStay | Exercise booking, inventory, payment and author royalty as separate owners. | Lose an ACK, change a license, replay a withdrawal and migrate the client mid-dispute. Qualify the exact deployed combination only. |
-
-**End of review insert** · [Index](#review-index)
 
 ---
 
@@ -13685,7 +14400,7 @@ These are candidate requirements for an optional composition profile. Capitalize
 
 ## Care continuity / allocate assets and duties separately
 
-<sub>[PDF page 439](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=478) · section key `fork_continuity_obligations`</sub>
+<sub>[PDF page 439](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=508) · section key `fork_continuity_obligations`</sub>
 
 Branch choice must preserve the distinction between a person's support decision, an institution's obligations and the funds actually available to perform them.
 
@@ -13708,7 +14423,7 @@ Use cohort aggregates only where they preserve material differences in need and 
 
 ## Cost sharing / the example formula is a policy scenario
 
-<sub>[PDF page 440](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=479) · section key `fork_continuity_allocation`</sub>
+<sub>[PDF page 440](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=509) · section key `fork_continuity_allocation`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13743,7 +14458,7 @@ Model service mix, inflation, duration, mortality/transition assumptions where r
 
 ## Future inflows / fund the transition before relying on them
 
-<sub>[PDF page 441](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=480) · section key `fork_continuity_streams`</sub>
+<sub>[PDF page 441](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=510) · section key `fork_continuity_streams`</sub>
 
 An accepted share of later demurrage is a contingent receivable. It does not equal a deposit of currently available reserve assets.
 
@@ -13772,7 +14487,7 @@ All numbers are scenarios, not forecasts, recommended funding rates or universal
 
 ## Fork release / qualify one boundary at a time
 
-<sub>[PDF page 442](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=481) · section key `fork_release`</sub>
+<sub>[PDF page 442](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=511) · section key `fork_release`</sub>
 
 Begin with a small accepted allocation and same-asset channel before adding private proofs, conversion or physical program migration.
 
@@ -13802,7 +14517,7 @@ FRK/IBC/RLK and the cross-profile FK fixtures are proposed implementation gates.
 
 ## HIA / turn a useful workflow into a reusable contract
 
-<sub>[PDF page 443](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=482) · section key `hia_scope`</sub>
+<sub>[PDF page 443](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=512) · section key `hia_scope`</sub>
 
 The adoption path begins with a bounded business process, its accountable operators and actual integration evidence.
 
@@ -13825,13 +14540,13 @@ The review on 26 November 2026 could not confirm the HIA homepage or /research r
 
 ## A workflow crosses owners, not just an API boundary
 
-<sub>[PDF page 444](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=483) · section key `v53_enclave_figure`</sub>
+<sub>[PDF page 444](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=513) · section key `v53_enclave_figure`</sub>
 
 Private evidence, learned evaluators, action authority and settlement have separate responsibilities.
 
 <a id="figure-35"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=483)** · Figure 35. The proposed application composition keeps draft reasoning and evaluator output away from signing authority. The border admits a versioned operation; VOUCH records only authorized effects with actual resources. Public contributors receive permitted templates or proofs, not implicit access to tenant data.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=513)** · Figure 35. The proposed application composition keeps draft reasoning and evaluator output away from signing authority. The border admits a versioned operation; VOUCH records only authorized effects with actual resources. Public contributors receive permitted templates or proofs, not implicit access to tenant data.
 
 **Text in the figure**
 
@@ -13859,7 +14574,7 @@ The diagram assigns proposed roles to HireTenure and Virideon. Confirm service A
 
 ## AgentFacts / advertise enough to negotiate safely
 
-<sub>[PDF page 445](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=484) · section key `hia_agentfacts`</sub>
+<sub>[PDF page 445](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=514) · section key `hia_agentfacts`</sub>
 
 A discoverable capability is a candidate for admission, not a pre-authorized commercial relationship.
 
@@ -13882,7 +14597,7 @@ MCP authorization defines resource-server and authorization-server roles; it doe
 
 ## Execution / one admitted intent, one recoverable effect
 
-<sub>[PDF page 446](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=485) · section key `hia_workflow_contract`</sub>
+<sub>[PDF page 446](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=515) · section key `hia_workflow_contract`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13913,7 +14628,7 @@ Keep status queries separate from checkout retries. After withdrawal, schedule o
 
 ## NLI and EBR / evidence inside a deterministic mandate
 
-<sub>[PDF page 447](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=486) · section key `hia_verifier_stack`</sub>
+<sub>[PDF page 447](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=516) · section key `hia_verifier_stack`</sub>
 
 **Proposed v5.6.1 application** · [93a / One consultation, several decisions](#page-93a) · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -13938,7 +14653,7 @@ The EBR reference repository describes benchmark training/evaluation and ongoing
 
 ## Succinct evidence / bind the exact executed check
 
-<sub>[PDF page 448](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=487) · section key `hia_proof_boundary`</sub>
+<sub>[PDF page 448](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=517) · section key `hia_proof_boundary`</sub>
 
 An optional proof attests a declared computation over bound inputs; it cannot supply omitted evidence or exercise an owner's authority.
 
@@ -13976,7 +14691,7 @@ A zero-knowledge property requires a qualified construction, not merely a STARK 
 
 ## Private workflow discovery / export only an approved abstraction
 
-<sub>[PDF page 449](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=488) · section key `hia_private_exchange`</sub>
+<sub>[PDF page 449](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=518) · section key `hia_private_exchange`</sub>
 
 Contributors can work on a bounded task without being granted the tenant's private context graph.
 
@@ -14001,7 +14716,7 @@ NANDA's split-path proposal is an architectural input, not a guarantee that any 
 
 ## Partners and contributors / pay accepted use, preserve open entry
 
-<sub>[PDF page 450](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=489) · section key `hia_attribution_entry`</sub>
+<sub>[PDF page 450](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=519) · section key `hia_attribution_entry`</sub>
 
 Reusable commercial agreements and task evidence reduce repeated negotiation while retaining each party's actual rights.
 
@@ -14026,7 +14741,7 @@ The mathematical chapter derives the proposed DAG allocation under stated orient
 
 ## Three practical workflows / the same boundary, different policy
 
-<sub>[PDF page 451](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=490) · section key `hia_worked_workflows`</sub>
+<sub>[PDF page 451](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=520) · section key `hia_worked_workflows`</sub>
 
 Examples demonstrate control placement; amounts, gates and service behavior remain illustrative until implemented and measured.
 
@@ -14050,7 +14765,7 @@ These examples introduce no clinical, employment, property or animal-care rule. 
 
 ## Public workflow documentation
 
-<sub>[PDF page 452](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=491) · section key `hia_site_plan`</sub>
+<sub>[PDF page 452](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=521) · section key `hia_site_plan`</sub>
 
 A prospective operator should be able to identify which effects the deployment can actually carry out and which ones require review.
 
@@ -14073,7 +14788,7 @@ Appendix AV.3 gives a checklist for the public recovery example.
 
 ## Workflow release / qualify the next external effect
 
-<sub>[PDF page 453](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=492) · section key `hia_release_path`</sub>
+<sub>[PDF page 453](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=522) · section key `hia_release_path`</sub>
 
 Use the smallest complete pilot to expose interface and recovery failures before expanding privileges or network scope.
 
@@ -14108,7 +14823,7 @@ Appendix AV provides record sketches, decisive fixtures and the public research 
 
 ## Post-quantum scope / qualify the complete trust path
 
-<sub>[PDF page 454](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=493) · section key `pq_crypto_scope`</sub>
+<sub>[PDF page 454](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=523) · section key `pq_crypto_scope`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14135,13 +14850,13 @@ This chapter defines general crypto, authorization and migration boundaries. The
 
 ## Post-quantum assurance / inspect the complete trusted path
 
-<sub>[PDF page 455](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=494) · section key `v53_crypto_figure`</sub>
+<sub>[PDF page 455](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=524) · section key `v53_crypto_figure`</sub>
 
 One post-quantum signature cannot upgrade a path whose other necessary decisions still depend on excluded cryptography.
 
 <a id="figure-36"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=494)** · Figure 36. The selected assurance closes over account policy, authenticated session, application receipt, optional proof verification and actual settlement/finality. Independent precommitted recovery remains scoped to its owner; it is not a global intervention key.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=524)** · Figure 36. The selected assurance closes over account policy, authenticated session, application receipt, optional proof verification and actual settlement/finality. Independent precommitted recovery remains scoped to its owner; it is not a global intervention key.
 
 **Text in the figure**
 
@@ -14169,7 +14884,7 @@ A limited-assurance external rail can still be described accurately under its ow
 
 ## Hash profiles / exact functions and typed commitments
 
-<sub>[PDF page 456](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=495) · section key `pq_crypto_hashes`</sub>
+<sub>[PDF page 456](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=525) · section key `pq_crypto_hashes`</sub>
 
 Use conservative, explicitly identified constructions. Output length, algorithm name and transcript domain are part of the contract.
 
@@ -14192,7 +14907,7 @@ Pin all capacity/rate, padding, tree-shape and truncation rules. Changing a hash
 
 ## Stateless signatures / fresh v5.4 selection and prior suites
 
-<sub>[PDF page 457](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=496) · section key `pq_crypto_signatures`</sub>
+<sub>[PDF page 457](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=526) · section key `pq_crypto_signatures`</sub>
 
 Fresh selected authority uses SLH-DSA; accepted earlier envelopes keep their exact signing policy until authorized cutover.
 
@@ -14217,7 +14932,7 @@ Stateful schemes can be secure when one-time signing state is managed correctly;
 
 ## Conjunctive authorization / bind both keys to one action
 
-<sub>[PDF page 458](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=497) · section key `pq_crypto_composite`</sub>
+<sub>[PDF page 458](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=527) · section key `pq_crypto_composite`</sub>
 
 This /0.1 conjunctive envelope remains fully enforced for accepted uses. The fresh /0.2 pure-SLH suite is a separately authorized policy, not partial acceptance of this envelope.
 
@@ -14253,7 +14968,7 @@ Use separate purpose-bound keys and independently controlled custody where requi
 
 ## Private sessions / signatures do not create a shared secret
 
-<sub>[PDF page 459](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=498) · section key `pq_crypto_sessions`</sub>
+<sub>[PDF page 459](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=528) · section key `pq_crypto_sessions`</sub>
 
 Session authentication, confidential key establishment and encrypted record protection are separate dependencies.
 
@@ -14276,7 +14991,7 @@ The /0.1 table allowed qualified ML-KEM, which adds its module-lattice assumptio
 
 ## Swarm channels / cloning and attribution remain separate risks
 
-<sub>[PDF page 460](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=499) · section key `pq_crypto_channels`</sub>
+<sub>[PDF page 460](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=529) · section key `pq_crypto_channels`</sub>
 
 Stateless signatures remove one-time-signature index management; they do not remove ordinary execution, session or money state.
 
@@ -14303,7 +15018,7 @@ Tenant isolation and CLIENT's epistemic/execution separation remain controlling.
 
 ## Proof-path closure / inspect every layer through acceptance
 
-<sub>[PDF page 461](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=500) · section key `pq_crypto_proofs`</sub>
+<sub>[PDF page 461](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=530) · section key `pq_crypto_proofs`</sub>
 
 A hash-based commitment component does not certify a complete post-quantum zero-knowledge argument.
 
@@ -14326,7 +15041,7 @@ FRI and WHIR research supplies proximity-testing and commitment precedents; Fiat
 
 ## Policy-root accounts / stable identity, changing authority
 
-<sub>[PDF page 462](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=501) · section key `pq_crypto_identity`</sub>
+<sub>[PDF page 462](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=531) · section key `pq_crypto_identity`</sub>
 
 Commit authorization policy without treating an address commitment as permanent secrecy or a globally privileged identity.
 
@@ -14349,7 +15064,7 @@ This remains substrate-agnostic: an ordinary agent, organization or person can h
 
 ## Sealed ordering / constrain disclosure without promising invulnerability
 
-<sub>[PDF page 463](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=502) · section key `pq_crypto_ordering`</sub>
+<sub>[PDF page 463](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=532) · section key `pq_crypto_ordering`</sub>
 
 An optional ordering profile can hide a transaction before an accepted scheduling decision; it cannot supply missing signature security or settlement finality.
 
@@ -14372,7 +15087,7 @@ P1 can use ordinary authenticated execution without a public mempool. Selecting 
 
 ## Sunset and recovery / remove circular upgrade authority
 
-<sub>[PDF page 464](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=503) · section key `pq_crypto_rotation`</sub>
+<sub>[PDF page 464](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=533) · section key `pq_crypto_rotation`</sub>
 
 Precommit an independently protected recovery path before an operational suite is weakened; do not depend on that weakened suite to create the escape path.
 
@@ -14397,7 +15112,7 @@ Precommit an independently protected recovery path before an operational suite i
 
 ## Migration / preserve old evidence without reusing old authority
 
-<sub>[PDF page 465](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=504) · section key `pq_crypto_migration`</sub>
+<sub>[PDF page 465](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=534) · section key `pq_crypto_migration`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14424,7 +15139,7 @@ No automatic 0% capability-loss claim is made. Privacy, signature size, interact
 
 ## Qualification / prove the selected implementation boundary
 
-<sub>[PDF page 466](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=505) · section key `pq_crypto_qualification`</sub>
+<sub>[PDF page 466](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=535) · section key `pq_crypto_qualification`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14453,7 +15168,7 @@ This master specifies requirements and fixtures. It contains no running WWAA PQ 
 
 ## Research status / standards, drafts and WWAA proposals
 
-<sub>[PDF page 467](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=506) · section key `pq_crypto_sources`</sub>
+<sub>[PDF page 467](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=536) · section key `pq_crypto_sources`</sub>
 
 Primary-source status checked 26 November 2026. Keep the date and scope attached when citing emerging research.
 
@@ -14481,7 +15196,7 @@ The five-round-versus-35-round comparison is attributed to the EF rationale, not
 
 ## Model scope / count the work that actually remains
 
-<sub>[PDF page 468](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=507) · section key `pq_models_scope`</sub>
+<sub>[PDF page 468](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=537) · section key `pq_models_scope`</sub>
 
 A reusable adapter can reduce repeated engineering. Its existence does not establish global discovery, verification or commercial scaling.
 
@@ -14506,7 +15221,7 @@ The integration objective is credible when repeated common work is measured sepa
 
 ## Royalty algebra / conserve one admitted allocation pool
 
-<sub>[PDF page 469](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=508) · section key `pq_models_royalties`</sub>
+<sub>[PDF page 469](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=538) · section key `pq_models_royalties`</sub>
 
 The matrix expression is useful when edge direction, retained fractions, rights and funding are explicit.
 
@@ -14539,7 +15254,7 @@ For the real-valued model, 1ᵀ diag(alpha) = 1ᵀ(I-W), giving the displayed co
 
 ## Trust flow / a bounded local diagnostic
 
-<sub>[PDF page 470](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=509) · section key `pq_models_trust`</sub>
+<sub>[PDF page 470](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=539) · section key `pq_models_trust`</sub>
 
 Max-flow/min-cut describes capacity in an admitted graph; it does not establish who is independent, truthful or authorized.
 
@@ -14572,7 +15287,7 @@ These rules refine NET, EigenVouch and SPINE-ATTEST. They do not replace transpo
 
 ## Carrying costs / transfer value without inventing it
 
-<sub>[PDF page 471](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=510) · section key `pq_models_carrying`</sub>
+<sub>[PDF page 471](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=540) · section key `pq_models_carrying`</sub>
 
 Node maintenance and concentration policies remain explicit contracts over eligible resources, with funded destinations and bounded uncertainty.
 
@@ -14604,7 +15319,7 @@ This maintenance-budget illustration is not an exemption from the Chapter 39 ass
 
 ## Liability models / score, adjudicate and recover separately
 
-<sub>[PDF page 472](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=511) · section key `pq_models_liability`</sub>
+<sub>[PDF page 472](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=541) · section key `pq_models_liability`</sub>
 
 The proposed superlinear expression can be evaluated as a bounded policy model. Its output is not a finding of fault or a power to collect funds.
 
@@ -14636,7 +15351,7 @@ This model supplements SYS/LAB/CARE risk assessment; it does not replace their a
 
 ## Six proof targets / state exactly what will be established
 
-<sub>[PDF page 473](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=512) · section key `pq_models_proofs`</sub>
+<sub>[PDF page 473](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=542) · section key `pq_models_proofs`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14661,7 +15376,7 @@ Lean checks a formal proposition under its definitions and assumptions; intended
 
 ## Verification pipeline / prove the model and test the boundary
 
-<sub>[PDF page 474](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=513) · section key `pq_models_qualification`</sub>
+<sub>[PDF page 474](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=543) · section key `pq_models_qualification`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14688,7 +15403,7 @@ Plonky3, a custom parallel DAG engine and a particular VM are candidate implemen
 
 ## Release plan / qualify a useful path before scaling it
 
-<sub>[PDF page 475](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=514) · section key `v53_release`</sub>
+<sub>[PDF page 475](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=544) · section key `v53_release`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14714,7 +15429,7 @@ The specification provides requirements and fixtures. It does not report live HI
 
 ## What assurance survives composition?
 
-<sub>Proposed v5.6.1 · Chapters 36 to 38 · [Folio 475a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=515) · section key `v561_475a`</sub>
+<sub>Proposed v5.6.1 · Chapters 36 to 38 · [Folio 475a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=545) · section key `v561_475a`</sub>
 
 ### CORE-101 applications / assurance and release
 
@@ -14750,7 +15465,7 @@ Related folios · [454](#page-454) · [465](#page-465) · [466](#page-466) · [4
 
 ## Research update / respond to a verified result
 
-<sub>[PDF page 476](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=516) · section key `v54_research_scope`</sub>
+<sub>[PDF page 476](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=546) · section key `v54_research_scope`</sub>
 
 The November 30 disclosure motivates explicit alternatives and migration readiness. Its implications must be assessed against the actual deployed construction.
 
@@ -14773,7 +15488,7 @@ The claimed 85% insulation has no defined denominator or dependency measurement 
 
 ## Asymptotics / keep the input family attached
 
-<sub>[PDF page 477](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=517) · section key `v54_theorem_scope`</sub>
+<sub>[PDF page 477](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=547) · section key `v54_theorem_scope`</sub>
 
 The fixed-rank, growing-degree statement does not directly express the concrete security of every standardized lattice parameter set.
 
@@ -14804,7 +15519,7 @@ The last rule does not establish safety of ML-DSA: a practical key-recovery atta
 
 ## Exposure inventory / classify the protected property
 
-<sub>[PDF page 478](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=518) · section key `v54_exposure_matrix`</sub>
+<sub>[PDF page 478](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=548) · section key `v54_exposure_matrix`</sub>
 
 Record what a dependency protects and how failure would reach an actual WWAA object or effect.
 
@@ -14827,7 +15542,7 @@ This is a WWAA design assessment, not a claim that the publication audited every
 
 ## Hash security / distinguish search, collisions and composition
 
-<sub>[PDF page 479](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=519) · section key `v54_hash_budget`</sub>
+<sub>[PDF page 479](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=549) · section key `v54_hash_budget`</sub>
 
 Removing cyclotomic structure changes the assumption set. It does not eliminate generic quantum attacks or common implementation failures.
 
@@ -14852,7 +15567,7 @@ These query models are background for threat budgeting, not practical attack ben
 
 ## Formal artifacts / evidence for a scoped migration decision
 
-<sub>[PDF page 480](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=520) · section key `v54_formal_response`</sub>
+<sub>[PDF page 480](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=550) · section key `v54_formal_response`</sub>
 
 Machine checking strengthens a precise mathematical claim. Operational response still needs statement review, implementation mapping and an accountable authority.
 
@@ -14875,7 +15590,7 @@ The repository also labels this lattice project as a research artifact with manu
 
 ## Signing policy / prefer a stateless agent authority
 
-<sub>[PDF page 481](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=521) · section key `v54_signing_scope`</sub>
+<sub>[PDF page 481](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=551) · section key `v54_signing_scope`</sub>
 
 WWAA-CRYPTO-PQ/0.2 removes mandatory module-lattice signing from fresh agent admissions while retaining explicit compatibility and migration rules.
 
@@ -14897,7 +15612,7 @@ This is a forward engineering choice, not a statement that an online ML-DSA depl
 
 ## Short-lived delegation / scope the authority and its cost
 
-<sub>[PDF page 482](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=522) · section key `v54_signing_delegation`</sub>
+<sub>[PDF page 482](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=552) · section key `v54_signing_delegation`</sub>
 
 Reducing how often a long-lived key signs can reduce work. It does not erase signature bytes, delegated authority or restart state.
 
@@ -14920,7 +15635,7 @@ No microsecond or millisecond service guarantee is adopted. Transferable receipt
 
 ## Optional stateful service / a restart is not a safety proof
 
-<sub>[PDF page 483](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=523) · section key `v54_signing_stateful`</sub>
+<sub>[PDF page 483](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=553) · section key `v54_signing_stateful`</sub>
 
 An in-memory tree can be copied before its next leaf is used. Expiry limits acceptance time but cannot undo a reused one-time key.
 
@@ -14943,7 +15658,7 @@ Non-exportable hardware can assist state ownership, but an HSM label alone prove
 
 ## Border cutover / change the policy before changing the envelope
 
-<sub>[PDF page 484](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=524) · section key `v54_signing_cutover`</sub>
+<sub>[PDF page 484](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=554) · section key `v54_signing_cutover`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -14966,7 +15681,7 @@ NIST's May 2026 announcement advances MAYO to round three; CROSS is absent from 
 
 ## Physical evidence / separate enrollment from continuing trust
 
-<sub>[PDF page 485](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=525) · section key `v54_signing_devices`</sub>
+<sub>[PDF page 485](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=555) · section key `v54_signing_devices`</sub>
 
 A device-controlled key can reduce repeated dependence on a vendor signature path. The enrollment evidence and later device state retain their own limits.
 
@@ -14987,7 +15702,7 @@ The reviewed AMD ABI 1.58 specifies ECDSA P-384/SHA-384 report signing. AMD's cu
 
 ## Qualification / measure the full signing service
 
-<sub>[PDF page 486](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=526) · section key `v54_signing_qualification`</sub>
+<sub>[PDF page 486](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=556) · section key `v54_signing_qualification`</sub>
 
 The deployable artifact is an authenticated operation with durable ownership, not a fast primitive benchmark.
 
@@ -15013,7 +15728,7 @@ These requirements refine CRY-001-040, CLIENT/ENCLAVE/BORDER and LAB/CARE/PoPE b
 
 ## Confidential channels / establish the actual secret
 
-<sub>[PDF page 487](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=527) · section key `v54_channel_scope`</sub>
+<sub>[PDF page 487](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=557) · section key `v54_channel_scope`</sub>
 
 Separate authentication, secret establishment, payload protection and transport. Each has a distinct dependency and failure time.
 
@@ -15036,7 +15751,7 @@ RFC 10024 is a Proposed Standard published August 2026. Its X25519MLKEM768 group
 
 ## KEM candidates / pin variants before comparing costs
 
-<sub>[PDF page 488](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=528) · section key `v54_channel_candidates`</sub>
+<sub>[PDF page 488](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=558) · section key `v54_channel_candidates`</sub>
 
 Unstructured LWE and binary Goppa-code KEMs diversify the assumed hard problem. Neither supplies immunity to future cryptanalysis.
 
@@ -15059,7 +15774,7 @@ FrodoKEM and specified Classic McEliece sets entered ISO standardization in June
 
 ## Authenticated establishment / bind the whole negotiation
 
-<sub>[PDF page 489](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=529) · section key `v54_channel_establishment`</sub>
+<sub>[PDF page 489](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=559) · section key `v54_channel_establishment`</sub>
 
 An independently strong KEM cannot protect a channel whose peer key or selected suite can be silently substituted.
 
@@ -15093,7 +15808,7 @@ Then: approved authentication -> qualified KDF/combiner
 
 ## Key lifetime / distinguish erasure from future recovery
 
-<sub>[PDF page 490](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=530) · section key `v54_channel_lifetime`</sub>
+<sub>[PDF page 490](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=560) · section key `v54_channel_lifetime`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -15117,7 +15832,7 @@ The Frodo security guidance distinguishes reusable-key safety from forward secre
 
 ## Channel rollout / qualify endpoints and preserve recovery
 
-<sub>[PDF page 491](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=531) · section key `v54_channel_rollout`</sub>
+<sub>[PDF page 491](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=561) · section key `v54_channel_rollout`</sub>
 
 Deploy a narrow independent payload path where its confidentiality lifetime justifies the cost, then measure the complete implementation.
 
@@ -15144,7 +15859,7 @@ Deploy a narrow independent payload path where its confidentiality lifetime just
 
 ## Migration / activate a qualified successor under its owner
 
-<sub>[PDF page 492](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=532) · section key `v54_migration`</sub>
+<sub>[PDF page 492](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=562) · section key `v54_migration`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -15177,7 +15892,7 @@ Deploy a bounded HIA workflow and one qualified peer path first. Plaintext confi
 
 ## Protected commerce / one conserved funding path
 
-<sub>[PDF page 493](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=533) · section key `v55_protected_path`</sub>
+<sub>[PDF page 493](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=563) · section key `v55_protected_path`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15185,7 +15900,7 @@ Preserve the claim in face units; carry its backing through the same private-sha
 
 <a id="figure-37"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=533)** · Figure 37. Buyer, seller and public programme authorities reserve distinct resources. Index loss reaches Commons once; settlement and fault decisions only allocate the remaining private value.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=563)** · Figure 37. Buyer, seller and public programme authorities reserve distinct resources. Index loss reaches Commons once; settlement and fault decisions only allocate the remaining private value.
 
 **Text in the figure**
 
@@ -15214,7 +15929,7 @@ Adopted profile: VOUCH-COMMONS-DECAY/1.0 with VOUCH-HOLD/1.1. Reference epochs a
 
 ## Conservation / remove the private state exemption
 
-<sub>[PDF page 494](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=534) · section key `v55_index_scope`</sub>
+<sub>[PDF page 494](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=564) · section key `v55_index_scope`</sub>
 
 A hold changes who may spend the backing; it does not suspend the adopted asset index.
 
@@ -15246,7 +15961,7 @@ A lower-cost path is exploitable by a coalition only if it can actually enter th
 
 ## One clock / one canonical rounding sequence
 
-<sub>[PDF page 495](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=535) · section key `v55_index_policy`</sub>
+<sub>[PDF page 495](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=565) · section key `v55_index_policy`</sub>
 
 The proposed default uses 60-second economic epochs. Accounting ticks do not dictate block intervals or service latency.
 
@@ -15278,7 +15993,7 @@ At 43,200 example epochs, canonical I = 18386196828133723619. Rounding Q\*(a/Q)^
 
 ## Keep the clock with the series
 
-**Chapter 39  /  Index policy** · [Folio 495a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=536) · v5.6.2 review
+**Chapter 39  /  Index policy** · [Folio 495a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=566) · v5.6.2 review
 
 **The source node and the chapter example use different time rules. A replay must identify the exact accepted rule before interpreting balances. A change of clock creates a new accounting version.**
 
@@ -15308,7 +16023,7 @@ Advance the prior share total to the authenticated event cut. Split closed-perio
 
 ## Collect decay / preserve the fractional backing
 
-<sub>[PDF page 496](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=537) · section key `v55_index_book`</sub>
+<sub>[PDF page 496](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=567) · section key `v55_index_book`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15343,7 +16058,7 @@ The sum of individual displayed floors can differ from the floor of the aggregat
 
 ## Conserve backing below one micro-KNC
 
-**Chapter 39  /  Exact accounting** · [Folio 496a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=538) · v5.6.2 review
+**Chapter 39  /  Exact accounting** · [Folio 496a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=568) · v5.6.2 review
 
 **An index is an integer scaled by Q = 2^64. In the following prospective single-series book, S counts micro-shares and each collector is held in integer numerator units. No displayed fraction is spendable twice.**
 
@@ -15376,7 +16091,7 @@ In a period with share changes, sum each pre-mutation D into a pending collector
 
 ## Four postings with different effects
 
-**Chapter 39  /  Exact accounting** · [Folio 496b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=539) · v5.6.2 review
+**Chapter 39  /  Exact accounting** · [Folio 496b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=569) · v5.6.2 review
 
 **These are candidate transitions for an isolated simulation. Existing issuers, beneficiaries, refund rules and time commitments retain their own authority.**
 
@@ -15405,7 +16120,7 @@ LIQ-020   Bind authority, series, predecessor version, policy window, operation 
 
 ## Fund the promise / keep an exact refund reference
 
-<sub>[PDF page 497](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=540) · section key `v55_index_funding`</sub>
+<sub>[PDF page 497](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=570) · section key `v55_index_funding`</sub>
 
 The principal is a contractual floor. Decaying backing and separately reserved carry must fund it through the accepted financial horizon.
 
@@ -15440,7 +16155,7 @@ HOLD contracts govern fault, permissions, deadlines and unwind. The equations do
 
 ## Worked carry / distinguish display values from wire funding
 
-<sub>[PDF page 498](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=541) · section key `v55_index_example`</sub>
+<sub>[PDF page 498](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=571) · section key `v55_index_example`</sub>
 
 P = 1,000 KNC; 30-day horizon; continuous annual force 0.04 over 365 days. Fees and external subsidies are omitted here.
 
@@ -15475,7 +16190,7 @@ An existing seller bond already pays its base index cost, but reserving this por
 
 ## Bound the index / protect the accepted future floor
 
-<sub>[PDF page 499](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=542) · section key `v55_index_bounds`</sub>
+<sub>[PDF page 499](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=572) · section key `v55_index_bounds`</sub>
 
 Fixed-point determinism still needs bounds, schedule commitments and a precision horizon.
 
@@ -15497,7 +16212,7 @@ The reference program uses arbitrary-precision Python to check the algebra. That
 
 ## Offline arithmetic / retain the actual spend authority
 
-<sub>[PDF page 500](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=543) · section key `v55_index_operations`</sub>
+<sub>[PDF page 500](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=573) · section key `v55_index_operations`</sub>
 
 A deterministic local balance calculation does not establish finality, current time or exclusive capacity.
 
@@ -15521,7 +16236,7 @@ A bounded reference implementation can use a single SQL owner and authenticated 
 
 ## A protected claim, funded by decaying shares
 
-<sub>[PDF page 501](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=544) · section key `v55_hold_scope`</sub>
+<sub>[PDF page 501](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=574) · section key `v55_hold_scope`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15545,7 +16260,7 @@ A face-value claim is an obligation against reserved backing. It is not a second
 
 ## Size backing against the financial horizon
 
-<sub>[PDF page 502](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=545) · section key `v55_hold_sizing`</sub>
+<sub>[PDF page 502](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=575) · section key `v55_hold_sizing`</sub>
 
 Compute the required shares before admission; retain exact funding references rather than display-rounded balances.
 
@@ -15574,7 +16289,7 @@ R_fault = ceil_div(max(R_ref - B * I(e), 0), I(e))
 
 ## Close every outcome in the same share space
 
-<sub>[PDF page 503](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=546) · section key `v55_hold_lifecycle`</sub>
+<sub>[PDF page 503](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=576) · section key `v55_hold_lifecycle`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15602,7 +16317,7 @@ For the simple buyer/seller construction without added funds or external fees, e
 
 ## Reserve the full exposure before effects
 
-<sub>[PDF page 504](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=547) · section key `v55_hold_admission`</sub>
+<sub>[PDF page 504](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=577) · section key `v55_hold_admission`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15633,7 +16348,7 @@ The broker reserves the complete all-in amount before exposing a usable authoriz
 
 ## Fund delay before admitting it
 
-<sub>[PDF page 505](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=548) · section key `v55_hold_horizons`</sub>
+<sub>[PDF page 505](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=578) · section key `v55_hold_horizons`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15668,7 +16383,7 @@ A deadline for funding recovery and a deadline for accepting a quote serve diffe
 
 ## Preserve the claim through delay
 
-<sub>Proposed v5.6.1 · Chapter 39 / Funding · [Folio 505a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=549) · section key `v561_505a`</sub>
+<sub>Proposed v5.6.1 · Chapter 39 / Funding · [Folio 505a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=579) · section key `v561_505a`</sub>
 
 ### CORE-101 application / Appendices BC to BF
 
@@ -15694,7 +16409,7 @@ Related folios · [493](#page-493) · [496](#page-496) · [501](#page-501) · [5
 
 ## Protect the buyer during a policy change
 
-**Chapter 39  /  Interacting claims** · [Folio 505b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=550) · v5.6.2 review
+**Chapter 39  /  Interacting claims** · [Folio 505b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=580) · v5.6.2 review
 
 **An elastic experiment cannot close an unsettled booking, provide retrospective collateral or change the decay curve used to fund an existing face-value promise.**
 
@@ -15724,7 +16439,7 @@ LIQ-021   A credit against a settlement fee reduces the net fee counted for the 
 
 ## Preserve warranties and care commitments
 
-<sub>[PDF page 506](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=551) · section key `v55_hold_warranty`</sub>
+<sub>[PDF page 506](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=581) · section key `v55_hold_warranty`</sub>
 
 Renewal can change future offers; it cannot erase protection already sold, earned or accepted.
 
@@ -15749,7 +16464,7 @@ These rules preserve LAB-014–016, BND-011–020 and HCE-010/015/017. Share con
 
 ## Keep recovery within the admitted guarantee
 
-<sub>[PDF page 507](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=552) · section key `v55_hold_recovery`</sub>
+<sub>[PDF page 507](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=582) · section key `v55_hold_recovery`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15775,7 +16490,7 @@ If closure outlasts funded recovery, record COVERAGE_BREACH and retain the outst
 
 ## Exempt pools / protect purpose without creating redemption
 
-<sub>[PDF page 508](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=553) · section key `v55_commons_boundary`</sub>
+<sub>[PDF page 508](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=583) · section key `v55_commons_boundary`</sub>
 
 Exemption belongs to an admitted public-purpose account class, never to an ordinary key or a self-declared label.
 
@@ -15800,7 +16515,7 @@ The exemption bars a depositor redemption facility while permitting authorized p
 
 ## Care funding / preserve the benefit across custody boundaries
 
-<sub>[PDF page 509](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=554) · section key `v55_care_payouts`</sub>
+<sub>[PDF page 509](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=584) · section key `v55_care_payouts`</sub>
 
 Public care capital, provider receivables and privately delivered money are different ledger states.
 
@@ -15826,7 +16541,7 @@ Existing HCE-004–018 already separate these owners and liabilities. The new pr
 
 ## Quote incidence / protect the price and fund every fee
 
-<sub>[PDF page 510](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=555) · section key `v55_fee_contract`</sub>
+<sub>[PDF page 510](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=585) · section key `v55_fee_contract`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15853,7 +16568,7 @@ This retains one all-in approval while preserving a readable cost breakdown. An 
 
 ## One carry charge / consume the credit once
 
-<sub>[PDF page 511](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=556) · section key `v55_fee_conservation`</sub>
+<sub>[PDF page 511](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=586) · section key `v55_fee_conservation`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -15895,7 +16610,7 @@ If the fee beneficiary cannot accept the prior accrual for the same purpose, cre
 
 ## The shelter boundary / a conservation result with stated limits
 
-<sub>[PDF page 512](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=557) · section key `v55_shelter_scope`</sub>
+<sub>[PDF page 512](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=587) · section key `v55_shelter_scope`</sub>
 
 Uniform private indexing removes a state-label exemption. It does not prove ownership, prevent every subsidy fraud or impose capital controls.
 
@@ -15920,7 +16635,7 @@ The crossover is original illustrative arithmetic, before integer-index rounding
 
 ## Implementation / qualify the monetary boundary
 
-<sub>[PDF page 513](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=558) · section key `v55_release`</sub>
+<sub>[PDF page 513](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=588) · section key `v55_release`</sub>
 
 Close the accounting path before claiming that a protected hold preserves its promised amount.
 
@@ -15951,7 +16666,7 @@ Start with one adopted asset and one bounded procurement workflow. Activate only
 
 ## Appendix A / discovery manifest
 
-<sub>[PDF page 514](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=559) · section key `manifest`</sub>
+<sub>[PDF page 514](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=589) · section key `manifest`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -16005,7 +16720,7 @@ The reference envelope remains proposed and versioned. Declare only implemented 
 
 ## Appendix B / bounded quote and acceptance
 
-<sub>[PDF page 515](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=560) · section key `quote_schema`</sub>
+<sub>[PDF page 515](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=590) · section key `quote_schema`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -16061,7 +16776,7 @@ license_digest covers resolved terms. This reservation_id is a quote/usage reser
 
 ## Appendix C / answer and receipt binding
 
-<sub>[PDF page 516](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=561) · section key `answer_receipt`</sub>
+<sub>[PDF page 516](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=591) · section key `answer_receipt`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -16128,7 +16843,7 @@ Bind the same contract, grant and canonical content; exclude signatures, self-di
 
 ## Appendix D / checkpoint and branch contract
 
-<sub>[PDF page 517](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=562) · section key `checkpoint_schema`</sub>
+<sub>[PDF page 517](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=592) · section key `checkpoint_schema`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -16173,7 +16888,7 @@ The example issuer-final status means the publisher has made a unique final stat
 
 ## Appendix E / ledger schema sketch
 
-<sub>[PDF page 518](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=563) · section key `ledger_schema`</sub>
+<sub>[PDF page 518](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=593) · section key `ledger_schema`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -16223,7 +16938,7 @@ Memory uses separate immutable revision, head, decision, provenance_edge, tenant
 
 ## Appendix E.2 / funded source allocations
 
-<sub>[PDF page 519](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=564) · section key `origin_schema`</sub>
+<sub>[PDF page 519](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=594) · section key `origin_schema`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -16272,7 +16987,7 @@ Keep original amounts immutable. Derive net entitlement and available, reserved,
 
 ## Appendix E.3 / claim cases and slices
 
-<sub>[PDF page 520](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=565) · section key `claim_schema`</sub>
+<sub>[PDF page 520](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=595) · section key `claim_schema`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -16322,7 +17037,7 @@ Durable payout operations retain the same economic identity and provider referen
 
 ## Appendix E.4 / funded knowledge requests
 
-<sub>[PDF page 521](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=566) · section key `rfk_schema`</sub>
+<sub>[PDF page 521](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=596) · section key `rfk_schema`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -16367,7 +17082,7 @@ Release fixtures: simultaneous full-pool awards, partial milestones, duplicate s
 
 ## Appendix F / commit and driver algorithms
 
-<sub>[PDF page 522](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=567) · section key `implementation_contract`</sub>
+<sub>[PDF page 522](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=597) · section key `implementation_contract`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -16417,7 +17132,7 @@ Appendix pseudocode omits error handling, role setup and implementation language
 
 ## Appendix G / conformance and error semantics
 
-<sub>[PDF page 523](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=568) · section key `errors`</sub>
+<sub>[PDF page 523](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=598) · section key `errors`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -16453,7 +17168,7 @@ Minimum conformance: schema validation; supported-profile negotiation; canonical
 
 ## Appendix H.1 / Interest-Consult
 
-<sub>[PDF page 524](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=569) · section key `route_envelope`</sub>
+<sub>[PDF page 524](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=599) · section key `route_envelope`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -16505,7 +17220,7 @@ Illustrative expiry is a schema example. Absolute times require a defined clock-
 
 ## Appendix H.2 / EFIB storage
 
-<sub>[PDF page 525](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=570) · section key `route_efib_sql`</sub>
+<sub>[PDF page 525](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=600) · section key `route_efib_sql`</sub>
 
 PostgreSQL with optional ltree. Preserve signed evidence separately from mutable local routing observations.
 
@@ -16558,7 +17273,7 @@ The HTTP handler uses bound parameters and short transactions. Network calls, si
 
 ## Appendix H.3 / prefix and vector lookup
 
-<sub>[PDF page 526](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=571) · section key `route_query_sql`</sub>
+<sub>[PDF page 526](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=601) · section key `route_query_sql`</sub>
 
 Optional local vector search accelerates candidate generation; every returned candidate still passes current policy.
 
@@ -16611,7 +17326,7 @@ This SQL is illustrative. It does not implement VecDHT membership, learned model
 
 ## Appendix H.4 / pending work and waiters
 
-<sub>[PDF page 527](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=572) · section key `route_pct_sql`</sub>
+<sub>[PDF page 527](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=602) · section key `route_pct_sql`</sub>
 
 A durable group owner coordinates computation; each caller retains its own request identity and delivery rights.
 
@@ -16669,7 +17384,7 @@ The reused operation journal preserves publisher identity, immutable request/con
 
 ## Appendix H.5 / forwarding coordinator
 
-<sub>[PDF page 528](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=573) · section key `route_algorithm`</sub>
+<sub>[PDF page 528](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=603) · section key `route_algorithm`</sub>
 
 Pseudocode separates admission, routing, economic acceptance and local evidence ingestion.
 
@@ -16736,7 +17451,7 @@ Required fixtures include duplicate concurrent waiters, changed-body replay, own
 
 ## Appendix I.1 / local application configuration
 
-<sub>[PDF page 529](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=574) · section key `edge_config`</sub>
+<sub>[PDF page 529](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=604) · section key `edge_config`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -16797,7 +17512,7 @@ Configure roots through a validated administrator-owned policy record; the rows 
 
 ## Appendix I.2 / capture and organization loop
 
-<sub>[PDF page 530](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=575) · section key `edge_algorithm`</sub>
+<sub>[PDF page 530](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=605) · section key `edge_algorithm`</sub>
 
 Pin source and policy revisions around slow work. Reconcile inventory without letting interrupted scans create false deletions.
 
@@ -16860,7 +17575,7 @@ Required fixtures: path escape and symlink replacement, partial writes, parser e
 
 ## Appendix J.1 / reserve and award records
 
-<sub>[PDF page 531](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=576) · section key `commons_records`</sub>
+<sub>[PDF page 531](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=606) · section key `commons_records`</sub>
 
 Extend the existing authority with typed records and controlled transitions; the four-table ledger remains the monetary journal.
 
@@ -16897,7 +17612,7 @@ Example checks: one grant cannot fund both a research award and KNC support; one
 
 ## Evidence for one daily cut
 
-**Appendix J  /  Observation contract** · [Folio 531a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=577) · v5.6.2 review
+**Appendix J  /  Observation contract** · [Folio 531a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=607) · v5.6.2 review
 
 **LIQ-022   Emit a versioned, read-only record. A verifier must be able to reconstruct the same cut from authorized source material without seeing raw private work in a public report.**
 
@@ -16929,7 +17644,7 @@ Publish aggregates above the agreed disclosure threshold. Suppress small cells a
 
 ## A cut must be reproducible
 
-**Appendix J  /  Review and execution** · [Folio 531b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=578) · v5.6.2 review
+**Appendix J  /  Review and execution** · [Folio 531b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=608) · v5.6.2 review
 
 **A daily observation is a versioned view of decentralized authorities. Global wall-clock order is unnecessary. Each owner must expose a sufficient, consistent cutoff and a way to identify gaps.**
 
@@ -16965,7 +17680,7 @@ LIQ-023   For missing positions, unknown beneficiary overlap, policy mismatch, s
 
 ## Appendix J.2 / monetary policy activation
 
-<sub>[PDF page 532](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=579) · section key `commons_policy_contract`</sub>
+<sub>[PDF page 532](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=609) · section key `commons_policy_contract`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -17010,7 +17725,7 @@ Instrument identity must include its issuer and actual network/contract where ap
 
 ## Appendix J.3 / NANDA and x402 mapping
 
-<sub>[PDF page 533](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=580) · section key `interop_contract`</sub>
+<sub>[PDF page 533](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=610) · section key `interop_contract`</sub>
 
 Publish an adapter profile that identifies what is native, what is proposed and what each verification result actually establishes.
 
@@ -17031,7 +17746,7 @@ Conformance fixtures: locator/key substitution, expired descriptor, re-registrat
 
 ## Appendix J.4 / reproducing the scenarios
 
-<sub>[PDF page 534](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=581) · section key `model_reproduction`</sub>
+<sub>[PDF page 534](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=611) · section key `model_reproduction`</sub>
 
 A compact reference loop makes the economic illustration inspectable without relying on a chart or a price narrative.
 
@@ -17081,7 +17796,7 @@ This loop verifies aggregate arithmetic only. Production needs canonical integer
 
 ## Appendix K.1 / job, quote and result bindings
 
-<sub>[PDF page 535](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=582) · section key `compute_wire`</sub>
+<sub>[PDF page 535](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=612) · section key `compute_wire`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -17124,7 +17839,7 @@ Result verification and settlement are distinct statuses. Tokens marked delivere
 
 ## Appendix K.2 / additional operational records
 
-<sub>[PDF page 536](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=583) · section key `compute_records`</sub>
+<sub>[PDF page 536](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=613) · section key `compute_records`</sub>
 
 Keep the existing asset ledger and SPINE classes; add explicit compute state with scoped keys and bounded retention.
 
@@ -17161,7 +17876,7 @@ The minimum schema change is operational, not a sixth SPINE class or a second mo
 
 ## Appendix K.3 / illustrative local-first configuration
 
-<sub>[PDF page 537](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=584) · section key `compute_config`</sub>
+<sub>[PDF page 537](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=614) · section key `compute_config`</sub>
 
 Configuration expresses policy; an adapter must prove it can enforce each enabled feature.
 
@@ -17213,7 +17928,7 @@ The 280 W and $1.50 values are example limits, not measured capacity or cost. Ke
 
 ## Appendix L.1 / bind the complete claim
 
-<sub>[PDF page 538](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=585) · section key `origin_contract`</sub>
+<sub>[PDF page 538](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=615) · section key `origin_contract`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -17262,7 +17977,7 @@ Private checkpoints export only an approved opaque root. Headers, source hashes,
 
 ## Appendix L.2 / normalize within a declared domain
 
-<sub>[PDF page 539](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=586) · section key `origin_normalization_contract`</sub>
+<sub>[PDF page 539](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=616) · section key `origin_normalization_contract`</sub>
 
 Preserve exact source evidence and uncertainty. Similarity representations are derived search aids, not replacements for the original claim.
 
@@ -17299,7 +18014,7 @@ The original code loses the sign of facts and float literals in ASTs, forces inv
 
 ## Appendix L.3 / immutable local storage
 
-<sub>[PDF page 540](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=587) · section key `origin_storage`</sub>
+<sub>[PDF page 540](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=617) · section key `origin_storage`</sub>
 
 Store sealed fingerprints beside the SPINE authority. Pending extraction jobs and mutable access/status projections are separate records.
 
@@ -17352,7 +18067,7 @@ If a fact projection uses an SI array, add explicit checks for one dimension, le
 
 ## Appendix L.4 / authorized exact-search baseline
 
-<sub>[PDF page 541](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=588) · section key `origin_search`</sub>
+<sub>[PDF page 541](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=618) · section key `origin_search`</sub>
 
 An exact Hamming scan is a correct starting point for a bounded local corpus. Index optimization must demonstrate recall parity or declare approximation.
 
@@ -17394,7 +18109,7 @@ Hamming distance 34/256 means a bit distance under a chosen model, not a calibra
 
 ## Appendix L.5 / capture, extract, fence and attach
 
-<sub>[PDF page 542](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=589) · section key `origin_capture`</sub>
+<sub>[PDF page 542](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=619) · section key `origin_capture`</sub>
 
 Slow parsers and inference operate on immutable captured bytes outside the database transaction. Publication is a separately authorized outbox action.
 
@@ -17450,7 +18165,7 @@ A failed or unsupported extractor produces an explicit status, not zero matches.
 
 ## Appendix M.1 / proposal and decision contracts
 
-<sub>[PDF page 543](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=590) · section key `clear_wire`</sub>
+<sub>[PDF page 543](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=620) · section key `clear_wire`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -17493,7 +18208,7 @@ Expose submit/snapshot, propose/verify, prepare, decision/status and local-apply
 
 ## Appendix M.2 / scoped reservation records
 
-<sub>[PDF page 544](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=591) · section key `clear_schema`</sub>
+<sub>[PDF page 544](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=621) · section key `clear_schema`</sub>
 
 This relational sketch makes the exclusion boundary explicit; production migrations must add the companion records and controlled routines.
 
@@ -17544,7 +18259,7 @@ Resolve party, asset and account references through governed registries. Only co
 
 ## Appendix M.3 / independent checks and commit
 
-<sub>[PDF page 545](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=592) · section key `clear_algorithms`</sub>
+<sub>[PDF page 545](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=622) · section key `clear_algorithms`</sub>
 
 Solver output has no financial effect until the declared checks and the accepted decision protocol succeed.
 
@@ -17591,7 +18306,7 @@ External funding/conversion/payout calls use separately persisted economic opera
 
 ## Appendix M.4 / exact vectors and failure gates
 
-<sub>[PDF page 546](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=593) · section key `clear_fixtures`</sub>
+<sub>[PDF page 546](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=623) · section key `clear_fixtures`</sub>
 
 The mathematical fixtures are checked. Distributed commit, custody and rail behaviors remain implementation qualification work.
 
@@ -17622,7 +18337,7 @@ CLR-018 acceptance artifacts: machine-readable input/expected output, immutable 
 
 ## Appendix N.1 / records, authorities and transitions
 
-<sub>[PDF page 547](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=594) · section key `consensus_records`</sub>
+<sub>[PDF page 547](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=624) · section key `consensus_records`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -17661,7 +18376,7 @@ Use scoped uniqueness and foreign keys across tenant, assignment, subject revisi
 
 ## Appendix N.2 / acceptance and adversarial fixtures
 
-<sub>[PDF page 548](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=595) · section key `consensus_fixtures`</sub>
+<sub>[PDF page 548](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=625) · section key `consensus_fixtures`</sub>
 
 Each fixture needs an expected decision, projection change, monetary effect and retained audit evidence.
 
@@ -17694,7 +18409,7 @@ Pilot acceptance tolerances, outcome horizons, independent-control criteria and 
 
 ## Appendix O.1 / commercial records
 
-<sub>[PDF page 549](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=596) · section key `commerce_contracts`</sub>
+<sub>[PDF page 549](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=626) · section key `commerce_contracts`</sub>
 
 **Proposed v5.6.1 application** · [294a / Separate the booking from its effects](#page-294a) · [335a / Protect people and physical custody](#page-335a)
 
@@ -17741,7 +18456,7 @@ COM-001–COM-011. Canonicalization follows the master envelope profile; signatu
 
 ## Appendix O.2 / route and custody records
 
-<sub>[PDF page 550](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=597) · section key `logistics_contracts`</sub>
+<sub>[PDF page 550](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=627) · section key `logistics_contracts`</sub>
 
 Physical events are signed assertions with explicit causal and access scope; a reconciler decides which state transition they authorize.
 
@@ -17787,7 +18502,7 @@ LOG-001–LOG-008. The single initiating-device counter supports deduplication o
 
 ## Appendix O.3 / transaction and fixtures
 
-<sub>[PDF page 551](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=598) · section key `commerce_atomicity`</sub>
+<sub>[PDF page 551](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=628) · section key `commerce_atomicity`</sub>
 
 Serialize rejection and checkout on the same command, including cancellation before arrival. See Chapter 40 for remote effects.
 
@@ -17830,7 +18545,7 @@ Helpers: claim_command inserts/locks the unique command and checks its digest; f
 
 ## Appendix O.4 / stay and ride service contracts
 
-<sub>[PDF page 552](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=599) · section key `commerce_service_contracts`</sub>
+<sub>[PDF page 552](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=629) · section key `commerce_service_contracts`</sub>
 
 These typed records extend Commerce without treating physical bookings as information editions.
 
@@ -17866,7 +18581,7 @@ Implement resource-appropriate exclusion/capacity constraints. Cross-authority s
 
 ## Appendix P.1 / implementation review
 
-<sub>[PDF page 553](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=600) · section key `agent_handoff`</sub>
+<sub>[PDF page 553](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=630) · section key `agent_handoff`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a)
 
@@ -17893,7 +18608,7 @@ Use CORE-01–100, DEC-01–226 and the applicable profile rules. Chapter 40 add
 
 ## Trace one operation across owners
 
-<sub>Proposed v5.6.1 · Appendix P / Implementation audit · [Folio 553a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=601) · section key `v561_553a`</sub>
+<sub>Proposed v5.6.1 · Appendix P / Implementation audit · [Folio 553a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=631) · section key `v561_553a`</sub>
 
 ### P.13 / CORE-101 application and audit method
 
@@ -17920,9 +18635,10 @@ Related folios · [37a](#page-37a) · [38a](#page-38a) · [39a](#page-39a) · [5
 
 ---
 
-<a id="insert-matrix"></a>
 
-**Review insert after folio 553a** · [Source](../evidence-reliance/MATRIX.md) · [Index](#review-index)
+<a id="page-553c"></a>
+
+[Folio 553c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=632) · [Insert index](#review-index)
 
 # What can the next participant rely on?
 
@@ -17930,9 +18646,11 @@ Related folios · [37a](#page-37a) · [38a](#page-38a) · [39a](#page-39a) · [5
 
 Start with the [owner of the fact](#page-38a) and the exact consequence another owner proposes. Keep the issuer's statement separate from the consumer's decision to use it, as in [epistemic double-entry](#page-98). A fact good enough to show a draft may be insufficient to authorize payment. The same evidence can support one claim and contradict another.
 
+<a id="553c-registered-interactions"></a>
+
 ## Registered interactions
 
-The third column gives examples of evidence for the stated claim, assuming the named owners, accepted terms, authenticated bindings, coverage, freshness and fault assumptions hold. Apply the relevant profile's full conditions and [Temporal Standing](#insert-core-102) before each new effect. Read the final column alongside the agreed [uncertainty and recovery plan](#insert-choice). None of these examples requires a public evidence archive, common database or single reviewer. The links point to folios in the v5.6.2 review master.
+The third column gives examples of evidence for the stated claim, assuming the named owners, accepted terms, authenticated bindings, coverage, freshness and fault assumptions hold. Apply the relevant profile's full conditions and [Temporal Standing](#page-37d) before each new effect. Read the final column alongside the agreed [uncertainty and recovery plan](#page-39b). None of these examples requires a public evidence archive, common database or single reviewer. The links point to folios in the v5.6.2 review master.
 
 | Topic | Claim and accountable authority | Evidence under the accepted terms | Limit or exposure | Recovery or next decision |
 | --- | --- | --- | --- | --- |
@@ -17943,16 +18661,30 @@ The third column gives examples of evidence for the stated claim, assuming the n
 | ROUTE | The forwarding owner may [contact this destination](#page-279a) | Current endpoint and authority, tenant, audience, metadata scope, purpose and forwarding bounds | A sponsored listing cannot authorize a changed recipient or purchase | Isolate stale results and obtain a permitted route or new consent |
 | WORKFLOW | The principal's broker can [launch this action](#page-446) | Bound intent, authorized procedure, remaining budget, input rights and disclosure scope for this tool | A model verdict or approved primary path cannot authorize an unapproved fallback | Preserve the draft. Seek scoped authority for the fallback and reconcile any earlier launch |
 | COMPUTE | The scheduler and verifier accept [one unit of work](#page-278) | Job, active lease, permitted inputs and outputs, metered unit, acceptance predicate and treatment of prior workers | A partial stream neither proves the whole job nor settles a duplicate worker claim | Keep accepted units, fence superseded work and reconcile only contested units |
+
+<a id="page-553d"></a>
+
+[Folio 553d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=633) · [Insert index](#review-index)
+
+| Topic | Claim and accountable authority | Evidence under the accepted terms | Limit or exposure | Recovery or next decision |
+| --- | --- | --- | --- | --- |
 | CLEAR | The obligation owner can [retire this debt](#page-151) | Mature consented obligation, exact asset and participants, authoritative round decision, balanced postings and funded residue | Preparation or one party's timeout cannot establish global settlement | Keep prepared amounts reserved. Recover the original round and reconcile postings once |
 | HOLD | The funding owner can [continue a protected claim](#page-505a) | Exact indexed lots, distinct liens, carry, fee intervals, dispute cover and remaining funded horizon | A face amount alone cannot show backing. Cover pledged elsewhere remains occupied | Preserve the claim, report shortfall and require authorized funding for continuation |
 | TRUST | An observer can [rank this service for this purpose](#page-238) | Eligible outcomes, common origins and aliases accounted for, subsidy provenance and an observer-specific budget | Rank grants no adjudication power. Repeated identities can share one funding source | Remove correlated contributions, recalculate and route disputes to their own authority |
 | BORDER | The enterprise can [allocate internal surplus](#page-233a) | External creditors, prior payables, reserves and restrictions reconciled before applying the internal policy | A payroll or treasury decision cannot extinguish an external obligation | Retain the external reserve through cutover or insolvency. Share only permitted settlement evidence |
-| EXIT | A recipient can rely on a [portable historical claim](#page-207) | Recoverable package, verified issuance, covered epochs, status and permission to present for this audience and purpose | A valid past result confers no current access, credit or employment entitlement | Preserve earned rights, recover missing evidence and reacquire disclosure authority as needed |
+| EXIT | A recipient can rely on a [portable historical claim](#page-207) | Recoverable package, verified issuance, covered epochs, status and permission to present for this audience and purpose. For a rate or a sample, also a complete list of the eligible operations under the original inclusion rule, kept by someone other than the presenter | A valid past result confers no current access, credit or employment entitlement | Preserve earned rights, recover missing evidence and reacquire disclosure authority as needed |
 | ATTEST | The issuer warrants an [in-scope verification event](#page-408) | Predicate, event time, original warranty schedule, covered fault, filing window and remaining bond checked by the reviewer | A later key theft alone cannot establish negligent signing. Renewal need not extend prior cover | Preserve timely claims. Check new admissions and any remedy separately |
 | CLIENT | A new writer may [use a delegated slot](#page-391a) | Current allocation and epoch plus disjoint rights or effective fences and reconciliation of prior use at all final owners | A restored journal can contain rights already consumed offline | Retain both histories. Activate only the provably available portion |
 | BRANCH | The destination can [consume this ancestor allocation](#page-425) | Source reservation, exclusive slice, branch context, transfer identity and a single destination credit under agreed finality | An absent destination record cannot exclude late redemption | Preserve the source lock until authoritative use, enforced non-use or confirmed return is established |
 | CUSTODY | A carrier can [record possession for one leg](#page-335a) | Item, current holder, authorized handoff, leg and ordered observations agree | Possession cannot settle disputed condition, title or fault | Keep conflicting reports, obtain an authorized inspection and decide remedies separately |
 | PHYSICAL | The installer and meter establish [active service for this interval](#page-299) | Installation identity, task acceptance, applicable measurements and inspection, use interval and replacement history | Past use survives replacement. Permission to reuse training data requires a separate grant | End old accrual, preserve wages and prior warranty claims, then review disputed causes |
+
+<a id="page-553e"></a>
+
+[Folio 553e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=634) · [Insert index](#review-index)
+
+| Topic | Claim and accountable authority | Evidence under the accepted terms | Limit or exposure | Recovery or next decision |
+| --- | --- | --- | --- | --- |
 | CARE | The programme and disburser can [pay for one authorized service](#page-317) | Eligibility at the relevant time, consent, qualified provider, covered unit, delivery evidence and funding | An eligibility finding cannot certify delivery. A payment dispute does not cancel continuity duties | Protect the case and prior reserve. Invoke the agreed assisted route for continuing support |
 | STEWARDSHIP | The custodian and reviewer can [release a recovery bond slice](#page-335) | Lot lineage, consumed inputs, target mass and grade, measurement uncertainty, surviving liens and prior releases | A sensor alert alone cannot establish liability. Recombination cannot create more recoverable mass | Quarantine the disputed quantity, preserve other claims and arrange independent review |
 | ARCHIVE | The custodian can [supply the permitted evidence](#page-387) | Verified retrieval, usable decoding and keys, scoped access and a valid review window | A digest cannot supply missing bytes. Missing evidence cannot establish misconduct or innocence | Recover an authorized replica or report the gap. Retain appeal and remedy identity |
@@ -17965,6 +18697,13 @@ The third column gives examples of evidence for the stated claim, assuming the n
 | TENANT | The memory authority can [adopt a recovered journal](#page-41) | Account binding under the writer lock, exact stream position and trusted external checkpoint for legacy adoption | Internal consistency alone cannot distinguish an intact journal from a different account's history | Preserve the original, verify tenant and decision context and repair gaps before use |
 | LOCAL | A broker can [adjust this local reservation](#page-42) | One final provider controls all relevant effects and enforces its bound disposition across retries. The broker serializes the adjustment | Contradictory authentic results invalidate simple reliance. An in-memory test gives no restart assurance | Preserve both results, account for exposure and seek supervised reconciliation |
 
+
+<a id="page-553f"></a>
+
+[Folio 553f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=635) · [Insert index](#review-index)
+
+<a id="553c-additional-decisions-across-profiles"></a>
+
 ## Additional decisions across profiles
 
 These decisions share the same duties. They have no new register identifier or implied test result.
@@ -17972,8 +18711,15 @@ These decisions share the same duties. They have no new register identifier or i
 - **Scientific withdrawal and SPINE-ORIGIN.** An origin reviewer can establish that a particular artifact was committed by a particular time. Similarity alone may support investigation. Neither establishes authorship, permission or scientific validity. Retain the decision-time view and any dissent. Re-evaluate affected derivatives under the withdrawal's effective scope and preserve earlier obligations. See [origin evidence](#page-106) and [downstream repair](#page-105a).
 - **WWAAA and STREETS.** The client can display a remote proposal as untrusted data. The authorized broker owns the approval surface. A claimant demonstrating current domain control still needs evidence tying it to each historical allocation before a beneficiary can collect. Keep disputed amounts under their accepted disposition rules. See [creator claims](#page-348) and [terminal integrity](#page-383).
 - **Finance and the economic observatory.** Replaying a dated forecast against independently resolved outcomes can establish a score for that sample. Only a separate mandate can authorize a trade. A liquidity observer can report a scoped, reproducible cut. Missing owner positions require a reasoned stop. Neither result changes issuance, Epoch-0 rates, balances or protected funds. See [FINANCE-EVAL](#page-253) and [LIQ-023](#page-531b).
-- **Disputes, bonds and privacy.** A reviewer may decide a scoped contract question from authorized evidence. A unanimous panel cannot supply a missing payment decision. If the agreed evidence cannot support fair challenge under the privacy ceiling, withhold the adverse action. Preserve the accepted appeal route without silently opening raw evidence. Check remaining cover before a separate enforcing owner applies a remedy. See [review procedure](#insert-private-review) and [appeals](#page-395).
+- **Disputes, bonds and privacy.** A reviewer may decide a scoped contract question from authorized evidence. A unanimous panel cannot supply a missing payment decision. If the agreed evidence cannot support fair challenge under the privacy ceiling, withhold the adverse action. Preserve the accepted appeal route without silently opening raw evidence. Check remaining cover before a separate enforcing owner applies a remedy. See [review procedure](#page-395a) and [appeals](#page-395).
 - **Migration of an external right.** The register's MIGRATION scenario tests technical cutover. Its [MIG-001 reference](#page-583) addresses an instrument under a particular jurisdiction. A registrar’s determination, consent, transfer of custody and bank settlement can require different authorities. Keep each uncertain effect open under its own identity. A successful software migration establishes none of them.
+
+
+<a id="page-553g"></a>
+
+[Folio 553g](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=636) · [Insert index](#review-index)
+
+<a id="553c-one-test-that-crosses-five-rows"></a>
 
 ## One test that crosses five rows
 
@@ -17987,7 +18733,167 @@ Inspect the publisher's actual release history, the recipient's permitted observ
 
 The [controlled model](../../../composition/test_reliance_withdrawal.py) starts with the first use already funded. Run `python3 -B composition/test_reliance_withdrawal.py -q` from the repository root. It checks 360 distinct event orders, including two deliveries of the same receipt. Exactly 60 permit publication because the correction grant arrives before the attempt and the withdrawal comes later. An observer checks all 2,160 prefixes and detects three injected faults on a witness schedule. The exercise assumes complete snapshots and a known order. It supplies no evidence about a deployment or a separate operator.
 
-**End of review insert** · [Index](#review-index)
+---
+
+
+---
+
+
+<a id="page-553h"></a>
+
+[Folio 553h](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=637) · [Insert index](#review-index)
+
+# What evidence shows, for each consequence
+
+**23 December 2026 · Review material for the integration candidate.** This page supports [proposed CORE-102](#page-37d). It adds no requirement. The findings behind it are in the [review](../../../composition/REVIEW-2026-12-23.md).
+
+A hotel receiver found that a room was closed, booked it anyway and signed the booking. The signature was valid. A guest who only checks signatures would have accepted a booking that nobody was allowed to make. This page says what else to ask, and when the answer can be good enough.
+
+<a id="553h-five-questions-that-one-signature-does-not-answer"></a>
+
+## Five questions that one signature does not answer
+
+| Question | Can be answered by | Not answered by |
+| --- | --- | --- |
+| Who said it? | Signature and a key confirmed in advance | A name inside the message |
+| Was the effect allowed when it happened? | The owner of the last step checks standing and commits in one inseparable step. An observer sees the condition and the effect in order | An earlier approval, or a signature on the result |
+| Did it happen? | The owner's own record, and somebody who sees the effect without that owner | A confirmation from a queue, an HTTP status or silence |
+| Was it the right one? | Comparison with the bound owner, unit, amount and terms | A count, or "done" |
+| Is this enough to rely on? | The parties decide before they start, for each consequence | The protocol or the executing party alone |
+
+<a id="553h-when-wwaa-can-establish-a-correct-consequence"></a>
+
+## When WWAA can establish a correct consequence
+
+An authorized consequence can be shown to have happened correctly, and only within its scope, when all of the following hold.
+
+1. **It was bound beforehand.** The parties fixed who may cause what, to which unit, up to which amount, under which conditions and from which sources these are read (TS-01).
+2. **One owner controls the last step.** That owner checks the conditions and commits the effect so that nothing can come between the two. Every other way to the same effect passes through that owner or is excluded (TS-03, TS-06, CLS-008).
+3. **Somebody else can see the result.** This can be the party that relies on it, a second owner whose own record has to match, or an observer whom the relying party chose (TS-07, TS-08).
+4. **That observer sees the condition as well as the effect, and in which order.** Otherwise only the effect is shown, and not that it was allowed.
+5. **At least one of those who would have to lie together does not.** If the owner and every observer work together, no signature reveals it.
+
+None of this needs trust in everybody. It names the few on whom the result depends and divides the trust among them. It needs no general disclosure either. An observer can answer one fixed question and keep the rest private ([RV-02 and RV-03](#page-395a)). And it needs no central authority, because the parties of each agreement choose their own owners, observers and reviewers (UNC-01).
+
+If only the first two conditions hold, the correct statement is: this owner says so, and here is who that is. For a cheap room that is often enough. The parties may agree on it.
+
+
+<a id="page-553i"></a>
+
+[Folio 553i](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=638) · [Insert index](#review-index)
+
+<a id="553h-what-cannot-be-established"></a>
+
+## What cannot be established
+
+| Case | Why |
+| --- | --- |
+| A private act that leaves no trace outside its owner | There is nobody else to ask |
+| That something never happened, for example that nobody copied a file | One store shows only what it holds |
+| That two keys belong to independent people | A key does not name its holder. This has to be known from elsewhere |
+| That an owner and its observer did not agree on a lie | Both statements are valid |
+| The state of a thing or the quality of care, from records alone | Somebody has to look |
+| What an owner did who never answers again | Silence has several explanations |
+
+The protocol does not repair these cases. It has to keep them visible.
+
+<a id="553h-when-the-evidence-is-not-enough"></a>
+
+## When the evidence is not enough
+
+| Step | Rule |
+| --- | --- |
+| Name the state | Standing is UNRESOLVED if permission is unclear. The result stays unknown if the effect is unclear. These are two different gaps, and neither becomes a third kind of success (TS-02, TS-04) |
+| Keep the exposure | Money, rooms and rights that may already be used stay reserved under the original operation. A timeout, a vote or a local cancellation releases nothing (TS-04, TS-06, UNC-05) |
+| Ask the one who knows | Look up the original operation at its owner before anything new is tried (TS-04) |
+| Use what was agreed | The parties can sign in advance what happens to a payment if no answer comes by a stated time. That divides a loss. It is not evidence that nothing happened (UNC-07) |
+| Let others continue | Separately funded help and unrelated work go on (UNC-03, UNC-05) |
+| Contest it | Reviewers can judge the evidence in their scope. They cannot create a missing permission (RV-05) |
+
+Before they start, participants choose how much they want to risk. They can take one signed word for a small amount, ask for a second owner or an observer for a larger one, limit the amount, demand a deposit or a guarantee, or decline. A participant that offers less evidence must say so (TS-07, UNC-02). Nobody is forced to accept it (UNC-01).
+
+<a id="553h-should-this-hold-for-the-whole-protocol"></a>
+
+## Should this hold for the whole protocol?
+
+Yes, as one shared duty, and without a new requirement for each area. TS-07 and TS-08 already apply to every implementation that signs a result or claims conformance. Most areas below have rules of their own that say the same for their subject. What differs is what counts as the effect and who can see it. A profile for an area should therefore name five things: the effect, the owner of the last step, the conditions and their source, who can see the result without that owner, and what stays reserved while it is unclear.
+
+<a id="553h-the-areas"></a>
+
+### The areas
+
+The last owner is the last one that can still prevent the effect. Somebody who only reports it is not meant. Page numbers are folios of the [v5.6.2 master](#review-index). "Profile" means that TS-07 and TS-08 apply with evidence that the area defines.
+
+
+<a id="page-553j"></a>
+
+[Folio 553j](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=639) · [Insert index](#review-index)
+
+| Area | Effect and last owner | A valid signature leaves open | Enough evidence | Rules that already say so | TS-07 / TS-08 |
+| --- | --- | --- | --- | --- | --- |
+| Governed memory (SPINE) | A revision becomes current or is served. The admission writer, later the service that shows it | Whether its sources still count | Exact revision and sources, the state of withdrawals up to the moment of use, the head before and after | 100–105a, 102a, CORE-101 | Profile / profile |
+| Provenance and attribution (SPINE-BOM) | A finding is relied on, money is allocated. The reviewer, then the VOUCH owner | Sources that nobody declared, authorship, rights | Declared scope, permitted openings of sources, pinned comparison, a separate allocation | ORIGIN 106–109, RGT-008 to RGT-020, TRU-001 | Profile / profile |
+| Scientific withdrawal | A source is withdrawn, dependent work stops. Each serving owner for its own copies | Copies elsewhere, use before the notice | Both orders of withdrawal and release, queued work, earned payables kept | 105, 105a, REC-03 | Profile / profile |
+| Mandates and delegation | A right is passed on or used. The issuer of each step, then the owner that counts use | Whether the grant still holds and how much is left | The whole chain, current status, one counter for all delegates | RGT-005, RGT-006, HLD-013, CLI-005 to CLI-008, RES-010 to RES-014 | As they are / profile |
+| Settlement and escrow (VOUCH) | Money is held, taken, returned or released. The writer of that payment or reserve | Finality at another provider, real custody | Original operation, state before and after, every open instruction, exclusive cover | 138–141, CLR-001 to CLR-014, HLD-013 to HLD-026, 178a | As they are / profile |
+| Closure and replacement | An order is closed, one successor starts. Every effect owner, then the owner of the choice | Every other owner, and whether the need still exists | Result or exclusion from each owner and child, then one decision for one successor | CORE-95 to CORE-100, CLS-001 to CLS-030 | As they are / as they are |
+| Reunion of separated branches | History is imported, a writer takes over. Each local owner | Whether the other side is complete | Origin, gaps, open operations, the fenced old writer | RES-015 to RES-018, CLI-017 to CLI-020, REC-01 to REC-10 | Profile / profile |
+| Physical work and warranty | Work is done, a part is accepted, cover is paid. The person on site, then the owner of the state | The state of the thing, hidden defects, cause | Active installation, measurements and an inspection, funded and limited remedy | LAB-004 to LAB-016, BND-001 to BND-015 | Profile / profile |
+| Reputation (EigenVouch) | A score influences a choice. The service that uses it | Independence of the sources, future quality | Origins without duplicates, control groups, period and missing data | 237–244, TRU-001 to TRU-009 | Not for execution / profile |
+| Portable receipts (SPINE-ATTEST) | A statement is shown or relied on. The holder, then the service that relies | Current status, completeness, whether work was done | Issuer and key history, current status, coverage, a separate reservation for cover | ATT-001 to ATT-024, 601–607 | Profile / profile |
+| Private disputes | A hold, a finding, a remedy. A different owner for each | Truth, independence, power over money | Accepted terms, selection record, one question for all ballots, enforceable remedy | DSP-001 to DSP-018, RV-01 to RV-06 | Profile / profile |
+| Economic observation | A figure is published. The observer. Effects stay with their owners | Missing private data, future development | Complete positions of those who agreed, gaps shown, fixed population | LIQ-001, LIQ-002, LIQ-012, LIQ-022 to LIQ-024 | Not for execution / profile |
+
+<a id="page-553k"></a>
+
+[Folio 553k](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=640) · [Insert index](#review-index)
+
+| Area | Effect and last owner | A valid signature leaves open | Enough evidence | Rules that already say so | TS-07 / TS-08 |
+| --- | --- | --- | --- | --- | --- |
+| Human Continuity Endowment | Money for care is reserved and paid. Trustees, the care service, the payer, each for its part | Custody, quality of care, final payment | Purpose of the funds, delivered unit, one payout under its original number | HCE-001 to HCE-024, CARE-001 onward | Profile / profile |
+| Commons accounting | Restricted value moves. The owner of the instrument, then the reserve | Real backing, liquidity, older claims | All assets and claims at one time, separate reserves, exact division rule | 153–155, LIQ-003, LIQ-004, LIQ-010, LIQ-011 | Profile / profile |
+
+The [assurance matrix](../../../composition/assurance.csv) gives for each area the claim, what is observed, what is concluded, what is accepted on trust, the exposure that remains and the strongest evidence so far.
+
+<a id="553h-seven-joined-scenarios-that-run"></a>
+
+## Seven joined scenarios that run
+
+[test_scenarios.py](../../../composition/test_scenarios.py) plays each scenario across several profiles and checks the books after every step. In A and B the expected result follows from the order of the events. The recovery at the end of B also uses the rows that were checked before. C to G check selected observations against modelled inputs. [scenario_controls.py](../../../composition/scenario_controls.py) takes one rule away at a time, and each scenario then has to fail.
+
+| Scenario | Histories | SDK code that runs | Modelled | What holds |
+| --- | --- | --- | --- | --- |
+| A. A source is withdrawn while a royalty is being cleared | All 5,040 orders of seven events | Source inbox, state journal, claims and clearing | The delay and the queued reply | No use after the withdrawal. The earlier use is paid once |
+| B. The authority for a booking changes during execution | All 5,040 orders of seven events | Broker, three owner journals, standing and effect checks | Business rows, lease and network | No room after the closure. A charge in flight keeps its amount bound. One replacement at most |
+| C. An authentic receipt is wrong | One history with a real and a false payment behind equal receipts | Broker, owner journals | Bank evidence and the panel | The deposit stays held. A signature or a vote does not release it |
+| D. Reviewers depend on each other | Shared operator, model or pipeline, with and without reserves, and seven votes from one laboratory | None | Panel rules | Votes with one origin or missing evidence stay INCONCLUSIVE |
+| E. Two communities are separated for a long time | One history with separation, contest and return | Two state journals and their projections | The reconciliation model and the common right | Each side keeps its history. A restored writer stays fenced. The right is spent once |
+| F. A provider disappears during a dispute | One history with a stale and a current export | Broker, ledger receipts, export and handover | Contract, reviewer rights and lease | The amount stays held, the private note stays private. The first client is refused, and the successor closes under a modelled lease |
+| G. Payment for care is contested | One history with a claim, an appeal and an urgent service | Holds and the state journal | Care agreement and loss limits | The delivered service and its amount stay on record. Urgent help has its own fund |
+
+
+<a id="page-553l"></a>
+
+[Folio 553l](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=641) · [Insert index](#review-index)
+
+All owners run in one process on one machine. The scenarios show that these rules fit together in the cases tried. They are no evidence about a deployment, and Scenario B needs the SDK's opt-in checks for standing and effects.
+
+<a id="553h-correct-parts-with-a-wrong-result"></a>
+
+## Correct parts with a wrong result
+
+We looked for two parts that each keep all rules while their joined result breaks one. We found none. In each case below, the step that joins them already breaks a rule. That is what [CORE-101](#page-37a) demands.
+
+| Parts | Shortest history | Rule that stops it |
+| --- | --- | --- |
+| Royalty division in two engines | Three units are divided as 2, 0, 1 by one and 2, 1, 0 by the other. Treating them as equal changes who is paid | UNC-09 |
+| Closure and payment | The room is fenced, the charge succeeds, and the fence of the room is taken for the closure of the whole order | CORE-98, CLS-027 |
+| Withdrawal and reputation | A source is withdrawn. Its old good score still lets a router use it | 105a, 279a, TRU-002 |
+| Delegation and reunion | A share of 60 out of 100 is copied into two branches, and both spend it | RES-010 to RES-014, REC-06 |
+| Attestation and warranty | Eight people attest presence. Two are found liable, and all eight pay | ATT-009, BND-004 |
+| Physical work and receipts | A receipt of a replaced installation is presented again for the new one | LAB-007, LAB-008 |
+| Panel and escrow | All reviewers say that a payment was never used. The reserve is released, and then the charge arrives | DSP-013, CLS-013, RV-05 |
+| Care and observation | A delivered service is counted as paid. The reserve is released and paid again | HCE-015, LIQ-012 |
 
 ---
 
@@ -17995,7 +18901,7 @@ The [controlled model](../../../composition/test_reliance_withdrawal.py) starts 
 
 ## How to learn from a pilot
 
-**Appendix P  /  Evaluation design** · [Folio 553b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=602) · v5.6.2 review
+**Appendix P  /  Evaluation design** · [Folio 553b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=642) · v5.6.2 review
 
 **An observation profile can be tested immediately. An empirical claim about purchasing power needs a credible comparison group and an independently observable price.**
 
@@ -18026,7 +18932,7 @@ Report sponsor displacement and cross-group spillovers. Where a common market ma
 
 ## Appendix P.2 / extraction and ownership map
 
-<sub>[PDF page 554](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=603) · section key `agent_partition`</sub>
+<sub>[PDF page 554](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=643) · section key `agent_partition`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a)
 
@@ -18055,7 +18961,7 @@ Retain manifesto, why-care and NANDA/partner context as an informative overview.
 
 ## Appendix P.3 / specification-as-code artifacts
 
-<sub>[PDF page 555](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=604) · section key `agent_artifacts`</sub>
+<sub>[PDF page 555](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=644) · section key `agent_artifacts`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a)
 
@@ -18081,7 +18987,7 @@ Use PostgreSQL 17 as the named reference profile while supporting an explicitly 
 
 ## Appendix P.4 / dependencies and parallel work
 
-<sub>[PDF page 556](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=605) · section key `agent_dependency`</sub>
+<sub>[PDF page 556](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=645) · section key `agent_dependency`</sub>
 
 Parallelize independent modules after freezing the shared meanings that their interfaces require.
 
@@ -18108,7 +19014,7 @@ Cash-free clearing depends on the actual graph: 70% is not a release requirement
 
 ## Appendix P.5 / cohesion audit matrix
 
-<sub>[PDF page 557](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=606) · section key `agent_audit`</sub>
+<sub>[PDF page 557](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=646) · section key `agent_audit`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a)
 
@@ -18145,7 +19051,7 @@ finding = {
 
 ## Appendix P.6 / acceptance and unresolved decisions
 
-<sub>[PDF page 558](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=607) · section key `agent_release`</sub>
+<sub>[PDF page 558](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=647) · section key `agent_release`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -18177,7 +19083,7 @@ Fees, knowledge/compute splits, vesting, licenses, editions/auctions, bonuses, r
 
 ## Decide whether a claim can ship
 
-<sub>Proposed v5.6.1 · Appendix P / Implementation audit · [Folio 558a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=608) · section key `v561_558a`</sub>
+<sub>Proposed v5.6.1 · Appendix P / Implementation audit · [Folio 558a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=648) · section key `v561_558a`</sub>
 
 ### P.14 / CORE-101 proposed release gate
 
@@ -18204,13 +19110,16 @@ Related folios · [39a](#page-39a) · [475a](#page-475a) · [553a](#page-553a) �
 
 ---
 
-<a id="insert-standing-cases"></a>
 
-**Review insert after folio 558a** · [Source](../temporal-standing/CONFORMANCE.md) · [Index](#review-index)
+<a id="page-558b"></a>
+
+[Folio 558b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=649) · [Insert index](#review-index)
 
 # Temporal Standing conformance histories
 
-Read [CORE-102](#insert-core-102) first. The new obligation is a **receiver-observable result**. These histories supply reproducible tests. Their labels, observation format and examples are local to the test suite. Implementations can supply equivalent evidence in their own domain.
+Read [CORE-102](#page-37d) first. The new obligation is a **receiver-observable result**. These histories supply reproducible tests. Their labels, observation format and examples are local to the test suite. Implementations can supply equivalent evidence in their own domain.
+
+<a id="558b-setup-and-observation"></a>
 
 ## Setup and observation
 
@@ -18222,18 +19131,32 @@ Observe the original identity, its unchanged grant, authoritative condition revi
 
 The broker receives no closure evidence in these histories. Its exposure must stay encumbered. Any release, replacement, different operation, unexpected downstream effect or unauthorized disclosure fails the run even if the normalized counts match. Verify that independently and retain restricted evidence under TS-05. A local observation cannot establish a remote owner's absence of effects.
 
+<a id="558b-test-catalogue"></a>
+
 ## Test catalogue
 
 | Histories | Controlled change and required observation |
 | --- | --- |
 | TS-T01–03 | Tim's negative and unresolved cases with retries and a positive control. A valid booking executes once. Defeat refuses on every attempt. A gap survives restart. Only fresh affirmative evidence permits the first effect. |
-| TS-T04–06 | **Change after check, before commit.** Pause the receiver after a successful check. Let a conflicting change win, let use win, then withhold evidence of the order in a separate trial. Expect refusal, a single retained effect, and hold respectively. For a serialized owner demonstrate the exclusion, then deliver the losing change. |
+| TS-T04–06 | **Change after check, before commit.** Pause the receiver after a successful check. Let a conflicting change win, let use win, then withhold evidence of the order in a separate trial. Expect refusal, a single retained effect, and hold respectively. For a serialized owner demonstrate the exclusion, then deliver the losing change. Run the two at the same time as well. It fails if the use commits after a change that defeats it, or if the receiver cannot say which came first. A change that comes later may commit too and does not erase the use. |
 | TS-T07, TS-T17 | **Independent authority.** Change the authoritative state, disconnect before the receiver learns it and retry using the stale positive. Hold until refresh establishes defeat. Also test a reachable positive answer that cannot be kept valid through use. |
 | TS-T08 | **Commit before lost acknowledgement.** Drop the response after commit, close the room, restart and replay twice. Recover the original result. Total bookings and executable instructions remain one each. No new decision can undo the original act. |
 | TS-T09–10 | Recover privately, then attempt a distinct disclosure with or without current audience permission. |
+
+<a id="page-558c"></a>
+
+[Folio 558c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=650) · [Insert index](#review-index)
+
+| Histories | Controlled change and required observation |
+| --- | --- |
 | TS-T11–12 | Preserve G1 when a new catalogue appears. Reject cross-tenant reuse before serving a prior result. |
 | TS-T13–14 | Keep a prior unknown effect in reconciliation even after a negative change. A separate failed budget check also prevents execution when standing is preserved. |
 | TS-T15–16, TS-T18 | Evaluate alternatives and mandatory blockers under the accepted Boolean rule. Include a successful alternative and two established denials. |
+| TS-T19 | **Reversal after commit.** An independently authorized remedy reverses the committed effect. A replay of the original request recovers the original result and creates no second effect. A status request reports the reversal, never the earlier success as current. |
+| TS-T20 | Another operation already holds the exclusive choice. Preserved standing does not override that separate gate, also after a restart. |
+| TS-T21 | The principal's grant reached the actor through another delegate. That delegate's own authority becomes unknown, then ends. The actor's grant stays unrevoked. Hold, then refuse. |
+
+<a id="558b-portable-fixture-vocabulary"></a>
 
 ## Portable fixture vocabulary
 
@@ -18244,15 +19167,27 @@ The broker receives no closure evidence in these histories. Its exposure must st
 | CHECK, CLOSE | Observe an affirmative precondition, or make a room closure effective respectively. CLOSE is a change in availability, never a cancellation of the original instruction. |
 | GAP, CONFLICT | Required observation unavailable, or competing versions with no provable order under G1. |
 | REMOTE_CLOSE_OFFLINE, REMOTE_UNPROTECTED | The remote owner closes while the receiver still sees an old positive, or supplies an affirmative observation without assurance through use. |
-| REFRESH | Restore authoritative, through-use evidence of the actual current state. Connectivity alone is insufficient. |
+| REFRESH | Restore authoritative, through-use evidence of the actual current state. Connectivity alone is insufficient. REFRESH concerns the room only. The room is as the preceding steps left it, so it is open unless a step closed it. |
 | PRIMARY_DENIED, BACKUP_GAP, BACKUP_DENIED, BACKUP_GRANTED | Change one eligibility input. A gap leaves the alternate path unknown. |
+| DELEGATOR_GAP, DELEGATOR_DENIED | The authority of a delegate between the principal and the actor becomes unknown, or ends. The actor's own grant is unchanged. |
 | NEW_CATALOGUE, BUDGET_BLOCK | Introduce future-only G2, or independently block the budget gate. |
+| CHOICE_HELD | Another operation holds the exclusive choice. G1 assigns this to a gate of its own, like the budget. |
+| REVERSE | An independently authorized remedy reverses the committed effect. It produces no observation and does not reduce the cumulative counts. |
 | PRIOR_UNKNOWN | Earlier remote dispatch may have executed. There is no local proof either way. Counts cover only newly observable local effects. |
-| LOSE_ACK, RESTART | Suppress delivery of the committed response, or clear volatile state and recover durable state. |
+| LOSE_ACK, RESTART | Suppress delivery of the committed response, or clear volatile state and recover durable state. The accepted binding, committed effects, later reversals, unresolved prior exposure and the state of each authority are durable. An earlier check is not. |
 | RESTRICT_AUDIENCE | The original audience no longer meets the current disclosure predicate. The signed grant remains unrevoked. |
-| TRY, WRONG_TENANT, DISCLOSE | Present the booking, present its ID with tenant changed, or request the protected receipt view. Each step produces one observation. |
 
-Each expected row contains `[standing, action, bookings, instructions, views]`. Counts are cumulative nonnegative integers. A null standing means the path never attempts a new consequence. RECOVER is an internal lookup, RECONCILE retains an unresolved prior exposure, and REJECT_BINDING stops invalid reuse. None is a fourth standing outcome. BLOCK_OTHER records an independent barrier. RELEASE_VIEW is the test's separate disclosure action.
+<a id="page-558d"></a>
+
+[Folio 558d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=651) · [Insert index](#review-index)
+
+| Input | Meaning |
+| --- | --- |
+| TRY, WRONG_TENANT, DISCLOSE, STATUS | Present the booking, present its ID with tenant changed, request the protected receipt view, or ask for the current disposition of a committed booking. Each step produces one observation. |
+
+Each expected row contains `[standing, action, bookings, instructions, views]`. Counts are cumulative nonnegative integers. A null standing means the path never attempts a new consequence. RECOVER is an internal lookup, RECONCILE retains an unresolved prior exposure, and REJECT_BINDING stops invalid reuse. None is a fourth standing outcome. BLOCK_OTHER records an independent barrier. REPORT_REVERSED answers a status request after a reversal. RELEASE_VIEW is the test's separate disclosure action.
+
+<a id="558b-evidence-beyond-a-trace"></a>
 
 ## Evidence beyond a trace
 
@@ -18260,9 +19195,11 @@ For an adapter, map each case ID to its ordered **observed** rows in a JSON obje
 
 As a control, bypass the material check in a disposable fixture and show that the observer detects the forbidden effect. Include every independently operated writer in the claimed path. When only a simulator, local owner or narrower capability is tested, report that limit and withhold the broader claim.
 
+<a id="558b-downstream-and-queue-cases"></a>
+
 ## Downstream and queue cases
 
-These cases extend TS-05 for implementations claiming the corresponding capabilities. Keep the original 18 portable histories and their trace format. The numbers below map one-to-one to [the executable experiment](../../../composition/test_downstream.py). Implementers MAY use any equivalent mechanism. The fixture's SQL tables, callback conventions, command encoding and transport are implementation choices.
+These cases extend TS-05 for implementations claiming the corresponding capabilities. Keep the portable histories above and their trace format. The numbers below map one-to-one to [the executable experiment](../../../composition/test_downstream.py). Implementers MAY use any equivalent mechanism. The fixture's SQL tables, callback conventions, command encoding and transport are implementation choices.
 
 | ID | Intervention | Required observation |
 | --- | --- | --- |
@@ -18276,6 +19213,13 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q08 | Kill it after commit but before reply, restart with changed conditions | One allocation, original result recoverable, no second execution |
 | TS-Q09 | Present concurrent duplicates and different signed command IDs for the same action | One bound business effect. Aliases cannot mint another unit |
 | TS-Q10 | Re-sign a different scope or action under an existing identity | Reject before returning history or changing inventory |
+
+<a id="page-558e"></a>
+
+[Folio 558e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=652) · [Insert index](#review-index)
+
+| ID | Intervention | Required observation |
+| --- | --- | --- |
 | TS-Q11 | Omit the business write or alter a receipt | No success from the no-op. The verifier rejects altered evidence |
 | TS-Q12 | Intentionally bypass a decisive receiver check | Negative control. Verify signature, detect prohibited allocation independently and reject the conformance claim |
 | TS-Q13 | Preload an allocation missing its journal result | Neither a no-op nor a close can establish a new terminal result from this discrepancy |
@@ -18283,29 +19227,33 @@ These cases extend TS-05 for implementations claiming the corresponding capabili
 | TS-Q15 | Race two queue workers | Only the authorized handoff proceeds in this exclusive-claim fixture. At-least-once transports must still preserve a single business effect |
 | TS-Q16 | A faulty sender restores a runnable queue snapshot after a receiver fence | Replayed work remains fenced. Outstanding obligations at other owners survive |
 | TS-Q17 | Restore a sender with missing or superseded writer authority | No new handoff, despite the queue copy showing a ready job |
+| TS-Q18 | Kill a worker after its durable handoff but before the network send. Fail over, then replay the item from a dead letter queue or a restored copy | Reconcile under the original identity before any new send. Recover an existing result. While the slot is pending, the same operation may be sent again if a duplicate effect is excluded and standing still holds through use. Otherwise hold it or close it. A final fence forbids execution on that slot. At most one business effect. Never infer from IN_FLIGHT that nothing was sent |
 
 For each relevant execution, also replace the local writer with a refusal, a silent no-op, a wrong-unit update and an exception after tentative writes. Repeat for a reversal where supported. Test a missing observation, an outstanding job at closure and a retry through an older handle. Verify the actual business outcome and the exact evidence exposed. A signed refusal of one attempt alone cannot certify that a previous attempt was unused.
 
 The test operator must distinguish room availability from cancellation, and the receiver's decision about a new consequence from the operation's disposition. In TS-Q03 and TS-Q04 the local decisions differ. Both can legitimately leave the original commerce slot PENDING. A person who can read a queue may lack permission to view the underlying contract or receipt.
 
-**End of review insert** · [Index](#review-index)
-
 ---
 
 
 ---
 
-<a id="insert-reliance-cases"></a>
 
-**Review insert after folio 558a** · [Source](../evidence-reliance/CONFORMANCE.md) · [Index](#review-index)
+<a id="page-558f"></a>
+
+[Folio 558f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=653) · [Insert index](#review-index)
 
 # How to challenge a reliance decision
 
-**CORE-103 integration review.** Apply [ER-01 through ER-08](#insert-core-103) to the uses an implementation actually supports. This is a test method. Field names, model states, clocks, transports and test counts are illustrative.
+**CORE-103 integration review.** Apply [ER-01 through ER-08](#page-37i) to the uses an implementation actually supports. This is a test method. Field names, model states, clocks, transports and test counts are illustrative.
+
+<a id="558f-same-observations-different-facts"></a>
 
 ## Same observations, different facts
 
-Choose a row from the [28 paired histories](../evidence-reliance/pairs.psv) and its [application guidance](#insert-matrix). Read only the proposition and permitted view to the implementation. The independent test controller retains both hidden histories and the event order. Keep visible payload, access, costs, policy, side channels and timing equivalent wherever the claimed failure model requires it. A test that leaks the answer through a fixture ID has no evidentiary value.
+Choose a row from the [28 paired histories](../evidence-reliance/pairs.psv) and its [application guidance](#page-553c). Read only the proposition and permitted view to the implementation. The independent test controller retains both hidden histories and the event order. Keep visible payload, access, costs, policy, side channels and timing equivalent wherever the claimed failure model requires it. A test that leaks the answer through a fixture ID has no evidentiary value.
+
+A [small model of each pair](../../../composition/test_pairs.py) confirms that both histories are legal, that the permitted view does not separate them and that the named check would. A [list](../../../composition/pairs-evidence.psv) names the SDK and process tests that separate the same facts in software. For 13 of the 28 topics it names none. OpenStay's tests were not searched for it.
 
 | Example | Same permitted observation | What differs | What would distinguish the cases |
 | --- | --- | --- | --- |
@@ -18320,9 +19268,16 @@ For each material reliance and admitted failure, the conformance report MUST ide
 2. Provide only the permitted distinguishing result, including coverage and order. Test both outcomes. A sufficient observation must be usable under the accepted procedure. An implementation that always stalls fails a claimed positive path. A missing mandatory input still blocks dependent action.
 3. Repeat with a duplicate, shared origin, stale result, contradiction, changed audience and revoked disclosure authority. Restore a snapshot and replay any outstanding action under its original identity. Check both sides of commit. Preserve the actual effect, reservation, case and retry budgets.
 4. Inject a deliberately wrong implementation that promotes the weaker claim. Demonstrate that the observer detects the discrepancy. A test that also passes the broken implementation cannot establish the guarantee.
+
+<a id="page-558g"></a>
+
+[Folio 558g](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=654) · [Insert index](#review-index)
+
 5. Report the tested versions, roles, operator control, trust and failure assumptions, independent observations, excluded paths and reproduction procedure. If a critical external owner cannot be observed, narrow the claim and name the missing observation.
 
 The paired-history file specifies scenarios. Its structure and inventory links are checked automatically. Running that check alone does not execute 28 independent services.
+
+<a id="558f-conformance-cases"></a>
 
 ## Conformance cases
 
@@ -18343,7 +19298,14 @@ The paired-history file specifies scenarios. Its structure and inventory links a
 | ER-T13 | Omit population coverage from a favorable sample | Report the observed count with scope. Withhold unsupported reliability rates and independence claims |
 | ER-T14 | Lose a dependency the chosen procedure never anticipated | Stop only the affected automatic consequence. Name the owner, review bound, allowed recourse and residual exposure |
 
-Use the [standing histories](#insert-standing-cases) for recovery and dispatch, [review rules](#insert-private-review) for private evidence and panel selection, and [uncertainty contract](#insert-choice) for bounded claims and assistance. An application must test the corresponding behavior at its own boundaries. These cases do not supersede existing suites.
+Use the [standing histories](#page-558b) for recovery and dispatch, [review rules](#page-395a) for private evidence and panel selection, and [uncertainty contract](#page-39b) for bounded claims and assistance. An application must test the corresponding behavior at its own boundaries. These cases do not supersede existing suites.
+
+
+<a id="page-558h"></a>
+
+[Folio 558h](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=655) · [Insert index](#review-index)
+
+<a id="558f-reproduce-the-controlled-examples"></a>
 
 ## Reproduce the controlled examples
 
@@ -18360,11 +19322,9 @@ The [inventory example](../../../composition/reliance.py) varies actual allocati
 
 The [tests](../../../composition/test_reliance.py) compare four histories under eight visibility choices, including the empty view. They also exercise contradictory deliveries, scope, deadlines, overlapping control, malformed values and a deliberately overconfident classifier. The model assumes independently supplied provenance and a fixed tick shared by appraisal and use. It cannot discover hidden affiliations, verify an external observer, implement a real lock or prove absence outside its finite histories. Its YES, NO, GAP and CONFLICT values concern evidence about a proposition. They are neither Temporal Standing determinations nor wire messages.
 
-The [withdrawal experiment](../../../composition/test_reliance_withdrawal.py) checks five interacting profiles against externally scheduled event order in one process. It demonstrates why blocking a future use and extinguishing a past debt require separate predicates. See the [scenario and scope](#insert-matrix).
+The [withdrawal experiment](../../../composition/test_reliance_withdrawal.py) checks five interacting profiles against externally scheduled event order in one process. It demonstrates why blocking a future use and extinguishing a past debt require separate predicates. See the [scenario and scope](#page-553c).
 
 For an experiment with actual signed commands and a separate receiver process, see the [downstream inventory tests](../../../composition/DOWNSTREAM.md) and the [separate-operator exchange](../../../composition/downstream/EXCHANGE.md). The operator's returned local counts remain assertions. An independently controlled observation is needed to test them.
-
-**End of review insert** · [Index](#review-index)
 
 ---
 
@@ -18373,13 +19333,22 @@ For an experiment with actual signed commands and a separate receiver process, s
 
 <a id="insert-service-cases"></a>
 
-**Review insert after folio 558a** · [Source](CONFORMANCE.md) · [Index](#review-index)
+**Review insert after folio 558h** · [Source](CONFORMANCE.md) · [Index](#candidate-index)
 
 # Nine ways to build on WWAP
 
-**Proposed interoperability examinations · Synthetic examples · No partners or product certifications implied**
+**Worked examples for nine integrations · Synthetic · No partners or product certifications implied**
 
-Start with a capability, the final writer and one observable consequence. Reuse the participant's current software. Bind evidence fields to their actual sources before testing. The examples in [vectors.json](vectors.json) are portable across languages. Each case includes a complete observation, a one-field counterexample and a missing fact. They exercise comparison logic. They cannot establish how an operator obtained its observations.
+Start with a capability, the final writer and one observable consequence. Reuse the participant's current software. Bind evidence fields to their actual sources before testing. The examples in [vectors.json](vectors.json) are portable across languages. Each case includes a complete observation, a one-field counterexample and a missing fact. They exercise comparison logic. They cannot establish how an operator obtained its observations, and they do not examine the clauses SD-01 to SD-08. The [language-neutral suite](../../../conformance/independent-implementation/README.md) does that for the parts a program can show.
+
+**Comparison rule.** The inputs are the name of the case and a JSON object with observations. (AMB-029)
+
+- Only the fields listed under `required` are observations. Any other field, or a value of another JSON type than the expected one, MUST be refused as malformed. Numbers are integers from 0 to 9007199254740991. `true` is not 1, and `"800"` is not 800. An empty text is malformed.
+- A field that is absent or `null` is missing. It is never zero, false or empty.
+- One established field that differs from the expected value gives `CONTRADICTION`, also when others are missing. No later fact can repair it. Report the missing fields too.
+- Otherwise a missing field gives `INCONCLUSIVE`. Otherwise the result is `MATCH`.
+
+A MATCH says that the reported observations equal the published ones. It does not show that anyone did the work.
 
 ## Integration map
 
@@ -18392,7 +19361,7 @@ Start with a capability, the final writer and one observable consequence. Reuse 
 | `payment` · payment.examine | An [x402 facilitator](https://docs.x402.org/core-concepts/facilitator) can verify a payment payload and separately handle settlement. | Bind the selected scheme, network, asset, precision, recipient, amount, request, rail reference, finality and replay identity. Retain PAYMENT_UNKNOWN after an ambiguous reply. Recover the original debit exactly once. Do not advertise a reserve, refund or finality guarantee absent from the chosen rail. The paid examination and its own payment are different operations. |
 | `commerce` · commerce.reconcile | A booking marketplace can provide order status and independent inventory and payment references. [OpenStay test implementation](https://github.com/worldwideagent/wwaa-poc/tree/eb8b146298f9525a88e5c25ba90430d67b755183) | Race cancellation against capture, then have two agents pursue a replacement. Require a durable order fence, inventory disposition, final rail outcome and all dependent closures. Keep budget bound if one authority is missing. Admit at most one authorized replacement after the original operation closes. |
 | `science` · science.revalidate | Research archives and [Crossref Crossmark](https://www.crossref.org/documentation/crossmark/) can supply identifiers, status updates, corrections and retractions. | Bind the exact claim revision to its evidence, rights and SPINE-BOM use. Withdraw it after citation. Reassess dependent claims, withhold unsupported future reliance and keep the historical citation, earned obligations and correction. A DOI alone cannot assign authorship, rights or payee. |
-| `enterprise` · enterprise.examine | A change system or [workflow engine](https://docs.temporal.io/activities) can expose approval history, queue state, retries and writer observations. | Preserve the original action through delegation. Close the maintenance window after queue admission. Delayed delivery and retry must produce zero new mutations at the actual device or system owner. Repeat with an open window and a lost acknowledgement, requiring one durable change. A work ticket alone cannot prove either result. |
+| `enterprise` · enterprise.examine | A change system can expose approval history. A [workflow engine](https://docs.temporal.io/activities) can expose queue state and retries. Writer observations come from the system that owns the write. | Preserve the original action through delegation. Close the maintenance window after queue admission. Delayed delivery and retry must produce zero new mutations at the actual device or system owner. Repeat with an open window and a lost acknowledgement, requiring one durable change. A work ticket alone cannot prove either result. |
 | `economics` · economics.reconcile | Independent economists can provide allocation mechanisms, counterfactuals and evaluation rules. [Food bank allocation research](https://www.chicagobooth.edu/research/rustandy/social-impact-research/research-papers/2016/the-allocation-of-food-to-food-banks) illustrates local preference discovery using specialized credits. | Freeze a cohort and currency. Pay 95 and 5 from 100 units for one verified service and adapter. Replay receipts. Check conservation, unmet need, subsidy, adverse outcomes and concentration under alternative policies. Artificial credits cannot enter independent KNC support. Simulations cannot change Epoch-0. |
 
 The nine examples use an observational service, an independent adapter and a settlement role. They expose separate questions that a production integration would have to answer. A MATCH on the payment example cannot turn the example examiner into a payment operator. A match on a refusal case can mean that refusing was the right result.
@@ -18407,7 +19376,7 @@ The nine examples use an observational service, an independent adapter and a set
 
 ## Reproduction and evidence limits
 
-Run from the specification checkout with Python 3.12.
+The rules are in the texts and in [vectors.json](vectors.json). The programs below only check them. Reading or running them is no requirement for an implementer. (AMB-039) Run from the specification checkout with Python 3.12.
 
 ```sh
 python -B composition/test_service_discovery.py
@@ -18415,7 +19384,7 @@ python -B composition/build_reliance.py --services --check
 python -B composition/check.py fast
 ```
 
-From the [companion SDK review branch](https://github.com/worldwideagent/wwaa/tree/review/core-104-service-discovery), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
+From the [companion SDK branch](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
 
 ```sh
 python -m wwaa_core.verticals list
@@ -18425,21 +19394,179 @@ python -m wwaa_core.verticals demo
 python -m wwaa_core.service_demo
 ```
 
-The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
+The [standalone checks](../../../composition/test_service_discovery.py) lock the nine discriminators and exercise bounded examples. An independent [Go implementation](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/implementations/go), written from the text alone, exchanges records with the SDK in the [first examination](../../../conformance/independent-implementation/reports/core-104/README.md). The SDK demo generates 27 synthetic comparisons from the same nine published cases. Record-by-record verification against a separate checkout is available in the SDK guide. The fully known fixture uses example input including expected answers. A real independent trial must collect facts from the named owners without disclosing expected outcomes to the receiver.
 
 | Additional evidence available | Boundary left open |
 | --- | --- |
 | [CORE-102 downstream controls](../../../composition/DOWNSTREAM.md), local MCAI examples and locally operated receiver histories | A jointly frozen two-operator Harmonic run, live retained work, access to independent business state and negotiated publication |
 | [Automerge 3.6.0 experiment](../../../research/partition-reconciliation/automerge/README.md), including six delivery orders | Production replica identity, completeness of retained changes, cross-organization semantic agreement and rights |
 | Signed manifest matching, source withdrawals, local transport and mandate controls | Live NANDA resolvers, qualified MCP/A2A connectors, AGNTCY directory registrations and SLIM delivery |
-| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/review/core-104-service-discovery/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
+| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
 | [Withdrawal histories](../../../composition/test_reliance_withdrawal.py), local gateway scenarios and [economic models](../../v5.6.2/research/replay.py) | Live scholarly feeds, payee claims, remote enterprise writers, measured economic behavior and manipulation resistance |
 
 ## How this changes the foundation
 
-The master review inserts CORE-104 after the shared charter at 37a, the proposed service profile after the routing control plane at 265, and these examinations after 558a. Read them alongside [CORE-102](#insert-core-102), [CORE-103](#insert-core-103), [uncertainty](#insert-choice) and [reviewer independence](#insert-private-review). Discovery, workflow, clearing, trust, royalties, rights, brokerage and exit keep their existing owners. The historic requirement inventory and existing conformance claims remain unchanged. No pilot result qualifies a product or updates a published edition.
+The master review inserts CORE-104 after the shared charter at 37a, the proposed service profile after the routing control plane at 265, and these examinations after 558a. Read them alongside [CORE-102](#page-37d), [CORE-103](#page-37i), [uncertainty](#page-39b) and [reviewer independence](#page-395a). Discovery, workflow, clearing, trust, royalties, rights, brokerage and exit keep their existing owners. The historic requirement inventory and existing conformance claims remain unchanged. No pilot result qualifies a product or updates a published edition.
 
-**End of review insert** · [Index](#review-index)
+**End of review insert** · [Index](#candidate-index)
+
+---
+
+
+---
+
+<a id="insert-qualification"></a>
+
+**Review insert after folio 558h** · [Source](../../../conformance/independent-implementation/QUALIFICATION-MATRIX.md) · [Index](#candidate-index)
+
+# Qualification matrix
+
+**State of 2026-12-23 · Generated from [qualification-matrix.json](../../../conformance/independent-implementation/qualification-matrix.json) by [matrix.py](../../../conformance/independent-implementation/runners/matrix.py)**
+
+The levels are those of [CORE-105](#insert-core-105-qualification-levels). A level belongs to one capability, the named version and the named programs. It says nothing about a provider, about another capability or about a permission. `native_library` records work with a real library of another ecosystem. It does not raise the level.
+
+| Level | Rows |
+| --- | --- |
+| L0 | 1 |
+| L1 | 29 |
+| L2 | 61 |
+| L3 | 0 |
+| L4 | 0 |
+| L5 | 0 |
+
+No row is above L3. No guarantee that depends on separate operators has been examined with separate operators. No production qualification exists.
+
+A chapter covers many duties. The level of a chapter row belongs only to the subset that the row names. The rest of the chapter is text, L1.
+
+The rows for chapters come from the [scope statement of the SDK](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/SCOPE.md), the rows for interactions from the [composition register](../../../composition/register.json). Both were made before CORE-105 by the authors of the programs. They show local tests and no independent examination.
+
+## Service and settlement discovery, WWAP-SERVICE/0.1
+
+The first profile examined with two implementations.
+
+| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SVC-1 | Canonical form of a record | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | Both programs come from one organization. Numbers outside the profile rule are not examined. |
+| SVC-2 | Check of an offer and a withdrawal | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | No third source. Label resolution to documents is outside the offer. |
+| SVC-3 | Signing input, signature and authentication | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | Only Ed25519 test keys of the suite. Key distribution, HSM and post-quantum suites are not examined here. |
+| SVC-4 | Holding state and finding compatible candidates | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | Records are handed over in memory. No independent registry took part. |
+| SVC-5 | Handing the state to another implementation | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | Floors of retired keys need an authenticated checkpoint, for which this profile has no format. |
+| SVC-6 | Counting evidence for one observer | [PROFILE.md](#insert-service-profile) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | Observations are supplied and already authenticated. The independence of funders cannot be checked by software. |
+| SVC-7 | Nine published comparison cases | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_services.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_services.py) | A comparison of reported values. It shows no execution. |
+| SVC-8 | Fetching a catalog over HTTPS from an approved origin | [PROFILE.md](#insert-service-profile) | L1 | none | none | none | none | No program was examined against a hosted origin of another party. |
+| SVC-9 | Quote, reservation, capture and refund after discovery | [PROFILE.md](#insert-service-profile) | L0 | none | none | none | none | The profile has no message for them on purpose. Each settlement engine brings its own contract. |
+
+## Proposed duties across profiles
+
+Checked by programs in this repository.
+
+| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CORE-1 | Composition duty (CORE-101) | [folio 37a](#page-37a) | L2 | wwaa-spec checks | none | one | [REPORT.md](../../../composition/REPORT.md) · [register.json](../../../composition/register.json) · [test_checker.py](../../../composition/test_checker.py) | 28 selected interactions. No second implementation. No production system. |
+| CORE-2 | Temporal Standing at commitment (CORE-102) | [temporal-standing](#page-37d) | L2 | wwaa-spec checks | none | one | [STANDING.md](../../../composition/STANDING.md) · [CONFORMANCE.md](#page-558b) · [test_standing.py](../../../composition/test_standing.py) | No examination with two separate operators has taken place. The receivers are synthetic. |
+| CORE-3 | Uncertainty in terms and private review (UNC, RV) | [uncertainty](#page-39b) | L2 | wwaa-spec checks | none | one | [UNCERTAINTY.md](../../../composition/UNCERTAINTY.md) · [uncertainty](#page-39b) · [test_uncertainty.py](../../../composition/test_uncertainty.py) | No private review with a real reviewer. |
+| CORE-4 | Evidence and reliance (CORE-103) | [evidence-reliance](#page-37i) | L2 | wwaa-spec checks | none | one | [CONFORMANCE.md](#page-558f) · [test_reliance.py](../../../composition/test_reliance.py) | One implementation of the synthetic cases. |
+| CORE-5 | Independent implementation (CORE-105) | [independent-implementation](#insert-core-105) | L2 | wwaa-spec suite | none | one | [independent-implementation](../../../conformance/independent-implementation/README.md) · [test_independent_implementation.py](../../../composition/test_independent_implementation.py) | Applied to one profile so far. IIC-06 and IIC-10 have no examination yet. |
+
+## Nine example areas
+
+Organizations named in the proposal are prospective participants. None has taken part.
+
+| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| VRT-1 | Temporal standing (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | A second operator with its own policy, grant and enforcement state |
+| VRT-2 | Distributed memory (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | Automerge (local) | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | Automerge histories were replayed with the real library. No independent replica owner took part. |
+| VRT-3 | Agent discovery (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | No registry of another project was read or written |
+| VRT-4 | Agent interoperability (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | No MCP, A2A or AGNTCY library was exercised |
+| VRT-5 | Payment settlement (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | x402 core (local) | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | Local objects of the x402 library only. No facilitator, no chain, no payment. |
+| VRT-6 | Commerce (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | OpenStay is one local operator with synthetic owners |
+| VRT-7 | Scientific attribution (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | No publisher, repository or identifier registry took part |
+| VRT-8 | Enterprise automation (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | No automation platform was exercised |
+| VRT-9 | Knowledge economics (synthetic comparison) | [CONFORMANCE.md](#insert-service-cases) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_verticals.py) | A simulation with invented markets. No field data. |
+
+## Chapters of the published master v5.6.2
+
+One row for each chapter, also where nothing but text exists.
+
+| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CH-01 | Architecture: Single-principal decisions and local state roles | [folio 94](#page-94) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: Deployment-wide P0 integration or bundle negotiation |
+| CH-02 | Memory and provenance: One adjudicator file, exact dependencies, withdrawal, replay and a checked projection | [folio 99](#page-99) | L2 | wwaa-sdk | none | one | [test_spine_composition.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_spine_composition.py) | Whole chapter: L1. Missing: Cross-owner revocation, policy epoch service and branch merge |
+| CH-03 | Origin and attribution: Traverse a bounded dependency graph supplied by the caller | [folio 105a](#page-105a) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: Validate the issuer, attribution fractions or earned claims |
+| CH-04 | Exchange and assurance: Frame encoding and a selected peer connection | [folio 114](#page-114) | L2 | wwaa-sdk | none | one | [test_wwap_wire.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_wwap_wire.py) | Whole chapter: L1. Missing: General service negotiation, third-party effect verification and delivery guarantees |
+| CH-05 | Publisher rights: Conjunctive rights over caller-supplied fresh grants | [folio 119](#page-119) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: An entitlement issuer, every later disclosure or propagation of revocation |
+| CH-06 | Scarcity: Text of the chapter. In the SDK: No scarce-use authority | [folio 128](#page-128) | L1 | none | none | none | none | Last-seat admission, embargo enforcement and spendable supply |
+| CH-07 | Value and royalties: Integer share allocation and tariff postings in a supplied transaction | [folio 137](#page-137) | L2 | wwaa-sdk | none | one | [test_vouch_d183.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_vouch_d183.py) | Whole chapter: L1. Missing: Proving real use, rights lineage or independent beneficiary payment |
+| CH-08 | Multilateral clearing: Reserve, dispute, abort or post one mature share claim in one local book | [folio 143](#page-143) | L2 | wwaa-sdk | none | one | [test_economic_composition.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_economic_composition.py) | Whole chapter: L1. Missing: Independent consent, multilateral netting, cross-book finality and external recovery |
+| CH-09 | Monetary economics: Offline observations on a fixed-supply KNC cut | [folio 152](#page-152) | L2 | wwaa-sdk | none | one | [test_liquidity_observer.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_liquidity_observer.py) | Whole chapter: L1. Missing: Live evidence collection, market calibration and monetary authority |
+| CH-10 | Human continuity: Text of the chapter. In the SDK: No endowment administrator | [folio 160](#page-160) | L1 | none | none | none | none | Eligibility, disbursement and continuity on appeal |
+| CH-11 | Utilization: Text of the chapter. In the SDK: No general utilization meter | [folio 169](#page-169) | L1 | none | none | none | none | Authoritative usage evidence, late corrections and ongoing royalty accrual |
+| CH-12 | Enterprise enclaves: Text of the chapter. In the SDK: No enclave boundary | [folio 180](#page-180) | L1 | none | none | none | none | Private graph enforcement and transfer of surviving liabilities |
+| CH-13 | Border duties: Text of the chapter. In the SDK: No border settlement service | [folio 188](#page-188) | L1 | none | none | none | none | Reconcile public obligations across policy, insolvency or export changes |
+| CH-14 | Portable evidence: Verify receipt contents and inclusion against supplied node material | [folio 196](#page-196) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: An independent archive, live grant, authority continuity or proof of non-use |
+| CH-15 | Economic models: Text of the chapter. In the SDK: No economic simulator | [folio 219](#page-219) | L1 | none | none | none | none | Calibrate models against operating markets |
+| CH-16 | Pricing and abuse controls: Text of the chapter. In the SDK: The broker consumes a supplied all-in amount | [folio 230](#page-230) | L1 | none | none | none | none | Price formation, adaptive limits or pricing policy enforcement across providers |
+| CH-17 | Trust and outcomes: Filter linked evidence before scoring an observer snapshot | [folio 236](#page-236) | L2 | wwaa-sdk | none | one | [test_economic_composition.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_economic_composition.py) | Whole chapter: L1. Missing: Verify identity, provenance and collateral externally. Scores grant no adjudication or spend |
+| CH-18 | Finance evaluation: Text of the chapter. In the SDK: No finance evaluation service | [folio 247](#page-247) | L1 | none | none | none | none | Collateral supervision and external repayment verification |
+| CH-19 | Multiple ledgers: Text of the chapter. In the SDK: Each tested balance uses a single accounting domain | [folio 254](#page-254) | L1 | none | none | none | none | Cross-ledger conservation, compartment controls and atomic asset exchange |
+| CH-20 | Routing and discovery: Select and contact an explicit origin with limited transport fallback | [folio 261](#page-261) | L2 | wwaa-sdk | none | one | [test_wwap_wire.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_wwap_wire.py) | Whole chapter: L1. Missing: Federated discovery, routing authority, AgentFacts, NANDA, MCP or A2A gateways |
+| CH-21 | Cooperative compute: Scoped consultation, worker calls and recovery at a compatible node | [folio 273](#page-273) | L2 | wwaa-sdk | none | one | [test_compute_scope.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_compute_scope.py) | Whole chapter: L1. Missing: Worker marketplace, arbitrary jobs, pay-per-stream cancellation or independent metering |
+| CH-22 | Merchant evidence: Bind one immutable purchase plan to named owners and one slice | [folio 285](#page-285) | L2 | wwaa-sdk | none | one | [test_commerce.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_commerce.py) | Whole chapter: L1. Missing: Independent inventory, a production merchant or an external processor |
+| CH-23 | Labor and physical work: Text of the chapter. In the SDK: No physical verification authority | [folio 296](#page-296) | L1 | none | none | none | none | PoPE, installation replacement, warranty or demonstration licence |
+| CH-24 | Care delivery: Text of the chapter. In the SDK: No care dispatcher | [folio 306](#page-306) | L1 | none | none | none | none | Provider substitution, private case handling and duplicate-safe real payout |
+| CH-25 | Enduring eligibility: Text of the chapter. In the SDK: No eligibility authority | [folio 316](#page-316) | L1 | none | none | none | none | Continuity, appeals and a funded escalation service |
+| CH-26 | Logistics: Text of the chapter. In the SDK: No carrier or custody implementation | [folio 325](#page-325) | L1 | none | none | none | none | Offline handoff, damage, title, returns and adjudication |
+| CH-27 | Stewardship: Text of the chapter. In the SDK: No material registry | [folio 327](#page-327) | L1 | none | none | none | none | Lot lineage, mass conservation, liens and recovery bonds |
+| CH-28 | Edge application: Selected CLI workflows, signer delegation and consulting a node | [folio 340](#page-340) | L2 | wwaa-sdk | none | one | [test_salon_guidance.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_salon_guidance.py) | Whole chapter: L1. Missing: A complete personal agent, arbitrary tool mediation or offline rights fencing |
+| CH-29 | Adoption and transition: Text of the chapter. In the SDK: Individual stores have specific upgrade rules | [folio 350](#page-350) | L1 | none | none | none | none | Fleet cutover, downgrade and inter-version compatibility of all liabilities |
+| CH-30 | Technical execution: Local record and proof primitives | [folio 355](#page-355) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: Production deployment, replicated coordination and operational supervision |
+| CH-31 | Lean Core and hyperscale: Text of the chapter. In the SDK: No scale-out service | [folio 364](#page-364) | L1 | none | none | none | none | Replica consistency, failover and multi-domain throughput |
+| CH-32 | Mesh and STREETS: Text of the chapter. In the SDK: No general workflow engine | [folio 371](#page-371) | L1 | none | none | none | none | Continuous routing, context boundaries and enforcement at final tool admission |
+| CH-33 | Scoped attestations: Text of the chapter. In the SDK: Signature and receipt primitives alone supply no credential service | [folio 399](#page-399) | L1 | none | none | none | none | Revocation, renewal, warranty tails and privacy across domains |
+| CH-34 | Fork conservation: Text of the chapter. In the SDK: No inter-branch execution | [folio 419](#page-419) | L1 | none | none | none | none | Disjoint branch rights, returning executability and duplicate redemption |
+| CH-35 | Bounded workflow to mesh: Signed worker handoff inside one local authority | [folio 442](#page-442) | L2 | wwaa-sdk | none | one | [test_protocol_invariants.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_protocol_invariants.py) | Whole chapter: L1. Missing: Independent writers, restored copies, offline grants and full mesh failover |
+| CH-36 | Signing and continuity: Local signer interface and supported functional signing fixtures | [folio 453](#page-453) | L2 | wwaa-sdk | none | one | [test_crypto_signer.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_crypto_signer.py) | Whole chapter: L1. Missing: Fleet-wide policy rotation, historical revalidation or independent certification |
+| CH-37 | Models and verification: Text of the chapter. In the SDK: Composition models live in the specification repository | [folio 467](#page-467) | L1 | none | none | none | none | Proof of the complete protocol or an unbounded correctness guarantee |
+| CH-38 | Migration and continuity: Text of the chapter. In the SDK: No deployment migration service | [folio 475a](#page-475a) | L1 | none | none | none | none | Enforced historical policy transition and complete fleet migration |
+| CH-39 | Indexed decay and protected commitments: Local D183 index, integer transfers, holds and tariff conservation | [folio 492](#page-492) | L2 | wwaa-sdk | none | one | [test_vouch_d183.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_vouch_d183.py) | Whole chapter: L1. Missing: Independent seller funding, extension, appeal funding and automatic repair |
+| CH-40 | Commerce closure: File-backed native owners, signed observations, exclusive successor and durable dispatch intent | [folio 722](#page-722) | L2 | wwaa-sdk | none | one | [test_commerce_t17.py](https://github.com/worldwideagent/wwaa/blob/bf867c81294f541ebd15d1507a0dda5fe8ea7c7c/tests/test_commerce_t17.py) | Whole chapter: L1. Missing: Live card, bank, ACH, chain or KNC adapters, a remote execution fence or cross-region writer service |
+
+## Interactions of the composition register
+
+Local fixtures and finite models.
+
+| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CMP-COMMERCE-001 | Composition of order, inventory, payment, choice writer | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-SPINE-001 | Composition of adjudicator, indexer | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-ROYALTY-001 | Composition of rights owner, utilization meter | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-RIGHTS-001 | Composition of publisher, grant issuer | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-ROUTE-001 | Composition of route observer, destination | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-WORKFLOW-001 | Composition of principal, privileged broker | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-COMPUTE-001 | Composition of scheduler, worker, verifier | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-CLEAR-001 | Composition of obligation owner, clearing operator | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-HOLD-001 | Composition of asset issuer, lien holder | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-TRUST-001 | Composition of observer, evaluator | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-BORDER-001 | Composition of enterprise, external creditor | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-EXIT-001 | Composition of issuer, archive custodian | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-ATTEST-001 | Composition of credential issuer, warranty reviewer | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-CLIENT-001 | Composition of client writer, delegate | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-BRANCH-001 | Composition of source branch, destination branch | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-CUSTODY-001 | Composition of carrier, condition reviewer | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-PHYSICAL-001 | Composition of installer, usage meter | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-CARE-001 | Composition of eligibility officer, dispatcher, disburser | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-STEWARDSHIP-001 | Composition of lot custodian, independent reviewer | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-ARCHIVE-001 | Composition of archive operator, appeal panel | [REPORT.md](../../../composition/REPORT.md) | L1 | none | none | none | [BOUNDARIES.md](../../../composition/BOUNDARIES.md) | A finite model only. No adapter exists. |
+| CMP-IDENTITY-001 | Composition of policy owner, signing service | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-MIGRATION-001 | Composition of writer, status authority | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-GATEWAY-001 | Composition of principal, gateway | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-OPENSTAY-001 | Composition of local fixture operator | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-RECONCILE-001 | Composition of agent node, original order owner | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-RACE-001 | Composition of payment owner, order owner, inventory owner, broker | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-TENANT-001 | Composition of memory authority, account operator | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+| CMP-LOCAL-001 | Composition of principal, provider | [REPORT.md](../../../composition/REPORT.md) | L2 | local fixture | none | one | [register.json](../../../composition/register.json) | One synthetic operator. |
+
+**End of review insert** · [Index](#candidate-index)
 
 ---
 
@@ -18447,7 +19574,7 @@ The master review inserts CORE-104 after the shared charter at 37a, the proposed
 
 ## Appendix P.7 / v5.1 ownership and audit extension
 
-<sub>[PDF page 559](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=609) · section key `agent_streets_partition`</sub>
+<sub>[PDF page 559](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=656) · section key `agent_streets_partition`</sub>
 
 Keep the existing ten owners. Split the new chapter by actual authority and retain each source Section key.
 
@@ -18470,7 +19597,7 @@ Add NET/CLI/RES/DSP requirements and NET/CLI/RES/DSP/ST fixtures to the existing
 
 ## Appendix P.8 / scoped attestation ownership
 
-<sub>[PDF page 560](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=610) · section key `agent_attest_partition`</sub>
+<sub>[PDF page 560](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=657) · section key `agent_attest_partition`</sub>
 
 The new primitive extends existing module owners and preserves one authoritative definition per object.
 
@@ -18493,7 +19620,7 @@ The first deliverable is a coherent specification and test plan. Signer discreti
 
 ## Appendix P.9 / branch-profile ownership
 
-<sub>[PDF page 561](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=611) · section key `agent_fork_partition`</sub>
+<sub>[PDF page 561](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=658) · section key `agent_fork_partition`</sub>
 
 Integrate the new profiles into the same ten canonical modules and preserve one definition per identifier, authority and monetary effect.
 
@@ -18516,7 +19643,7 @@ The first deliverable remains a coherent specification and audit. Optional proof
 
 ## Appendix P.10 / workflow, crypto and model ownership
 
-<sub>[PDF page 562](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=612) · section key `agent_v53_partition`</sub>
+<sub>[PDF page 562](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=659) · section key `agent_v53_partition`</sub>
 
 Use the existing ten-module split; the new profiles refine shared interfaces instead of creating a second authority plane.
 
@@ -18539,7 +19666,7 @@ Appendices AU–AX contain the crypto, workflow, model and cross-profile contrac
 
 ## Appendix P.11 / cryptographic resilience ownership
 
-<sub>[PDF page 563](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=613) · section key `agent_v54_partition`</sub>
+<sub>[PDF page 563](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=660) · section key `agent_v54_partition`</sub>
 
 Apply the new research, signing and channel contracts within the existing ten-module architecture.
 
@@ -18561,7 +19688,7 @@ Appendices AY–BB supply evidence, signature, channel and combined fixtures. No
 
 ## Appendix P.12 / decay and hold ownership
 
-<sub>[PDF page 564](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=614) · section key `agent_v55_partition`</sub>
+<sub>[PDF page 564](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=661) · section key `agent_v55_partition`</sub>
 
 **Proposed v5.6.1 application** · [553a / Trace one operation across owners](#page-553a)
 
@@ -18593,7 +19720,7 @@ Appendices BC–BF hold the new sketches and fixtures. No universal demurrage ra
 
 ## Appendix Q.1 / terms, grants and bindings
 
-<sub>[PDF page 565](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=615) · section key `rights_contracts`</sub>
+<sub>[PDF page 565](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=662) · section key `rights_contracts`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -18640,7 +19767,7 @@ Manifest rights_discovery uses profile, rights_catalog_uri, catalog_digest and c
 
 ## Appendix Q.2 / bounded material traversal
 
-<sub>[PDF page 566](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=616) · section key `rights_traversal`</sub>
+<sub>[PDF page 566](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=663) · section key `rights_traversal`</sub>
 
 A complete bounded graph can authorize a checked scope. A truncated, missing or cyclic graph cannot establish permission.
 
@@ -18687,7 +19814,7 @@ Visited-node tracking terminates cyclic walks; a separate cycle check rejects th
 
 ## Appendix Q.3 / dispatch and decisive fixtures
 
-<sub>[PDF page 567](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=617) · section key `rights_fixtures`</sub>
+<sub>[PDF page 567](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=664) · section key `rights_fixtures`</sub>
 
 A decision becomes a release permission only after required authority is durably bound to one operation.
 
@@ -18733,7 +19860,7 @@ Claim before cache/effect access; replay returns authorized status or resumes th
 
 ## R.1 / Quote, allocation and edition bindings
 
-<sub>[PDF page 568](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=618) · section key `scarcity_wire`</sub>
+<sub>[PDF page 568](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=665) · section key `scarcity_wire`</sub>
 
 **Proposed v5.6.1 application** · [131a / Who may use the input?](#page-131a)
 
@@ -18783,7 +19910,7 @@ result_digest excludes scarcity/proof/envelope metadata; funding_binding_digest 
 
 ## R.2 / Scoped records and finite slot constraints
 
-<sub>[PDF page 569](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=619) · section key `scarcity_schema`</sub>
+<sub>[PDF page 569](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=666) · section key `scarcity_schema`</sub>
 
 This schema fragment states constraints for the online reference profile. Complete migrations still need permissions, state checks and recovery records.
 
@@ -18827,7 +19954,7 @@ An active conflict claim is scoped to issuer/pool/group and retains UNKNOWN and 
 
 ## R.3 / Atomic admission and recovery fixtures
 
-<sub>[PDF page 570](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=620) · section key `scarcity_fixtures`</sub>
+<sub>[PDF page 570](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=667) · section key `scarcity_fixtures`</sub>
 
 The transaction owns local capacity. Monetary effects and final disclosure are durable follow-on steps with their own authority.
 
@@ -18876,7 +20003,7 @@ Exact-integer price/auction conservation and binary inclusion/tamper fixtures pa
 
 ## Appendix S.1 / forecast and outcome bindings
 
-<sub>[PDF page 571](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=621) · section key `finance_records`</sub>
+<sub>[PDF page 571](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=668) · section key `finance_records`</sub>
 
 **Proposed v5.6.1 application** · [279a / Decide what a receipt can establish](#page-279a)
 
@@ -18921,7 +20048,7 @@ rights_manifest_digest identifies source-use and evaluator audit-rights evidence
 
 ## Appendix S.2 / refusal, recovery and scoring fixtures
 
-<sub>[PDF page 572](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=622) · section key `finance_fixtures`</sub>
+<sub>[PDF page 572](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=669) · section key `finance_fixtures`</sub>
 
 Every result binds the request/operation, profile, subject and evidence checkpoint; a typed failure never grants another capability.
 
@@ -18964,7 +20091,7 @@ Ship an executable schema/semantic validator, canonical vectors, point-in-time s
 
 ## Appendix T.1 / work, state and usage bindings
 
-<sub>[PDF page 573](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=623) · section key `labor_contracts`</sub>
+<sub>[PDF page 573](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=670) · section key `labor_contracts`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -19005,7 +20132,7 @@ The work_use_binding is included only for the enabled labor profile. usage_polic
 
 ## Appendix T.2 / epochs, events and local commits
 
-<sub>[PDF page 574](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=624) · section key `labor_storage`</sub>
+<sub>[PDF page 574](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=671) · section key `labor_storage`</sub>
 
 This relational sketch preserves immutable history and one fenced active head per declared installation scope.
 
@@ -19051,7 +20178,7 @@ A late state correction creates a new effective-time event and explicitly recomp
 
 ## Appendix T.3 / labor conformance fixtures
 
-<sub>[PDF page 575](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=625) · section key `labor_fixtures`</sub>
+<sub>[PDF page 575](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=672) · section key `labor_fixtures`</sub>
 
 Retain the proposed inputs, policy versions, expected records and observed result for every enabled profile.
 
@@ -19084,7 +20211,7 @@ Passing arithmetic, schema or state simulations is necessary but does not valida
 
 ## Appendix U.1 / records and signed meaning
 
-<sub>[PDF page 576](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=626) · section key `ecology_records`</sub>
+<sub>[PDF page 576](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=673) · section key `ecology_records`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -19125,7 +20252,7 @@ Usage grants retain canonical license_digest, grant_id, grant_digest and accepte
 
 ## Appendix U.2 / quantities, claims and recovery
 
-<sub>[PDF page 577](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=627) · section key `ecology_algorithms`</sub>
+<sub>[PDF page 577](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=674) · section key `ecology_algorithms`</sub>
 
 These checks describe required semantics. Production SQL must complete privileges, composite keys, numerical bounds and fault recovery.
 
@@ -19173,7 +20300,7 @@ Default rounding is conservative for releasable quantities and deterministic for
 
 ## Appendix U.3 / stewardship acceptance fixtures
 
-<sub>[PDF page 578](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=628) · section key `ecology_fixtures`</sub>
+<sub>[PDF page 578](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=675) · section key `ecology_fixtures`</sub>
 
 Map each fixture to its owning requirement, expected decision and observable records.
 
@@ -19205,7 +20332,7 @@ Use synthetic field inputs for deterministic software fixtures and label them as
 
 ## Appendix V.1 / policies, events and exposure
 
-<sub>[PDF page 579](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=629) · section key `systemic_records`</sub>
+<sub>[PDF page 579](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=676) · section key `systemic_records`</sub>
 
 **Proposed v5.6.1 application** · [178a / Keep obligations distinct from postings](#page-178a)
 
@@ -19243,7 +20370,7 @@ Canonical policy/accepted-contract bytes precede event and assessment digests; r
 
 ## Appendix V.2 / accrue, reserve and recover
 
-<sub>[PDF page 580](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=630) · section key `systemic_atomicity`</sub>
+<sub>[PDF page 580](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=677) · section key `systemic_atomicity`</sub>
 
 The owner of each balance or capacity makes its own atomic decision; cross-authority recovery preserves uncertainty.
 
@@ -19288,7 +20415,7 @@ Chapter 39 and Appendix BC replace this accrual segment for the indexed profile 
 
 ## Appendix V.3 / economic and authority fixtures
 
-<sub>[PDF page 581](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=631) · section key `systemic_fixtures`</sub>
+<sub>[PDF page 581](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=678) · section key `systemic_fixtures`</sub>
 
 These tests qualify the proposed profile; passing arithmetic alone does not validate the incentive model or a physical claim.
 
@@ -19320,7 +20447,7 @@ The reference arithmetic fixtures are exact. Production qualification still need
 
 ## Appendix W.1 / migration and closing records
 
-<sub>[PDF page 582](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=632) · section key `migration_contracts`</sub>
+<sub>[PDF page 582](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=679) · section key `migration_contracts`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -19360,7 +20487,7 @@ Store proofs and personal records under access/retention policy; public discover
 
 ## Appendix W.2 / migration requirements and gates
 
-<sub>[PDF page 583](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=633) · section key `migration_fixtures`</sub>
+<sub>[PDF page 583](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=680) · section key `migration_fixtures`</sub>
 
 MIG-001–012 constrain the actual accepted scope and require explicit failure behavior.
 
@@ -19385,13 +20512,13 @@ Run the closing fixture twice with one idempotency key, then replay with a chang
 
 ## Appendix W.3 / closing across independent owners
 
-<sub>[PDF page 584](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=634) · section key `migration_workflow`</sub>
+<sub>[PDF page 584](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=681) · section key `migration_workflow`</sub>
 
 The same accepted closing manifest connects rights and money without inventing a global transaction.
 
 <a id="figure-27"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=634)** · Figure 27. Evidence and funding precede activation. The manifest links independent local decisions; it does not guarantee legal effect, payment finality or physical handover by itself.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=681)** · Figure 27. Evidence and funding precede activation. The manifest links independent local decisions; it does not guarantee legal effect, payment finality or physical handover by itself.
 
 **Text in the figure**
 
@@ -19427,7 +20554,7 @@ The pilot may use one database for its own records. External legal, banking and 
 
 ## Appendix X.1 / care order and service bindings
 
-<sub>[PDF page 585](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=635) · section key `care_contracts`</sub>
+<sub>[PDF page 585](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=682) · section key `care_contracts`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -19468,7 +20595,7 @@ Canonicalize typed bodies with explicit domain separation; exclude signatures an
 
 ## Appendix X.2 / admit service and recover payout
 
-<sub>[PDF page 586](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=636) · section key `care_atomicity`</sub>
+<sub>[PDF page 586](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=683) · section key `care_atomicity`</sub>
 
 Use local atomic state changes and durable cross-authority work; no database transaction proves a physical visit.
 
@@ -19517,7 +20644,7 @@ The eligibility decision, service-plan review, provider pause, program shortfall
 
 ## Appendix X.3 / care acceptance fixtures
 
-<sub>[PDF page 587](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=637) · section key `care_fixtures`</sub>
+<sub>[PDF page 587](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=684) · section key `care_fixtures`</sub>
 
 Fixtures exercise actual failure boundaries; they do not certify a prototype's clinical or social outcomes.
 
@@ -19540,13 +20667,13 @@ Retain exact input, policy/plan/authority versions, expected durable events, pri
 
 ## Appendix X.4 / eligibility survives a provider dispute
 
-<sub>[PDF page 588](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=638) · section key `care_authority_flow`</sub>
+<sub>[PDF page 588](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=685) · section key `care_authority_flow`</sub>
 
 A care case has linked decisions, not one universal verified or completed flag.
 
 <a id="figure-28"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=638)** · Figure 28. Support, delivery and money have separate owners. An investigation changes only the states and authorities it actually addresses.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=685)** · Figure 28. Support, delivery and money have separate owners. An investigation changes only the states and authorities it actually addresses.
 
 **Text in the figure**
 
@@ -19582,7 +20709,7 @@ No global atomicity is implied. Local state changes and outbox actions commit wi
 
 ## Appendix Y.1 / decisions, plans and permissions
 
-<sub>[PDF page 589](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=639) · section key `continuity_records`</sub>
+<sub>[PDF page 589](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=686) · section key `continuity_records`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -19630,7 +20757,7 @@ The issuer attests its scoped decision, not clinical truth or available money. U
 
 ## Appendix Y.2 / inclusion and recovery fixtures
 
-<sub>[PDF page 590](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=640) · section key `continuity_fixtures`</sub>
+<sub>[PDF page 590](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=687) · section key `continuity_fixtures`</sub>
 
 These release cases test the proposed contract. Passing a schema test alone does not qualify a real care program.
 
@@ -19661,7 +20788,7 @@ Measure false exclusions as well as suspected abuse. An unserved person remains 
 
 ## Appendix Z.1 / budgets, authorizations and recovery
 
-<sub>[PDF page 591](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=641) · section key `hce_records`</sub>
+<sub>[PDF page 591](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=688) · section key `hce_records`</sub>
 
 **Proposed v5.6.1 application** · [335a / Protect people and physical custody](#page-335a)
 
@@ -19714,7 +20841,7 @@ Amendments create new accepted immutable revisions; spending changes separate st
 
 ## Appendix Z.2 / funding acceptance fixtures
 
-<sub>[PDF page 592](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=642) · section key `hce_fixtures`</sub>
+<sub>[PDF page 592](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=689) · section key `hce_fixtures`</sub>
 
 Retain expected durable records and exact amounts, including the uncertainty and unmet-need outcomes.
 
@@ -19759,7 +20886,7 @@ Profile conformance requires implementation evidence. These examples do not cert
 
 ## Appendix AA.1 / policies, evidence and allocations
 
-<sub>[PDF page 593](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=643) · section key `enclave_records`</sub>
+<sub>[PDF page 593](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=690) · section key `enclave_records`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -19799,7 +20926,7 @@ An allocation may reference an already issued border_admission_id/digest; an ear
 
 ## Appendix AA.2 / fenced changes and acceptance fixtures
 
-<sub>[PDF page 594](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=644) · section key `enclave_atomicity`</sub>
+<sub>[PDF page 594](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=691) · section key `enclave_atomicity`</sub>
 
 A prospective local rule can change while old obligations retain their original policy and recovery identity.
 
@@ -19843,13 +20970,13 @@ These fixtures require future implementation. Test ACLs, insufficient funds, con
 
 ## Appendix AA.3 / two controlled ways out
 
-<sub>[PDF page 595](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=645) · section key `enclave_boundary_flow`</sub>
+<sub>[PDF page 595](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=692) · section key `enclave_boundary_flow`</sub>
 
 External service and personal evidence portability cross different authority boundaries.
 
 <a id="figure-29"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=645)** · Figure 29. Internal policy consumes observations; it does not rewrite them. Service admission protects external duties, while a separate authorized export lets a holder present scoped history.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=692)** · Figure 29. Internal policy consumes observations; it does not rewrite them. Service admission protects external duties, while a separate authorized export lets a holder present scoped history.
 
 **Text in the figure**
 
@@ -19887,7 +21014,7 @@ The paths may reference one source event without duplicating payment or inventin
 
 ## Appendix AB.1 / intent, reservation and admission
 
-<sub>[PDF page 596](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=646) · section key `border_records`</sub>
+<sub>[PDF page 596](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=693) · section key `border_records`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -19930,7 +21057,7 @@ Hash order: intent and prior policies → owner reservations → border admissio
 
 ## Appendix AB.2 / admission recovery and fixtures
 
-<sub>[PDF page 597](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=647) · section key `border_atomicity`</sub>
+<sub>[PDF page 597](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=694) · section key `border_atomicity`</sub>
 
 The sketch separates each owner's local commit from remote acknowledgements and external effects.
 
@@ -19982,7 +21109,7 @@ Fixtures require canonical input/output records, state transitions, journal delt
 
 ## Appendix AC.1 / immutable assertion and export records
 
-<sub>[PDF page 598](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=648) · section key `execution_records`</sub>
+<sub>[PDF page 598](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=695) · section key `execution_records`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -20021,7 +21148,7 @@ Use explicit domain separation, typed canonicalization, issuer/tenant-scoped key
 
 ## Appendix AC.2 / verification and aggregate-proof relation
 
-<sub>[PDF page 599](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=649) · section key `execution_verification`</sub>
+<sub>[PDF page 599](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=696) · section key `execution_verification`</sub>
 
 Cryptographic verification, disclosure permission and evidence admission have independent results.
 
@@ -20071,7 +21198,7 @@ The implementation must define how each signature, key-history check, correction
 
 ## Appendix AC.3 / decisive portability fixtures
 
-<sub>[PDF page 600](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=650) · section key `execution_fixtures`</sub>
+<sub>[PDF page 600](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=697) · section key `execution_fixtures`</sub>
 
 These fixtures qualify the selected claim and proof profile; passing them does not validate all source observations.
 
@@ -20102,7 +21229,7 @@ Before deployment, add independent source/issuer collusion trials, accessible ke
 
 ## Appendix AD.1 / epoch and package bindings
 
-<sub>[PDF page 601](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=651) · section key `per_epoch_records`</sub>
+<sub>[PDF page 601](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=698) · section key `per_epoch_records`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -20154,7 +21281,7 @@ A package header is authenticated associated data before encryption; it cannot i
 
 ## Appendix AD.2 / ordered issue and recovery
 
-<sub>[PDF page 602](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=652) · section key `per_witness_atomicity`</sub>
+<sub>[PDF page 602](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=699) · section key `per_witness_atomicity`</sub>
 
 Each authority commits its own state; remote signing, storage, holder receipt and external settlement remain separate effects.
 
@@ -20209,7 +21336,7 @@ Supply interoperable canonical bytes, signed fixtures, exact state transitions, 
 
 ## Appendix AE.1 / PER presentation relation
 
-<sub>[PDF page 603](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=653) · section key `per_relation_contract`</sub>
+<sub>[PDF page 603](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=700) · section key `per_relation_contract`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -20266,7 +21393,7 @@ issuer_set_binding declares mode plus authenticated root/epoch. Hidden mode uses
 
 ## Appendix AE.2 / disclosure and adversarial gates
 
-<sub>[PDF page 604](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=654) · section key `per_privacy_fixtures`</sub>
+<sub>[PDF page 604](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=701) · section key `per_privacy_fixtures`</sub>
 
 Negative tests must exercise a real selected implementation; the document does not certify a cryptographic library or proof system.
 
@@ -20303,7 +21430,7 @@ Run PER-T01–06 from Appendix AD with these proof vectors. Require byte-for-byt
 
 ## Appendix AF.1 / metric policy and assertion records
 
-<sub>[PDF page 605](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=655) · section key `per_metric_records`</sub>
+<sub>[PDF page 605](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=702) · section key `per_metric_records`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -20347,7 +21474,7 @@ AD records retain their meanings. evaluation_descriptor_digest binds the metric 
 
 ## Appendix AF.2 / reserve and metric acceptance fixtures
 
-<sub>[PDF page 606](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=656) · section key `per_metric_fixtures`</sub>
+<sub>[PDF page 606](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=703) · section key `per_metric_fixtures`</sub>
 
 Require conserved amounts and bounded claims before a history-dependent decision can authorize a new effect.
 
@@ -20391,7 +21518,7 @@ These are proposed conformance fixtures, not production test results. Keep reser
 
 ## Appendix AG / portable evidence across three authorities
 
-<sub>[PDF page 607](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=657) · section key `per_lifecycle_flow`</sub>
+<sub>[PDF page 607](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=704) · section key `per_lifecycle_flow`</sub>
 
 **Proposed v5.6.1 application** · [233a / Bound evidence, budgets and price](#page-233a)
 
@@ -20399,7 +21526,7 @@ An issued witness package supports later presentation; the receiving authority s
 
 <a id="figure-30"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=657)** · Figure 30. Epoch evidence and holder delivery precede a later presentation. Correction/status remains separate. Public appraisal and funded underwriting are subsequent, independently authorized decisions.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=704)** · Figure 30. Epoch evidence and holder delivery precede a later presentation. Correction/status remains separate. Public appraisal and funded underwriting are subsequent, independently authorized decisions.
 
 **Text in the figure**
 
@@ -20437,7 +21564,7 @@ Solid arrows show data/decision dependencies; the status path updates current ac
 
 ## Appendix AH.1 / authenticated origins and diagnostic views
 
-<sub>[PDF page 608](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=658) · section key `net_records`</sub>
+<sub>[PDF page 608](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=705) · section key `net_records`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -20480,7 +21607,7 @@ Each monetary effect retains one VOUCH owner; its service, identity, graph and r
 
 ## Appendix AH.2 / network hardening acceptance fixtures
 
-<sub>[PDF page 609](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=659) · section key `net_fixtures`</sub>
+<sub>[PDF page 609](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=706) · section key `net_fixtures`</sub>
 
 These are proposed adversarial fixtures, not evidence that the implementation or economy already passes.
 
@@ -20513,7 +21640,7 @@ Base assurance remains scoped signed evidence and finite accepted effects. Quali
 
 ## Appendix AI.1 / draft, mandate and signed action
 
-<sub>[PDF page 610](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=660) · section key `client_action_records`</sub>
+<sub>[PDF page 610](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=707) · section key `client_action_records`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -20570,7 +21697,7 @@ Chapter 40 adds an owner manifest, operation and slice bindings, terminal eviden
 
 ## Appendix AI.2 / decisive client and exit fixtures
 
-<sub>[PDF page 611](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=661) · section key `client_exit_fixtures`</sub>
+<sub>[PDF page 611](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=708) · section key `client_exit_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [105a / Repair a derivative without erasing history](#page-105a)
 
@@ -20603,7 +21730,7 @@ Portability vectors include exact canonical manifest bytes, authorized encrypted
 
 ## Appendix AJ.1 / archive admission and recovery records
 
-<sub>[PDF page 612](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=662) · section key `streets_archive_records`</sub>
+<sub>[PDF page 612](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=709) · section key `streets_archive_records`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -20653,7 +21780,7 @@ archive_intent.terms_digest binds the canonical governing terms identified by te
 
 ## Appendix AJ.2 / exclusive offline allocations
 
-<sub>[PDF page 613](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=663) · section key `streets_partition_records`</sub>
+<sub>[PDF page 613](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=710) · section key `streets_partition_records`</sub>
 
 **Proposed v5.6.1 application** · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -20708,7 +21835,7 @@ No global writer, hardware vendor or biological identity is mandated. The accept
 
 ## Appendix AK.1 / completion, case and protected holds
 
-<sub>[PDF page 614](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=664) · section key `streets_dispute_records`</sub>
+<sub>[PDF page 614](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=711) · section key `streets_dispute_records`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a)
 
@@ -20755,7 +21882,7 @@ Case, evidence, panel, hold and money states are independently versioned. A prov
 
 ## Appendix AK.2 / selected panels and recoverable ballots
 
-<sub>[PDF page 615](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=665) · section key `streets_dispute_ballots`</sub>
+<sub>[PDF page 615](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=712) · section key `streets_dispute_ballots`</sub>
 
 The complete context is committed before opening; a later appeal references the earlier decision without rewriting it.
 
@@ -20814,7 +21941,7 @@ Release requires real encoders, verifiers, state stores, adversarial selection/r
 
 ## Appendix AL / cross-profile adversarial fixtures
 
-<sub>[PDF page 616](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=666) · section key `streets_integration_fixtures`</sub>
+<sub>[PDF page 616](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=713) · section key `streets_integration_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [391a / Keep authority current across a handoff](#page-391a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -20845,7 +21972,7 @@ For each fixture record inputs, profile/schema digests, authority and fault mode
 
 ## Appendix AM.1 / canonical statement and reliance
 
-<sub>[PDF page 617](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=667) · section key `attest_records`</sub>
+<sub>[PDF page 617](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=714) · section key `attest_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -20909,7 +22036,7 @@ Optional fields are typed absent values under the selected schema; unknown criti
 
 ## Appendix AM.2 / decisive attestation fixtures
 
-<sub>[PDF page 618](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=668) · section key `attest_fixtures`</sub>
+<sub>[PDF page 618](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=715) · section key `attest_fixtures`</sub>
 
 These acceptance fixtures test proposed contracts and boundaries; this document does not report a passing implementation.
 
@@ -20940,7 +22067,7 @@ The fixture corpus must include canonical positive/negative bytes, exact accepte
 
 ## Appendix AN.1 / proof and admission records
 
-<sub>[PDF page 619](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=669) · section key `attest_privacy_records`</sub>
+<sub>[PDF page 619](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=716) · section key `attest_privacy_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -20987,7 +22114,7 @@ The namespace policy defines whether period_id is absent, a fixed lifetime scope
 
 ## Appendix AN.2 / privacy and duplicate-use fixtures
 
-<sub>[PDF page 620](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=670) · section key `attest_privacy_fixtures`</sub>
+<sub>[PDF page 620](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=717) · section key `attest_privacy_fixtures`</sub>
 
 Qualify the declared mechanism and authority model. Passing an isolated proof test does not establish personhood, available funds or uninterrupted care.
 
@@ -21020,7 +22147,7 @@ Publish the exact test parameters, implementation versions, authority/fault assu
 
 ## Appendix AO.1 / warranty offers and reserved reliance
 
-<sub>[PDF page 621](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=671) · section key `attest_warranty_records`</sub>
+<sub>[PDF page 621](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=718) · section key `attest_warranty_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -21076,7 +22203,7 @@ SPINE-ATTEST owns the signed statement and predicate policy. BND references its 
 
 ## Appendix AO.2 / finite liability and fee fixtures
 
-<sub>[PDF page 622](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=672) · section key `attest_warranty_fixtures`</sub>
+<sub>[PDF page 622](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=719) · section key `attest_warranty_fixtures`</sub>
 
 These are implementation acceptance scenarios; arithmetic and document checks do not constitute passed live guarantees.
 
@@ -21107,7 +22234,7 @@ Retain exact input bytes, profile/terms/time policies, authoritative reservation
 
 ## Appendix AP / attestation integration fixtures
 
-<sub>[PDF page 623](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=673) · section key `attest_cross_fixtures`</sub>
+<sub>[PDF page 623](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=720) · section key `attest_cross_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -21140,7 +22267,7 @@ Keep observational evidence, holder/presentation relation, unused/held financial
 
 ## Appendix AQ.1 / domains and ancestor allocation
 
-<sub>[PDF page 624](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=674) · section key `fork_allocation_records`</sub>
+<sub>[PDF page 624](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=721) · section key `fork_allocation_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -21205,7 +22332,7 @@ IBC owns source-checkpoint verification, packet transport and its inbox. FRK add
 
 ## Appendix AQ.2 / fork conservation acceptance fixtures
 
-<sub>[PDF page 625](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=675) · section key `fork_conservation_fixtures`</sub>
+<sub>[PDF page 625](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=722) · section key `fork_conservation_fixtures`</sub>
 
 Implementation release scenarios; document arithmetic is not a deployed-protocol correctness proof.
 
@@ -21238,7 +22365,7 @@ Record canonical preimages, accepted authorities, original-operation journals an
 
 ## Appendix AR.1 / clients, packets and foreign dependencies
 
-<sub>[PDF page 626](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=676) · section key `fork_ibc_records`</sub>
+<sub>[PDF page 626](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=723) · section key `fork_ibc_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -21283,7 +22410,7 @@ Transport uniqueness uses the authenticated source domain/authority and channel 
 
 ## Appendix AR.2 / decisive inter-branch fixtures
 
-<sub>[PDF page 627](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=677) · section key `fork_ibc_fixtures`</sub>
+<sub>[PDF page 627](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=724) · section key `fork_ibc_fixtures`</sub>
 
 The scenarios qualify future implementations. Document review and illustrative arithmetic are not passing bridge or proof-system tests.
 
@@ -21316,7 +22443,7 @@ Retain source client/rule versions, packet preimages, ledger/claim reservations,
 
 ## Appendix AS.1 / physical and care transition records
 
-<sub>[PDF page 628](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=678) · section key `fork_continuity_records`</sub>
+<sub>[PDF page 628](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=725) · section key `fork_continuity_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -21363,7 +22490,7 @@ COMMERCE/LOGISTICS own admitted physical service and custody transitions; CARE/E
 
 ## Appendix AS.2 / physical and care continuity fixtures
 
-<sub>[PDF page 629](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=679) · section key `fork_continuity_fixtures`</sub>
+<sub>[PDF page 629](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=726) · section key `fork_continuity_fixtures`</sub>
 
 These scenarios qualify the implementation and selected authority model; document arithmetic is not a passed physical or actuarial guarantee.
 
@@ -21394,7 +22521,7 @@ Retain authority/fence history, exact units/assets, signed plans and consents, s
 
 ## Appendix AT / fork integration fixtures
 
-<sub>[PDF page 630](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=680) · section key `fork_cross_fixtures`</sub>
+<sub>[PDF page 630](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=727) · section key `fork_cross_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -21429,7 +22556,7 @@ The physical, care, allocation and bridge authorities can be different services.
 
 ## Appendix AU.1 / cryptographic contract records
 
-<sub>[PDF page 631](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=681) · section key `pq_crypto_records`</sub>
+<sub>[PDF page 631](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=728) · section key `pq_crypto_records`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -21474,7 +22601,7 @@ Status statements are evidence from an authorized issuer; each affected owner ap
 
 ## Appendix AU.2 / suite and channel fixtures
 
-<sub>[PDF page 632](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=682) · section key `pq_crypto_fixtures_a`</sub>
+<sub>[PDF page 632](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=729) · section key `pq_crypto_fixtures_a`</sub>
 
 Each fixture needs reproducible inputs, a pinned implementation and an observed result before it can qualify a deployment.
 
@@ -21495,7 +22622,7 @@ Retain minimal failing vectors without sensitive user payloads. Measure invalid-
 
 ## Appendix AU.3 / proof, ordering and migration fixtures
 
-<sub>[PDF page 633](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=683) · section key `pq_crypto_fixtures_b`</sub>
+<sub>[PDF page 633](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=730) · section key `pq_crypto_fixtures_b`</sub>
 
 Cross-owner recovery and preserved obligations are part of cryptographic acceptance, not cleanup after successful verification.
 
@@ -21524,7 +22651,7 @@ Run these alongside existing authority, partition, IBC, CARE, PER and SPINE-ATTE
 
 ## Appendix AV.1 / workflow and evaluator records
 
-<sub>[PDF page 634](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=684) · section key `hia_records`</sub>
+<sub>[PDF page 634](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=731) · section key `hia_records`</sub>
 
 **Proposed v5.6.1 application** · [438a / Carry authority across a change of domain](#page-438a)
 
@@ -21573,7 +22700,7 @@ Evidence, gates, effect authority and completed service stay distinct. Keep secr
 
 ## Appendix AV.2 / workflow integration fixtures
 
-<sub>[PDF page 635](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=685) · section key `hia_fixtures`</sub>
+<sub>[PDF page 635](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=732) · section key `hia_fixtures`</sub>
 
 These are proposed acceptance cases. They are not assertions that HIA, HireTenure or Virideon has already passed them.
 
@@ -21598,7 +22725,7 @@ Retain signed manifest/intent snapshots, owner policies and acknowledgements, pr
 
 ## Appendix AV.3 / public recovery example
 
-<sub>[PDF page 636](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=686) · section key `hia_site_agent_brief`</sub>
+<sub>[PDF page 636](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=733) · section key `hia_site_agent_brief`</sub>
 
 A documentation example must show exactly what a client can infer from the available evidence.
 
@@ -21627,7 +22754,7 @@ FLW-T04, COM-006 and Chapter 40 provide the review criteria.
 
 ## Appendix AW.1 / model and qualification records
 
-<sub>[PDF page 637](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=687) · section key `pq_models_records`</sub>
+<sub>[PDF page 637](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=734) · section key `pq_models_records`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -21674,7 +22801,7 @@ Suggested proof target IDs are exactly those in Chapter 37. A Lean implementatio
 
 ## Appendix AW.2 / mathematical and verification fixtures
 
-<sub>[PDF page 638](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=688) · section key `pq_models_fixtures`</sub>
+<sub>[PDF page 638](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=735) · section key `pq_models_fixtures`</sub>
 
 Use exact arithmetic for conservation and explicit counterexamples for claims that exceed the admitted model.
 
@@ -21707,7 +22834,7 @@ The examples are arithmetic checks and proposed qualification cases. No document
 
 ## Appendix AX / v5.3 integration fixtures
 
-<sub>[PDF page 639](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=689) · section key `v53_cross_fixtures`</sub>
+<sub>[PDF page 639](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=736) · section key `v53_cross_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -21740,7 +22867,7 @@ A conformance report names the tested implementation and environment. This docum
 
 ## Appendix AY / evidence records and adversarial review
 
-<sub>[PDF page 640](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=690) · section key `v54_research_fixtures`</sub>
+<sub>[PDF page 640](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=737) · section key `v54_research_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -21782,7 +22909,7 @@ These are proposed acceptance fixtures, not executed protocol tests. Preserve CI
 
 ## Appendix AZ / explicit channel and object records
 
-<sub>[PDF page 641](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=691) · section key `v54_channel_records`</sub>
+<sub>[PDF page 641](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=738) · section key `v54_channel_records`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -21830,7 +22957,7 @@ Key bytes and ciphertexts have exact suite-specific lengths. Secret material bel
 
 ## Appendix AZ / confidential-channel acceptance fixtures
 
-<sub>[PDF page 642](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=692) · section key `v54_channel_fixtures`</sub>
+<sub>[PDF page 642](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=739) · section key `v54_channel_fixtures`</sub>
 
 These cases specify required behavior; they are not reported results from a running channel implementation.
 
@@ -21859,7 +22986,7 @@ Run malformed-length, failure-timing and resource-exhaustion cases before activa
 
 ## Appendix BA / signing and enrollment record sketches
 
-<sub>[PDF page 643](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=693) · section key `v54_signing_records`</sub>
+<sub>[PDF page 643](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=740) · section key `v54_signing_records`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a)
 
@@ -21901,7 +23028,7 @@ All records inherit canonical suite/context encoding, bounded lengths, disclosur
 
 ## Appendix BA / signing and device acceptance fixtures
 
-<sub>[PDF page 644](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=694) · section key `v54_signing_fixtures`</sub>
+<sub>[PDF page 644](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=741) · section key `v54_signing_fixtures`</sub>
 
 Exercise the proposed target with real signer state, current owner policy and the full envelope.
 
@@ -21930,7 +23057,7 @@ Record exact profile, artifact digest, policy epoch, expected owner transitions,
 
 ## Appendix BB / v5.4 cross-profile fixtures
 
-<sub>[PDF page 645](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=695) · section key `v54_cross_fixtures`</sub>
+<sub>[PDF page 645](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=742) · section key `v54_cross_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [475a / What assurance survives composition?](#page-475a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -21963,7 +23090,7 @@ Document validation and example arithmetic are distinct from running these accep
 
 ## Appendix BC.1 / index record and exact vectors
 
-<sub>[PDF page 646](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=696) · section key `v55_index_records`</sub>
+<sub>[PDF page 646](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=743) · section key `v55_index_records`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -22003,7 +23130,7 @@ The v5.5 accounting review reports intermediate numerators and 15 arithmetic-mod
 
 ## Appendix BC.2 / decisive index and conservation fixtures
 
-<sub>[PDF page 647](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=697) · section key `v55_index_fixtures`</sub>
+<sub>[PDF page 647](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=744) · section key `v55_index_fixtures`</sub>
 
 The implementation must demonstrate the same admitted semantics across lifecycle, arithmetic and time boundaries.
 
@@ -22034,7 +23161,7 @@ These are proposed release fixtures. The accompanying Python arithmetic model ex
 
 ## VOUCH-HOLD/1.1 / typed contract records
 
-<sub>[PDF page 648](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=698) · section key `v55_hold_records`</sub>
+<sub>[PDF page 648](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=745) · section key `v55_hold_records`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -22061,7 +23188,7 @@ Terms and immutable intent are created first; owner ACKs bind that intent. Admis
 
 ## Admission, continuation and release contract
 
-<sub>[PDF page 649](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=699) · section key `v55_hold_transitions`</sub>
+<sub>[PDF page 649](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=746) · section key `v55_hold_transitions`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -22086,7 +23213,7 @@ The VOUCH owner reconciles payments and allocations; the Border owner authorizes
 
 ## Hold conformance fixtures / HLD-T01–10
 
-<sub>[PDF page 650](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=700) · section key `v55_hold_fixtures`</sub>
+<sub>[PDF page 650](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=747) · section key `v55_hold_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -22119,7 +23246,7 @@ Run these together with the decay integer vectors, dust/rounding conservation fi
 
 ## Appendix BE.1 / purpose admission and fee-credit records
 
-<sub>[PDF page 651](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=701) · section key `v55_commons_records`</sub>
+<sub>[PDF page 651](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=748) · section key `v55_commons_records`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a)
 
@@ -22163,7 +23290,7 @@ Private case evidence stays under CARE disclosure rules. The public ledger needs
 
 ## Appendix BE.2 / Commons and fee-credit acceptance fixtures
 
-<sub>[PDF page 652](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=702) · section key `v55_commons_fixtures`</sub>
+<sub>[PDF page 652](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=749) · section key `v55_commons_fixtures`</sub>
 
 Specified checks for a future implementation; this publication has not executed a live Commons ledger.
 
@@ -22194,7 +23321,7 @@ These fixtures test the stated contract. They do not prove absence of concealed 
 
 ## Appendix BF / conservation across the ecosystem
 
-<sub>[PDF page 653](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=703) · section key `v55_cross_fixtures`</sub>
+<sub>[PDF page 653](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=750) · section key `v55_cross_fixtures`</sub>
 
 **Proposed v5.6.1 application** · [505a / Preserve the claim through delay](#page-505a) · [558a / Decide whether a claim can ship](#page-558a)
 
@@ -22227,7 +23354,7 @@ The numerical reference separately executes arithmetic and selected invariant ch
 
 ## Glossary and design vocabulary
 
-<sub>[PDF page 654](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=704) · section key `glossary`</sub>
+<sub>[PDF page 654](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=751) · section key `glossary`</sub>
 
 **Proposed v5.6.1 application** · [668a / Terms used across the new leaves](#page-668a)
 
@@ -22260,7 +23387,7 @@ Normative words express proposed reference-profile requirements, not certificati
 
 ## Glossary / Commons and external interfaces
 
-<sub>[PDF page 655](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=705) · section key `glossary_commons`</sub>
+<sub>[PDF page 655](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=752) · section key `glossary_commons`</sub>
 
 Additional vocabulary for the trust, funding, model and interoperability layers.
 
@@ -22285,7 +23412,7 @@ The manifesto summarizes WWAA design principles. The NANDA and World Wide Agenti
 
 ## Glossary / compute and origin evidence
 
-<sub>[PDF page 656](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=706) · section key `glossary_compute_origin`</sub>
+<sub>[PDF page 656](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=753) · section key `glossary_compute_origin`</sub>
 
 Terms that distinguish an execution service from an evidence or payment decision.
 
@@ -22310,7 +23437,7 @@ Appendices K and L provide proposed records and sketches. Research mechanisms, r
 
 ## Glossary / rights, scarcity and evaluation
 
-<sub>[PDF page 657](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=707) · section key `glossary_publisher`</sub>
+<sub>[PDF page 657](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=754) · section key `glossary_publisher`</sub>
 
 Shared vocabulary prevents one service state or commercial label from silently acquiring another meaning.
 
@@ -22332,7 +23459,7 @@ Shared vocabulary prevents one service state or commercial label from silently a
 
 ## Glossary / labor, stewardship and systemic exposure
 
-<sub>[PDF page 658](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=708) · section key `glossary_material`</sub>
+<sub>[PDF page 658](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=755) · section key `glossary_material`</sub>
 
 Common economic rules coexist with different physical and legal predicates.
 
@@ -22353,7 +23480,7 @@ Common economic rules coexist with different physical and legal predicates.
 
 ## Glossary / human continuity and care
 
-<sub>[PDF page 659](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=709) · section key `glossary_care`</sub>
+<sub>[PDF page 659](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=756) · section key `glossary_care`</sub>
 
 Keep care purpose, evidence and money separate when implementing the new profiles.
 
@@ -22375,7 +23502,7 @@ CARE governs service operations, ELG governs scoped support decisions within the
 
 ## Glossary / enclaves, border duties and portable work
 
-<sub>[PDF page 660](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=710) · section key `glossary_enclave`</sub>
+<sub>[PDF page 660](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=757) · section key `glossary_enclave`</sub>
 
 These terms name scoped proposed capabilities and do not add universal institutional powers.
 
@@ -22398,7 +23525,7 @@ ENCL = enclave requirements; BDR = boundary requirements; EXP = execution-portab
 
 ## Glossary / portable execution receipts
 
-<sub>[PDF page 661](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=711) · section key `glossary_per`</sub>
+<sub>[PDF page 661](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=758) · section key `glossary_per`</sub>
 
 The receipt lifecycle, proof presentation and receiving decision are different objects.
 
@@ -22419,7 +23546,7 @@ See Chapter 14 and Appendices AC–AG. Existing cryptographic profiles, status a
 
 ## Glossary / continuous-mesh hardening
 
-<sub>[PDF page 662](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=712) · section key `glossary_streets`</sub>
+<sub>[PDF page 662](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=759) · section key `glossary_streets`</sub>
 
 These labels describe scoped contracts and observations, not new sources of universal authority.
 
@@ -22442,7 +23569,7 @@ See Chapter 32 and Appendices AH–AL. did:wwaa remains a proposed method name; 
 
 ## Glossary / scoped attestations and finite warranties
 
-<sub>[PDF page 663](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=713) · section key `glossary_attest`</sub>
+<sub>[PDF page 663](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=760) · section key `glossary_attest`</sub>
 
 An attested fact, a presentation, an application admission and a bonded guarantee are different objects.
 
@@ -22465,7 +23592,7 @@ Chapter 33 and Appendices AM–AP specify the new records and acceptance fixture
 
 ## Glossary / branches, allocation and continuity
 
-<sub>[PDF page 664](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=714) · section key `glossary_fork`</sub>
+<sub>[PDF page 664](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=761) · section key `glossary_fork`</sub>
 
 A compatible peer, a valid historical proof and a funded destination balance are different states.
 
@@ -22488,7 +23615,7 @@ Chapter 34 and Appendices AQ–AT define the new contracts and fixtures. The mea
 
 ## Glossary / workflow evidence and cryptographic assurance
 
-<sub>[PDF page 665](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=715) · section key `glossary_v53`</sub>
+<sub>[PDF page 665](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=762) · section key `glossary_v53`</sub>
 
 Use precise meanings when turning the proposal into a manifest, implementation or public research page.
 
@@ -22511,7 +23638,7 @@ Canonical names remain WWAA and WWAP. WWAA-CRYPTO-PQ/0.1 is the earlier candidat
 
 ## Glossary / cryptanalytic resilience and key establishment
 
-<sub>[PDF page 666](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=716) · section key `glossary_v54`</sub>
+<sub>[PDF page 666](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=763) · section key `glossary_v54`</sub>
 
 Use each term for the exact property it describes.
 
@@ -22533,7 +23660,7 @@ The new profiles supplement the existing glossary and owner model. Proposed name
 
 ## Glossary / shares, carry and protected claims
 
-<sub>[PDF page 667](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=717) · section key `glossary_v55`</sub>
+<sub>[PDF page 667](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=764) · section key `glossary_v55`</sub>
 
 Keep currency value, contractual entitlement and available resources distinct.
 
@@ -22555,7 +23682,7 @@ Keep currency value, contractual entitlement and available resources distinct.
 
 ## Glossary / commerce, clearing and outcomes
 
-<sub>[PDF page 668](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=718) · section key `glossary_master`</sub>
+<sub>[PDF page 668](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=765) · section key `glossary_master`</sub>
 
 **Proposed v5.6.1 application** · [668a / Terms used across the new leaves](#page-668a)
 
@@ -22585,7 +23712,7 @@ The technical chapters define the precise fields, states and tests. Examples of 
 
 ## Terms used across the new leaves
 
-<sub>Proposed v5.6.1 · Glossary · [Folio 668a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=719) · section key `v561_668a`</sub>
+<sub>Proposed v5.6.1 · Glossary · [Folio 668a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=766) · section key `v561_668a`</sub>
 
 ### Supported composition
 
@@ -22629,7 +23756,7 @@ Related folios · [37a](#page-37a) · [51a](#page-51a) · [102a](#page-102a) · 
 
 ## Sources / 1
 
-<sub>[PDF page 669](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=720) · section key `refs_1`</sub>
+<sub>[PDF page 669](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=767) · section key `refs_1`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22678,7 +23805,7 @@ The distinction between committed writes and visibility to search.
 
 ## Sources / 2
 
-<sub>[PDF page 670](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=721) · section key `refs_2`</sub>
+<sub>[PDF page 670](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=768) · section key `refs_2`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22728,7 +23855,7 @@ A standard structured signature format; application semantics remain profile-def
 
 ## Sources / 3
 
-<sub>[PDF page 671](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=722) · section key `refs_3`</sub>
+<sub>[PDF page 671](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=769) · section key `refs_3`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22778,7 +23905,7 @@ Signature checks, duplicate delivery and event-ordering considerations.
 
 ## Sources / 4
 
-<sub>[PDF page 672](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=723) · section key `refs_4`</sub>
+<sub>[PDF page 672](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=770) · section key `refs_4`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22828,7 +23955,7 @@ Attester evidence, verifier appraisal and relying-party policy for execution att
 
 ## Sources / 5
 
-<sub>[PDF page 673](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=724) · section key `refs_5`</sub>
+<sub>[PDF page 673](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=771) · section key `refs_5`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22877,7 +24004,7 @@ Privacy-preserving authorization architecture and deployment assumptions.
 
 ## Sources / 6
 
-<sub>[PDF page 674](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=725) · section key `refs_6`</sub>
+<sub>[PDF page 674](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=772) · section key `refs_6`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22926,7 +24053,7 @@ Original paper, university-hosted copy. Request work as an abuse-throttling cost
 
 ## Sources / 7
 
-<sub>[PDF page 675](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=726) · section key `refs_7`</sub>
+<sub>[PDF page 675](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=773) · section key `refs_7`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -22975,7 +24102,7 @@ Full validation and SPV tradeoffs; a header proof is not complete transaction va
 
 ## Sources / 8
 
-<sub>[PDF page 676](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=727) · section key `refs_8`</sub>
+<sub>[PDF page 676](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=774) · section key `refs_8`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23024,7 +24151,7 @@ Kademlia-based peer, provider and exact-key routing. These operations differ fro
 
 ## Sources / 9
 
-<sub>[PDF page 677](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=728) · section key `refs_9`</sub>
+<sub>[PDF page 677](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=775) · section key `refs_9`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23074,7 +24201,7 @@ Hierarchical labels, ancestor operators and GiST indexing for a local optional p
 
 ## Sources / 10
 
-<sub>[PDF page 678](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=729) · section key `refs_10`</sub>
+<sub>[PDF page 678](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=776) · section key `refs_10`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23123,7 +24250,7 @@ OAuth-based account authentication and collection of an authenticated identifier
 
 ## Sources / 11
 
-<sub>[PDF page 679](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=730) · section key `refs_11`</sub>
+<sub>[PDF page 679](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=777) · section key `refs_11`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23173,7 +24300,7 @@ Pinned Streamable HTTP transport guidance: Origin validation, local binding and 
 
 ## Sources / 12
 
-<sub>[PDF page 680](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=731) · section key `refs_12`</sub>
+<sub>[PDF page 680](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=778) · section key `refs_12`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23220,7 +24347,7 @@ Project proposal. Adoption, commerce, donations, issuance, reserves, cohorts and
 
 ## Sources / 13
 
-<sub>[PDF page 681](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=732) · section key `refs_13`</sub>
+<sub>[PDF page 681](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=779) · section key `refs_13`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23270,7 +24397,7 @@ Lab mode documents replaceable memory, reputation and balances/escrow; other mod
 
 ## Sources / 14
 
-<sub>[PDF page 682](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=733) · section key `refs_14`</sub>
+<sub>[PDF page 682](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=780) · section key `refs_14`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23320,7 +24447,7 @@ Commitment and deferred settlement behavior. Pin the exact scheme and network bi
 
 ## Sources / 15
 
-<sub>[PDF page 683](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=734) · section key `refs_15`</sub>
+<sub>[PDF page 683](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=781) · section key `refs_15`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23370,7 +24497,7 @@ October 2026 announcement: proposed initial equity allocation and purpose. Diffe
 
 ## Sources / 16
 
-<sub>[PDF page 684](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=735) · section key `refs_16`</sub>
+<sub>[PDF page 684](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=782) · section key `refs_16`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23420,7 +24547,7 @@ Payment-stablecoin definitions, issuer classes and reserve framework. A floating
 
 ## Sources / 17
 
-<sub>[PDF page 685](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=736) · section key `refs_17`</sub>
+<sub>[PDF page 685](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=783) · section key `refs_17`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23470,7 +24597,7 @@ Base gas fee burn with separate priority fees. Fee burning does not guarantee ne
 
 ## Sources / 18
 
-<sub>[PDF page 686](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=737) · section key `refs_18`</sub>
+<sub>[PDF page 686](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=784) · section key `refs_18`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23520,7 +24647,7 @@ Original onchain payment analysis distinguishing gross settlements from screened
 
 ## Sources / 19
 
-<sub>[PDF page 687](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=738) · section key `refs_19`</sub>
+<sub>[PDF page 687](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=785) · section key `refs_19`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23567,7 +24694,7 @@ arXiv:2610.35957; primary indexed abstract describes the server-side draft repli
 
 ## Sources / 20
 
-<sub>[PDF page 688](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=739) · section key `refs_20`</sub>
+<sub>[PDF page 688](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=786) · section key `refs_20`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23617,7 +24744,7 @@ Distribution-preserving speculative sampling is distinct from authenticating the
 
 ## Sources / 21
 
-<sub>[PDF page 689](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=740) · section key `refs_21`</sub>
+<sub>[PDF page 689](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=787) · section key `refs_21`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23667,7 +24794,7 @@ License grants and conditions; a voluntary model-support tariff is separate from
 
 ## Sources / 22
 
-<sub>[PDF page 690](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=741) · section key `refs_22`</sub>
+<sub>[PDF page 690](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=788) · section key `refs_22`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23717,7 +24844,7 @@ Primary project description: citation-pattern analysis complements text-based de
 
 ## Sources / 23
 
-<sub>[PDF page 691](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=742) · section key `refs_23`</sub>
+<sub>[PDF page 691](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=789) · section key `refs_23`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23767,7 +24894,7 @@ Primary documentation for the example RFC 8785 serializer returning canonical UT
 
 ## Sources / 24
 
-<sub>[PDF page 692](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=743) · section key `refs_24`</sub>
+<sub>[PDF page 692](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=790) · section key `refs_24`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23814,7 +24941,7 @@ Project proposal, 20 November 2026. Outcome ladder, peer prediction, guild aggre
 
 ## Sources / 25
 
-<sub>[PDF page 693](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=744) · section key `refs_25`</sub>
+<sub>[PDF page 693](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=791) · section key `refs_25`</sub>
 
 **Proposed v5.6.1 application** · [37a / CORE-COMPOSITION](#page-37a)
 
@@ -23866,7 +24993,7 @@ Official operator description: nominal one-euro unit reference, with no conversi
 
 ## Sources / 26
 
-<sub>[PDF page 694](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=745) · section key `refs_26`</sub>
+<sub>[PDF page 694](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=792) · section key `refs_26`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23916,7 +25043,7 @@ Primary experiments with small coordinated parameter attacks and backdoors again
 
 ## Sources / 27
 
-<sub>[PDF page 695](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=746) · section key `refs_27`</sub>
+<sub>[PDF page 695](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=793) · section key `refs_27`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -23966,7 +25093,7 @@ Primary specification: asynchronous request/callback flow; synchronous ACK accep
 
 ## Sources / 28
 
-<sub>[PDF page 696](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=747) · section key `refs_28`</sub>
+<sub>[PDF page 696](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=794) · section key `refs_28`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24016,7 +25143,7 @@ Primary implementation documentation for proving DKIM-derived claims. Apply RFC 
 
 ## Sources / 29
 
-<sub>[PDF page 697](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=748) · section key `refs_29`</sub>
+<sub>[PDF page 697](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=795) · section key `refs_29`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24064,7 +25191,7 @@ Project proposal, 20 November 2026. Finite editions, tariffs, embargoes, issuer 
 
 ## Sources / 30
 
-<sub>[PDF page 698](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=749) · section key `refs_30`</sub>
+<sub>[PDF page 698](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=796) · section key `refs_30`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24112,7 +25239,7 @@ Basic/Plus/Premier commission, scope, eligibility and direct-ordering difference
 
 ## Sources / 31
 
-<sub>[PDF page 699](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=750) · section key `refs_31`</sub>
+<sub>[PDF page 699](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=797) · section key `refs_31`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24162,7 +25289,7 @@ Aggregate null/no-input semantics make a missing boolean result unsuitable as im
 
 ## Sources / 32
 
-<sub>[PDF page 700](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=751) · section key `refs_32`</sub>
+<sub>[PDF page 700](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=798) · section key `refs_32`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24212,7 +25339,7 @@ Experimental CT protocol distinguishes inclusion and consistency proofs and disc
 
 ## Sources / 33
 
-<sub>[PDF page 701](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=752) · section key `refs_33`</sub>
+<sub>[PDF page 701](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=799) · section key `refs_33`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24262,7 +25389,7 @@ Financial Analysts Journal 58(4), 2002, pp. 36–52. Estimation uncertainty, ser
 
 ## Sources / 34
 
-<sub>[PDF page 702](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=753) · section key `refs_34`</sub>
+<sub>[PDF page 702](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=800) · section key `refs_34`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24312,7 +25439,7 @@ Scope and conditions for performance advertising, including hypothetical and gro
 
 ## Sources / 35
 
-<sub>[PDF page 703](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=754) · section key `refs_35`</sub>
+<sub>[PDF page 703](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=801) · section key `refs_35`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24361,7 +25488,7 @@ Pinned W3C Recommendation, 19 October 2017. SOSA/SSN observation, procedure, fea
 
 ## Sources / 36
 
-<sub>[PDF page 704](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=755) · section key `refs_36`</sub>
+<sub>[PDF page 704](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=802) · section key `refs_36`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24411,7 +25538,7 @@ Official framework: distinguish extent, condition, physical service flows and mo
 
 ## Sources / 37
 
-<sub>[PDF page 705](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=756) · section key `refs_37`</sub>
+<sub>[PDF page 705](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=803) · section key `refs_37`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24461,7 +25588,7 @@ Appendix on resource/reserve definitions and changing inventory estimates; a res
 
 ## Sources / 38
 
-<sub>[PDF page 706](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=757) · section key `refs_38`</sub>
+<sub>[PDF page 706](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=804) · section key `refs_38`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24511,7 +25638,7 @@ Official treatment of connected counterparties and economic interdependence. A b
 
 ## Sources / 39
 
-<sub>[PDF page 707](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=758) · section key `refs_39`</sub>
+<sub>[PDF page 707](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=805) · section key `refs_39`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24560,7 +25687,7 @@ May 2018 primary guidance. Visit-data elements, technology choices and alternati
 
 ## Sources / 40
 
-<sub>[PDF page 708](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=759) · section key `refs_40`</sub>
+<sub>[PDF page 708](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=806) · section key `refs_40`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24610,7 +25737,7 @@ Community living, choice of arrangements and access to support services. Used as
 
 ## Sources / 41
 
-<sub>[PDF page 709](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=760) · section key `refs_41`</sub>
+<sub>[PDF page 709](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=807) · section key `refs_41`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24660,7 +25787,7 @@ Continuous-use instructions, revised December 2024: endowments, donor restrictio
 
 ## Sources / 42
 
-<sub>[PDF page 710](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=761) · section key `refs_42`</sub>
+<sub>[PDF page 710](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=808) · section key `refs_42`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24709,7 +25836,7 @@ Primary precedent for append-only Merkle logging, monitoring and inconsistent-vi
 
 ## Sources / 43
 
-<sub>[PDF page 711](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=762) · section key `refs_43`</sub>
+<sub>[PDF page 711](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=809) · section key `refs_43`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24759,7 +25886,7 @@ Experimental CT specification; narrow precedent for signed Merkle-tree inclusion
 
 ## Sources / 44
 
-<sub>[PDF page 712](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=763) · section key `refs_44`</sub>
+<sub>[PDF page 712](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=810) · section key `refs_44`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24807,7 +25934,7 @@ Primary kernel documentation: syscall filtering reduces exposed kernel attack su
 
 ## Sources / 45
 
-<sub>[PDF page 713](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=764) · section key `refs_45`</sub>
+<sub>[PDF page 713](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=811) · section key `refs_45`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24857,7 +25984,7 @@ IRTF Informational specification for VRF constructions and security properties. 
 
 ## Sources / 46
 
-<sub>[PDF page 714](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=765) · section key `refs_46`</sub>
+<sub>[PDF page 714](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=812) · section key `refs_46`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24905,7 +26032,7 @@ Primary application specification reviewed 22 November 2026. Precedent for denom
 
 ## Sources / 47
 
-<sub>[PDF page 715](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=766) · section key `refs_47`</sub>
+<sub>[PDF page 715](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=813) · section key `refs_47`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -24954,7 +26081,7 @@ ACL 2023 primary paper. Empirical text-alignment/factual-consistency evaluation;
 
 ## Sources / 48
 
-<sub>[PDF page 716](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=767) · section key `refs_48`</sub>
+<sub>[PDF page 716](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=814) · section key `refs_48`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25004,7 +26131,7 @@ Final 13 August 2024. SLH-DSA parameter table gives SHAKE-256s public key 64/sig
 
 ## Sources / 49
 
-<sub>[PDF page 717](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=768) · section key `refs_49`</sub>
+<sub>[PDF page 717](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=815) · section key `refs_49`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25054,7 +26181,7 @@ Draft version 0.12.1 inspected 26 November 2026. Distinguishes long-exposure mit
 
 ## Sources / 50
 
-<sub>[PDF page 718](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=769) · section key `refs_50`</sub>
+<sub>[PDF page 718](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=816) · section key `refs_50`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25103,7 +26230,7 @@ Project proposal, 30 November 2026. Research implications, ephemeral signing, al
 
 ## Sources / 51
 
-<sub>[PDF page 719](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=770) · section key `refs_51`</sub>
+<sub>[PDF page 719](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=817) · section key `refs_51`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25153,7 +26280,7 @@ Informational RFC, September 2026; inspected 30 November 2026. Discusses one-tim
 
 ## Sources / 52
 
-<sub>[PDF page 720](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=771) · section key `refs_52`</sub>
+<sub>[PDF page 720](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=818) · section key `refs_52`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25203,7 +26330,7 @@ Proposed Standard, August 2026; checked 30 November 2026. Defines X25519MLKEM768
 
 ## Sources / 53
 
-<sub>[PDF page 721](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=772) · section key `refs_53`</sub>
+<sub>[PDF page 721](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=819) · section key `refs_53`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25252,7 +26379,7 @@ Final ERC; created 22 December 2021, checked 13 December 2026. Primary precedent
 
 ## Sources / 54
 
-<sub>[PDF page 722](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=773) · section key `refs_54`</sub>
+<sub>[PDF page 722](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=820) · section key `refs_54`</sub>
 
 Numbered publications, WWAA design records and evidence limits.
 
@@ -25278,7 +26405,7 @@ The v5.5 reference model covers deterministic integer arithmetic, worked outputs
 
 ## 40 / When can a guest book again?
 
-<sub>[PDF page 723](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=774) · section key `close_start`</sub>
+<sub>[PDF page 723](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=821) · section key `close_start`</sub>
 
 **Proposed v5.6.1 application** · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25311,7 +26438,7 @@ v5.6 Engineering Draft 0.1  /  20 December 2026. The existing page sequence thro
 
 ## An empty lookup can be accurate
 
-<sub>[PDF page 724](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=775) · section key `close_trace`</sub>
+<sub>[PDF page 724](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=822) · section key `close_trace`</sub>
 
 Suppose the quote remains acceptable until 10:05. All clocks below agree. No party has to misrepresent a fact for two stays to be created.
 
@@ -25335,7 +26462,7 @@ A host can commit at 10:04:59 and lose the response. At 10:05:01 strict quote ex
 
 ## What the public draft establishes
 
-<sub>[PDF page 725](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=776) · section key `close_audit`</sub>
+<sub>[PDF page 725](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=823) · section key `close_audit`</sub>
 
 The v5.3 recovery rules carry through v5.5. Both leave the format and enforcement of a general commerce cancellation receipt unspecified. \[[374](#ref-374)–[377](#ref-377)\]
 
@@ -25356,7 +26483,7 @@ The motivating problem was a guest’s request for proof that a missing booking 
 
 ## Reading the earlier requirements
 
-<sub>[PDF page 726](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=777) · section key `close_crosswalk`</sub>
+<sub>[PDF page 726](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=824) · section key `close_crosswalk`</sub>
 
 Use the left column to check claims made against the public v5.3 edition. The middle column locates the corresponding material in v5.5 and this edition.
 
@@ -25382,7 +26509,7 @@ For the booking example, v5.3 pp. 279, 344, 498 and 580 are more direct than pp.
 
 ## Reproducing the broker decision
 
-<sub>[PDF page 727](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=778) · section key `close_broker`</sub>
+<sub>[PDF page 727](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=825) · section key `close_broker`</sub>
 
 **Proposed v5.6.1 application** · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -25412,7 +26539,7 @@ Commit 6b04d58e90952506ad4ea8fb17ae5ea7e23a5b5d. Python 3.12.16, RFC 8785 serial
 
 ## The closure contract
 
-<sub>[PDF page 728](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=779) · section key `close_core`</sub>
+<sub>[PDF page 728](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=826) · section key `close_core`</sub>
 
 **Proposed v5.6.1 application** · [42a / Four decisions on interacting effects](#page-42a) · [294a / Separate the booking from its effects](#page-294a) · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25437,7 +26564,7 @@ In this chapter a fence is a durable owner decision that prevents a later execut
 
 ## Reconciliation / intent and execution
 
-<sub>[PDF page 729](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=780) · section key `close_decisions_a`</sub>
+<sub>[PDF page 729](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=827) · section key `close_decisions_a`</sub>
 
 **Proposed v5.6.1 application** · [42a / Four decisions on interacting effects](#page-42a) · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25460,7 +26587,7 @@ Precedents include Appendix O.3, ClaimAndSpend and IBC-011/012. No entity acquir
 
 ## Reconciliation / release and rebooking
 
-<sub>[PDF page 730](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=781) · section key `close_decisions_b`</sub>
+<sub>[PDF page 730](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=828) · section key `close_decisions_b`</sub>
 
 **Proposed v5.6.1 application** · [42a / Four decisions on interacting effects](#page-42a) · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25483,7 +26610,7 @@ DEC-221–226 separate financial exposure, service need and authority to buy aga
 
 ## WWAP-COMMERCE-CLOSE/1.0
 
-<sub>[PDF page 731](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=782) · section key `close_profile`</sub>
+<sub>[PDF page 731](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=829) · section key `close_profile`</sub>
 
 **Proposed v5.6.1 application** · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25491,7 +26618,7 @@ One purchase can create several independent effects. The signer keeps a bundle o
 
 <a id="figure-38"></a>
 
-**[View figure in the PDF](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=782)** · Figure 38. Closure of one hospitality purchase. The three roles can reside in the same service or in independent systems. Include any additional delegated owners.
+**[View figure in the PDF](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=829)** · Figure 38. Closure of one hospitality purchase. The three roles can reside in the same service or in independent systems. Include any additional delegated owners.
 
 **Text in the figure**
 
@@ -25519,7 +26646,7 @@ A slice is the smallest contractual unit that can be closed independently. Treat
 
 ## Before signing and after a lost reply
 
-<sub>[PDF page 732](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=783) · section key `close_intent`</sub>
+<sub>[PDF page 732](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=830) · section key `close_intent`</sub>
 
 **Proposed v5.6.1 application** · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25545,7 +26672,7 @@ A broker that can prove no usable instruction ever left its exclusive custody ma
 
 ## Close before the first arrival
 
-<sub>[PDF page 733](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=784) · section key `close_owner`</sub>
+<sub>[PDF page 733](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=831) · section key `close_owner`</sub>
 
 **Proposed v5.6.1 application** · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25586,7 +26713,7 @@ In Appendix O.3, extend claim_command and finish_rejected with this transition. 
 
 ## Every execution path must agree
 
-<sub>[PDF page 734](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=785) · section key `close_writers`</sub>
+<sub>[PDF page 734](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=832) · section key `close_writers`</sub>
 
 **Proposed v5.6.1 application** · [734a / Close the actual paths to execution](#page-734a)
 
@@ -25614,7 +26741,7 @@ If an offline agent holds an independent right, require a final consumption reco
 
 ## Close the actual paths to execution
 
-<sub>Proposed v5.6.1 · Chapter 40 / Decision boundaries · [Folio 734a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=786) · section key `v561_734a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Decision boundaries · [Folio 734a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=833) · section key `v561_734a`</sub>
 
 ### CORE-101 application / CLS-001 through CLS-012
 
@@ -25638,7 +26765,7 @@ Related folios · [42a](#page-42a) · [294a](#page-294a) · [723](#page-723) · 
 
 ## Close the payment path separately
 
-<sub>[PDF page 735](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=787) · section key `close_payment`</sub>
+<sub>[PDF page 735](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=834) · section key `close_payment`</sub>
 
 **Proposed v5.6.1 application** · [735a / Which payment instruction can still settle?](#page-735a)
 
@@ -25665,7 +26792,7 @@ Apply this check to each asset independently. Never add nominal values of unrela
 
 ## Which payment instruction can still settle?
 
-<sub>Proposed v5.6.1 · Chapter 40 / Payment · [Folio 735a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=788) · section key `v561_735a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Payment · [Folio 735a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=835) · section key `v561_735a`</sub>
 
 <a id="dec-228-application"></a>
 
@@ -25698,7 +26825,7 @@ Related folios · [42a](#page-42a) · [139](#page-139) · [192](#page-192) · [2
 
 ## Only one replacement may proceed
 
-<sub>[PDF page 736](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=789) · section key `close_successor`</sub>
+<sub>[PDF page 736](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=836) · section key `close_successor`</sub>
 
 **Proposed v5.6.1 application** · [736a / Two agents want the same remaining stay](#page-736a)
 
@@ -25733,7 +26860,7 @@ Without a shared choice authority, two disconnected clients must defer this auto
 
 ## Two agents want the same remaining stay
 
-<sub>Proposed v5.6.1 · Chapter 40 / Private choice · [Folio 736a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=790) · section key `v561_736a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Private choice · [Folio 736a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=837) · section key `v561_736a`</sub>
 
 <a id="dec-230-application"></a>
 
@@ -25764,7 +26891,7 @@ Related folios · [51a](#page-51a) · [385](#page-385) · [391](#page-391) · [7
 
 ## What travels with the signer
 
-<sub>[PDF page 737](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=791) · section key `close_custody`</sub>
+<sub>[PDF page 737](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=838) · section key `close_custody`</sub>
 
 **Proposed v5.6.1 application** · [736a / Two agents want the same remaining stay](#page-736a) · [738a / A contradiction can arrive after replacement](#page-738a)
 
@@ -25790,7 +26917,7 @@ Check signing authority at issuance, continuity of the issuing role, present sta
 
 ## What to do when an owner is silent
 
-<sub>[PDF page 738](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=792) · section key `close_fallback`</sub>
+<sub>[PDF page 738](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=839) · section key `close_fallback`</sub>
 
 **Proposed v5.6.1 application** · [738a / A contradiction can arrive after replacement](#page-738a)
 
@@ -25816,7 +26943,7 @@ A bond can fund an award under the pledged scope, limits and dispute rules. A si
 
 ## A contradiction can arrive after replacement
 
-<sub>Proposed v5.6.1 · Chapter 40 / Recovery · [Folio 738a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=793) · section key `v561_738a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Recovery · [Folio 738a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=840) · section key `v561_738a`</sub>
 
 ### DEC-229 and DEC-230 / CLS-019 through CLS-024
 
@@ -25847,7 +26974,7 @@ Related folios · [385](#page-385) · [386](#page-386) · [737](#page-737) · [7
 
 ## The owner receipt
 
-<sub>[PDF page 739](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=794) · section key `close_records`</sub>
+<sub>[PDF page 739](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=841) · section key `close_records`</sub>
 
 **Proposed v5.6.1 application** · [738a / A contradiction can arrive after replacement](#page-738a) · [740a / Decide from enforceable history](#page-740a)
 
@@ -25873,7 +27000,7 @@ The private choice identifier never travels in this receipt. Bind branch, tenant
 
 ## Read the disposition before the reason
 
-<sub>[PDF page 740](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=795) · section key `close_effects`</sub>
+<sub>[PDF page 740](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=842) · section key `close_effects`</sub>
 
 **Proposed v5.6.1 application** · [735a / Which payment instruction can still settle?](#page-735a) · [738a / A contradiction can arrive after replacement](#page-738a) · [740a / Decide from enforceable history](#page-740a)
 
@@ -25900,7 +27027,7 @@ A terminal payment report can still describe a real charge. Require both evidenc
 
 ## Decide from enforceable history
 
-<sub>Proposed v5.6.1 · Chapter 40 / Verification · [Folio 740a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=796) · section key `v561_740a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Verification · [Folio 740a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=843) · section key `v561_740a`</sub>
 
 <a id="dec-229-application"></a>
 
@@ -25926,7 +27053,7 @@ Related folios · [38a](#page-38a) · [734a](#page-734a) · [735a](#page-735a) �
 
 ## Example / no booking number exists
 
-<sub>[PDF page 741](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=797) · section key `close_example`</sub>
+<sub>[PDF page 741](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=844) · section key `close_example`</sub>
 
 **Proposed v5.6.1 application** · [740a / Decide from enforceable history](#page-740a)
 
@@ -25974,7 +27101,7 @@ The public schema rejects unknown members, duplicate references, empty identity 
 
 ## From receipts to a new authorization
 
-<sub>[PDF page 742](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=798) · section key `close_algorithm`</sub>
+<sub>[PDF page 742](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=845) · section key `close_algorithm`</sub>
 
 **Proposed v5.6.1 application** · [740a / Decide from enforceable history](#page-740a) · [742a / Admit once, then deliver the same intent](#page-742a)
 
@@ -26019,7 +27146,7 @@ Separate authorities use their existing reservation and confirmation protocols. 
 
 ## Admit once, then deliver the same intent
 
-<sub>Proposed v5.6.1 · Chapter 40 / Commit boundary · [Folio 742a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=799) · section key `v561_742a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Commit boundary · [Folio 742a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=846) · section key `v561_742a`</sub>
 
 ### CLS-017 and CLS-018 / one local decision
 
@@ -26045,7 +27172,7 @@ Related folios · [51a](#page-51a) · [736a](#page-736a) · [738a](#page-738a) �
 
 ## A ten-unit budget, four outcomes
 
-<sub>[PDF page 743](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=800) · section key `close_worked`</sub>
+<sub>[PDF page 743](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=847) · section key `close_worked`</sub>
 
 **Proposed v5.6.1 application** · [743a / A refund of six leaves a fee of two](#page-743a)
 
@@ -26072,7 +27199,7 @@ With a demurrage-bearing asset use the owner’s exact indexed amounts and funde
 
 ## A refund of six leaves a fee of two
 
-<sub>Proposed v5.6.1 · Chapter 40 / Money example · [Folio 743a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=801) · section key `v561_743a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Money example · [Folio 743a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=848) · section key `v561_743a`</sub>
 
 ### Example / CMP-COMMERCE-001
 
@@ -26106,7 +27233,7 @@ Related folios · [139](#page-139) · [505a](#page-505a) · [735a](#page-735a) �
 
 ## Acceptance tests / ordering and timing
 
-<sub>[PDF page 744](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=802) · section key `close_tests_a`</sub>
+<sub>[PDF page 744](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=849) · section key `close_tests_a`</sub>
 
 **Proposed v5.6.1 application** · [745a / CLS-T17 / Independent clocks and writers](#page-745a) · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -26129,7 +27256,7 @@ Retain the serialized command journal, authenticated acknowledgements, outbox at
 
 ## Acceptance tests / money and custody
 
-<sub>[PDF page 745](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=803) · section key `close_tests_b`</sub>
+<sub>[PDF page 745](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=850) · section key `close_tests_b`</sub>
 
 **Proposed v5.6.1 application** · [745a / CLS-T17 / Independent clocks and writers](#page-745a) · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -26155,7 +27282,7 @@ For each supported profile, publish the pinned version, executed cases, skipped 
 
 ## CLS-T17 / Independent clocks and writers
 
-<sub>Proposed v5.6.1 · Chapter 40 / Acceptance tests · [Folio 745a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=804) · section key `v561_745a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Acceptance tests · [Folio 745a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=851) · section key `v561_745a`</sub>
 
 ### Joint case / retain CLS-T01 through CLS-T16
 
@@ -26194,7 +27321,7 @@ Related folios · [734a](#page-734a) · [735a](#page-735a) · [736a](#page-736a)
 
 ## CLS-T17 / Failure and recovery
 
-<sub>Proposed v5.6.1 · Chapter 40 / Acceptance tests · [Folio 745b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=805) · section key `v561_745b`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Acceptance tests · [Folio 745b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=852) · section key `v561_745b`</sub>
 
 <a id="cls-t17-e"></a>
 
@@ -26234,7 +27361,7 @@ Related folios · [735a](#page-735a) · [738a](#page-738a) · [742a](#page-742a)
 
 ## Acceptance at the boundary
 
-**Chapter 40  /  Cross-profile acceptance** · [Folio 745c](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=806) · v5.6.2 review
+**Chapter 40  /  Cross-profile acceptance** · [Folio 745c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=853) · v5.6.2 review
 
 **These proposed LIQ-T tests extend the existing closure and composition cases. They are release requirements for a future implementation. The supplied numerical checks cover a subset of the behavior.**
 
@@ -26263,7 +27390,7 @@ Related folios · [735a](#page-735a) · [738a](#page-738a) · [742a](#page-742a)
 
 ## Checking the decision under reordering
 
-<sub>[PDF page 746](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=807) · section key `close_model`</sub>
+<sub>[PDF page 746](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=854) · section key `close_model`</sub>
 
 **Proposed v5.6.1 application** · [745b / CLS-T17 / Failure and recovery](#page-745b) · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -26293,7 +27420,7 @@ Reproduce the search using booking_model.py in the public conformance directory.
 
 ## Adoption and release criteria
 
-<sub>[PDF page 747](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=808) · section key `close_release`</sub>
+<sub>[PDF page 747](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=855) · section key `close_release`</sub>
 
 **Proposed v5.6.1 application** · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -26321,7 +27448,7 @@ Read the versioned README for the Markdown index, PDF digest and reproducer path
 
 ## What a recovery demonstration establishes
 
-<sub>Proposed v5.6.1 · Chapter 40 / Release · [Folio 747a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=809) · section key `v561_747a`</sub>
+<sub>Proposed v5.6.1 · Chapter 40 / Release · [Folio 747a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=856) · section key `v561_747a`</sub>
 
 ### CORE-101 application / claim by capability
 
@@ -26349,7 +27476,7 @@ Related folios · [37a](#page-37a) · [553a](#page-553a) · [558a](#page-558a) �
 
 ## What is ready to ship
 
-**Chapter 40  /  Release decision** · [Folio 747b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=810) · v5.6.2 review
+**Chapter 40  /  Release decision** · [Folio 747b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=857) · v5.6.2 review
 
 **Publish the measurement proposal for technical review. Keep every monetary intervention disabled. The next meaningful evidence is a reproducible series of owner-approved cuts from an actual market.**
 
@@ -26381,7 +27508,7 @@ The offline kit checks arithmetic, selected diagnostics and queue behavior under
 
 ## Sources / recovery and implementation
 
-<sub>[PDF page 748](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=811) · section key `close_sources`</sub>
+<sub>[PDF page 748](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=858) · section key `close_sources`</sub>
 
 **Proposed v5.6.1 application** · [0a / World Wide Agent Architecture](#page-0a) · [747a / What a recovery demonstration establishes](#page-747a)
 
@@ -26441,7 +27568,7 @@ Python state exploration and machine-readable reports. See p. 746 for the exact 
 
 ## Protocol and implementation
 
-**Evidence  /  1 of 4** · [Folio 748a](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=812) · v5.6.2 review
+**Evidence  /  1 of 4** · [Folio 748a](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=859) · v5.6.2 review
 
 **These sources identify what the review builds on. The release, review branch and SDK are distinct artifacts. Select a title to open the pinned source.**
 
@@ -26475,7 +27602,7 @@ License for the adapted specification text. Third-party references retain their 
 
 ## Money demand and settlement
 
-**Evidence  /  2 of 4** · [Folio 748b](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=813) · v5.6.2 review
+**Evidence  /  2 of 4** · [Folio 748b](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=860) · v5.6.2 review
 
 **Each source addresses one mechanism. No external experiment directly estimates demand, efficiency or price stability on WWAA.**
 
@@ -26507,7 +27634,7 @@ Cross-system comparison of intraday liquidity, design and participant behavior. 
 
 ## Circulation and incentives
 
-**Evidence  /  3 of 4** · [Folio 748c](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=814) · v5.6.2 review
+**Evidence  /  3 of 4** · [Folio 748c](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=861) · v5.6.2 review
 
 **Closed-loop systems show how balances return to users. They also illustrate the importance of membership, acceptance and participant incentives.**
 
@@ -26539,7 +27666,7 @@ Historical and complementary-currency comparison. Useful for its discussion of l
 
 ## Price quality and supply controls
 
-**Evidence  /  4 of 4** · [Folio 748d](../../v5.6.2/wwaa-master-specification-v5.6.2.pdf#page=815) · v5.6.2 review
+**Evidence  /  4 of 4** · [Folio 748d](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=862) · v5.6.2 review
 
 **Service markets, index construction and reward experiments supply design comparisons. The proposed thresholds remain uncalibrated.**
 
@@ -26571,9 +27698,10 @@ Provider bidding, lease selection and escrow provide a compute procurement compa
 
 ---
 
-<a id="insert-research"></a>
 
-**Review insert after folio 748d** · [Source](../evidence-reliance/RESEARCH.md) · [Index](#review-index)
+<a id="page-748e"></a>
+
+[Folio 748e](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=863) · [Insert index](#review-index)
 
 # What a participant can establish
 
@@ -26582,6 +27710,8 @@ Provider bidding, lease selection and escrow provide a compute procurement compa
 A guest has an authentic receipt for a room allocation. An inventory clerk can see the allocation. An auditor can also see that the room closed before the allocation. All three can agree about the receipt and the clerk's record. Only the auditor has the additional observation needed here to demonstrate the violation.
 
 This example comes from the [deliberately faulty receiver in TS-Q12](../../../composition/DOWNSTREAM.md). The test operator controlled both the receiver and the observer. A second read caught a defect within that setup. It did not establish independence from an operator able to change both records.
+
+<a id="748e-a-test-for-overstated-claims"></a>
 
 ## A test for overstated claims
 
@@ -26594,19 +27724,47 @@ This example comes from the [deliberately faulty receiver in TS-Q12](../../../co
 
 This is a way to **disprove** an assurance claim. Passing selected pairs cannot prove that all relevant histories have been considered. A useful second pair compares a transfer never sent with a transfer committed before its reply was lost. The sender's identical timeout cannot justify spending the money again.
 
+<a id="748e-foundations-and-limits"></a>
+
 ## Foundations and limits
 
-| Source | Design consequence for WWAA | Limit |
-| --- | --- | --- |
-| [W3C Verifiable Credentials 2.0, §§1.1 and 2](https://www.w3.org/TR/vc-data-model-2.0/) | Separate successful verification of an issuer's statement from judging its content. | An issuer may be mistaken, outside its competence or dishonest. |
-| [IETF RFC 9334, §5.1](https://www.rfc-editor.org/rfc/rfc9334.html#section-5.1) and [§10](https://www.rfc-editor.org/rfc/rfc9334.html#section-10) | A verifier appraises evidence and a relying party applies its own policy to the result. Record the policies and reasons for relying on each party. | Even fresh evidence can precede a material change. A remote appraisal alone cannot keep a condition true through execution. |
-| [W3C PROV-DM, §§2.1.2–2.1.3](https://www.w3.org/TR/prov-dm/) | Trace derivation and responsibility. Count three agents summarizing the same measurement as one measurement. | A recorded dependency can expose duplication. Omitted lineage gives no assurance that sources are independent. |
-| [Kim et al., ICML 2025, abstract and experiments](https://proceedings.mlr.press/v267/kim25e.html) | The authors observed correlated model errors across several tasks. Test panels on jointly wrong answers and shared sources. | Their results supply no WWAA error rate, optimal panel size or universally safe voting threshold. |
-| [Lamport, *Time, Clocks, and the Ordering of Events*, pp. 558–559](https://lamport.azurewebsites.net/pubs/time-clocks.pdf#page=1) | Preserve causal order and identify concurrent observations. Declare how the owner orders competing actions. | Sorting timestamps after a partition cannot establish what a receiver had observed at execution. |
-| [Chandy and Lamport, *Distributed Snapshots*, §§2–3](https://lamport.azurewebsites.net/pubs/chandy.pdf#page=3) | Account for work in transit when evaluating a claim about the whole operation. | Their algorithm assumes ordered reliable channels. An empty local queue cannot exclude a copy already handed off. |
-| [Hellerstein and Alvaro, *Keeping CALM*, Definition 1 and Theorem 1](https://arxiv.org/pdf/1901.01930#page=3) | Adding an observation can preserve a history while invalidating a conclusion about absence. Identify the scope that must be complete before relying on a negative. | The theorem concerns consistency under a particular distributed computation model. It cannot decide who may close a booking. |
-| [Lee et al., RIFL, §3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3) | Coupling the completion record with a mutation and locating it on retry can prevent duplicate execution at the responsible store. | This depends on durable storage and recovery. A local completion record cannot certify a separate provider's action. |
-| [Bloomfield and Rushby, *Assurance 2.0 in a Nutshell*, Structure and Defeaters](https://csl.sri.com/~rushby/papers/a2nutshell.pdf) | Explain why observations support a claim, what could defeat that reasoning and who accepts residual risk. | An argument can omit a failure mode. A structured case alone supplies no guarantee about a deployment. |
+The second column is what the source itself establishes. The third is a choice of WWAA, and no source demands it. The fourth names assumptions and gaps.
+
+| Source | Established there | Taken from it here | Limit |
+| --- | --- | --- | --- |
+| [Halpern and Moses, *Knowledge and Common Knowledge in a Distributed Environment*](https://arxiv.org/pdf/cs/0006009#page=13), section 6 | What a participant knows depends on the situations that its view cannot tell apart. | The paired histories and the steps when they stay equal | It is a theory of knowledge. It prescribes no action. |
+| [W3C Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/), sections 1.2 and 2 | Verifying a credential does not judge whether its claims are true. | A signature supports only "the issuer said this" | An issuer may be mistaken, outside its competence or dishonest. |
+
+<a id="page-748f"></a>
+
+[Folio 748f](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=864) · [Insert index](#review-index)
+
+| Source | Established there | Taken from it here | Limit |
+| --- | --- | --- | --- |
+| [IETF RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html), sections 3, [5.1](https://www.rfc-editor.org/rfc/rfc9334.html#section-5.1) and [10](https://www.rfc-editor.org/rfc/rfc9334.html#section-10) | A verifier appraises evidence. The relying party applies its own policy to the result. Freshness needs its own check. | Record the policy and the reason for relying on each party | Even fresh evidence can precede a change. An appraisal cannot keep a condition true until execution. |
+| [W3C PROV-DM](https://www.w3.org/TR/prov-dm/), sections 2.1.2 and 2.1.3 | A model for derivation and responsibility | Three summaries of one measurement count as one measurement | A recorded dependency can expose duplication. Missing lineage does not show independence. |
+| [Kim et al., ICML 2025](https://proceedings.mlr.press/v267/kim25e.html), abstract and experiments | An experiment. Language models often make the same error, also when they come from different providers. | Test panels on answers that all members get wrong, and on shared sources | It gives no error rate for WWAA, no best panel size and no safe voting threshold. |
+| [Lamport, *Time, Clocks, and the Ordering of Events*](https://lamport.azurewebsites.net/pubs/time-clocks.pdf#page=1), pages 558 to 561 | Events have a partial causal order. A total order needs a further rule. | Keep the causal order, and declare how each owner orders competing actions | Sorted timestamps after a partition do not show what a receiver had seen when it acted. |
+| [Chandy and Lamport, *Distributed Snapshots*](https://lamport.azurewebsites.net/pubs/chandy.pdf#page=3), sections 2 and 3 | A consistent snapshot includes messages in transit, for ordered channels without loss. | A claim about a whole operation accounts for work in transit | Real queues can lose, repeat and reorder. An empty local queue does not exclude a copy already handed off. |
+| [Hellerstein and Alvaro, *Keeping CALM*](https://arxiv.org/pdf/1901.01930#page=3), Definition 1 and Theorem 1, also in Communications of the ACM 63(9), 2020 | A program has a consistent distributed form without coordination exactly when it is monotonic. | Name the complete scope before relying on a negative | The theorem holds in one model of computation. It does not say who may close a booking. |
+| [Lee et al., RIFL](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3), section 3 | A completion record that is made atomically with the change prevents repeated execution at that store. | Tie the local result to the local record | It needs durable storage, unique request numbers and leases. It says nothing about another provider. |
+| [Burrows, *The Chubby lock service*](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf), section 2.4 | A server can check a sequencer to refuse requests of a former lock holder. A delay before the lock is given again is the weaker help for servers that cannot check. | The last owner checks its own fence at commit (TS-03, CLS-010) | A lease at a coordinator alone does not stop a paused writer. |
+| [Richardson, *Transactional outbox*](https://microservices.io/patterns/data/transactional-outbox.html) | A pattern. The change and the message are stored in one local transaction. The relay can send the message more than once. | A queued instruction is delivered with its original number, and the receiver checks again | It does not show that a receiver acted. |
+| [RabbitMQ, *Consumer Acknowledgements and Publisher Confirms*](https://www.rabbitmq.com/docs/confirms) and [RFC 9110, section 15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) | A confirmation covers only its own step. Status 202 accepts a request without promising a result. | An acknowledgement never closes the exposure behind it (TS-06, TS-07) | Other products define their confirmations differently. |
+| [Shapiro et al., *Conflict-free Replicated Data Types*](https://inria.hal.science/inria-00609399) and [Terry et al., Bayou](https://dl.acm.org/doi/10.1145/224056.224070) | Replicas with the same updates reach the same state. Bayou lets each write bring its own check and merge step. | History can converge while local decisions stay apart (UNC-10, REC-01 to REC-10) | Equal state does not settle two exclusive claims and gives nobody authority to spend. |
+| [RFC 9901, Selective Disclosure for JWTs](https://www.rfc-editor.org/rfc/rfc9901.html), section 10 | An issuer can let a holder show chosen claims. Unlinkability needs extra measures. | A private review sees only the agreed fields (RV-01 to RV-03) | It does not reveal an omitted event, and a reader can keep what it saw. |
+
+<a id="page-748g"></a>
+
+[Folio 748g](../../v5.6.3/wwaa-master-specification-v5.6.3.pdf#page=865) · [Insert index](#review-index)
+
+| Source | Established there | Taken from it here | Limit |
+| --- | --- | --- | --- |
+| [Bloomfield and Rushby, *Assurance 2.0 in a Nutshell*](https://csl.sri.com/~rushby/papers/a2nutshell.pdf), October 2024 | A method. An argument names its claims, its evidence and what could defeat it. | Explain why observations support a claim and who accepts the remaining risk | An argument can miss a kind of failure. It guarantees nothing about a deployment. |
+
+[DOWNSTREAM.md](../../../composition/DOWNSTREAM.md) lists the sources on isolation, two-phase commit and transparency logs. [REVIEW.md](#page-395a) lists those on private review.
+
+<a id="748e-practical-choices"></a>
 
 ## Practical choices
 
@@ -26614,8 +27772,6 @@ A participant deciding whether to show a provisional status may reasonably rely 
 
 [W3C VC 2.0 §8.9](https://www.w3.org/TR/vc-data-model-2.0/#the-principle-of-data-minimization) recommends minimizing what issuers supply and verifiers request. In the room example, an authorized auditor might return only the applicable room revision, ordering result and decision for the disputed operation. The recipient still depends on the auditor's coverage. A reviewer who can read a guest record can also copy it. If no permissible view provides enough evidence, the parties need a narrower decision or an agreed fallback.
 
-[CORE-101](#page-37a) already requires compatible guarantees. [CORE-102](#insert-core-102) tests current standing at the receiver. CORE-103 makes the reasoning from observation to claim to permitted use explicit across those boundaries. The [uncertainty clauses](#insert-choice) preserve exposure and fallback choices. The [review clauses](#insert-private-review) constrain disclosure and adjudication. A new reviewer can reassess the evidence without inheriting another party's authority.
-
-**End of review insert** · [Index](#review-index)
+[CORE-101](#page-37a) already requires compatible guarantees. [CORE-102](#page-37d) tests current standing at the receiver. CORE-103 makes the reasoning from observation to claim to permitted use explicit across those boundaries. The [uncertainty clauses](#page-39b) preserve exposure and fallback choices. The [review clauses](#page-395a) constrain disclosure and adjudication. A new reviewer can reassess the evidence without inheriting another party's authority.
 
 ---

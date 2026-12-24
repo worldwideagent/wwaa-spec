@@ -47,7 +47,7 @@ python -B composition/build_reliance.py --services --check
 python -B composition/check.py fast
 ```
 
-From the [companion SDK review branch](https://github.com/worldwideagent/wwaa/tree/review/core-104-service-discovery), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/review/core-104-service-discovery/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
+From the [companion SDK branch](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance), use the [developer guide](https://github.com/worldwideagent/wwaa/blob/integration/core-104-independent-conformance/SERVICES.md). After installing the SDK, run the following checks. Use fresh directories for generated kits.
 
 ```sh
 python -m wwaa_core.verticals list
@@ -64,7 +64,7 @@ The [standalone checks](../../../composition/test_service_discovery.py) lock the
 | [CORE-102 downstream controls](../../../composition/DOWNSTREAM.md), local MCAI examples and locally operated receiver histories | A jointly frozen two-operator Harmonic run, live retained work, access to independent business state and negotiated publication |
 | [Automerge 3.6.0 experiment](../../../research/partition-reconciliation/automerge/README.md), including six delivery orders | Production replica identity, completeness of retained changes, cross-organization semantic agreement and rights |
 | Signed manifest matching, source withdrawals, local transport and mandate controls | Live NANDA resolvers, qualified MCP/A2A connectors, AGNTCY directory registrations and SLIM delivery |
-| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/review/core-104-service-discovery/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
+| [Optional x402 codec exercise](https://github.com/worldwideagent/wwaa/tree/integration/core-104-independent-conformance/examples/x402) and local commerce tests | Real payment signatures, funds, cancellation and external processor finality |
 | [Withdrawal histories](../../../composition/test_reliance_withdrawal.py), local gateway scenarios and [economic models](../../v5.6.2/research/replay.py) | Live scholarly feeds, payee claims, remote enterprise writers, measured economic behavior and manipulation resistance |
 
 ## How this changes the foundation
