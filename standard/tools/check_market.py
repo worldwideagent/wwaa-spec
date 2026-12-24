@@ -34,8 +34,19 @@ def _tickets(case, _):
     return {"secret_digest": market.secret_digest(secret, case["call_id"]), "tickets": [tickets[n] for n in names], "order": sorted(case["offers"], key=tickets.get)}
 
 
+NEXT = "urn:example:next/1"  # an invented extension of a call. Its text says when the next offer is entitled, in place of MKT-014
+
+
+def _call(c, records):
+    """The call that a case names, at a reader that implements the extensions in implements and no others."""
+    market.check_call(records[c["call"]], c.get("implements"))
+    return records[c["call"]]
+
+
 def _set_aside(c, records):
-    market.set_aside(records[c["call"]], c["quote"], c["results"], c["at"], c["ended"], c["offer"], c["accepted"])
+    call = _call(c, records)
+    ended = c["ended"] + (c["charged_less"] if NEXT in call.get("extensions", {}) else [])
+    market.set_aside(call, c["quote"], c["results"], c["at"], ended, c["offer"], c["accepted"])
 
 
 def _bodies(case, _):
@@ -48,12 +59,13 @@ DECIDER, KEEPER, DRAWER, EVIDENCE, BUDGET, BOARD = (["wwap:%s/1" % x] for x in (
 CALL, FINAL = ["wwap:call-issuer/1", "wwap:worker/1"] + DECIDER, ["wwap:final-quote/1"]
 GROUPS = {
     "forms": (forms, ["the record types that a profile uses"]),
-    "calls": (lambda c, _: market.check_call(c["call"]), CALL + KEEPER + BOARD),
+    "calls": (lambda c, _: market.check_call(c["call"], c.get("implements")), CALL + KEEPER + BOARD),
+    "optional-profiles": (lambda c, _: market.check_call(c["call"], profiles=c["profiles"]), CALL),
     "files": (_accepted(lambda c, r: market.check_files(r[c["call"]], [core.unb64(o) for o in c["objects"]])), CALL),
     "parties": (lambda c, r: {"parties": sorted(market.parties(r[c["call"]]))}, CALL),
     "consents": (_accepted(lambda c, r: market.check_consents(r[c["call"]], r[c["offer"]], r[c["order"]], c["consents"], c["notices"])), CALL + KEEPER),
     "permissions": (lambda c, r: {"shown": market.proven(r[c["call"]], c["worker"], c["presentation"], c["permissions"], c["at"], c["ended"])}, CALL),
-    "offers": (_accepted(lambda c, r: market.check_offer(r[c["call"]], c["offer"], c["at"], c["shown"], c["withdrawn"])), CALL),
+    "offers": (_accepted(lambda c, r: market.check_offer(_call(c, r), c["offer"], c["at"], c["shown"], c["withdrawn"])), CALL),
     "orders": (_accepted(lambda c, r: market.check_order(r[c["call"]], c["order"], c["worker"], c["deliver_within_seconds"])), CALL + KEEPER),
     "deliveries": (lambda c, r: market.judge_states(r[c["call"]], c["until"], c["arrives"], c["passes"]), CALL),
     "entries": (_accepted(lambda c, r: market.check_entry(r[c["call"]], r[c["offer"]], c["entry"])), CALL),
@@ -71,15 +83,19 @@ GROUPS = {
     "policies": (_accepted(lambda c, _: market.check_policy(c["policy"])), EVIDENCE),
     "observation-answers": (lambda c, _: market.observations_in(c["content"].encode()), EVIDENCE),
     "scores": (lambda c, r: market.score(r[c["policy"]], c["worker"], c["observations"], c["given_by"], c["jobs"], c["as_of"], c["setup_since"]), EVIDENCE),
+    "shown-scores": (lambda c, _: {"counts": market.counts(c["shown"])}, EVIDENCE),
     "places": (lambda c, _: {"kept": market.kept_places(c["slots"], c["newcomer_ppm"], c["ticket"])}, EVIDENCE),
     "budget-records": (_accepted(lambda c, _: market.check_budget(c["budget"])), BUDGET),
     "budgets": (lambda c, _: _steps(market.Budget(c["budget"]), c["steps"]), BUDGET),
     "budget-accounts": (_accepted(lambda c, _: market.check_account(c["account"])), BUDGET),
     "working-keys": (lambda c, r: market.check_key(r[c["record"]], c["delegation"]), KEEPER + BUDGET),
+    "duties": (lambda c, _: {"obliges": market.obliges(c["record"])}, CALL),
+    "claims": (lambda c, _: {"valid": market.is_about_these(c["claim"], c["index"].encode())}, CALL + FINAL + KEEPER + DRAWER + EVIDENCE + BUDGET + BOARD),
     "pages": (lambda c, r: market.page(r[c["received"]], c["at"], c["topic"], c["after"], c["max"]), BOARD),
     "list-bodies": (_bodies, BOARD),
     "get-bodies": (_bodies, CALL + BOARD),
 }
+UNTESTED = {}  # every requirement has a case. check.py names one that has none
 STEPS = {
     "tick": "Nothing arrives. The clock of the record keeper shows this instant",
     "offer": "An offer that keeps MKT-007 arrives at the decider. name stands for its digest, and firm is false with subject-to-availability/1",

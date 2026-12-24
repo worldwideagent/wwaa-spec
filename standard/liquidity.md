@@ -4,7 +4,7 @@
 
 A market for services can stop for reasons that look alike from outside. The payers have no money, others hold it, it waits in unfinished orders, or no provider has room. A single number cannot tell these apart, and the wrong remedy makes some of them worse.
 
-This document defines a report about one asset over one period. Two parties with the same evidence compute the same result, byte for byte. It uses the encoding, digests, signatures, money and times of [WWAP Core](core.md) and the orders and holds of [WWAP Trade](trade.md). The report moves nothing.
+This document defines a report about one asset over one period. Two parties with the same evidence compute the same result, byte for byte. It uses the encoding, digests, signatures, money and times of [WWAP Core](core.md) and the orders and holds of [WWAP Trade](trade.md). An asset can be kept in a book of [WWAP Ledger](ledger.md). The report moves nothing.
 
 Requirement identifiers begin with `LQO-`. Capitalised words have the meaning in section 2 of WWAP Core.
 
@@ -29,6 +29,8 @@ Requirement identifiers begin with `LQO-`. Capitalised words have the meaning in
 | Share, weight, ratio | JSON integer in parts per million. A ratio above 1,000,000,000,000 is written as that number |
 | Length of time | JSON integer in seconds |
 | Price | `{"numerator", "denominator"}`, two strings in lowest terms. Smallest units of the asset for one reference unit |
+
+A part of the evidence (LQO-011) that needs a longer string is null, and so is `balances` when `supply` needs one.
 
 **LQO-005.** Every age is measured to `end`, never to the clock of the observer.
 
@@ -69,7 +71,7 @@ A group is a set of identities that one party controls, as far as the grouping d
 
 ### 4.1 Sources
 
-**LQO-011.** The evidence has four parts: `balances`, `sales`, `unserved` and `capacity`. A row of `sources` has `part`, `issuer`, `after`, `to`, `records`, `complete_to` and `digest`. The issuer numbers its records without a gap. The row covers the numbers above `after` up to and including `to`, and `after` is the `to` of the same source in the previous cut. `records` is how many of them the observer holds, at most `to` less `after`. `complete_to` is the instant up to which the issuer says that nothing is missing. `digest` names its signed statement. Each pair of `part` and `issuer` appears once.
+**LQO-011.** The evidence has four parts: `balances`, `sales`, `unserved` and `capacity`. A row of `sources` has `part`, `issuer`, `after`, `to`, `records`, `complete_to` and `digest`. The issuer numbers its records without a gap. The row covers the numbers above `after` up to and including `to`, and `after` is the `to` of the same source in the previous cut. `records` is how many of them the observer holds, at most `to` less `after`. `complete_to` is the instant up to which the issuer says that nothing is missing. `digest` names its signed statement. Each pair of `part` and `issuer` appears once. For a book of WWAP Ledger, `issuer` is the name of the book, `to` is the number of its entries whose `recorded_at` is before `end`, and `digest` is the `root` of this history. `complete_to` is the `issued_at` of the newest covered checkpoint that the observer holds and that extends this history, and at most `end`.
 
 A part is available when its array is not null and, for every entry of `required_sources` with that part, a row of `sources` exists whose `complete_to` is not before `end` and whose `records` equals `to` less `after`. A program MUST NOT use the rows of a part that is not available.
 
@@ -77,18 +79,20 @@ A part is available when its array is not null and, for every entry of `required
 
 **LQO-012.** `supply` lists `{"at", "amount"}`, the whole amount of the asset that exists in the perimeter from that instant. The first `at` is not after `start`, and all later ones are after `start` and before `end`. `supply` is empty when `balances` is null, and not empty otherwise.
 
-A row of `balances` is a lot: `group`, `payee`, `class`, `amount` (above zero), `from` and `to`. It was in that state from `from` up to but excluding `to`. `to` is null when the state lasted to the end of the cut, and is otherwise before `end`. Each lot is active in at least one second of the cut. Lots that agree in everything but `amount` are one row with their sum.
+A row of `balances` is a lot: `group`, `payee`, `class`, `amount` (above zero), `from` and `to`. It was in that state from `from` up to but excluding `to`. `to` is null when the state lasted to the end of the cut, and is otherwise before `end`. Each lot is active in at least one second of the cut. Lots that agree in everything but `amount` are one row with their sum. When the units of a group in a class become more from one second to the next, the difference is a new lot, and when they become fewer, the lots with the latest `from` end first. The units in `held` are counted in this way for each order, pledge, allowance or payment by itself.
 
 | Class | What belongs there |
 | --- | --- |
 | `free` | The owner can spend it now on services in the basket |
-| `held` | Set aside for an order, a pledge, a payment not yet final, a dispute or an offline allowance |
+| `held` | Set aside for an order, a pledge, a dispute or an offline allowance, and money from outside that cannot be used yet |
 | `bond` | Pledged as security, warranty or stake |
 | `outside` | Everything else with a known owner, such as closed treasuries and ring-fenced sponsor funds |
 | `collector` | Public or restricted pots that no participant can spend |
 | `unknown` | The owner or the state is not known |
 
 `group` is not null for `free`, `held` and `bond`. `payee` is the group that receives a `held` lot if its order completes. It is null when that is not known, while the hold is not `confirmed`, and for every other class. If an index changes the balances of the asset, every lot is valued with the index of the last second of the cut and rounded down.
+
+When a book of WWAP Ledger keeps the asset, `record_keeper` is the name of the book. Its accounts `own`, `reversible`, `missing` and `book:` are no lots, and `supply` is minus the sum of their balances in this asset. An account `old:` is `unknown` with `group` null, and each is counted by itself. The rows of `supply` are the changes of this sum, each with its instant. When there was none up to `start`, the first row has `start` and zero. Money from outside is `held` while it waits, and no longer once it can be used, also when it can still be taken back. A payment to another book is not `held`. It leaves `supply` with the entry `out` and returns only with `back`.
 
 ### 4.3 Sales
 
@@ -316,6 +320,7 @@ An observer that learns of a `conflict` MUST keep and show both records until th
 - **Ownership.** Parties who hide their common control count as independent. Whoever pays the least fee on invented sales can move every ratio and finding. The cost is that fee times the invented work.
 - **Need.** Requests are free to make, and capacity is what providers say. When nobody sold a class in the whole window, no room is proven, and `PAYERS_SHORT` cannot show that money is missing there.
 - **Cause.** A price can fall because software got better. A need ratio can rise because payments got faster.
+- **Money elsewhere.** What a payer has at another record keeper, or what is on its way from there, is not seen. When money goes there, the need ratio rises. When it comes back, it is a new lot, so one round trip can end `BALANCES_IDLE`.
 - **Benefit of a grant.** A sponsored purchase can replace one that would have happened anyway.
 - **Health of the reference.** Every ratio compares with a chosen period. If payers were already short in it, the shortage is part of the yardstick.
 - **Value.** Nothing here gives a unit a price in another asset, a right to redeem it or a safe quantity of it.
@@ -332,4 +337,4 @@ This is the vector `one-way-market`.
 
 ## 15. Conformance
 
-**LQO-031.** The profile `wwap:liquidity-observer/1` covers this document. A program MUST give exactly the stated `result`, or the stated error, for every vector. A claim follows WIR-049.
+**LQO-031.** The profile `wwap:liquidity-observer/1` covers this document. A program MUST give exactly the stated `result`, or the stated error, for every vector. One that reads no book of WWAP Ledger leaves out the cases in `books`, and its claim says so. A claim follows WIR-049.

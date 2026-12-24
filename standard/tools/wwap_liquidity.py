@@ -4,6 +4,7 @@ from math import gcd
 
 import wwap_core as core
 from wwap_core import Refused, canonical, digest, raw_digest, seconds
+from wwap_ledger import root
 
 MILLION = 1000000
 CAP = 10**12
@@ -82,6 +83,65 @@ def check_input(policy, data):
     form(all(d["class"] in weights for r in data["history"] for d in r["delivered"]), "delivered class")
     form(all(int(r["work_low"]) <= work_of(r["delivered"], weights) and bool(r["buyers"]) == bool(r["delivered"]) and ascending(r["buyers"]) and ascending([canonical(d) for d in r["delivered"]]) for r in data["history"]), "history rows")
     form(all(len({(d["provider"], d["class"]) for d in r["delivered"]}) == len(r["delivered"]) for r in data["history"]), "delivered repeated")
+
+
+def read_book(book, asset, entries, covered_at, after, start, end, groups=()):
+    """LQO-011 and LQO-012 for a book of WWAP Ledger. asset is an asset_id with its exponent, and groups has the groups of more than one identity.
+    covered_at is the issued_at of the newest covered checkpoint that extends these entries, and after the `to` of the previous cut.
+    The payee of a held lot is null here, because entries alone do not tell it. Nor does a posting show that one matter took over held money of another, such as an order that is paid from the hold of its call."""
+    used = [e for e in entries if e["recorded_at"] < end]
+    rows, supply, matters = Counter(), [], []
+    lots = defaultdict(list)                               # (group, class, matter or old account) -> [from, amount], the oldest first
+    labels = {i: group_label(g) for g in groups for i in g}
+
+    def ended(place, a, z, amount):
+        if z is None or max(a, start) < z:
+            rows[place[0], place[1], a, z] += amount
+
+    def matter(group, entry, delta):
+        """The order, pledge, allowance or payment behind a held part. Two entries about one matter have a name in common (LDG-041). The name of a pause says nothing about it."""
+        names = {n["name"] for n in entry["names"]} - {"pause"}
+        found = [i for i, (g, known) in enumerate(matters) if g == group and known & names]
+        need(len(found) == 1 or not found and delta > 0, "EVIDENCE_MISSING", "the entries do not tell which held lot changes")
+        if not found:
+            matters.append((group, names))
+        return found[0] if found else len(matters) - 1
+
+    for t in sorted({e["recorded_at"] for e in used}):     # a second has the state after its last entry
+        change, whole = Counter(), 0
+        for e in (e for e in used if e["recorded_at"] == t):
+            for p in (p for p in e["postings"] if [p["asset_id"], p["exponent"]] == asset):
+                account, delta = p["account"], int(p["delta"])
+                if account in ("own", "reversible", "missing") or account.startswith("book:"):
+                    whole -= delta
+                elif account.startswith("old:"):
+                    change[None, "unknown", account] += delta
+                else:
+                    group = labels.get(account) or group_label([account])
+                    change[group, p["part"], matter(group, e, delta) if p["part"] == "held" else None] += delta
+        if whole:
+            supply.append({"at": t, "amount": str(int(supply[-1]["amount"] if supply else "0") + whole)})
+        for place, delta in change.items():
+            if delta > 0:
+                lots[place].append([t, delta])
+            while delta < 0:                               # the latest lots end first
+                need(lots[place], "EVIDENCE_MISSING", "the entries do not tell which held lot changes")
+                a, amount = lots[place].pop()
+                part = min(-delta, amount)
+                ended(place, a, t, part)
+                delta += part
+                if amount > part:
+                    lots[place].append([a, amount - part])
+    for place, rest in lots.items():
+        for a, amount in rest:
+            ended(place, a, None, amount)
+    before = [r for r in supply if r["at"] <= start][-1:] or [{"at": start, "amount": "0"}]
+    supply = before + [r for r in supply if r["at"] > start]
+    balances = sorted(({"group": g, "payee": None, "class": kind, "amount": str(n), "from": a, "to": z} for (g, kind, a, z), n in rows.items()), key=canonical)
+    if any(len(r["amount"]) > 24 for r in supply + balances):       # LQO-004
+        supply, balances = [], None
+    return {"supply": supply, "balances": balances,
+            "source": {"issuer": book, "after": after, "to": str(len(used)), "records": str(len(used) - int(after)), "complete_to": min(covered_at, end), "digest": root([digest(e) for e in used])}}
 
 
 def work_of(delivered, weights):

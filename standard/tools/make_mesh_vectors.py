@@ -143,6 +143,24 @@ def parcel(**k):
     return {**{"type": "wwap.parcel", "version": 1, "to": A, "expires_at": day(20), "frame": b64(FRAME), "file": None, "seal": None}, **k}
 
 
+def book_record(**k):
+    """The first record of a book with two writers, four members and no standby members (LDG-001)."""
+    rules = {"entries_per_day": 1000, "accounts_per_day": 10, "opens_with": [], "prices": [], "compare_above": [], "reversible": [], "owed_for_seconds": 2592000, "witnesses": [], "witnesses_needed": 1, "limits": [], "readers": [], "document": None}
+    return {**{"type": "wwap.book", "version": 1, "book": None, "previous": None, "term": "0", "ledger_version": 1, "issuer": A, "writers": [A, B], "members": sorted([A, B, C, D]), "quorum": 3, "gather_seconds": 10, "pulse_seconds": 60, "silent_seconds": 900,
+               "keep_seconds": 34560000, "standby": None, "standby_quorum": None, "replace_seconds": None, "rescue_seconds": None, "rescue": None, "rules": rules, "carried": None, "enter_by": None, "nonce": "n0", "issued_at": day(0), **SIGNED}, **k}
+
+
+def consent(issuer, record, **k):
+    return {**{"type": "wwap.book-consent", "version": 1, "issuer": issuer, "book_record": digest(record), "issued_at": day(1), **SIGNED}, **k}
+
+
+def cosign(issuer, statement, subject, book, start, term="0", epoch="0", **k):
+    return {**{"type": "wwap.cosign", "version": 1, "issuer": issuer, "book": book, "term": term, "epoch": epoch, "statement": statement, "subject": digest(subject), **start, "ready_from": None, "issued_at": day(0), **SIGNED}, **k}
+
+
+GUARDED = {"standby_quorum": 9, "replace_seconds": 604800, "rescue_seconds": 259200}  # with 13 standby members
+
+
 def without(record, *names_):
     return {k: v for k, v in record.items() if k not in names_}
 
@@ -390,6 +408,20 @@ def forms():
     group("parcel", [("frame", parcel(), 45), ("largest-frame", parcel(frame=b64(filler(190000))), 45), ("smallest-file", parcel(frame=None, file={**big, "count": "1", "size": "190001"}), 45), ("file", parcel(frame=None, file=big), 45), ("longer-than-the-record-inside", parcel(frame=b64(core.frame(41, {"evidence": NONE, "records": [listing(expires_at=day(10))], "objects": [], "receipt": False}))), 45), ("sealed", parcel(frame=b64(b"sealed bytes"), seal="x-wing/1"), 45)],
           ("frame-and-file", parcel(file=big), 45, WRONG), ("neither", parcel(frame=None), 45, WRONG), ("count-of-the-file", parcel(frame=None, file={**big, "count": "1"}), 45, WRONG), ("not-a-frame", parcel(frame=b64(b"a message")), 45, FORM), ("one-byte-too-many", parcel(frame=b64(filler(190001))), 45, FORM),
           ("another-member", parcel(note="x"), 45, FORM), ("file-that-fits-into-the-frame", parcel(frame=None, file={**big, "count": "1", "size": "190000"}), 45, FORM), ("signed", {**parcel(), **SIGNED}, 45, FORM), ("another-type", card(), 45, WRONG), ("another-version", parcel(version=2), 45, refused("UNSUPPORTED_RECORD")))
+    lists = lambda count: [{"issuer": issuer, "listing_id": "stop"} for issuer in sorted(numbers(count))]
+    left = lambda critical=(), **k: found(q, extensions={"left-out/1": {"count": "3", "lists": lists(2), **k}}, **({"critical_extensions": list(critical)} if critical else {}))
+    group("found", [("left-out", left(), 66), ("left-out-without-a-list", left(lists=[]), 66)],
+          ("left-out-is-zero", left(count="0"), 66, FORM), ("left-out-is-critical", left(("left-out/1",)), 66, FORM), ("left-out-with-a-name", left(names=[A]), 66, FORM), ("left-out-with-nine-lists", left(lists=lists(9)), 66, FORM), ("left-out-with-lists-in-another-order", left(lists=lists(2)[::-1]), 66, FORM))
+    reach = lambda *uris, critical=(): {"extensions": {"contact/1": list(uris)}, **({"critical_extensions": list(critical)} if critical else {})}
+    ways = ("mailto:reports@example.org", "tel:+4930123456", "https://example.org/reports", "urn:example:office-7")
+    group("node", [("contact", node(**reach(*ways)), 67), ("contact-of-250-characters", node(**reach("https://example.org/" + "b" * 230)), 67)], ("contact-with-five-ways", node(**reach(*ways, "tel:+4930123457")), 67, FORM), ("contact-is-empty", node(**reach()), 67, FORM), ("contact-without-a-scheme", node(**reach("reports@example.org")), 67, FORM),
+          ("contact-with-a-space", node(**reach("tel:+49 30 123456")), 67, FORM), ("contact-of-251-characters", node(**reach("a" * 32 + ":" + "b" * 218)), 67, FORM), ("contact-is-critical", node(**reach(ways[0], critical=("contact/1",))), 67, FORM))
+    plan = {"name": name("refusals"), "root": name("root"), "count": "2", "size": "262145"}
+    stop = lambda value=plan, more=(ways[0],), critical=(), **k: listing(**{"kind": "module", "summary": "Listings with malware. Tested by hand, for 90 days",
+                                                                             "extensions": {"refusal-list/1": value, **({"contact/1": list(more)} if more else {})}, **({"critical_extensions": list(critical)} if critical else {}), **k})
+    group("listing", [("contact", listing(**reach(ways[0])), 67), ("refusal-list", stop(), 70), ("empty-refusal-list", stop(None), 70), ("refusal-list-of-the-largest-size", stop({**plan, "size": "16777216", "count": "64"}), 70), ("withdrawn-refusal-list", stop(None, (), summary="", withdrawn=True), 70)],
+          ("refusal-list-without-contact", stop(more=()), 70, FORM), ("refusal-list-without-criteria", stop(summary=""), 70, FORM), ("refusal-list-of-another-kind", stop(kind="answer"), 70, FORM), ("refusal-list-is-too-large", stop({**plan, "size": "16777217", "count": "65"}), 70, FORM),
+          ("refusal-list-with-another-count", stop({**plan, "count": "1"}), 70, WRONG), ("refusal-list-is-critical", stop(critical=("refusal-list/1",)), 70, FORM), ("refusal-list-without-root", stop(without(plan, "root")), 70, FORM))
     write("forms", "Records with placeholder signatures. Each refused one has one fault.", cases)
 
 
@@ -434,6 +466,8 @@ def slots():
         story("revocation-for-later", [7], [offered(listing(issuer=NODE), day(0), by="d1"), offered(stop, day(2)), asked(day(2), listing(issuer=NODE)), asked(day(3))]),
         story("revocation-was-dropped", [39], [offered(listing(issuer=NODE), day(0), by="d1"), offered(stop, day(3)), step("dropped", record=stop), offered(listing(4, issuer=NODE), day(4), "refused", "NOT_AUTHORIZED", by="d1"), asked(day(4)),
                                                offered(listing(4, issuer=NODE), day(4)), asked(day(4), listing(4, issuer=NODE))], "The last one is signed with the identity keys"),
+        story("signed-again-after-the-delegation-ended", [7, 21], [offered(notice(issuer=NODE), day(0), by="d1"), offered(stop, day(3)), by_id(day(3), stop, who=NODE), offered(notice(issuer=NODE), day(4), by="d1", status="refused", code="NOT_AUTHORIZED"), offered(notice(issuer=NODE), day(4)), by_id(day(4), stop, notice(issuer=NODE), who=NODE)],
+              "The same record with another valid signature is taken once the holder has stopped returning the first copy"),
         story("never-listed", [16, 15], [offered({"type": "wwap.receipt", "version": 1, **SIGNED}, day(0), "refused", "NOT_WANTED"), offered(card(), day(0), "refused", "NOT_WANTED"), offered(parcel(), day(0), "refused", "NOT_WANTED"),
                                          offered(held(count=1, state="delivered"), day(0), "refused", "NOT_WANTED")], "The last one shows who received something and when"),
         story("evidence-is-missing", [22, 23], [offered(listing(0, issuer=B), day(0), "refused", "EVIDENCE_MISSING"), offered(old, day(0)), asked(day(0), old), step("evidence-arrives", OK, signers=[B]), offered(listing(0, issuer=B), day(0))], "The node refuses only the records of the identity whose evidence it lacks", signers=[A]),
@@ -450,6 +484,301 @@ def slots():
               "Both books carry over the same older ledger. The two consents prove the fault of its keeper (LDG-048), so the holder keeps and returns both"),
         story("bad-form", [21], [offered(listing(topics=["/wwap/directory"]), day(0), "refused", "MALFORMED"), offered(old, day(0))])]
     write("slots", "What a node with the region /0 answers to offered records and to questions. The signatures count as checked. The node has the evidence of every signer, or at first only of those in signers.", cases)
+
+
+def about(record, whole=False):
+    """What a report or a refusal is about: a record by its name, or a listing with all its revisions."""
+    return {"issuer": record["issuer"], "listing_id": record["listing_id"]} if whole else {"object": digest(record)}
+
+
+STOPS = {"issuer": D, "listing_id": "stop"}
+
+
+class Tale:
+    """The steps of the groups about refusals, with short names."""
+
+    def __init__(self):
+        self.steps = []
+
+    def do(self, do, expect=OK, **given):
+        self.steps.append(step(do, expect, **given))
+        return self
+
+    def offer(self, record, at, status="kept", code=None, known=None):
+        return self.do("offered", {"status": status, "code": code, "known": known and digest(known)}, record=record, at=at)
+
+    def unwanted(self, record, at):
+        return self.offer(record, at, "refused", "NOT_WANTED")
+
+    def ask(self, at, records, left=0, lists=(), key_=("topic", "/ops/cryo"), more=False, **k):
+        said = {"left-out/1": {"count": str(left), "lists": list(lists)}} if left else {}
+        return self.do("asked", {"items": [digest(r) for r in records], "with": len(records), "more": more, "covers": True, **said}, question=find(full(*key_), **k), at=at)
+
+
+def refusals():
+    pumps, later, last, valves, other = listing(0), listing(1), listing(2, withdrawn=True, title="withdrawn"), listing(0, listing_id="valves"), listing(0, issuer=B)
+    file = name("film")
+    parts = [name("film piece 0"), name("film piece 1")]
+    copy_of = held(kind="file", of=file, count=2, size="300000")
+    of_a = [listing(0), feed(), notice(issuer=A), node(issuer=A)]
+    by_a = {"issuer": A, "listing_id": None}
+    rule = {"extensions": {"filter/1": {"issuers": [B]}}, "critical_extensions": ["filter/1"], "types": ["wwap.listing"]}
+    stopped = {"type": "wwap.revocation", "version": 1, "identity": A, "identity_sequence": "0", "delegation_ids": ["d1"], "effective_at": day(1), "reason": "stolen", **SIGNED}
+    cases = [
+        story("refused-listing-does-not-come-back", [66, 21, 19], Tale().offer(pumps, day(0)).do("refuse", about=about(pumps), at=day(1)).ask(day(1), [], 1).do("get-object", UNWANTED, name=digest(pumps), at=day(1)).unwanted(pumps, day(2)).ask(day(2), [], 1).steps,
+              "Another node offers the record on the next day, as when it copies. The answer still covers the region and says that something is left out"),
+        story("refused-name-covers-one-record", [66], Tale().offer(pumps, day(0)).do("refuse", about=about(pumps), at=day(0)).unwanted(pumps, day(1)).offer(later, day(1)).ask(day(1), [later]).steps, "The next revision has another name and takes the place of the refused one"),
+        story("refused-listing-with-all-its-revisions", [66], Tale().offer(pumps, day(0)).offer(valves, day(0)).do("refuse", about=about(pumps, True), at=day(0)).unwanted(later, day(1)).ask(day(1), [valves], 1).steps, "The earlier revision no longer counts"),
+        story("refused-before-it-arrives", [66], Tale().do("refuse", about=about(pumps, True), at=day(0)).ask(day(0), []).unwanted(pumps, day(0)).ask(day(0), [], 1).steps, "A node counts what it has met"),
+        story("refused-issuer", [66], Tale().offer(of_a[0], day(0)).offer(of_a[1], day(0)).offer(of_a[3], day(0)).do("refuse", about=by_a, at=day(0)).unwanted(of_a[2], day(0)).unwanted(held(issuer=A), day(0)).ask(day(0), [of_a[3]], 3, key_=("id", A)).ask(day(0), [], 1, key_=("object", name("root")))
+              .offer(node(1, issuer=A), day(1)).offer(other, day(1)).steps, "The node record of the issuer is still kept and returned, because others need it to reach the issuer"),
+        story("refused-withdrawal-raises-the-mark", [66, 7], Tale().offer(pumps, day(0)).do("refuse", about=about(pumps, True), at=day(0)).unwanted(last, day(2)).ask(day(2), []).do("refusal-ends", about=about(pumps, True), at=day(3)).offer(later, day(3), "refused", "NOT_CURRENT", last).steps,
+              "The withdrawn listing is not counted any more, and the earlier revisions stay out after the refusal has ended"),
+        story("refusal-with-an-end", [66], Tale().offer(pumps, day(0)).do("refuse", about=about(pumps), at=day(0), until=day(5)).unwanted(pumps, day(4)).ask(day(5), []).offer(pumps, day(5)).ask(day(5), [pumps]).steps),
+        story("operator-ends-the-refusal", [66], Tale().offer(pumps, day(0)).do("refuse", about=about(pumps), at=day(0)).do("refusal-ends", about=about(pumps), at=day(1)).ask(day(1), []).do("get-object", ABSENT, name=digest(pumps), at=day(1)).offer(pumps, day(1)).ask(day(1), [pumps]).steps,
+              "The node has not kept the listing. It takes it again when somebody offers it"),
+        story("what-is-left-out-is-counted-under-the-question", [66], Tale().offer(pumps, day(0)).offer(other, day(0)).do("refuse", about=about(pumps), at=day(0)).ask(day(0), [other], 1).ask(day(0), [], types=["wwap.feed"]).ask(day(0), [], key_=("topic", "/ops/heat")).ask(day(0), [], 1, key_=("id", A)).steps,
+              "Another type and another key bring no count"),
+        story("count-is-taken-before-limit-and-filter", [66], Tale().offer(pumps, day(0)).offer(valves, day(0)).offer(other, day(0)).offer(listing(0, issuer=C), day(0)).do("refuse", about=about(pumps), at=day(0)).do("refuse", about=about(valves), at=day(0)).ask(day(0), [other], 2, more=True, limit=1).ask(day(0), [other], 2, **rule).steps),
+        story("refused-record-that-has-ended", [66], Tale().offer(listing(0, expires_at=day(3)), day(0)).do("refuse", about=about(pumps, True), at=day(0)).ask(day(2), [], 1).ask(day(3), []).steps),
+        story("unverified-record-is-not-counted", [66, 23], Tale().do("refuse", about={"issuer": B, "listing_id": None}, at=day(0)).unwanted(other, day(0)).ask(day(0), []).steps, "The node lacks the evidence of B and does not look for it", signers=[A]),
+        story("narrower-decision-counts", [66], Tale().do("refuse", about=by_a, at=day(0)).do("keep-by-choice", about=about(valves, True), at=day(0)).unwanted(pumps, day(0)).offer(valves, day(0)).ask(day(0), [valves], 1).do("refuse", about=about(valves), at=day(0)).ask(day(0), [], 2).steps),
+        story("refused-file", [66, 21], Tale().do("agrees-to-keep", file=file, pieces=parts).do("offered-object", {"status": "kept", "code": None, "known": None}, name=parts[0], at=day(0)).offer(copy_of, day(0)).do("get-object", name=parts[0], at=day(0)).do("refuse", about={"object": file}, at=day(0))
+              .do("get-object", UNWANTED, name=parts[0], at=day(0)).do("offered-object", {"status": "refused", "code": "NOT_WANTED", "known": None}, name=parts[1], at=day(0)).unwanted(held(1, issuer=OTHER, kind="file", of=file, count=2, size="300000"), day(1)).ask(day(1), [], 2, key_=("object", file)).steps),
+        story("object-that-nobody-agreed-to-keep", [21], Tale().do("offered-object", {"status": "refused", "code": "NOT_WANTED", "known": None}, name=name("a stranger's film"), at=day(0)).do("get-object", ABSENT, name=name("a stranger's film"), at=day(0)).steps),
+        story("refused-record-under-an-ended-delegation-raises-no-mark", [66, 7], Tale().do("refuse", about=about(pumps, True), at=day(0)).offer(stopped, day(1)).do("offered", {"status": "refused", "code": "NOT_WANTED", "known": None}, record=later, by="d1", at=day(1))
+              .do("refusal-ends", about=about(pumps, True), at=day(2)).offer(pumps, day(2)).steps, "Whoever still has the key of the ended delegation cannot keep the listing out with a higher revision"),
+        story("material-that-shows-abuse-of-a-child", [66], Tale().do("agrees-to-keep", file=file, pieces=parts).do("offered-object", {"status": "kept", "code": None, "known": None}, name=parts[0], at=day(0)).offer(copy_of, day(0)).do("refuse", about={"object": file}, at=day(0), reason="child-abuse")
+              .do("get-object", ABSENT, name=parts[0], at=day(0)).do("offered-object", {"status": "refused", "code": "NOT_WANTED", "known": None}, name=parts[0], at=day(0)).unwanted(copy_of, day(0)).ask(day(0), [], key_=("object", file)).steps, "The node does not hold it, and says no more"),
+        story("notices-by-strangers-remove-nothing", [63], Tale().offer(pumps, day(0)).offer(notice(issuer=B, subject=digest(pumps)), day(0)).offer(notice(issuer=C, subject=digest(pumps)), day(0)).offer(notice(issuer=D, subject=digest(pumps)), day(0)).ask(day(0), [pumps])
+              .ask(day(0), [notice(issuer=x, subject=digest(pumps)) for x in (B, C, D)], key_=("object", digest(pumps))).steps)]
+    write("refusals", "What a node with the region /0 answers after its operator refused something. about names an object, a listing with all its revisions, or with listing_id null all that an issuer publishes. left-out/1 is the extension of the answer, and is missing when the answer has none. The signatures count as checked.", cases)
+
+
+def reports():
+    pumps, valves = listing(0), listing(0, listing_id="valves")
+    file = name("film")
+    parts = [name("film piece 0")]
+    bill = lambda n, record=pumps, class_="fraud", what=None, **k: {"report_id": f"report-{n:020d}", "about": what or about(record, True), "class": class_, "reason": "The summary promises what does not exist", "reply_to": None, **k}
+    said = lambda state, at, text=None: {"state": state, "at": at, "text": text}
+    tell = lambda tale, state, at, n=1, since=None, text=None, group="192.0.0.0/16", **k: tale.do("reported", said(state, since or at, text), report=bill(n, **k), group=group, at=at)
+    tales = []
+
+    def tale(what, rules, *acts, note=None, room=256, acts_on=(), start=(pumps, valves)):
+        told = Tale()
+        for record in start:
+            told.offer(record, day(0))
+        for act in acts:
+            act(told)
+        tales.append(story(what, rules, told.steps, note, room=room, **({"acts_on": list(acts_on)} if acts_on else {})))
+    r = lambda *a, **k: lambda told: tell(told, *a, **k)
+    d = lambda *a, **k: lambda told: told.do(*a, **k)
+    x = lambda method, *a, **k: lambda told: getattr(told, method)(*a, **k)
+    decides = lambda refuse, at, record=pumps, what=None, **k: d("operator-decides", about=what or about(record, True), refuse=refuse, at=at, **k)
+    tale("kept-after-a-decision", [67, 68], r("received", day(1)), r("received", day(2), since=day(1)), decides(False, day(3), text="The certificate exists"), r("kept", day(4), since=day(3), text="The certificate exists"), x("ask", day(4), [pumps, valves]), note="The same members sent again bring the decision")
+    tale("refused-after-a-decision", [67, 68, 66], r("received", day(1)), decides(True, day(2)), r("refused", day(3), since=day(2)), x("unwanted", pumps, day(3)), x("ask", day(3), [valves], 1), r("refused", day(4), 2), note="The second report finds the refusal and is not stored")
+    tale("not-held", [67], r("not-held", day(1), record=listing(0, issuer=C)), r("not-held", day(1), 2, what={"object": name("nothing")}))
+    tale("same-identifier-with-other-members", [67], r("received", day(1)), d("reported", WRONG, report=bill(1, reason="Something else"), group="192.0.0.0/16", at=day(1)))
+    tale("many-reports-change-nothing", [68], *(d("reported-many", {"received": 40}, report=bill(1), group=g, count=40, at=day(1)) for g in ("192.0.0.0/16", "198.51.0.0/16", "203.0.0.0/16")), x("ask", day(1), [pumps, valves]), note="120 reports, and the listing stays until a person decides")
+    tale("one-network-fills-a-quarter", [68], d("reported-many", {"received": 2, "BUSY": 3}, report=bill(1), group="192.0.0.0/16", count=5, at=day(1)), r("received", day(1), 9, group="198.51.0.0/16"), room=8)
+    tale("no-report-gives-way", [68], *(d("reported-many", {"received": 2}, report=bill(1), group=g, count=2, at=day(1)) for g in ("a", "b", "c", "d")), d("reported", BUSY, report=bill(9), group="e", at=day(2)), decides(False, day(3)), r("received", day(3), 9, group="e"), room=8,
+         note="Four networks have filled the space. After the decision about the subject there is room again")
+    tale("class-that-refuses-at-once", [68, 66], r("received", day(1), class_="malware"), x("unwanted", pumps, day(2)), x("ask", day(2), [valves], 1), x("offer", pumps, day(8)), r("received", day(8), class_="malware", since=day(1)), r("received", day(8), 2, class_="malware"), x("ask", day(8), [valves, pumps]), acts_on=["malware"],
+         note="The operator chose this for the class. Without a decision it ends after 7 days, and a second report does not begin it again")
+    tale("class-that-refuses-at-once-and-a-decision", [68], r("received", day(1), class_="malware"), decides(False, day(2)), x("offer", pumps, day(2)), r("kept", day(2), class_="malware", since=day(2)), acts_on=["malware"])
+    tale("another-class-does-not", [68], r("received", day(1)), x("ask", day(1), [pumps, valves]), acts_on=["malware"])
+    tale("objection", [68], d("refuse", about=about(pumps, True), at=day(1)), r("refused", day(2)), r("received", day(2), 2, class_="objection"), decides(False, day(3), text="We were wrong"), r("kept", day(3), 2, class_="objection", text="We were wrong"), x("offer", pumps, day(3)), x("ask", day(3), [valves, pumps]))
+    tale("objection-without-a-refusal", [68], r("kept", day(2), class_="objection"))
+    tale("objection-of-a-refused-issuer", [68, 66], d("refuse", about={"issuer": A, "listing_id": None}, at=day(1)), r("received", day(2), class_="objection"), decides(False, day(3)), x("offer", pumps, day(3)), x("unwanted", valves, day(3)), x("ask", day(3), [pumps], 1), note="The operator keeps this one listing and goes on refusing the others")
+    tale("about-all-listings-of-an-issuer", [67], r("received", day(1), what={"issuer": A, "listing_id": None}), decides(True, day(1), what={"issuer": A, "listing_id": None}), x("ask", day(1), [], 2))
+    tale("abuse-of-a-child", [66, 67], d("agrees-to-keep", file=file, pieces=parts), d("offered-object", {"status": "kept", "code": None, "known": None}, name=parts[0], at=day(1)), r("received", day(1), what={"object": file}, class_="child-abuse"), decides(True, day(1), what={"object": file}, reason="child-abuse"),
+         r("refused", day(2), since=day(1), what={"object": file}, class_="child-abuse"), r("not-held", day(2), 2, what={"object": file}, class_="child-abuse"), d("get-object", ABSENT, name=parts[0], at=day(2)), start=(), note="Whoever sent the report learns the decision. Nobody else can test the name")
+    tale("result-is-kept-for-30-days", [67], r("received", day(1)), decides(False, day(2)), r("kept", day(31, 23), since=day(2)), r("received", day(32)))
+    asks = lambda who, at, n: d("asked", {"items": [], "with": 0, "more": False, "covers": False}, question={**find(issuer=who, audience=NODE, nonce=f"report-{n:020d}", issued_at=at, **SIGNED), "region": None}, at=at)
+    shows_abuse = d("refuse", about=about(pumps, True), at=day(1), reason="child-abuse"), x("unwanted", pumps, day(2))
+    tale("issuer-objects-to-the-charge-of-abuse", [66, 68], *shows_abuse, r("not-held", day(2), class_="objection"), asks(A, day(2), 2), r("received", day(2, 12, 5), 2, class_="objection"), x("ask", day(2), [valves]), decides(False, day(3), text="We were wrong"),
+         r("kept", day(3), 2, class_="objection", text="We were wrong"), x("offer", pumps, day(3)), x("ask", day(3), [valves, pumps]), note="After the first answer the issuer shows with a signed question who it is, and the operator sees the objection")
+    tale("somebody-else-objects-to-the-charge-of-abuse", [66, 68], *shows_abuse, asks(B, day(2), 1), r("not-held", day(2), class_="objection"), asks(A, day(2), 2), r("not-held", day(2), 2), note="Another identity learns nothing, and neither does a report of another class with the question of the issuer")
+    tale("issuer-objects-too-late-after-its-question", [68], *shows_abuse, asks(A, day(2), 1), r("not-held", day(2, 12, 5, 1), class_="objection"))
+    tale("objection-with-the-object", [66, 68], *shows_abuse, asks(A, day(2), 1), d("reported", FORM, report=bill(1, class_="objection", object=b64(canonical(pumps))), group="192.0.0.0/16", at=day(2)), r("received", day(2), class_="objection"), d("get-object", ABSENT, name=digest(pumps), at=day(2)),
+         note="The body with the object is refused and leaves nothing behind")
+    answers = {"n1": "NOT_WANTED", "n2": None, "n3": "NOT_WANTED", "n4": "BUSY"}
+    tales.append(case("an-objection-goes-to-those-that-refused", [68], {"sends_to": ["n1", "n3"]}, "Neither of them returned the item", **{"class": "objection"}, returned=["n2"], answers=answers))
+    tales.append(case("a-report-goes-to-those-that-returned-the-item", [67], {"sends_to": ["n2", "n5"]}, **{"class": "fraud"}, returned=["n2", "n5"], answers={}))
+    write("reports", "What a node answers to reports. room is the number of undecided reports that it stores, here often smaller than the 256 of the text. acts_on has the classes for which its operator chose a refusal before the decision. at in an answer is the instant of the decision, or before one that of the receipt. sends_to has the nodes to which a program sends a report: returned are those that returned the item, and answers has the codes that nodes gave when the issuer offered it with put, null for none.", tales)
+
+
+def refusal_file(*entries):
+    return "".join(sorted(canonical(e).decode() + "\n" for e in entries))
+
+
+def stop_list(text="", n=0, **k):
+    """The listing for a refusal list. The digest and root of the file are computed here."""
+    data = text.encode() if isinstance(text, str) else text
+    parts = [raw_digest(data[i:i + 262144]) for i in range(0, len(data), 262144)]
+    value = {"name": raw_digest(data), "root": tree(parts)[0], "count": str(len(parts)), "size": str(len(data))} if data else None
+    return listing(n, **{**STOPS, "kind": "module", "topics": ["/lists/refusals"], "title": "Listings with malware", "summary": "Programs that we ran and that did harm. An entry ends after 90 days. We look at each objection within a week",
+                         "extensions": {"refusal-list/1": value, "contact/1": ["mailto:objections@example.org"]}, **k})
+
+
+def entry(what, until=day(60), class_="malware"):
+    return {"about": what, "class": class_, "until": until}
+
+
+def refusal_lists():
+    one, two, three = entry(about(listing(0))), entry({"issuer": B, "listing_id": None}, class_="spam"), entry(about(listing(0, issuer=C), True), class_="urn:example:out-of-date")
+    good = refusal_file(one, two, three)
+    lines = good.splitlines(True)
+    cases = []
+    f = lambda what, expect, text, listing_=None, rules=(70,), note=None: cases.append(case(what, rules, expect, note, listing=listing_ or stop_list(text), file=text))
+    f("three-entries", {"entries": 3}, good)
+    f("empty", {"entries": 0}, "")
+    f("another-file", WRONG, good, stop_list(refusal_file(one)))
+    f("empty-list-with-a-file", WRONG, good, stop_list())
+    f("listing-without-a-list", FORM, good, listing(0))
+    f("order", FORM, lines[1] + lines[0] + lines[2])
+    f("line-twice", FORM, lines[0] * 2)
+    f("no-line-feed-at-the-end", FORM, good[:-1])
+    f("carriage-return", FORM, lines[0][:-1] + "\r\n")
+    f("empty-line", FORM, "\n" + good)
+    f("not-canonical", FORM, lines[0].replace(":", ": ", 1))
+    f("another-member", FORM, refusal_file({**one, "note": "x"}))
+    f("without-an-end", FORM, refusal_file(without(one, "until")))
+    f("about-nothing", FORM, refusal_file(entry({"issuer": B})))
+    f("longest-entry", {"entries": 1}, refusal_file(entry(about(listing(0)), LONGEST)))
+    f("entry-is-too-long", FORM, refusal_file(entry(about(listing(0)), LONGEST[:-2] + "1Z")))
+    for word in ("child-abuse", "intimate-image", "objection", "private-data"):
+        f("class-" + word, FORM, refusal_file(one, entry({"object": name("film")}, class_=word)), rules=(70, 69))
+    cases.append(case("handed-over-in-confidence", [70], {"entries": 2}, "Without a listing every class can stand in the file", listing=None, file=refusal_file(one, entry({"object": name("film")}, class_="child-abuse"))))
+    write("refusal-lists", "A listing with refusal-list/1 and the text of its file. entries is their number. listing is null for a file that somebody handed over in confidence.", cases)
+
+
+LONGEST = "2028-01-26T12:00:00Z"  # 400 days after 22 December 2026
+
+
+def followed_lists():
+    pumps, other, third = listing(0), listing(0, issuer=B), listing(0, issuer=C)
+    ends = lambda *entries: {"listing": stop_list(refusal_file(*entries)), "entries": list(entries)}
+    result = lambda count, asks=False: {"would_refuse": count, "asks_the_operator": asks}
+    second = {"issuer": sorted([D, OTHER])[0], "listing_id": "stop"}, {"issuer": sorted([D, OTHER])[1], "listing_id": "stop"}
+    begin = lambda: Tale().offer(pumps, day(0)).offer(other, day(0)).offer(third, day(0))
+    chosen = lambda tale, count, at, *entries, **k: tale.do("new-revision", result(count), **ends(*entries), at=at, agreed=True, **k)
+    a, b = entry(about(pumps)), entry({"issuer": B, "listing_id": None}, class_="spam")
+    leave = lambda tale, at, issuer=D: tale.do("leave-list", issuer=issuer, listing_id="stop", at=at)
+    cases = [
+        story("chosen-list", [70, 66], chosen(begin(), 2, day(0), a, b).ask(day(0), [third], 2, [STOPS]).unwanted(pumps, day(1)).do("get-object", UNWANTED, name=digest(pumps), at=day(1)).unwanted(listing(1, issuer=B), day(1)).steps, "The answer names the list because of which something is left out"),
+        story("leaving-the-list", [70], leave(chosen(begin().do("refuse", about=about(other), at=day(0)), 1, day(0), a, b), day(1)).ask(day(1), [third], 1).offer(pumps, day(1)).unwanted(other, day(1)).ask(day(1), [third, pumps], 1).steps, "What the operator refused itself stays out"),
+        story("entry-has-ended", [70], chosen(begin(), 1, day(0), entry(about(pumps), day(5))).unwanted(pumps, day(4)).offer(pumps, day(5)).steps),
+        story("listing-of-the-list-has-ended", [70], begin().do("new-revision", result(1), listing=stop_list(refusal_file(a), expires_at=day(10)), entries=[a], at=day(0), agreed=True).unwanted(pumps, day(9)).offer(pumps, day(10)).steps, "A list that nobody renews loses its effect by itself"),
+        story("list-is-withdrawn", [70], chosen(begin(), 1, day(0), a).do("new-revision", result(0), listing=stop_list("", 2, withdrawn=True), entries=[], at=day(2)).offer(pumps, day(2)).steps),
+        story("entry-is-taken-off-the-list", [70], chosen(begin(), 2, day(0), a, b).do("new-revision", result(0), **ends(b), at=day(1)).offer(pumps, day(1)).unwanted(other, day(1)).steps),
+        story("operator-keeps-what-a-list-refuses", [70], chosen(begin().do("keep-by-choice", about=about(pumps), at=day(0)), 1, day(0), a, b).ask(day(0), [pumps, third], 1, [STOPS]).steps),
+        story("wide-decision-of-the-operator-comes-before-a-narrow-entry", [70], chosen(begin().do("keep-by-choice", about={"issuer": A, "listing_id": None}, at=day(0)), 0, day(0), a).ask(day(0), [pumps, other, third]).steps),
+        story("only-some-classes", [70], chosen(begin(), 1, day(0), a, b, classes=["malware"]).ask(day(0), [other, third], 1, [STOPS]).steps),
+        story("two-lists", [70, 66], leave(chosen(begin(), 1, day(0), a).do("new-revision", result(1), listing=stop_list(refusal_file(b), issuer=OTHER), entries=[b], at=day(0), agreed=True).ask(day(0), [third], 2, second), day(1)).offer(pumps, day(1)).unwanted(other, day(1)).steps),
+        story("list-that-would-empty-the-node", [70], chosen(Tale().do("offered-many", record=third, count=30, at=day(0)).offer(other, day(0)), 1, day(0), b).do("new-revision", result(30, True), **ends(b, entry({"issuer": C, "listing_id": None})), at=day(1))
+              .do("get-object", name=digest({**third, "listing_id": "offer-0"}), at=day(1)).unwanted(other, day(1)).steps, "The node goes on with the entries of the revision before and asks its operator"),
+        story("sixteen-records", [70], chosen(Tale().do("offered-many", record=third, count=16, at=day(0)), 0, day(0), b).do("new-revision", result(16), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps),
+        story("one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=323, at=day(0)), 0, day(0), b).do("new-revision", result(17), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 340"),
+        story("more-than-one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=322, at=day(0)), 0, day(0), b).do("new-revision", result(17, True), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 339")]
+    write("followed-lists", "What a node with the region /0 does with revisions of refusal lists. A list that the operator has just chosen has agreed true. would_refuse is the number of records held that the entries refuse. left-out/1 names the lists.", cases)
+
+
+# 5.6 Advisories
+def advisories():
+    lattice, hashes = both = ["ml-dsa-65", "slh-dsa-shake-128s"]
+    directory, publication = "wwap:directory/1", "wwap:publication/1"
+    base_profiles = ("wwap:caller/1", "wwap:mesh-node/1", "wwap:mesh-reader/1", "wwap:provider/1", "wwap:verify/1")
+
+    def says(issuer, target, name_, effect, n=0, more={}, critical=(), **k):
+        value = {"target": target, "name": name_, "effect": effect, **more}
+        value = {k: v for k, v in value.items() if v is not None}
+        return notice(issuer, **{"subject": raw_digest(canonical(value)), "reason": "Fault", "issued_at": day(n), "extensions": {"advisory/1": value}, **({"critical_extensions": list(critical)} if critical else {}), **k})
+    f = lambda what, fits, *a, **k: case(what, [71], {"fits": fits}, notice=says(A, *a, **k))
+    allowed = {("document", "warn"): raw_digest(b"mesh vector file"), ("rule", "warn"): "WIR-034", ("program", "warn"): "pump-2.1", ("profile", "warn"): directory, ("profile", "stop-feature"): "wwap:mailbox/1", ("suite", "warn"): lattice, ("suite", "retire-suite"): hashes}
+    targets, effects_ = ("document", "rule", "program", "profile", "suite"), ("warn", "stop-feature", "retire-suite")
+    cases = [f(f"{target}-{effect}", (target, effect) in allowed, target, allowed.get((target, effect), "x"), effect) for target in targets for effect in effects_]
+    pump = "program", "pump-2.1", "warn"
+    cases += [f("unknown-target", False, "font", "x", "warn"), f("unknown-effect", False, "program", "x", "hold"), *(f(f"name-of-{n}-character" + "s" * (n != 1), 1 <= n <= 200, "program", "p" * n, "warn") for n in (0, 1, 200, 201)),
+              f("name-that-is-no-digest", True, "document", "the file of last week", "warn"), f("name-that-is-no-requirement", True, "rule", "WIR", "warn"),
+              f("wrong-subject", False, *pump, subject=name("other subject")), f("missing-member", False, *pump[:2], None), f("extra-member", False, *pump, more={"note": "x"}), f("wrong-kind", False, *pump, kind="confirmed"),
+              case("listed-as-critical", [71], FORM, notice=says(A, *pump, critical=["advisory/1"])), case("not-a-notice", [71], {"fits": False}, notice={**says(A, *pump), "type": "wwap.listing"})]
+    stop = lambda issuer, n=0, profile=directory, **k: says(issuer, "profile", profile, "stop-feature", n, **k)
+    retire = lambda issuer, n=0, suite=hashes, **k: says(issuer, "suite", suite, "retire-suite", n, **k)
+    warn = lambda issuer, n=0, suite=hashes, **k: says(issuer, "suite", suite, "warn", n, **k)
+    row = lambda record: {"issuer": record["issuer"], **record["extensions"]["advisory/1"]}
+    begun = lambda record, since: {**record["extensions"]["advisory/1"], "since": day(since) if type(since) is int else since}
+    nothing = lambda *records: {"about": "no-effect", **records[0]["extensions"]["advisory/1"], "issuers": sorted(r["issuer"] for r in records)}
+    follow = lambda *issuers: [step("follow", issuer=issuer, feed="works", at=day(0)) for issuer in issuers]
+    comes = lambda record, n, expect=OK, feed="works", **k: step("advisory-arrives", expect, notice=record, at=day(n), **({"feed": feed} if feed else {}), **k)
+
+    def sees(n, effects, shown, kept=None, suites=both, told=()):
+        """effects has pairs of an advisory and the day since when its effect holds. kept is what counts, if it is not all that was shown."""
+        rows = sorted(map(row, shown if kept is None else kept), key=lambda x: (x["issuer"], x["target"], x["name"]))
+        return step("state", {"effects": sorted((begun(*pair) for pair in effects), key=lambda x: (x["target"], x["name"], x["effect"])), "suites": list(suites),
+                              "shown": [{**row(r), "reason": r["reason"], "issued_at": r["issued_at"]} for r in shown], "kept": rows, "told": list(told)}, at=day(n))
+    s = lambda what, steps, note=None, **k: cases.append(story(what, [71], steps, note, **k))
+    a, b, c, d = stop(A), stop(B), stop(C), stop(D)
+    s("follows-nobody", [comes(b, 1), sees(1, [], [])], "Software follows nobody until the operator chooses")
+    s("stranger-has-no-effect", [*follow(A), comes(b, 1), sees(1, [], [])], "What anybody else signs stays an ordinary dispute")
+    s("one-followed-issuer-is-enough", [*follow(A), comes(a, 1), sees(1, [(a, 1)], [a])], "The effect begins when the advisory arrives here")
+    s("one-of-three-is-not-enough", [*follow(A, B, C), comes(a, 1), sees(1, [], [a]), comes(b, 1), sees(1, [(a, 1)], [a, b])], "Without another choice 2 must ask when the operator follows more than one")
+    ra, rb, wc = retire(A), retire(B), warn(C)
+    s("warn-of-another-issuer", [*follow(A, B, C), comes(ra, 1), comes(rb, 1), comes(wc, 1), sees(1, [(ra, 1)], [ra, rb, wc], suites=[lattice])], "It does not prevent what the two others ask for")
+    old, early, later, last = warn(A, 0, lattice), warn(A, 1, lattice), retire(A, 2, lattice), warn(A, 3, lattice)
+    s("later-word-replaces", [*follow(A), comes(early, 1), sees(1, [(early, 1)], [early]), comes(later, 2), sees(2, [(later, 2)], [early, later], [later], [hashes]), comes(last, 3), sees(3, [(last, 3)], [early, later, last], [last]),
+                              comes(old, 4), sees(4, [(last, 3)], [early, later, last, old], [last])], "In both directions. An older one that arrives later replaces nothing")
+    first, one, other = warn(A, 1), retire(A, 2), warn(A, 2, reason="The other word")
+    s("same-instant", [*follow(A), comes(first, 1), sees(1, [(first, 1)], [first]), comes(one, 2), comes(other, 2), sees(2, [], [first, one, other], [])], "Two different ones with the same instant ask for nothing, and the earlier one no longer counts either")
+    s("the-same-advisory-twice", [*follow(A), comes(a, 1), comes(a, 2, brought_by=C), sees(2, [(a, 1)], [a, a], [a])], "Another copy is no other word")
+    again = stop(A, 5)
+    end = lambda n, effective: step("delegation-ends", issuer=A, delegation="d1", effective_at=day(effective), at=day(n))
+    s("revoked-delegation", [*follow(A), comes(a, 0, by="d1"), sees(0, [(a, 0)], [a]), sees(2, [(a, 0)], [a]), end(3, 1), sees(3, [], [a], []), comes(stop(A, reason="Still the old key"), 4, NOT_YOU, by="d1"), sees(4, [], [a], []), comes(again, 5), sees(5, [(again, 5)], [a, again], [again])],
+      "The revocation takes effect when the software holds it, which is later than effective_at. An old advisory under this delegation that arrives afterwards is refused (WIR-023). Signed again with an identity key it counts")
+    s("delegation-ends-later", [*follow(A), comes(a, 1, by="d1"), end(2, 4), sees(3, [(a, 1)], [a]), sees(4, [], [a], [])], "effective_at is later than the instant when the software first held it")
+    ahead = stop(A, 9)
+    s("issued-too-far-ahead", [*follow(A), comes(a, 1), comes(ahead, 2, LATE), sees(2, [(a, 1)], [a])], "WIR-009 refuses it, so nobody can stand before every later word")
+    future = stop(A, applies_from=day(5))
+    s("applies-from-in-the-future", [*follow(A), comes(future, 1), sees(1, [], [future]), sees(4, [], [future]), sees(5, [(future, 5)], [future])], "The advisory counts at once. The effect waits")
+    soon, far = stop(A, 1, applies_from=day(4)), stop(B, 2, applies_from=day(6))
+    s("latest-applies-from", [*follow(A, B), comes(soon, 1), comes(far, 2), sees(2, [], [soon, far]), sees(4, [], [soon, far]), sees(6, [(soon, 6)], [soon, far])], "Two ask, and the effect waits for the later instant")
+    behind = stop(C, 2, applies_from=day(9))
+    s("later-applies-from-does-not-interrupt", [*follow(A, B, C), comes(a, 1), comes(b, 1), comes(behind, 2), sees(2, [(a, 1)], [a, b, behind])], "An effect that has begun ends only when no longer enough issuers ask for it")
+    distant, postponed = stop(C, 1, applies_from=day(100)), stop(A, 2, applies_from=day(5))
+    s("a-date-far-ahead-delays-nobody", [*follow(A, B, C), comes(distant, 1), comes(a, 2), sees(2, [], [distant, a]), comes(b, 3), sees(3, [(a, 3)], [distant, a, b])], "C asks only from its date on. A and B ask at once, and two are enough")
+    s("the-issuer-names-a-later-date", [*follow(A), comes(a, 1), sees(1, [(a, 1)], [a]), comes(postponed, 2), sees(2, [], [a, postponed], [postponed]), sees(5, [(postponed, 5)], [a, postponed], [postponed])], "Its latest word asks for nothing before day 5")
+    past = stop(A, 1, applies_from=day(1))
+    s("applies-from-in-the-past", [*follow(A), comes(past, 3), sees(3, [(past, 3)], [past])], "The effect does not begin before enough issuers ask for it here")
+    only = retire(A, 1, lattice)
+    s("last-accepted-suite", [*follow(A), comes(only, 1), sees(1, [], [only], suites=[lattice], told=[nothing(only)])], "Without this suite the software could check nothing any more", suites=[lattice])
+    two = retire(A, 1)
+    s("two-suites-at-once", [*follow(A), comes(only, 1), comes(two, 1), sees(1, [], [only, two], told=[nothing(only), nothing(two)])], "Both retirements begin at one instant and would leave no suite")
+    second = retire(A, 2)
+    s("second-suite-later", [*follow(A), comes(only, 1), comes(second, 2), sees(2, [(only, 1)], [only, second], suites=[hashes], told=[nothing(second)])], "The first suite stays retired. The second is then the last one")
+    again_ = warn(A, 3, lattice)
+    s("the-reason-against-a-retirement-ends", [*follow(A), comes(only, 1), comes(second, 2), sees(2, [(only, 1)], [only, second], suites=[hashes], told=[nothing(second)]), comes(again_, 3), sees(3, [(second, 3), (again_, 3)], [only, second, again_], [second, again_], [lattice])],
+      "The first suite is accepted again on day 3, and the second one is retired from then on and not from day 2")
+    unknown = retire(A, 1, "no-such-suite")
+    s("a-suite-that-the-software-does-not-have", [*follow(A), comes(unknown, 1), sees(1, [(unknown, 1)], [unknown])], "It is in force and changes nothing")
+    s("the-operator-decides-later", [*follow(A), comes(two, 1), sees(1, [(two, 1)], [two], suites=[lattice]), step("keep", target="suite", name=hashes, at=day(2)), sees(2, [], [two])])
+    stops = [stop(A, 1, profile) for profile in base_profiles]
+    s("five-base-profiles", [*follow(A), *(comes(r, 1) for r in stops), sees(1, [], stops, told=[nothing(r) for r in stops])], "The operator is told who asked")
+    asked = [r for issuer in (A, B) for r in (stop(issuer, 1), stop(issuer, 1, publication), retire(issuer, 1, lattice), retire(issuer, 1))]
+    s("decision-of-the-operator", [*follow(A, B), step("keep", target="suite", name=lattice, at=day(0)), step("keep", target="profile", name=publication, at=day(0)), *(comes(r, 1) for r in asked), sees(1, [(asked[0], 1), (asked[3], 1)], asked, suites=[lattice])],
+      "The operator keeps one suite and one profile. The two others change")
+    s("issuer-no-longer-followed", [*follow(A, B, C), comes(a, 1), comes(b, 1), sees(1, [(a, 1)], [a, b]), step("leave", issuer=A, at=day(2)), sees(2, [], [a, b], [b])], "One ask is left, and the operator still follows two")
+    s("one-issuer-remains", [*follow(A, B), comes(a, 1), comes(b, 1), sees(1, [(a, 1)], [a, b]), step("leave", issuer=B, at=day(2)), sees(2, [(a, 1)], [a, b], [a])], "The operator follows one issuer, and one ask is enough")
+    gone, back = retire(A, 1), warn(A, 2)
+    s("suite-accepted-again", [*follow(A), comes(gone, 1), sees(1, [(gone, 1)], [gone], suites=[lattice]), comes(back, 2), sees(2, [(back, 2)], [gone, back], [back])])
+    s("copy-from-a-stranger", [*follow(A), comes(a, 1, feed=None, brought_by=C), sees(1, [], [a], []), comes(a, 2, brought_by=C), sees(2, [(a, 2)], [a, a], [a])], "It is shown at once, and counts as soon as the software has found it in the feed that the operator chose")
+    s("another-feed", [*follow(A), comes(a, 1, feed="alerts"), sees(1, [], [a], [])], "The operator follows A in the feed works. What stands in another feed of A is shown and does not count")
+    s("operator-asks-for-three", [*follow(A, B, C), step("choose", number=3, at=day(0)), comes(a, 1), comes(b, 1), sees(1, [], [a, b]), comes(c, 2), sees(2, [(a, 2)], [a, b, c])])
+    s("operator-asks-for-one", [*follow(A, B, C), step("choose", number=1, at=day(0)), comes(a, 1), sees(1, [(a, 1)], [a])])
+    held_ = [says(issuer, "program", "pump-2.1", "warn") for issuer in (B, A)]
+    s("limit-of-1024", [*follow(A, B), comes(held_[0], 0), comes(held_[1], 0), comes(stop(A, 1, publication), 1), step("many-arrive", notice=says(A, "program", "w0000", "warn"), count=1024, at=day(2), feed="works"),
+                        step("kept-of", {"kept": 1024, "of_these": ["pump-2.1", "w0001", "w1023"], "effects": [begun(held_[1], 0)], "told": [{"about": "limit", "issuer": A, "dropped": 2}]}, issuer=A, names=["pump-2.1", publication, "w0000", "w0001", "w1023"], at=day(3))],
+      "1,026 of A count. The oldest one has an effect, because B asks for the same, and stays. The two oldest of the others leave")
+    write("advisories", "Advisories. fits is false when the extension has no effect and the notice is an ordinary dispute. The other cases show the software of one operator, which follows nobody until a step says so and accepts the suites in suites, or without them ml-dsa-65 and slh-dsa-shake-128s. since is the beginning of an effect. brought_by has who brought a copy.", cases)
 
 
 # 6 Find, get and put
@@ -578,21 +907,35 @@ def bodies():
     p = lambda what, expect, given, **k: case("put-" + what, [21, 22], expect, operation="put", body=given, **k)
     each = [b"piece %d" % i for i in range(17)]
     writers, members = [name("writer %d" % i) for i in range(5)], sorted(name("member %d" % i) for i in range(13))
-    rules = {"entries_per_day": 1000, "accounts_per_day": 10, "opens_with": [], "prices": [], "compare_above": [], "witnesses": [D], "witnesses_needed": 1, "limits": [], "readers": [], "document": None}
-    book = {"type": "wwap.book", "version": 1, "book": name("book"), "previous": name("term before"), "term": "1", "ledger_version": 1, "issuer": writers[0], "writers": writers, "members": members, "quorum": 9, "gather_seconds": 10, "pulse_seconds": 60,
-            "silent_seconds": 900, "keep_seconds": 34560000, "rules": rules, "carried": None, "enter_by": day(3), "nonce": "n1", "issued_at": day(1), **SIGNED}
-    consents = [{"type": "wwap.book-consent", "version": 1, "issuer": who, "book_record": digest(book), "issued_at": day(1), **SIGNED} for who in writers[1:] + members]
+    later = {"book": name("book"), "previous": name("term before"), "term": "1", "issuer": writers[0], "members": members, "quorum": 9, "enter_by": day(3), "nonce": "n1", "issued_at": day(1)}
+    book = book_record(writers=writers, **later)
+    consents = [consent(who, book) for who in writers[1:] + members]
+    people = lambda word, n: sorted(name(f"{word} {i}") for i in range(n))
+    largest = book_record(**{**later, "writers": [name("writer %d" % i) for i in range(16)], "standby": people("standby member", 13), **GUARDED})  # its change was agreed, and a rescue completes it (LDG-060)
+    end = {"size": "812", "root": name("root of the ended term")}
+    beside = [consent(who, largest) for who in largest["writers"][1:] + members + largest["standby"] + people("member before", 13)] + [cosign(who, *what, largest["book"], end) for word, what in (("member before", ("stop", largest)), ("standby member before", ("rescue", largest))) for who in people(word, 13)]
+    assert len(beside) == 80
     result = {"name": digest(a), "status": "kept", "code": None, "known": None}
     reply = lambda what, expect, *results, sent=body([a]), **k: case("put-reply-" + what, [21, 22], expect, operation="put", body=sent, reply={"results": list(results), "held": None, "evidence": NONE, **k})
     g = lambda what, expect, data, name_=None, given=None: case("get-" + what, [1, 22], expect, operation="get", body={"name": name_ or raw_digest(data)}, reply=given or {"name": name_ or raw_digest(data), "bytes": b64(data)})
+    told = {"report_id": "Hq7sT2vN4xZ8bK1mW5cR9y", "about": {"object": digest(a)}, "class": "fraud", "reason": "The summary promises a certificate that does not exist", "reply_to": None}
+    t = lambda what, expect, **k: case("report-" + what, [67], expect, operation="report", body={**told, **k})
+    answer = {"report_id": told["report_id"], "state": "received", "at": day(1), "text": None}
+    r = lambda what, expect, **k: case("report-reply-" + what, [67], expect, operation="report", body=told, reply={**answer, **k})
     write("bodies", "names are the names in the order of the results of put. fill adds objects of these sizes, and each repeats the byte with its own position.", [
         p("records-and-objects", {"names": [digest(b), digest(a), raw_digest(b"x")]}, body([b, a], [b"x"])), p("sixteen", {"names": [raw_digest(o) for o in each[:16]]}, body(objects=each[:16])),
         p("a-parcel", {"names": [digest(parcel())]}, body([parcel()], receipt=True)), p("nothing", FORM, body()), p("seventeen", FORM, body([a], each[:16])), p("a-book-with-17-consents", {"names": [digest(r) for r in [book, *consents]]}, body([book, *consents])), p("16-consents-without-their-book", FORM, body([a, *consents[:16]])), p("a-book-with-17-consents-and-16-others", FORM, body([book, *consents], each[:16])),
+        p("16-statements-of-a-rescue-without-its-book-record", FORM, body([a, *beside[-16:]])), {**p("more-than-anybody-can-say-about-one-term", FORM, body([largest, *beside, consent(OTHER, largest)])), "note": "81 records come with the book record, and at most 80 people can have something to say about it"},
         p("without-receipt", FORM, without(body([a]), "receipt")), p("record-without-type", FORM, body([without(a, "type")])),
         p("empty-object", FORM, body(objects=[b""])), p("largest", {"names": [raw_digest(bytes([i]) * 262144) for i in range(4)]}, body(), fill=[262144] * 4), p("one-byte-above", LARGE, body(), fill=[262144] * 4 + [1]), p("one-object-above", LARGE, body(), fill=[262145]), p("one-name-twice", {"names": [raw_digest(b"x")] * 2}, body(objects=[b"x", b"x"])),
-        reply("kept", OK, result), reply("refused-with-the-mark", OK, {**result, "status": "refused", "code": "NOT_CURRENT", "known": name("newer")}), reply("other-status", FORM, {**result, "status": "stored"}), reply("without-held", FORM, result, held=0), reply("a-book-with-17-consents", OK, *({**result, "name": digest(r)} for r in [book, *consents]), sent=body([book, *consents])), reply("one-result-for-two-objects", WRONG, result, sent=body([a, b])), reply("two-results-for-one-object", WRONG, result, {**result, "name": digest(b)}),
+        reply("kept", OK, result), reply("refused-with-the-mark", OK, {**result, "status": "refused", "code": "NOT_CURRENT", "known": name("newer")}), reply("other-status", FORM, {**result, "status": "stored"}), reply("refused-without-a-code", FORM, {**result, "status": "refused"}), reply("kept-with-a-code", FORM, {**result, "code": "NOT_CURRENT"}), reply("kept-with-a-mark", FORM, {**result, "known": name("newer")}), reply("without-held", FORM, result, held=0), reply("a-book-with-17-consents", OK, *({**result, "name": digest(r)} for r in [book, *consents]), sent=body([book, *consents])),
+        {**reply("the-largest-change-of-a-term", OK, *({**result, "name": digest(r)} for r in [largest, *beside, *map(node, range(15))]), sent=body([largest, *beside, *map(node, range(15))])), "note": "16 objects, and 54 consents, 13 statements stop and 13 statements rescue about the first one"},
+        reply("one-result-for-two-objects", WRONG, result, sent=body([a, b])), reply("two-results-for-one-object", WRONG, result, {**result, "name": digest(b)}),
         reply("results-in-another-order", WRONG, {**result, "name": digest(b)}, result, sent=body([a, b])), reply("receipt", OK, result, sent=body([a], receipt=True), held=held(count=1, root=tree([digest(a)])[0])),
         g("bytes", {"object": "bytes"}, b"WWAP"), g("record", {"object": "record"}, canonical(a), digest(a)), g("bytes-in-another-encoding", FORM, b"WWAP", given={"name": raw_digest(b"WWAP"), "bytes": "V1dBUA=="}), g("other-bytes", WRONG, b"WWAP", raw_digest(b"other")), g("other-name-in-the-reply", WRONG, b"WWAP", raw_digest(b"other"), {"name": raw_digest(b"WWAP"), "bytes": b64(b"WWAP")}),
+        t("good", OK), t("about-a-listing", OK, about=about(a, True)), t("about-an-issuer", OK, about={"issuer": A, "listing_id": None}), t("class-with-a-uri", OK, **{"class": "urn:example:out-of-date"}), t("with-an-address", OK, reply_to="reports@example.org"), t("short-identifier", FORM, report_id="Hq7sT2vN4xZ8bK1mW5cR9"),
+        t("with-a-file", FORM, file=b64(b"picture")), t("without-a-reason", FORM, reason=""), t("longest-reason", OK, reason="\u00fc" * 2000), t("reason-is-too-long", FORM, reason="\u00fc" * 2001), t("about-two-things", FORM, about={**about(a), **about(a, True)}), t("issuer-alone", FORM, about={"issuer": A}), t("with-an-identity", FORM, issuer=B), t("objection-with-the-object", FORM, **{"class": "objection", "object": b64(canonical(a))}),
+        r("received", OK), r("refused-with-a-text", OK, state="refused", text="Thank you"), r("another-state", FORM, state="deleted"), r("another-report", WRONG, report_id="Hq7sT2vN4xZ8bK1mW5cR9z"), r("text-is-too-long", FORM, text="x" * 1001),
     ])
 
 
@@ -867,6 +1210,11 @@ def lookups():
     away("nobody-outside-the-group-that-was-reached", 0, "done", 1, 4, n("a/3", "h", revision=5), "f10 is named in the group in which the other nine were reached")
     cases.append(case("nodes-reached-in-one-group-count-together", [33], {"asked": ["s", "p1", "p2", "q", "p3"], "end": "nobody left", "covering": 5, "groups": 3, "others": 0, "revision": None}, "p1 and p2 were reached in the group h, so p3 waits until no path has another node", region="b5/8", reference_bits=3,
                       starts=["s"], network={"s": n("a/3", "a", "p1", "p2", "p3", "q"), "p1": n("a/3", "g1", reached="h"), "p2": n("a/3", "g2", reached="h"), "p3": n("a/3", "h"), "q": n("a/3", "z")}))
+    away = {f"f{i}": {"leaves_out": True} for i in range(2, 9)}
+    cases.append(case("refusing-nodes-do-not-end-it", [33, 34, 66], {"asked": ids(*range(1, 18)), "end": "done", "covering": 17, "groups": 17, "others": 0, "revision": 4, "leave_out": 8}, "The first eight fitting nodes leave the record out by choice. f9 has it, and the 8 answers after it bring no higher revision",
+                      region="b5/8", reference_bits=3, starts=["f1"], network={"f1": start(17, revision=None, leaves_out=True), **fit(17, **away, f9={"revision": 4})}))
+    cases.append(case("not-found-and-left-out", [34, 66], {"asked": ids(1, 2, 3), "end": "nobody left", "covering": 3, "groups": 3, "others": 0, "revision": None, "leave_out": 2}, region="b5/8", reference_bits=3, starts=["f1"],
+                      network={"f1": start(3, revision=None, leaves_out=True), **fit(3, f3={"leaves_out": True})}))
     f("fewer-than-eight-fitting-nodes", ["f1", "f2", *others], "nobody left", 2, 2, 9, 4, ["f1"], {"f1": n("a/3", "g1", "f2", *others, revision=4), "f2": n("a/3", "g2"), **{x: n("c/2", x) for x in others}}, note="Nine answers after the record are not enough, because only two came from fitting nodes")
     f("not-found", ["f1"] + ids(2, 3), "nobody left", 3, 3, 0, None, ["f1"], {"f1": start(3, revision=None), **fit(3)})
     f("no-answer", ["f1", "f2"], "nobody left", 0, 0, 0, None, ["f1", "f2"], {"f1": n("a/3", "g1", answers=False), "f2": n("a/3", "g2", answers=False)})
@@ -893,7 +1241,7 @@ def lookups():
     f("the-own-record-is-older", ["f1"] + ids(*range(2, 10)), "done", 9, 9, 0, 4, ["f1"], {"f1": start(16), **fit(16)}, own_revision=3)
     f("higher-revisions-below-the-own-one", ["f1"] + ids(*range(2, 14)), "done", 13, 13, 0, 9, ["f1"], {"f1": start(16), **fit(16, f5={"revision": 6})}, own_revision=9, note="f5 has a higher revision than f1, so 8 more answers follow, although the own one is higher still")
     write("lookups", "A network, and the nodes in the order in which the procedure asks them. A name in near can have an address after @, and without one it means the same address everywhere. answers is false or the only address at which a node answers. proven has the proven addresses of contacts. starts has the contacts with which the paths begin. reached is the address group in which a node was reached, when it is another one than the one named. A node has the region and address group that other nodes state for it, near in the order of its answer, and the revision of the record that it holds. states is the region that its own answer gives when that is another one. It answers with covers true when its region contains the key, unless the case says otherwise. own_revision is that of the record that the asking node holds itself, and revision that of the result, null for a topic. asked has the nodes in this order, and end is done, 64 asked or nobody left. listings is how many listings an answer brings, and listings_wanted how many are enough for a topic. "
-          "covering, groups and others are the numbers for the report of MSH-034.", cases)
+          "covering, groups and others are the numbers for the report of MSH-034. A node with leaves_out says that it refuses something under the key by choice, and leave_out is the number of these nodes, given when there is one.", cases)
 
 
 def repairs():
@@ -981,6 +1329,9 @@ def repairs():
     offer("four-returned-it-so-nobody-gets-it-again", ids(*range(6, 10)), 8, back(1, 2, 3, 4) + [before(5, 900)] + [a(i) for i in range(6, 11)])
     offer("passed-over-does-not-count-for-the-address-groups", ids(10), 9, [a(i, "g%d" % (i % 3), returned=True) for i in range(1, 9)] + [before(9, 900, "h1"), a(10, "h2"), a(11, "h3")], "n10 brings the fourth group")
     offer("passed-over-behind-the-eighth-copy", [], 8, back(*range(1, 9)) + [before(9, 90000)], "It has no turn, although 24 hours are over")
+    refused_ = lambda i, seconds: {**a(i), "refused_before": seconds}
+    offer("a-node-that-refused-gets-it-only-after-a-day", ids(1, *range(3, 10)), 8, [a(1), refused_(2, 86399)] + [a(i) for i in range(3, 12)], "n2 answered NOT_WANTED a day ago less one second. That only few nodes have the record changes nothing")
+    offer("a-refusal-of-yesterday-may-have-ended", ids(*range(1, 9)), 8, [a(1), refused_(2, 86400)] + [a(i) for i in range(3, 12)])
     offer("one-of-eight-refuses-so-another-one-gets-it", ids(*range(1, 10)), 8, [a(i, "g%d" % (i % 4)) for i in range(1, 8)] + [a(8, status=BUSY), a(9, "h1", "c/2")], "8 of the nodes that answered cover the key, but only 7 keep the record")
     r = lambda i, size, **copies_: {"id": f"r{i}", "size": size, "copies": {k[1:] + "/8": n for k, n in copies_.items()}}
     packed = lambda what, offered, copies_, own, receiver="/0", refuses=(), note=None, left=262144, **more: cases.append(case(what, [21, 35, 36], {"offered": [f"r{i}" for i in offered], "copies": {f"{k:02x}/8": n for k, n in copies_.items()}}, note, own_records=own, receiver=receiver, refuses=list(refuses), left=left, **more))
@@ -997,7 +1348,7 @@ def repairs():
     offer("others-get-nothing-when-eight-cover-the-key", ids(*range(1, 9)), 8, [a(i, "g%d" % (i % 3)) for i in range(1, 9)] + [a(9, "h1", "c/2")])
     write("repairs", "The neighbour i of the own region is checked, or the own region is narrowed, or a new node chooses its region, or a node chooses from which contact and in which region it copies after the one in last, or it publishes a record or reads it back. records is the space of the records with a key in the region, or has all records of the store with their sizes and keys, and room is the space that the operator allows. drawn_half is 0 or 1 at random. "
           "from is the contact from which it copies, or null. count is the number of contacts counted in the neighbour region. store has all records of a node that makes room, the one that came first at the beginning, leave has those that go, mine marks its own, and stops_copying tells whether it stops. offered_record is a record that another node offers to it, replaces the earlier revision of the same slot in the store, evidence the size of its evidence that the node does not hold yet, and answer what it gets, kept or BUSY. wait is the number of seconds until the wait of a contact is over, and 0 when it is missing. "
-          "answered has the nodes that answered the lookup of key, in this order: whether each returned the record, and its status after an offer. kept_before tells how many seconds ago the node last offered it this revision, when it answered kept or known then. offered has those that get an offer, in this order, and known_copies the copies that the node knows afterwards. own_records has the own records in the order in which the node takes them into one offer, first the one that it publishes, each with its size and the known copies of its keys. left is what MSH-036 still allows in this action. The node with the region receiver does not keep those in refuses, is passed over for those in passed_over, key is the key that was looked up, without it the only one of the first record, and copies has the known copies afterwards. candidates is the number of nodes in the neighbour region that are left to try, low how many checks in a row counted fewer than 4, before and after this one, and region the own region afterwards. drawn is a random key. passed tells how many seconds ago a neighbour region was checked, waits has its present wait, 3,600 when it is missing, soon has those whose count was below 4 or where a contact lost its place since then, and next is the one that has its turn, or null. turns has the own region at each turn of one round, and checked the neighbour regions that have their turn, null at the end of the round.", cases)
+          "answered has the nodes that answered the lookup of key, in this order: whether each returned the record, and its status after an offer. kept_before tells how many seconds ago the node last offered it this revision, when it answered kept or known then, and refused_before the same when it answered NOT_WANTED. offered has those that get an offer, in this order, and known_copies the copies that the node knows afterwards. own_records has the own records in the order in which the node takes them into one offer, first the one that it publishes, each with its size and the known copies of its keys. left is what MSH-036 still allows in this action. The node with the region receiver does not keep those in refuses, is passed over for those in passed_over, key is the key that was looked up, without it the only one of the first record, and copies has the known copies afterwards. candidates is the number of nodes in the neighbour region that are left to try, low how many checks in a row counted fewer than 4, before and after this one, and region the own region afterwards. drawn is a random key. passed tells how many seconds ago a neighbour region was checked, waits has its present wait, 3,600 when it is missing, soon has those whose count was below 4 or where a contact lost its place since then, and next is the one that has its turn, or null. turns has the own region at each turn of one round, and checked the neighbour regions that have their turn, null at the end of the round.", cases)
 
 
 def restarts():
@@ -1036,13 +1387,20 @@ def timers():
     due = lambda what, yes, known, then, now, last=None, note=None: case(what, [35], {"due": yes}, note, known_copies=known, contacts_then=list(then), contacts_now=list(now), last_time=last)
     starts = lambda what, yes, actions, live, *copies_, before=(), note=None: case(what, [36], {"at_once": yes}, note, first_contact=True, actions=actions, live=live, copies={f"key {i}": k for i, k in enumerate(copies_)}, before_the_start=list(before))
     twelve = [5 * i for i in range(1, 13)]
-    write("timers", "last is the number of the last task, work has the tasks that have work, live is the number of live contacts, and new tells whether the node is new. candidate stands for the action that tries one, and fewest copies for the one that publishes the key with the fewest known copies and refusals together. tasks has what the actions do, in this order, null for nothing. wait is the shortest and longest wait in seconds after an action that moved so many bytes. "
-          "actions is how many the node began with a live contact since its start, copies has the known copies for each of its keys, and before_the_start tells for each such action in an earlier life how many seconds before this start that was. ran_last tells how many seconds before this start the node ran last, or null at its first start, and only_by_timer whether it proves contacts and publishes only at the turns of its timer. keys has the keys that task 1 takes at the seconds in turns_at: waiting are those not published since a change, and due has the second in which each other one is read back next. waits has the seconds from the publication of a key to the first reading, and from each reading to the next. leaves: the node publishes its withdrawals and then stops. after is the number of seconds until a change of a slot starts an action of its own, whatever the timer says, and passed counts from the last one. returned has the number of nodes that returned the record at each reading since the publication, brought what came at each turn with one contact, checks for each check of a neighbour region how many contacts there were gone and the count, and waits then has the seconds until the first turn and after each one. "
+    met = lambda i, region="/0": {"id": i, "region": region, "status": "kept"}
+    found = lambda i, returned=False, region="/0": {"id": i, "region": region, "returned": returned, "status": "kept"}
+    first = lambda what, before, after, contacts_, answered, rules=(35, 36), note=None, first=True, **more: case(what, rules, {"before_the_lookup": before, "after_the_lookup": after}, note, first_turn=first, key="b5/8", met=contacts_, found_by_lookup=answered, **more)
+    write("timers", "last is the number of the last task, work has the tasks that have work, live is the number of live contacts, and new tells whether the node is new, with new_for only during so many actions. candidate stands for the action that tries one, and fewest copies for the one that publishes the key with the fewest known copies and refusals together. tasks has what the actions do, in this order, null for nothing. wait is the shortest and longest wait in seconds after an action that moved so many bytes. "
+          "actions is how many the node began with a live contact since its start, copies has the known copies for each of its keys, and before_the_start tells for each such action in an earlier life how many seconds before this start that was. ran_last tells how many seconds before this start the node stored an instant last, or null at its first start, and only_by_timer whether it proves contacts and publishes only at the turns of its timer. keys has the keys that task 1 takes at the seconds in turns_at: waiting are those not published since a change, and due has the second in which each other one is read back next. waits has the seconds from the publication of a key to the first reading, and from each reading to the next. leaves: the node publishes its withdrawals and then stops. after is the number of seconds until a change of a slot starts an action of its own, whatever the timer says, and passed counts from the last one. returned has the number of nodes that returned the record at each reading since the publication, brought what came at each turn with one contact, checks for each check of a neighbour region how many contacts there were gone and the count, and waits then has the seconds until the first turn and after each one. "
           "asks_one_of has the contacts with the seconds since their last answer, and, for one that failed, retry has the seconds until its wait is over. unanswered has the questions since its last answer. asked is the one that task 6 asks, or with alone the action of a node without a live contact, and region the region in the question, null when it asks only for near. tried is whom task 6 tries, candidate, former contact or null, and last_one says how many seconds ago it tried a former contact. "
           "due tells whether a key is due before its time: contacts_then are the contacts at its last lookup, and last_time tells how many seconds ago it was looked up for this reason, or is null. publishes is the key that a new node takes, when each has these known copies and refusals. before_the_card is how many of the actions the node had begun when a person last gave it a card. "
-          "at_once tells whether the turn after the first contact since the start comes at once and publishes, and first that this is so. done is the number of actions with fewer than 4 live contacts before these. signs_next has the seconds after issued_at between which a record that lasts for life seconds gets its next revision.", [
+          "at_once tells whether the turn after the first contact since the start comes at once and publishes, and first that this is so. done is the number of actions with fewer than 4 live contacts before these. signs_next has the seconds after issued_at between which a record that lasts for life seconds gets its next revision. since is the number of copying actions after the last one that asked for notices, and others_wait tells whether other records wait to be copied. "
+          "delegation is the number of seconds after issued_at at which the delegation ends that signed the record. "
+          "met has the live contacts of a node that publishes a record at the key, with the region that it knows of each one, null when it knows none, and the status that each one gives to an offer. first_turn tells whether this is the turn that comes at once after the first contact since a start. found_by_lookup has the nodes that answered the lookup, in this order: whether each returned the record, and its status after an offer. "
+          "before_the_lookup has those that get an offer before it, in any order, and after_the_lookup those that get one after it, in this order. With chooses true, the key is the id key of the node, and it chooses its region after this lookup. It then signs the next revision of its node record, and after_the_lookup has those that get that one.", [
         f("in-turn", [3, 6, 1, 2, 3], 2, [1, 2, 3, 6], 4, 5), f("one-task", [5, 5], 5, [5], 9, 2), f("nothing-to-do", [None], 1, [], 9, 1), f("three-contacts", [rare, 3, rare, 6, rare, 1], 2, [1, 2, 3, 6], 3, 6), f("alone-with-one", [rare, 1, rare, 2], 6, [1, 2], 1, 4),
         f("new-with-three-contacts", [rare, fast, rare, fast], 2, [1, 2, 3, 6], 3, 4, True), f("new-with-four-contacts", [fast, fast, fast], 2, [1, 2, 3, 6], 4, 3, True),
+        {**f("a-task-keeps-its-turn-while-the-node-is-new", [fast, fast, 3, 6, 1], 2, [1, 2, 3, 6], 4, 5, True), "new_for": 2, "note": "The node is new only during the first two actions"},
         w("ordinary", 4, 262144, 30, 90), w("little-moved", 4, 100, 30, 90), w("twice-the-limit", 4, 524288, 60, 180), w("few-contacts", 3, 65536, 5, 15), w("whole-object-with-few-contacts", 3, 262144, 20, 60), w("new", 1, 65536, 1, 3, True), w("new-with-enough-contacts", 9, 262144, 1, 3, True), case("while-the-node-leaves", [53], {"wait": [0, 0]}, live=9, moved=262144, new=False, leaves=True),
         n("first-action", True, 0, 1, 0, 0), n("twelfth-action", True, 11, 3, 8, 8), n("thirteenth-action", False, 12, 1, 0), n("enough-contacts-and-copies", False, 5, 4, 4, 9), n("one-key-has-three-copies", True, 5, 9, 9, 3), n("three-contacts-and-many-copies", True, 5, 3, 9, 9),
         n("alone", False, 0, 0, 0, 0), n("alone-again", False, 7, 0, 1, 1), f("without-a-live-contact", [rare, "contact", rare], 2, [1, 2, 3, 6], 0, 3),
@@ -1055,7 +1413,8 @@ def timers():
         case("reads-back-when-it-is-due", [35, 36], {"keys": [None, "b", None, "a", "c", None]}, "null: task 1 has no work and leaves its turn to the next one", due={"a": 7200, "b": 3600, "c": 10800}, waiting=[], turns_at=[3599, 3600, 7199, 7200, 10800, 10801]),
         case("a-change-comes-first", [35, 36], {"keys": ["b", "c", "a"]}, "b and c were not published since the change", due={"a": 3600}, waiting=["b", "c"], turns_at=[3600, 3660, 3720]),
         case("times-of-reading-back", [35], {"waits": [900, 3600, 7200, 14400, 28800]}, readings=5),
-        case("next-revision", [35], {"signs_next": [1944000, 3888000]}, life=7776000, withdrawn=False), case("a-withdrawal-is-not-signed-again", [35], {"signs_next": None}, life=7776000, withdrawn=True),
+        case("notices-wait", [37], {"asks_for_notices": False}, since=8, others_wait=True), case("one-copying-action-in-ten", [37], {"asks_for_notices": True}, since=9, others_wait=True), case("nothing-else-waits", [37], {"asks_for_notices": True}, since=0, others_wait=False),
+        case("next-revision", [35], {"signs_next": [1944000, 3888000]}, life=7776000, withdrawn=False), case("the-delegation-ends-before-the-record", [35, 7], {"signs_next": [216000, 432000]}, "After 10 days no holder returns the record any more", life=7776000, withdrawn=False, delegation=864000), case("the-delegation-ends-after-the-record", [35, 7], {"signs_next": [1944000, 3888000]}, life=7776000, withdrawn=False, delegation=8640000), case("a-withdrawal-is-not-signed-again", [35], {"signs_next": None}, life=7776000, withdrawn=True),
         row("eight-returned-it-each-time", [35], [.25, 1, 2, 4, 8, 8, 8], returned=[8] * 6), row("three-returned-it-at-the-third-reading", [35], [.25, 1, 2, 1, 2, 4], returned=[8, 8, 3, 9, 8]), row("seven-are-not-enough", [35], [.25, 1, 1, 2], returned=[7, 7, 8]),
         row("waits-of-copying", [36], [0, 1, 2, 4, 8, 8, 1, 2, 0, 1], "A new contact is due at once, and so is one that had more", brought=["new"] + ["nothing"] * 4 + ["new", "nothing", "more", "new"]), row("copying-that-never-brings-anything", [36], [0, 1, 2], brought=["nothing"] * 2),
         row("waits-of-a-neighbour-region", [36, 38], [0, 1, 2, 4, 1, 2, 1, 2], "At the fourth check a contact was gone, and at the sixth the count was 11", checks=[[0, 12], [0, 12], [0, 14], [1, 13], [0, 12], [0, 11], [0, 12]]), row("a-region-with-three", [36, 38], [0, 1, 1], "MSH-038 allows no earlier check", checks=[[0, 3], [0, 3]]),
@@ -1071,7 +1430,14 @@ def timers():
         n("a-card-begins-the-count-again", True, 12, 1, 0, before_the_card=12), n("twelve-actions-after-the-card", False, 24, 1, 0, before_the_card=12), n("a-card-after-starting-again-and-again", True, 3, 1, 0, before=twelve, before_the_card=3),
         starts("the-first-contact", True, 0, 1, 0, 0), starts("one-key-has-three-known-copies", True, 0, 1, 8, 3), starts("four-known-copies-of-each-key", False, 0, 1, 4, 8), starts("the-second-action", False, 1, 1, 0, 0), starts("starts-again-and-again-with-a-first-contact", False, 0, 1, 0, before=twelve, note="The node is not new"),
         case("the-first-turn-after-the-first-contact-publishes", [36], {"tasks": [fast, fast, rare, fast]}, "The third action with few contacts would try a candidate. The fifth does", last=2, work=[1, 2, 3, 6], live=1, turns=4, new=True, done=2, first=True), case("the-first-turn-comes-at-once", [36], {"wait": [0, 0]}, live=1, moved=65536, new=True, first=True),
-        t("first-change", 0, 600), t("second-change", 590, 10), t("withdrawal", 0, 10, True)])
+        t("first-change", 0, 600), t("second-change", 590, 10), t("withdrawal", 0, 10, True),
+        first("the-first-turn-offers-before-it-looks", ["c1"], ["n2", "n3"], [met("c1")], [found("c1", True), found("n2"), found("n3", region="8/1")]),
+        first("a-contact-elsewhere-gets-no-first-offer", ["c1", "c3"], ["n4"], [met("c1", "8/1"), met("c2", "0/1"), met("c3", "a/3")], [found("c1", True, "8/1"), found("c3", True, "a/3"), found("n4", region="b/4")], note="Nobody would look for the record at c2"),
+        first("a-contact-whose-region-is-not-known", ["c1"], ["n3"], [met("c1", None), met("c2", "c/2")], [found("c1", True, "8/1"), found("n3", region="8/1")]),
+        first("who-took-it-gets-no-second-offer", ["c1"], ["n2"], [met("c1")], [found("c1"), found("n2")], note="c1 answered kept and does not return the record at the lookup"),
+        first("no-live-contact-covers-the-key", [], ["n2", "n3"], [met("c1", "0/1")], [found("n2", region="8/1"), found("n3", region="a/3")], note="The turn begins with the lookup"),
+        first("a-later-turn-begins-with-the-lookup", [], ["c1"], [met("c1")], [found("c1"), found("n2", True, "8/1")], first=False),
+        first("the-revision-after-the-choice-goes-to-the-first-contact-too", ["c1"], ["c1", "n2", "n3"], [met("c1")], [found("c1", True), found("n2"), found("n3", True, "8/1")], rules=[35, 36, 38], note="c1 has the revision without a region, and n3 took it from somebody else", chooses=True)])
 
 
 def places():
@@ -1079,40 +1445,70 @@ def places():
     f = lambda what, kept, room, offered, own_key=False, note=None: case(what, [39], {"kept": [f"s{i}" for i in kept]}, note, places=room, own_key=own_key, offered=offered)
     six = [o(1, 5), o(2, 1), o(3, 4), o(4, 2), o(5, 3), o(6, 0)]
     same = [o(i, i, issuer="one") for i in range(17)]
-    write("places", "Which slots a holder keeps for one key. offered are the offers in the order of their arrival. A slot that comes again is a copy, here from another address group. group is the address group that brought the record, and drawn the place of the slot in the local random draw, where a lower one stays. places is the number of places, 1,024 in the text. own_key says that the key is the id key of the issuer. few_groups tells that the contacts of the holder lie in fewer than 8 address groups.", [
+    write("places", "Which slots a holder keeps for one key. offered are the offers in the order of their arrival. A slot that comes again is a copy, here from another address group. group is the address group that brought the record, and drawn the place of the slot in the local random draw, where a lower one stays. places is the number of places, 1,024 in the text. own_key says that the key is the id key of the issuer. by_the_issuer marks a notice by the issuer of its subject, which the holder has.", [
         f("half-longest-and-half-drawn", [1, 2, 4, 6], 4, six), f("enough-places", [1, 2, 3, 4, 5, 6], 6, six), f("sixteen-of-one-issuer", range(16), 40, same), f("id-key-of-the-issuer", range(17), 40, same, own_key=True),
         f("contradiction-counts-once", range(16), 40, [same[0], {**same[0], "second": True}] + same[1:16], note="s0 comes twice, the second time with another record of the same revision. Both are kept"),
         f("flood-came-first", [1, 2, 5, 6], 4, [o(1, 3, group="b"), o(2, 1, group="b"), o(3, 2, group="b"), o(4, 4, group="b"), o(5, 5, group="c"), o(6, 6, group="d")]),
         f("second-of-one-group", [1, 2, 3, 4], 4, [o(1, 5, group="a"), o(2, 4, group="b"), o(3, 3, group="c"), o(4, 2, group="d"), o(5, 1, group="d")], note="d has two and the others have one. The half of d that was held longest is s4, so the lowest draw does not help s5"),
         f("brought-by-two", [1, 2, 4, 5], 4, [o(1, 1, group="x"), o(2, 2, group="x"), o(3, 3, group="x"), o(4, 4, group="x"), o(4, 4, group="a"), o(5, 5, group="c")], note="s4 counts for a, which brought one record. So one of the three of x leaves"),
-        f("copied-before-their-issuers-came", [1, 2, 3, 4], 4, [*(o(i, i, group="x") for i in (1, 2, 3)), o(1, 1), o(2, 2), o(3, 3), o(4, 4, group="y"), o(5, 0, group="y")], note="A neighbour x had them first. Each counts for its own issuer, so y has the most")])
+        f("copied-before-their-issuers-came", [1, 2, 3, 4], 4, [*(o(i, i, group="x") for i in (1, 2, 3)), o(1, 1), o(2, 2), o(3, 3), o(4, 4, group="y"), o(5, 0, group="y")], note="A neighbour x had them first. Each counts for its own issuer, so y has the most"),
+        f("notice-by-the-issuer-of-the-subject", [1, 2, 6, 7], 4, [*six, o(7, 9, by_the_issuer=True)], note="It came last and has the worst place in the draw, and is kept all the same. s4 leaves"),
+        f("notices-from-one-network", range(17), 40, [o(i, i, group="one") for i in range(17)], note="As long as there are places, nobody gives way"),
+        f("a-flood-of-notices-pushes-out-none-of-the-issuer", [1, 5, 6], 3, [*(o(i, i, group="x") for i in range(1, 5)), o(5, 9, issuer="one", group="x", by_the_issuer=True), o(6, 8, group="b"), o(7, 0, group="x")], note="s5 is by the issuer of the subject and takes no part, although x brought it too. x has the most of the others, so s7 leaves in the end and not s6")])
 
 
 def books():
     people = sorted([A, B, C, D])
     new = name("new member")
-    book = {"type": "wwap.book", "version": 1, "book": None, "previous": None, "term": "0", "issuer": A, "writers": [A, B], "members": people, "quorum": 3, "pulse_seconds": 60, "silent_seconds": 900, "keep_seconds": 34560000, "rules": None, "carried": None, "enter_by": None, "nonce": "n0", "issued_at": day(0), **SIGNED}
+    book = book_record(members=people)
     me = digest(book)
     second = {**book, "book": me, "previous": me, "term": "1", "members": sorted([A, B, C, new]), "enter_by": day(3), "nonce": "n1", "issued_at": day(1)}
     third = {**second, "previous": digest(second), "term": "2", "nonce": "n2"}
     other = name("another new member")
     smaller = {**second, "members": sorted([A, B, new, other]), "nonce": "n3"}  # a quorum of the old members is 3
-    yes = lambda who, about=second: {"type": "wwap.book-consent", "version": 1, "issuer": who, "book_record": digest(about), "issued_at": day(1), **SIGNED}
+    yes = lambda who, about=second: consent(who, about)
     keeper = name("keeper of the older ledger")
     taken = {**book, "carried": {"last": "old ledger, entry 812", "state": {"count": "0", "root": "shake256-512:" + "0" * 128}, "keeper": keeper}, "nonce": "n4"}
     head = {"type": "wwap.checkpoint", "version": 1, "book": me, "term": "0", "epoch": "0", "writer": A, "size": "0", "root": raw_digest(b""), "state": {"count": "0", "root": "shake256-512:" + "0" * 128}, "issued_at": day(0), **SIGNED}
-    cosign = {"type": "wwap.cosign", "version": 1, "issuer": D, "book": me, "term": "0", "epoch": "0", "statement": "checkpoint", "subject": digest(head), "size": "0", "root": raw_digest(b""), "ready_from": None, "issued_at": day(0), **SIGNED}
+    covers = cosign(D, "checkpoint", head, me, {"size": "0", "root": raw_digest(b"")})
     everybody = [yes(who) for who in (A, B, C, new)]
-    f = lambda what, expect, record, listed=("book",), consents=(): case(what, [44], expect, record=record, listed=list(listed), consents=list(consents))
-    write("books", "Whether a holder can list a record under the name of the book in book. listed names the book records that it lists already, consents came with the offered record, and given are the consents that it lists already. other_terms is the number of further terms that it lists. The signatures count as checked.", [
+    f = lambda what, expect, record, listed=("book",), consents=(), **more: case(what, [44], expect, record=record, listed=list(listed), consents=list(consents), **more)
+    spare = sorted(name("standby member %d" % i) for i in range(5))
+    s, t, u, v, w = spare
+    guard = {"standby": spare, **GUARDED, "standby_quorum": 3}
+    watched = {**second, **guard, "nonce": "n5"}  # the book gets standby members
+    guarded = {**book, **guard, "nonce": "n6"}
+    next_ = {**second, "book": digest(guarded), "previous": digest(guarded)}
+    lighter = {**next_, **guard, "standby": spare[1:], "members": sorted([A, B, C, s]), "nonce": "n7"}  # the first standby member takes the place of D
+    slower = {**lighter, "silent_seconds": 1200}
+    start = {"size": "40", "root": name("root of the ended term")}
+    rescue = {**next_, "members": sorted([A, B, s, t]), "writers": [A, s], "rescue": {"from": start, "last_covered": day(0), "old_members": sorted([A, B])}, "enter_by": None, "nonce": "n8"}  # C and D are lost
+    lonely = {**rescue, "book": me, "previous": me}
+    stranger = {**rescue, "members": sorted([A, B, s, new])}
+    one = {**rescue, "rescue": {**rescue["rescue"], "old_members": sorted([A, s])}}
+    says = lambda who, what, about=rescue, round="0", start=start: cosign(who, what, about, about["book"], start, epoch=round)
+    statements = lambda about=rescue, **k: [says(who, "stop", about, **k) for who in about["rescue"]["old_members"]] + [says(who, "rescue", about, "4", **k) for who in (s, u, w)]
+    agree = lambda about=rescue: [yes(who, about) for who in sorted({*about["members"], *about["writers"]} - {A})]
+    r = lambda what, expect, about=rescue, listed=("guarded",), said=None, consents=None, note=None: {**case(what, [44], expect, note, record=about, listed=list(listed), consents=agree(about) if consents is None else consents, statements=statements(about) if said is None else said), "of": listed[0]}
+    write("books", "Whether a holder can list a record under the name of the book in book. listed names the book records that it lists already, consents and statements came with the offered record, and given are the consents that it lists already. of has the first record of the book, and without it that is book. other_terms is the number of further terms that it lists. The signatures count as checked.", [
         f("first-term", OK, "book", ()), f("next-term", OK, "second", consents=everybody), f("next-term-without-consents", MISSING, "second"), f("the-issuer-agrees-by-its-signature", OK, "second", consents=everybody[1:]), f("a-member-who-stays-is-silent", MISSING, "second", consents=[yes(who) for who in (B, D, new)]),
         f("new-member-is-silent", MISSING, "second", consents=everybody[:3]), f("too-few-old-members", MISSING, "second", consents=[everybody[0], everybody[1], everybody[3]]), f("consents-to-another-record", MISSING, "second", consents=[yes(who, third) for who in (A, B, C, new)]),
         f("half-of-the-old-members", MISSING, "smaller", consents=[yes(who, smaller) for who in (A, B, new, other)]), f("an-old-member-who-leaves-agrees", OK, "smaller", consents=[yes(who, smaller) for who in (A, B, D, new, other)]),
         f("a-term-is-missing", MISSING, "third", consents=[yes(who, third) for who in (A, B, C, new)]), f("another-book", WRONG, {**book, "nonce": "other"}, ()), f("consent", OK, yes(new), ("book", "second")), f("consent-of-an-old-member", OK, yes(D), ("book", "second")), {**f("second-consent-of-one-signer", BUSY, {**yes(D), "issued_at": day(2)}, ("book", "second")), "given": [yes(D)]}, {**f("consent-of-another-signer", OK, yes(C), ("book", "second")), "given": [yes(D)]},
         {**f("consent-to-another-term", OK, yes(new, third), ("book", "second", "third")), "given": [yes(new)]},
         {**f("the-last-of-1024-terms", OK, "second", consents=everybody), "other_terms": 1022}, {**f("more-than-1024-terms", BUSY, "second", consents=everybody), "other_terms": 1023}, f("consent-before-its-record", MISSING, yes(new)), f("consent-of-the-keeper-of-the-older-ledger", OK, yes(keeper, taken), ("taken-over",)), f("consent-of-a-keeper-to-a-book-that-carries-nothing", NOT_YOU, yes(keeper, book)), f("consent-of-a-stranger", NOT_YOU, yes(OTHER), ("book", "second")),
-        f("checkpoint", OK, head), f("cosign", OK, cosign), f("checkpoint-without-the-book-record", MISSING, head, ()), f("checkpoint-of-an-unknown-term", MISSING, {**head, "term": "1"}), f("next-term-of-another-book", WRONG, {**second, "book": name("other book")}), f("term-that-does-not-follow", WRONG, {**second, "term": "2"}), f("checkpoint-of-another-book", WRONG, {**head, "book": name("other book")}), f("checkpoint-of-a-stranger", NOT_YOU, {**head, "writer": OTHER}), f("checkpoint-of-a-member-who-is-no-writer", NOT_YOU, {**head, "writer": C}), f("cosign-of-a-member-of-another-term", NOT_YOU, {**cosign, "issuer": new}, ("book", "second")),
-        f("cosign-in-its-own-term", OK, {**cosign, "issuer": new, "term": "1"}, ("book", "second"))], {"book": book, "second": second, "third": third, "smaller": smaller, "taken-over": taken})
+        f("checkpoint", OK, head), f("cosign", OK, covers), f("checkpoint-without-the-book-record", MISSING, head, ()), f("checkpoint-of-an-unknown-term", MISSING, {**head, "term": "1"}), f("next-term-of-another-book", WRONG, {**second, "book": name("other book")}), f("term-that-does-not-follow", WRONG, {**second, "term": "2"}), f("checkpoint-of-another-book", WRONG, {**head, "book": name("other book")}), f("checkpoint-of-a-stranger", NOT_YOU, {**head, "writer": OTHER}), f("checkpoint-of-a-member-who-is-no-writer", NOT_YOU, {**head, "writer": C}), f("cosign-of-a-member-of-another-term", NOT_YOU, {**covers, "issuer": new}, ("book", "second")),
+        f("cosign-in-its-own-term", OK, {**covers, "issuer": new, "term": "1"}, ("book", "second")),
+        f("standby-members-agree-too", OK, watched, consents=[yes(who, watched) for who in (B, C, new, *spare)]), f("a-new-standby-member-is-silent", MISSING, watched, consents=[yes(who, watched) for who in (B, C, new, s, t, u, v)]), f("consent-of-a-standby-member", OK, yes(w, guarded), ("guarded",)),
+        r("a-standby-member-replaces-a-silent-member", OK, lighter, said=[], consents=[yes(who, lighter) for who in (B, C, s)], note="Nobody who stays has to agree again, except a quorum of the members (LDG-059)"), r("the-promoted-standby-member-does-not-agree", MISSING, lighter, said=[], consents=[yes(who, lighter) for who in (B, C, D)]),
+        r("a-replacement-that-changes-more", MISSING, slower, said=[], consents=[yes(who, slower) for who in (B, C, s)], note="silent_seconds is new, so the standby members have to agree too"),
+        r("rescue", OK, note="Two of four old members and three of five standby members take part. A quorum of the old members would be 3"), r("rescue-without-a-statement-of-one-old-member", MISSING, said=statements()[1:]), r("rescue-with-too-few-standby-members", MISSING, said=statements()[:-1]),
+        r("rescue-statements-of-two-rounds", MISSING, said=statements()[:-1] + [says(w, "rescue", round="9")]), r("rescue-statement-of-a-stranger", MISSING, said=statements()[:-1] + [says(OTHER, "rescue", round="4")]), r("rescue-without-one-consent", MISSING, consents=agree()[1:]),
+        r("rescue-statements-for-another-history", MISSING, said=statements(start={**start, "size": "39"})), r("rescue-statements-for-another-record", MISSING, said=statements(stranger)), r("rescue-of-a-term-without-standby-members", NOT_YOU, lonely, ("book",)), r("rescue-that-brings-a-stranger", NOT_YOU, stranger), r("rescue-with-a-standby-member-among-the-old-ones", NOT_YOU, one, note="Only one old member takes part, and n - q + 1 is 2"),
+        *(r(what, expect, record, said=[], consents=[], **k) for what, expect, record, k in (("stop-of-a-member", OK, says(A, "stop"), {}), ("stop-of-a-standby-member", NOT_YOU, says(s, "stop"), {}), ("rescue-seen-of-a-standby-member", OK, says(v, "rescue-seen"), {}), ("rescue-of-a-standby-member", OK, says(v, "rescue"), {}), ("rescue-of-a-member", NOT_YOU, says(A, "rescue"), {}),
+          ("rescue-of-a-stranger", NOT_YOU, says(OTHER, "rescue"), {}), ("rescue-statement-in-a-term-without-standby-members", NOT_YOU, says(s, "rescue", lonely), {"listed": ("book",)}),
+          ("checkpoint-of-a-rescued-term-beside-a-change-that-was-never-entered", OK, {**head, "book": digest(guarded), "term": "1", "writer": s}, {"listed": ("guarded", "rescue", "lighter"), "note": "Two book records of term 1 are listed, and the writer of the rescued one signed"})))],
+        {"book": book, "second": second, "third": third, "smaller": smaller, "taken-over": taken, "guarded": guarded, "lighter": lighter, "rescue": rescue})
 
 
 def heads():
@@ -1133,6 +1529,11 @@ def heads():
     records = {**{f"true-{n}": head(n) for n in (0, 17, 20, 40, 50, 60, 257, 300, *range(101, 118))}, **{f"other-{n}": head(n, other) for n in (30, 40, 50)}, "root-of-no-list-of-40": head(40, root=tree(true[:112])[0]), "true-40-later": head(40, issued_at=day(1)), "third-40": head(40, true[:20] + numbers(300)[100:]), "true-50-next-term": head(50, term="1"), "true-101-next-term": head(101, term="1"), "true-40-next-term": head(40, term="1"), "true-60-next-term": head(60, term="1")}
     turn = {"type": "wwap.turn", "version": 1, "book": name("book"), "term": "0", "epoch": "1", "writer": B, "start": {"size": "40", "root": tree(true[:40])[0]}, "last_covered": day(0), "reason": "silent", "issued_at": day(1), **SIGNED}
     records.update({"turn": turn, "later-turn": {**turn, "epoch": "2"}, "turn-of-the-next-term": {**turn, "term": "1"}})
+    start = {"size": "40", "root": tree(true[:40])[0]}
+    after = book_record(book=name("book"), previous=name("first book record"), term="1", enter_by=day(3), nonce="n1", issued_at=day(1))
+    rescue = {**after, "rescue": {"from": start, "last_covered": day(0), "old_members": sorted([A, B])}, "enter_by": None}
+    records.update({"rescue": rescue, "second-rescue": {**rescue, "nonce": "n2"}, "completed": after})
+    begins = lambda what="rescue": step("rescue-begins", record=what, start=start)
     offer = lambda what, group, status="kept", tiles=(): step("report", {"status": status} if isinstance(status, str) else status, checkpoint=what, group=group, at=day(1), tiles=list(tiles))
     shows = lambda *names_, proof=False: step("list-heads", {"listed": [digest(records[n]) for n in names_], "proof": proof})
     f = lambda what, *steps, note=None: story(what, [65], list(steps), note)
@@ -1158,6 +1559,17 @@ def heads():
         f("former-members-stop-no-later-term", report("true-40", "g1"), report("true-40-next-term", "g1"), report("other-50", "g2", tiles=tiles(50, 39, other)), shows("true-40-next-term", "other-50", proof=True),
           step("offer-record", record="turn-of-the-next-term"), report("true-60-next-term", "g1", tiles=tiles(60, 39)), shows("true-60-next-term", "other-50", proof=True), note="LDG-024: the holder knew the end of term 0 before, so it keeps and shows what comes from this term, and goes on"),
         f("the-next-term-begins-after-the-proof", report("true-40", "g1"), report("other-40", "g2"), step("term-begins", term="1"), report("true-60-next-term", "g1", conflict, tiles=tiles(60, 39)), shows("true-40", "other-40", proof=True), note="The fault was proven before the holder knew that the term ends, so people decide"),
+        f("a-longer-checkpoint-of-a-term-that-a-rescue-ended", offer("true-40", "g1"), begins(), offer("true-60-next-term", "g1", tiles=tiles(60, 39)), offer("true-50", "g2", tiles=tiles(60, 49)), shows("true-60-next-term", "true-50", proof=True), step("offer-record", conflict, record="turn-of-the-next-term"),
+          note="The rescue goes on from 40 entries. The ended term had covered 50, so it could still reach its quorum. That is a fault, although true-60 continues true-50 (LDG-024)"),
+        f("the-longer-checkpoint-was-there-before-the-rescue", offer("true-50", "g1"), begins(), shows("true-50", proof=True), offer("true-60-next-term", "g2", conflict, tiles(60, 49))),
+        f("an-earlier-checkpoint-of-a-term-that-a-rescue-ended", offer("true-40", "g1"), begins(), offer("true-60-next-term", "g1", tiles=tiles(60, 39)), offer("true-17", "g2", LATE, tiles(60, 16)), offer("true-40", "g2", LATE), shows("true-60-next-term"), step("offer-record", record="turn-of-the-next-term"),
+          note="Both lie in the history from which the rescue went on"),
+        f("another-history-than-that-of-the-rescue", offer("true-17", "g1"), begins(), offer("other-30", "g2"), shows("true-17", "other-30"), step("fetched", tiles=tiles(40, 29)), shows("true-17", "other-30", proof=True), step("offer-record", conflict, record="turn-of-the-next-term")),
+        f("a-term-that-a-rescue-ended-contradicts-the-next", begins(), offer("other-30", "g1"), offer("true-60-next-term", "g2", tiles=tiles(60, 29)), shows("other-30", "true-60-next-term", proof=True), step("offer-record", conflict, record="turn-of-the-next-term"), note="After an ordinary change this would stop nothing"),
+        f("a-rescue-stops-every-later-term", offer("true-40", "g1"), begins(), step("term-begins", term="2"), offer("true-50", "g2"), shows("true-40", "true-50", proof=True), offer("true-60-next-term", "g1", conflict, tiles(60, 39))),
+        f("two-rescues-of-one-term", offer("true-40", "g1"), begins(), step("offer-record", record="turn-of-the-next-term"), begins("second-rescue"), shows("true-40", proof=True), offer("true-60-next-term", "g1", conflict, tiles(60, 39))),
+        f("the-holder-learns-later-that-it-was-a-rescue", offer("true-50-next-term", "g1"), offer("other-30", "g2", tiles=tiles(50, 29)), shows("true-50-next-term", "other-30", proof=True), step("offer-record", record="turn-of-the-next-term"), begins("completed"), step("offer-record", conflict, record="turn-of-the-next-term"),
+          shows("true-50-next-term", "other-30", proof=True), note="The rescue completed a change that was agreed before, so only the statements stop and rescue show it"),
         f("one-size-and-two-roots", offer("true-40", "g1"), offer("other-40", "g1"), shows("true-40", "other-40", proof=True)),
         f("a-fault-of-an-ended-term-stops-no-later-one", offer("true-50-next-term", "g1"), offer("other-40", "g2"), offer("third-40", "g3"), shows("true-50-next-term", "other-40", "third-40", proof=True), offer("true-101-next-term", "g1", tiles=tiles(101, 49)),
           shows("true-101-next-term", "other-40", "third-40", proof=True), note="Two checkpoints of term 0 contradict each other. The holder knew before that term 1 had begun. It keeps and shows both, and term 1 goes on"),
@@ -1296,5 +1708,5 @@ def bundles():
 
 
 if __name__ == "__main__":
-    for group in (names, copies, keys, regions, roots, paths, earlier_roots, files, feeds, forms, slots, finds, founds, filters, bodies, levels, addresses, contacts, sources, states, attempts, clocks, lookups, repairs, restarts, timers, places, books, heads, parcels, packs, bundles):
+    for group in (names, copies, keys, regions, roots, paths, earlier_roots, files, feeds, forms, slots, refusals, reports, refusal_lists, followed_lists, advisories, finds, founds, filters, bodies, levels, addresses, contacts, sources, states, attempts, clocks, lookups, repairs, restarts, timers, places, books, heads, parcels, packs, bundles):
         group()

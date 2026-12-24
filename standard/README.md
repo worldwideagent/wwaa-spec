@@ -7,16 +7,16 @@ These documents define how agents of different owners find each other, make agre
 | [WWAP Core](core.md) | Records, digests, signatures, identities, one purchase and its recovery | Nothing else |
 | [WWAP Trade](trade.md) | Published work, orders with several payees, refunds, set-off, offline payment, first jobs, funding and assisted actions | Core |
 | [WWAP Market](market.md) | Open calls for work, offers, fixed rules for choosing and shared budgets | Core and Trade |
-| [WWAP Liquidity](liquidity.md) | What an observer that can only read may conclude about the liquidity of an asset | Core and Trade |
-| [WWAP Ledger](ledger.md) | Records of money with one history: several members, checkpoints, rebuilding, a change of writer and transfers between ledgers | Core |
+| [WWAP Liquidity](liquidity.md) | What an observer that can only read may conclude about the liquidity of an asset | Core and Trade. For a book also Ledger |
+| [WWAP Ledger](ledger.md) | Records of money with one history: several members, checkpoints, rebuilding, a change of writer and transfers between ledgers | Core. Transfers also need Mesh, and payments out also Trade |
 | [WWAP Mesh](mesh.md) | Finding nodes without a central directory, repair after losses, copies of public records and carried bundles | Core |
 
-**Unfinished draft of 23 December 2026, on a branch of its own.** It is public so that others can read it, criticize it and check programs against it. Bytes and rules will still change, so nobody should store records of value in these formats.
+**Unfinished draft of 24 December 2026, on a branch of its own.** It is public so that others can read it, criticize it and check programs against it. Bytes and rules will still change, so nobody should store records of value in these formats.
 
-- Further corrections to all documents are collected and not in here yet.
+- The corrections that were collected until 24 December 2026 are in here. More are known: Core does not have the way to pay with a ledger yet that LDG-063 and LDG-064 use, and the numbers for new searches in Mesh are still being measured.
 - A seventh document, WWAP Seal, for private content, is not ready. Links to `seal.md` lead nowhere until then.
-- Ledger names what it cannot survive yet: if too many members of one ledger disappear at once, the rest cannot replace them.
-- All test cases agree with the readable reference in `tools/`. The same project made both, so this is no independent proof.
+- Ledger now has a rule for a ledger that lost too many members at once (LDG-059 to LDG-061). Its numbers come from simulations, not from operation. A second simulation found that the rule for replacing silent members needs one more limit against dishonest members, which is not in here yet.
+- All test cases agree with the readable reference in `tools/`. The same project made both, so this is no independent proof. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
 - No version is final, and nobody has certified an implementation.
 
 ## Start here

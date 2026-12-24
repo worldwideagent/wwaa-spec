@@ -14,9 +14,13 @@ from wwap_core import Refused, canonical, digest, raw_digest, seconds, unb64
 PIECE, MESSAGE, MOST = 262144, 1048576, 16
 HOUR, DAY = 3600, 86400
 LIFE = 90 * DAY
+MOST_BESIDE = 80  # MSH-021: the issuer signs the book record, so 15 other writers, 13 members, 13 standby members and 13 members of the term before can agree, and 13 can say stop and 13 rescue
 CONTACT_GAP = 600  # MSH-035: two lookups of one key because of a new contact are at least so many seconds apart
 REGION_GAP = HOUR  # MSH-038: a neighbour region is checked at most once in so many seconds
+LONGEST_LIST = 16777216
 ALWAYS_CRITICAL = ("filter/1", "placement/1")
+NEVER_CRITICAL = {"contact/1": ("wwap.node", "wwap.listing"), "left-out/1": ("wwap.found",), "refusal-list/1": ("wwap.listing",)}  # with the records in which they have a meaning
+IN_CONFIDENCE = ("child-abuse", "intimate-image", "objection", "private-data")
 UNSIGNED = ("wwap.card", "wwap.parcel")
 BOOKS = ("wwap.book", "wwap.book-consent", "wwap.turn", "wwap.checkpoint", "wwap.cosign")
 OF_ISSUER = ("wwap.node", "wwap.listing", "wwap.feed", "wwap.notice", "wwap.sealing-key")
@@ -239,6 +243,9 @@ SORTED = {"wwap.node": ("roles",), "wwap.listing": ("topics", "nodes", "language
 
 def check_form(record, expected):
     """What one record shows alone, without its signatures."""
+    for name, places in NEVER_CRITICAL.items():
+        if record.get("type") in places and isinstance(record.get("extensions"), dict) and name in record["extensions"]:
+            need(core.fits(record["extensions"][name], name) and name not in record.get("critical_extensions", ()), "MALFORMED", name)
     if record.get("type") in UNSIGNED or record.get("type") in ("wwap.find", "wwap.found") and "signatures" not in record:
         need(record.get("version") == 1, "UNSUPPORTED_RECORD", "version")
         need(record["type"] == expected, "BINDING_MISMATCH", "another record type")
@@ -264,6 +271,8 @@ def check_form(record, expected):
         MORE[name](record)
     if "filter/1" in given:
         _filter_form(given["filter/1"])
+    if expected == "wwap.found" and "left-out/1" in given:
+        need(ascending([(x["issuer"], x["listing_id"]) for x in given["left-out/1"]["lists"]]), "MALFORMED", "order of the lists")
     if "placement/1" in given:
         need(expected != "wwap.found" or len(given["placement/1"]) == len(record["items"]), "BINDING_MISMATCH", "one placement for each item")
         need(all((p["status"] == "paid") == (p["payer"] is not None) == (p["amount"] is not None) for p in given["placement/1"]), "BINDING_MISMATCH", "placement")
@@ -278,6 +287,12 @@ def _listing(record):
     need(not any(topic.startswith("/wwap/") for topic in record["topics"]), "MALFORMED", "reserved topic")
     need(ascending([item["digest"] for item in record["evidence"]]), "MALFORMED", "order of evidence")
     need(len(record["facts"]) <= 32 and all(core.fits(name, "name") for name in record["facts"]), "MALFORMED", "facts")
+    given = record.get("extensions", {})
+    if "refusal-list/1" in given and not record["withdrawn"]:
+        file = given["refusal-list/1"]
+        need(record["kind"] == "module" and record["summary"] and "contact/1" in given, "MALFORMED", "a list without criteria or contact")
+        need(file is None or 0 < int(file["size"]) <= LONGEST_LIST, "MALFORMED", "size of the list")
+        need(file is None or int(file["count"]) == (int(file["size"]) + PIECE - 1) // PIECE, "BINDING_MISMATCH", "count of a file")
 
 
 def _held(record):
@@ -338,6 +353,126 @@ def follow(seen, head, names, missing, at, kept=()):
     void = head["withdrawn"] or any(other["revision"] == head["revision"] for other in kept) or seconds(at) >= seconds(head["expires_at"])
     gaps = [n for n in missing if old <= n < count]
     return {"continues": continues, "missing": gaps, "warn": not continues or bool(gaps) or void}
+
+
+# 5.6 Advisories
+ALWAYS_OFFERED = ("wwap:verify/1", "wwap:caller/1", "wwap:provider/1", "wwap:mesh-reader/1", "wwap:mesh-node/1")
+MOST_ADVISORIES = 1024
+
+
+def advisory(notice):
+    """MSH-071. The value of advisory/1, or None when the extension has no effect and the notice is an ordinary dispute."""
+    value = notice.get("extensions", {}).get("advisory/1")
+    if notice["type"] != "wwap.notice" or value is None:
+        return None
+    need("advisory/1" not in notice.get("critical_extensions", ()), "MALFORMED", "never critical")
+    return value if notice["kind"] == "disputed" and core.fits(value, "advisory/1") and notice["subject"] == raw_digest(canonical(value)) else None
+
+
+class Advisories:
+    """MSH-071. What the software of one operator does with advisories. suites are the signature suites that it accepts. Instants are texts, which all have one
+    form and sort like the times. A thing asked for is (target, name, effect)."""
+
+    def __init__(self, suites):
+        self.suites, self.followed, self.number, self.kept = list(suites), {}, None, set()
+        self.held, self.words, self.ended, self.dates, self.shown, self.dropped, self.now = {}, {}, {}, set(), [], Counter(), ""
+        self.asked, self.effects = {}, {}  # who asks for what, when enough issuers do, and since when it has an effect
+
+    def follow(self, issuer, feed, at):
+        self._until(at)
+        self.followed[issuer] = feed
+        self._settle()
+
+    def leave(self, issuer, at):
+        self._until(at)
+        del self.followed[issuer]
+        self.held = {key: items for key, items in self.held.items() if key[0] != issuer}
+        self._settle()
+
+    def choose(self, number, at):
+        """The operator sets how many issuers must ask."""
+        self._until(at)
+        self.number = number
+        self._settle()
+
+    def keep(self, target, name, at):
+        """The operator decides to keep this suite or profile."""
+        self._until(at)
+        self.kept.add((target, name))
+        self._settle()
+
+    def delegation_ends(self, issuer, delegation, effective_at, at):
+        """WIR-023. At at the software first holds a revocation or a newer identity record that ends this delegation."""
+        self._until(at)
+        self.ended[issuer, delegation] = max(effective_at, at)
+        self._settle()
+
+    def arrives(self, notice, at, by=None, feed=None):
+        """A verified notice from anybody. by names the delegation that signed it, and feed the feed in which the software has found it, if any."""
+        self._until(at)
+        value, issuer = advisory(notice), notice["issuer"]
+        need(seconds(notice["issued_at"]) <= seconds(at) + 300, "NOT_CURRENT", "WIR-009")
+        need(self.ended.get((issuer, by), FOR_GOOD) > at, "NOT_AUTHORIZED", "the delegation has ended")
+        if not value or issuer not in self.followed:
+            return
+        self.shown.append({"issuer": issuer, **value, "reason": notice["reason"], "issued_at": notice["issued_at"]})
+        if feed == self.followed[issuer]:
+            key = issuer, value["target"], value["name"]
+            self.held.setdefault(key, []).append({"notice": notice, "digest": digest(notice), "effect": value["effect"], "by": by})
+            self.dates |= {notice["applies_from"]} - {None}
+            self._settle([key])
+            self._drop(issuer)
+
+    def _until(self, at):
+        """Delegations that ended and dates that came since the last step."""
+        for when in sorted({end for end in {*self.ended.values(), *self.dates} if self.now < end <= at}):
+            self.now = when
+            self._settle()
+        self.now = at
+
+    def _word(self, issuer, items):
+        """The advisory of this issuer about one name that counts, if any."""
+        valid = [x for x in items if self.ended.get((issuer, x["by"]), FOR_GOOD) > self.now]
+        latest = max((x["notice"]["issued_at"] for x in valid), default=None)
+        words = {x["digest"]: x for x in valid if x["notice"]["issued_at"] == latest}
+        return next(iter(words.values())) if len(words) == 1 else None
+
+    def _settle(self, changed=None):
+        """Who asks for what now, and which effects end and begin at this instant. changed are the names under which something is new, if not all."""
+        words = {key: self._word(key[0], self.held[key]) for key in (self.held if changed is None else changed)}
+        self.words = {key: word for key, word in {**({} if changed is None else self.words), **words}.items() if word and key in self.held}
+        asks, enough = {}, self.number or (1 if len(self.followed) == 1 else 2)
+        for (issuer, target, name), word in self.words.items():
+            if (word["notice"]["applies_from"] or "") <= self.now:
+                asks.setdefault((target, name, word["effect"]), []).append(issuer)
+        self.asked = {what: sorted(issuers) for what, issuers in asks.items() if len(issuers) >= enough and what[:2] not in self.kept}
+        self.effects = {what: since for what, since in self.effects.items() if what in self.asked and since < self.now}
+        begin = {what for what in self.asked if what not in self.effects and not (what[2] == "stop-feature" and what[1] in ALWAYS_OFFERED)}
+        accepted = self.accepted()
+        retired = {what for what in begin if what[2] == "retire-suite" and what[1] in accepted}
+        self.effects.update({what: self.now for what in (begin - retired if len(retired) == len(accepted) else begin)})
+
+    def _drop(self, issuer):
+        """At most 1,024 of one issuer. Those with an effect stay, then the newest."""
+        own = {key: word for key, word in self.words.items() if key[0] == issuer}
+        if len(own) > MOST_ADVISORIES:
+            key = min(own, key=lambda key: ((*key[1:], own[key]["effect"]) in self.effects, own[key]["notice"]["issued_at"], key[2]))
+            del self.held[key]
+            self.dropped[issuer] += 1
+            self._settle([])
+
+    def accepted(self):
+        """The suites that the software accepts now."""
+        return [name for name in self.suites if ("suite", name, "retire-suite") not in self.effects]
+
+    def state(self, at):
+        """What the operator can see. no-effect: enough issuers ask for this, and it does nothing."""
+        self._until(at)
+        thing = lambda what: dict(zip(("target", "name", "effect"), what))
+        return {"effects": [{**thing(what), "since": self.effects[what]} for what in sorted(self.effects)], "suites": self.accepted(), "shown": list(self.shown),
+                "kept": [{"issuer": issuer, "target": target, "name": name, "effect": word["effect"]} for (issuer, target, name), word in sorted(self.words.items(), key=lambda pair: pair[0])],
+                "told": [{"about": "limit", "issuer": issuer, "dropped": n} for issuer, n in sorted(self.dropped.items())]
+                + [{"about": "no-effect", **thing(what), "issuers": self.asked[what]} for what in sorted(self.asked) if what not in self.effects]}
 
 
 # 2 and 6 Levels, groups and near
@@ -446,7 +581,8 @@ class Store:
     def __init__(self, own="/0", mesh="public", order="a", signers=None, evidence=None, held_back=(), directory=False):
         self.directory, self.grants = directory, {}
         self.own, self.mesh, self.order, self.signers, self.evidence, self.held_back = own, mesh, order, signers, evidence or {}, held_back
-        self.listed, self.marks, self.received, self.ended, self.newest, self.nonces = {}, {}, 0, [], {}, set()
+        self.listed, self.marks, self.received, self.ended, self.newest, self.nonces = {}, {}, 0, [], {}, {}
+        self.decisions, self.lists, self.met, self.files, self.objects = [], {}, {}, {}, set()  # MSH-066 and MSH-070
 
     def take(self, record, at, by=None, book=None):
         """MSH-006, MSH-007, MSH-016 and MSH-021: the result for one offered record. by names the delegation that signed it."""
@@ -460,6 +596,10 @@ class Store:
             mark = self.marks.get(place) if place else None
             begins, ends = seconds(record.get("issued_at") or "1970-01-01T00:00:00Z"), seconds(record.get("expires_at") or FOR_GOOD)
             need(begins <= now + 300 and now < ends, "NOT_CURRENT", "period")
+            if self.refusal(lambda about: concerns(about, record), at):
+                if (record.get("issuer"), by) not in self.gone:
+                    self._meet(name, record, place, revision, max(begins, now) + LIFE, book)
+                raise Refused("NOT_WANTED", "refused by choice")
             if name in self.listed:
                 return {"name": name, "status": "known", "code": None, "known": None}
             evidence, again = self.signers is None or record[core.SIGNER.get(record["type"], "issuer")] in self.signers, mark and name in mark["names"]
@@ -474,7 +614,7 @@ class Store:
         except Refused as error:
             return {"name": name, "status": "refused", "code": error.code, "known": known}
         if place and not again:
-            self.listed = {n: x for n, x in self.listed.items() if x["slot"] != place}
+            self.listed, self.met = ({n: x for n, x in held.items() if x["slot"] != place} for held in (self.listed, self.met))
             self.marks[place] = {"revision": revision, "names": [name], "until": max(begins, now) + LIFE}
         self._list(name, record, place, by, book)
         if record["type"] == "wwap.revocation":
@@ -498,6 +638,107 @@ class Store:
         self.listed = {n: x for n, x in self.listed.items() if now < seconds(x["record"].get("expires_at", FOR_GOOD)) and self._signed(x, ended | late if x["slot"] else ended)}
         self.marks = {place: mark for place, mark in self.marks.items() if now < mark["until"]}
         self.gone = ended  # these delegations stay ended, also when the revocation was dropped
+        if not self.decisions and not self.lists:
+            self.met = {}
+            return
+        refused = {n: x for n, x in self.listed.items() if self.refusal(lambda about: concerns(about, x["record"]), at)}
+        self.met = {n: x for n, x in {**self.met, **refused}.items() if now < seconds(x["record"].get("expires_at", FOR_GOOD)) and self.refusal(lambda about: concerns(about, x["record"]), at)}
+        self.listed = {n: x for n, x in self.listed.items() if n not in refused}
+
+    def _meet(self, name, record, place, revision, until, book):
+        """MSH-066. What the node keeps of a refused record. Of the record itself it needs only type, issuer, slot and end."""
+        mark, names = self.marks.get(place) if place else None, [key(*pair) + "/512" for pair in keys_of(record, book)]
+        if self.signers is not None and record["issuer"] not in self.signers or mark and revision < mark["revision"]:
+            return
+        if place and (not mark or revision > mark["revision"]):
+            self.listed, self.met = ({n: x for n, x in held.items() if x["slot"] != place} for held in (self.listed, self.met))
+            self.marks[place] = mark = {"revision": revision, "names": [], "until": until}
+        if mark and name not in mark["names"]:
+            mark["names"] = (mark["names"] + [name])[:2]
+        if not record.get("withdrawn") and (not mark or name in mark["names"]) and all(sum(k in x["keys"] for x in self.met.values()) < 1024 for k in names):
+            self.met[name] = {"record": record, "slot": place, "by": None, "position": 0, "keys": names}
+
+    def refusal(self, covered, at):
+        """MSH-066 and MSH-070. covered tells whether a refusal about this object, listing or issuer is meant. Nothing, or the class and the lists of the refusal that counts."""
+        now = seconds(at)
+        own = [d for d in self.decisions if covered(d["about"]) and (d["until"] is None or now < seconds(d["until"]))]
+        if own:
+            first = max(own, key=lambda d: 2 if "object" in d["about"] else d["about"]["listing_id"] is not None)
+            return None if first["keep"] else {"class": first["class"], "lists": []}
+        lists = [pair for pair, x in sorted(self.lists.items()) if now < seconds(x["until"]) and any(now < seconds(e["until"]) and covered(e["about"]) for e in x["entries"])]
+        return {"class": None, "lists": lists} if lists else None
+
+    def decide(self, about, at, keep=False, until=None, reason=None):
+        """The operator refuses this, or decides to keep it. reason is a report class or null."""
+        self.decisions = [d for d in self.decisions if d["about"] != about] + [{"about": about, "keep": keep, "until": until, "class": reason}]
+        self.objects -= {name for name in self.objects if self.refusal(lambda other: self._part(other, name), at)}
+        self.clear(at)
+
+    def end(self, about, at):
+        """The operator ends the refusal or the decision to keep."""
+        self.clear(at)
+        self.decisions = [d for d in self.decisions if d["about"] != about]
+
+    def follow(self, listing, entries, at, agreed=False, classes=None):
+        """MSH-070. A verified revision of a list that the operator chose. agreed tells that the operator has seen how many records it would refuse."""
+        self.clear(at)
+        pair, held = (listing["issuer"], listing["listing_id"]), len(self.listed)
+        before = self.lists.get(pair)
+        self.lists[pair] = {"until": listing["expires_at"], "entries": [e for e in entries if not listing["withdrawn"] and (classes is None or e["class"] in classes)]}
+        hit = sum(1 for x in self.listed.values() if self.refusal(lambda about: concerns(about, x["record"]), at))
+        waits = not agreed and hit > 16 and 20 * hit > held
+        if waits:
+            self.lists.pop(pair)
+            self.lists.update({pair: before} if before else {})
+        self.clear(at)
+        return {"would_refuse": hit, "asks_the_operator": waits}
+
+    def leave(self, issuer, listing_id, at):
+        self.clear(at)
+        self.lists.pop((issuer, listing_id), None)
+
+    def _part(self, about, name):
+        return "object" in about and name in (about["object"], *self.files.get(about["object"], ()))
+
+    def agree(self, name, objects):
+        """MSH-021. The operator agreed to keep this file, or the node needs these objects for a book, feed or parcel."""
+        self.files[name] = tuple(objects)
+
+    def take_object(self, name, at):
+        """MSH-021. The result for one offered object that is no record."""
+        wanted = any(self._part({"object": file}, name) for file in self.files) and not self.refusal(lambda about: self._part(about, name), at)
+        status = "refused" if not wanted else "known" if name in self.objects else "kept"
+        self.objects |= {name} if wanted else set()
+        return {"name": name, "status": status, "code": None if wanted else "NOT_WANTED", "known": None}
+
+    def get(self, name, at):
+        """MSH-021 and MSH-066. A refusal when the node does not return this object."""
+        self.clear(at)
+        if name in self.listed or name in self.objects:
+            return
+        x = self.met.get(name)
+        reason = self.refusal(lambda about: concerns(about, x["record"]) if x else self._part(about, name), at)
+        raise Refused("NOT_WANTED" if reason and reason["class"] != "child-abuse" else "NOT_HELD", "object")
+
+    def report_finds(self, about, at):
+        """What a report about this finds: whether the node holds it, the refusal that counts, and the issuers whose records it keeps out."""
+        self.clear(at)
+        within = lambda other: other == about or "issuer" in about and other == {"issuer": about["issuer"], "listing_id": None}
+        some = lambda held: [x["record"] for n, x in held.items() if about.get("object") == n or "issuer" in about and concerns(about, x["record"])]
+        holds = bool(some(self.listed)) or about.get("object") in self.objects | {f for f in self.files if set(self.files[f]) & self.objects}
+        reason = self.refusal(within, at) or (None if holds else next((self.refusal(lambda other: concerns(other, r), at) for r in some(self.met)), None))
+        return holds, reason, {about.get("issuer"), *(r["issuer"] for r in some(self.met))} - {None}
+
+    def state_of(self, about, at, signer=None):
+        """MSH-066 and MSH-067. The state for a new report about this: kept, refused or not-held. signer is an issuer that has shown who it is."""
+        holds, reason, issuers = self.report_finds(about, at)
+        if reason:
+            return "refused" if reason["class"] != "child-abuse" or signer in issuers else "not-held"
+        return "kept" if holds else "not-held"
+
+    def shown(self, nonce, at):
+        """MSH-068. Who has signed a question with this nonce within the last 300 seconds."""
+        return next((who for (who, used), when in self.nonces.items() if used == nonce and 0 <= seconds(at) - when <= 300), None)
 
     def _older(self, delegation):
         """Whether a newer identity record ended this delegation."""
@@ -521,7 +762,7 @@ class Store:
         need(question["mesh"] == self.mesh, "NOT_WANTED", "another mesh")
         if question["issuer"]:
             need(abs(seconds(at) - seconds(question["issued_at"])) <= 300 and (question["issuer"], question["nonce"]) not in self.nonces, "NOT_CURRENT", "time or nonce")
-            self.nonces.add((question["issuer"], question["nonce"]))
+            self.nonces[question["issuer"], question["nonce"]] = seconds(at)
         self.clear(at)
         rule, wanted, start = question.get("extensions", {}).get("filter/1"), question["region"], resume(question, self.order)
         found = []
@@ -540,12 +781,27 @@ class Store:
             sent.append(name)
         more = len(found) > len(shown)
         whole = "/0" if self.directory and question["types"] == ["wwap.listing"] else self.own  # MSH-041
-        return {"items": [{"name": name, "type": x["record"]["type"], "size": str(len(canonical(x["record"])))} for name, x in shown], "with": sent,
+        gone = [x for x in self.met.values() if wanted is not None and any(inside(k, wanted) for k in x["keys"]) and x["record"]["type"] in (question["types"] or [x["record"]["type"]])]
+        reasons = [reason for reason in (self.refusal(lambda about: concerns(about, x["record"]), at) for x in gone) if reason["class"] != "child-abuse"]
+        lists = [{"issuer": a, "listing_id": b} for a, b in sorted({pair for reason in reasons for pair in reason["lists"]})[:8]]
+        said = {"extensions": {"left-out/1": {"count": str(len(reasons)), "lists": lists}}} if reasons else {}
+        return {**said, "items": [{"name": name, "type": x["record"]["type"], "size": str(len(canonical(x["record"])))} for name, x in shown], "with": sent,
                 "next": f"{self.order}.{shown[-1][1]['position'] if more else self.received}.{question_part(question)}", "more": more, "region": self.own, "covers": covers(whole, self.held_back, wanted)}
 
 
 FOR_GOOD = "9999-12-31T23:59:59Z"
 PUBLIC = OF_IDENTITY + OF_ISSUER + ("wwap.held", "wwap.witness") + BOOKS
+
+
+def concerns(about, record):
+    """MSH-066. Whether a refusal about this covers the record."""
+    if "object" in about:
+        return about["object"] == digest(record) or record["type"] == "wwap.held" and about["object"] in (record["of"]["name"], record["root"])
+    if record.get("issuer") != about["issuer"]:
+        return False
+    if about["listing_id"] is None:
+        return record["type"] in ("wwap.listing", "wwap.feed", "wwap.notice", "wwap.held")
+    return record["type"] == "wwap.listing" and record["listing_id"] == about["listing_id"]
 
 
 def covers(own, held_back, wanted):
@@ -557,8 +813,8 @@ def check_put(body):
     """MSH-021. The names in the order of the results."""
     need(core.fits(body, "body.put"), "MALFORMED", "members of the body")
     books = [digest(r) for r in body["records"] if r.get("type") == "wwap.book"]
-    consents = [r for r in body["records"] if r.get("type") == "wwap.book-consent" and r.get("book_record") in books]  # MSH-044
-    need(1 <= len(body["records"]) + len(body["objects"]) - len(consents) <= MOST, "MALFORMED", "number of objects")
+    beside = [r for r in body["records"] if r.get("type") == "wwap.book-consent" and r.get("book_record") in books or r.get("type") == "wwap.cosign" and r.get("statement") in ("stop", "rescue") and r.get("subject") in books]  # MSH-044
+    need(1 <= len(body["records"]) + len(body["objects"]) - len(beside) <= MOST and len(beside) <= MOST_BESIDE, "MALFORMED", "number of objects")
     need(all(isinstance(r.get("type"), str) and type(r.get("version")) is int for r in body["records"]), "MALFORMED", "type or version")
     objects = [unb64(text) for text in body["objects"]]
     sizes = [len(canonical(r)) for r in body["records"]] + [len(o) for o in objects]
@@ -576,6 +832,14 @@ def check_get(body, reply):
     need(core.fits(body, "body.get") and core.fits(reply, "body.get-reply"), "MALFORMED", "members of the body")
     need(body["name"] == reply["name"], "BINDING_MISMATCH", "another object")
     return check_name(reply["name"], unb64(reply["bytes"]))
+
+
+def check_report(body, reply=None):
+    """MSH-067. The members of a report, and of the answer to it."""
+    need(core.fits(body, "body.report"), "MALFORMED", "members of the report")
+    if reply is not None:
+        need(core.fits(reply, "body.report-reply"), "MALFORMED", "members of the answer")
+        need(reply["report_id"] == body["report_id"], "BINDING_MISMATCH", "answer to another report")
 
 
 def check_found(question, body, holder, at):
@@ -871,7 +1135,7 @@ def loses_place(questions, others):
 def lookup(wanted, bits, starts, network, most=None, proven={}, own=None):
     """MSH-033. network tells for each node the region under which others name it, the one that its own answer states if that is another, its group, the one in which it was reached if that is another, near, whether it answers, whether covers is true, and the revision that it has. most is the number of listings that end a lookup for a topic. A name in near can have an address after @, and without one it means the same address everywhere. answers is true, false or the only address at which the node answers, proven has the proven addresses of contacts, and own is the revision that the asking node holds itself."""
     paths = [[{"names": [name], "used": 0}] for name in starts[:8]]
-    asked, groups, each, fits, best, quiet, listings, others = [], Counter(), 2, [], None, 0, 0, 0
+    asked, groups, each, fits, best, quiet, listings, others, leave_out = [], Counter(), 2, [], None, 0, 0, 0, 0
     arrived = [False] * len(paths)  # whether the path has reached a fitting node that covers the key
 
     silent = {}  # the address at which a node did not answer
@@ -939,6 +1203,7 @@ def lookup(wanted, bits, starts, network, most=None, proven={}, own=None):
                 if node.get("revision") is not None and (best is None or node["revision"] > best):
                     best, quiet = node["revision"], 0
                 listings += node.get("listings", 0)
+                leave_out += node.get("leaves_out", False)
                 answers.append({"names": node.get("near", []), "used": 0})
             end = "done" if done() else "64 asked" if len(asked) == 64 else None
         if not moved and not end:
@@ -950,20 +1215,21 @@ def lookup(wanted, bits, starts, network, most=None, proven={}, own=None):
                     paths[i].append({"names": [name], "used": 0})
             else:
                 end = "done" if ready() else "nobody left"
-    return {"asked": asked, "end": end, "covering": len(fits), "groups": len({reached(n) for n in fits}), "others": others, "revision": max((r for r in (best, own) if r is not None), default=None)}
+    return {"asked": asked, "end": end, "covering": len(fits), "groups": len({reached(n) for n in fits}), "others": others, "revision": max((r for r in (best, own) if r is not None), default=None),
+            **({"leave_out": leave_out} if leave_out else {})}
 
 
 def publish(wanted, bits, nodes):
-    """MSH-035. To which of the nodes that answered a lookup of the key wanted a record is offered, and how many copies are known then. nodes are in the order of their answers, returned tells whether one returned this record, and status is what it answers to an offer. kept_before tells how many seconds ago the node last offered it this revision, when it answered kept or known then. bits are the reference bits."""
+    """MSH-035. To which of the nodes that answered a lookup of the key wanted a record is offered, and how many copies are known then. nodes are in the order of their answers, returned tells whether one returned this record, and status is what it answers to an offer. kept_before tells how many seconds ago the node last offered it this revision, when it answered kept or known then, and refused_before the same when it answered NOT_WANTED and no objection has ended the refusal. bits are the reference bits."""
     ranked = sorted(nodes, key=lambda n: level(n["region"], wanted, bits), reverse=True)
     covering = [n for n in ranked if n["region"] is not None and inside(wanted, n["region"])]
     offered, good, few = [], [], sum(n["returned"] for n in nodes) < 4
     passed_over = [n for n in nodes if not n["returned"] and "kept_before" in n]
     for n in covering + [n for n in ranked if n not in covering]:
         full = len(good) >= 8 and (n not in covering or len(set(good)) >= 4 or n["group"] in good)
-        if not n["returned"] and not full and (n not in passed_over or few or n["kept_before"] >= DAY):
+        if not n["returned"] and not full and (n not in passed_over or few or n["kept_before"] >= DAY) and n.get("refused_before", DAY) >= DAY:
             offered.append(n["id"])
-        if not full and n not in passed_over and (n["returned"] or n["status"] in ("kept", "known")):
+        if not full and n not in passed_over and (n["returned"] or n["id"] in offered and n["status"] in ("kept", "known")):
             good.append(n["group"])
     return {"offered": offered, "known_copies": sum(n["returned"] or n["id"] in offered and n not in passed_over and n["status"] in ("kept", "known") for n in nodes)}
 
@@ -986,8 +1252,9 @@ def publish_after(passed, withdrawn):
     return 0 if withdrawn else max(0, 600 - passed)
 
 
-def signs_next(life, withdrawn):
-    """MSH-035. Between which seconds after issued_at the issuer signs the next revision, or null for never."""
+def signs_next(life, withdrawn, delegation=None):
+    """MSH-035. Between which seconds after issued_at the issuer signs the next revision, or null for never. delegation is the number of seconds until the end of the one that signed the record, if any."""
+    life = life if delegation is None else min(life, delegation)
     return None if withdrawn else [life // 4, life // 2]
 
 
@@ -1058,6 +1325,11 @@ def tries(candidates, former, passed):
     return "former contact" if former and passed >= HOUR else "candidate" if candidates else None
 
 
+def copies_notices(since, others_wait):
+    """MSH-037. Whether this copying action asks for notices. since is the number of copying actions after the last one that did."""
+    return since >= 9 or not others_wait
+
+
 def next_task(last, work, live, actions, new=False, first=False):
     """MSH-036. last is the number of the last task, work the tasks that have work, and actions how many were done with fewer than 4 live contacts. A new node publishes the key that fewest gives. first is at_once."""
     if live < 4 and actions % 2 == 0 and not first:
@@ -1083,6 +1355,13 @@ def at_once(new, actions, copies):
 def fewest(keys):
     """MSH-036. The key that a new node publishes. keys has the known copies and the refusals of each key."""
     return min(keys, key=lambda name: sum(keys[name]))
+
+
+def first_offers(first, key_, met, found, chooses=False):
+    """MSH-035, MSH-036 and MSH-038, with fewer than 8 nodes. Who gets an offer before the lookup in the first turn after a start, and who gets one after it. met are the live contacts and found the nodes that answered the lookup."""
+    before = [c for c in met if first and (c["region"] is None or inside(key_, c["region"]))]
+    took = {c["id"] for c in before if c["status"] in ("kept", "known")}
+    return {"before_the_lookup": sorted(c["id"] for c in before), "after_the_lookup": [n["id"] for n in found if chooses or not n["returned"] and n["id"] not in took]}  # nobody has the revision signed after the choice
 
 
 def only_by_timer(off):
@@ -1224,14 +1503,15 @@ def first_region(known, regions, drawn):
 
 
 def keep(offered, room, own_key=False):
-    """MSH-039. The slots of one type that a holder lists for one key. offered are the offers in the order of their arrival, group is the address group that brought each one, and drawn gives the order in the local draw."""
+    """MSH-039. The slots of one type that a holder lists for one key. offered are the offers in the order of their arrival, group is the address group that brought each one, and drawn gives the order in the local draw. by_the_issuer marks a notice by the issuer of its subject, when the holder has the subject."""
     held = {}  # the slot held longest comes first
 
     def leaving():
-        brought = Counter(group for x in held.values() for group in x["groups"])
-        counts_for = {slot: min(sorted(x["groups"]), key=brought.get) for slot, x in held.items()}
+        can = {slot: x for slot, x in held.items() if not x.get("by_the_issuer")}
+        brought = Counter(group for x in can.values() for group in x["groups"])
+        counts_for = {slot: min(sorted(x["groups"]), key=brought.get) for slot, x in can.items()}
         count = Counter(counts_for.values())
-        most = [slot for slot in held if count[counts_for[slot]] == max(count.values())]
+        most = [slot for slot in can if count[counts_for[slot]] == max(count.values())]
         return max(most[len(most) // 2:], key=lambda slot: held[slot]["drawn"])
 
     for item in offered:
@@ -1245,10 +1525,36 @@ def keep(offered, room, own_key=False):
     return list(held)
 
 
-def check_book_record(record, name, terms, consents=(), given=()):
-    """MSH-044. Whether a holder may list this record under the name of the book. terms has the book records that it lists, by digest, consents came with a new one, and given are the consents that it lists."""
+def promoted(before, record):
+    """LDG-059. The standby member that takes the place of one member when nothing else changes, as a set, or an empty set."""
+    out, came = set(before["members"]) - set(record["members"]), set(record["members"]) - set(before["members"])
+    if len(out) != 1 or len(came) != 1 or not came <= set(before["standby"] or ()) or any(before[m] != record[m] for m in SAME):
+        return set()
+    writers = [min(came) if x in out else x for x in before["writers"]]
+    return came if record["standby"] == [x for x in before["standby"] if x not in came] and record["writers"] == list(dict.fromkeys(writers)) else set()
+
+
+SAME = ("quorum", "standby_quorum", "ledger_version", "gather_seconds", "pulse_seconds", "silent_seconds", "keep_seconds", "replace_seconds", "rescue_seconds", "rules")
+
+
+def check_later_term(before, record, consents, statements):
+    """MSH-044. Whether what came with the book record of a later term is what LDG-020, LDG-059 or LDG-061 asks for. LDG-020 also asks for more, which a holder cannot see."""
+    mine, rescue = digest(record), record["rescue"]
+    agreed = {record["issuer"]} | {c["issuer"] for c in consents if c["book_record"] == mine}
+    named = {*record["writers"], *record["members"], *(record["standby"] or ())}
+    if rescue is None:
+        return need(len(agreed & set(before["members"])) >= before["quorum"] and agreed >= (promoted(before, record) or named), "EVIDENCE_MISSING", "consents")
+    old = set(rescue["old_members"])
+    need(before["standby"] and named <= {*before["writers"], *before["members"], *before["standby"]} and old <= set(before["members"]) and len(old) > len(before["members"]) - before["quorum"],
+         "NOT_AUTHORIZED", "no rescue of this term")
+    said = lambda statement: {(c["epoch"], c["issuer"]) for c in statements if (c["statement"], c["subject"], c["term"], c["size"], c["root"]) == (statement, mine, before["term"], rescue["from"]["size"], rescue["from"]["root"])}
+    rounds = Counter(epoch for epoch, who in said("rescue") if who in before["standby"])
+    need(agreed >= named and {who for _, who in said("stop")} >= old and max(rounds.values(), default=0) >= before["standby_quorum"], "EVIDENCE_MISSING", "consents or statements")
+
+
+def check_book_record(record, name, terms, consents=(), given=(), statements=()):
+    """MSH-044. Whether a holder may list this record under the name of the book. terms has the book records that it lists, by digest, consents and statements came with a new one, and given are the consents that it lists."""
     kind = record["type"]
-    by_term = {r["term"]: r for r in terms.values()}
     if kind == "wwap.book" and record["term"] == "0":
         return need(digest(record) == name, "BINDING_MISMATCH", "another book")
     if kind == "wwap.book":
@@ -1256,18 +1562,18 @@ def check_book_record(record, name, terms, consents=(), given=()):
         before = terms.get(record["previous"])
         need(before, "EVIDENCE_MISSING", "the record of the term before")
         need(record["book"] == name and int(record["term"]) == int(before["term"]) + 1, "BINDING_MISMATCH", "term")
-        agreed = {record["issuer"]} | {c["issuer"] for c in consents if c["book_record"] == digest(record)}
-        return need(len(agreed & set(before["members"])) >= before["quorum"] and agreed >= set(record["writers"]) | set(record["members"]), "EVIDENCE_MISSING", "consents")
+        return check_later_term(before, record, consents, statements)
     if kind == "wwap.book-consent":
         about = terms.get(record["book_record"])
         need(about, "EVIDENCE_MISSING", "the record that it agrees to")
-        people = set(about["writers"]) | set(about["members"]) | set(terms[about["previous"]]["members"] if about["previous"] else ()) | ({about["carried"]["keeper"]} if about["carried"] else set())
+        people = {*about["writers"], *about["members"], *(about["standby"] or ()), *(terms[about["previous"]]["members"] if about["previous"] else ()), *([about["carried"]["keeper"]] if about["carried"] else ())}
         need(record["issuer"] in people, "NOT_AUTHORIZED", "a stranger")
         return need((record["issuer"], record["book_record"]) not in {(c["issuer"], c["book_record"]) for c in given}, "BUSY", "a second consent")
     need(record["book"] == name, "BINDING_MISMATCH", "another book")
-    about = by_term.get(record["term"])
+    about = [r for r in terms.values() if r["term"] == record["term"]]  # more than one when a change was agreed and never entered
     need(about, "EVIDENCE_MISSING", "the book record of this term")
-    need(record[core.SIGNER[kind]] in about["members" if kind == "wwap.cosign" else "writers"], "NOT_AUTHORIZED", "not its part")
+    part = "writers" if kind != "wwap.cosign" else "standby" if record["statement"] in ("rescue-seen", "rescue") else "members"
+    need(any(record[core.SIGNER[kind]] in (r[part] or ()) for r in about), "NOT_AUTHORIZED", "not its part")
 
 
 class Heads:
@@ -1276,6 +1582,7 @@ class Heads:
     def __init__(self):
         self.newest, self.open, self.proof, self.tiles = None, [], (), {}
         self.late, self.stopped, self.term = [], False, 0  # late: from a term that had ended, so they stop no later one. term: the newest one whose wwap.book record is listed
+        self.rescues = {}  # by the term that a rescue ended: the wwap.book record after it and the history `from`
 
     def offer(self, head, group, at, tiles=()):
         """group is the address group from which it came."""
@@ -1310,6 +1617,14 @@ class Heads:
         """The holder lists the wwap.book record of this term, so it knows the end of all earlier ones."""
         self.term = max(self.term, int(term))
 
+    def rescued(self, record, start):
+        """The holder lists a wwap.book record with which a rescue ended the term before. start is the history `from`."""
+        first, _ = self.rescues.setdefault(int(record["term"]) - 1, (record, start))
+        if digest(first) != digest(record):
+            self.proof, self.stopped = self.proof or (first, record), True
+        self.begins(record["term"])
+        self._connect()
+
     def present(self):
         return ([self.newest] if self.newest else []) + [x[0] for x in self.open]
 
@@ -1322,12 +1637,16 @@ class Heads:
 
     def _connect(self):
         """Drop a checkpoint that another one continues, and stop at the first pair that contradicts."""
+        for x in self.present() + self.late:  # LDG-024: what comes from a term that a rescue ended stops the later ones too
+            record, start = self.rescues.get(int(x["term"]), (None, None))
+            if record and (x in self.late or int(x["size"]) > int(start["size"]) or compare((int(x["size"]), x["root"]), (int(start["size"]), start["root"]), self.tiles) is False):
+                self.proof, self.stopped = self.proof or (record, x), True
         for pair in [] if self.stopped else combinations(self.present(), 2):
             old, new = sorted(pair, key=lambda x: (int(x["size"]), int(x["term"]), int(x["epoch"]), x["issued_at"]))
             result = compare((int(old["size"]), old["root"]), (int(new["size"]), new["root"]), self.tiles)
             if result is False:
                 self.begins(self.newest["term"])
-                self.proof, late = self.proof or pair, [x for x in pair if int(x["term"]) < self.term]
+                self.proof, late = self.proof or pair, [x for x in pair if int(x["term"]) < self.term and int(x["term"]) not in self.rescues]
                 self.late, self.stopped = self.late + late, not late
                 self.open = [x for x in self.open if x[0] not in late]
                 if self.newest in late:
@@ -1569,3 +1888,62 @@ def whole_payload(bundles):
         payload += blocks[-1][4][len(payload) - blocks[0][8]:]
     need(len(payload) == first[9], "EVIDENCE_MISSING", "the last fragment")
     return payload
+
+
+# 10 Conduct of operators
+def refusal_list(listing, data):
+    """MSH-070. The entries of a refusal list. listing announces it, and is null for a file that somebody handed over in confidence."""
+    if listing:
+        file = check_form(listing, "wwap.listing").get("extensions", {}).get("refusal-list/1", "")
+        need(file != "", "MALFORMED", "no refusal list")
+        need(file == (pieces(data) if data else None), "BINDING_MISMATCH", "another file")
+    need(len(data) <= LONGEST_LIST and (not data or data.endswith(b"\n")), "MALFORMED", "file")
+    lines, entries = data.split(b"\n")[:-1], []
+    need(ascending(lines), "MALFORMED", "order of the lines")
+    for line in lines:
+        entry = core.parse(line)
+        need(canonical(entry) == line and core.fits(entry, "mesh.refusal"), "MALFORMED", "entry")
+        need(not listing or entry["class"] not in IN_CONFIDENCE and seconds(entry["until"]) <= seconds(listing["issued_at"]) + 400 * DAY, "MALFORMED", "class or end")
+        entries.append(entry)
+    return entries
+
+
+def report_to(objection, returned, answers):
+    """MSH-067 and MSH-068. To which nodes a report goes. returned are those that returned the item, and answers has the codes that nodes gave to the put of its issuer."""
+    return sorted(node for node, code in answers.items() if code == "NOT_WANTED") if objection else sorted(returned)
+
+
+class Reports:
+    """MSH-067 and MSH-068. The reports at a node with this store. acts_on has the classes for which the operator chose a refusal before the decision."""
+
+    def __init__(self, store, room=256, acts_on=()):
+        self.store, self.room, self.acts_on, self.stored, self.acted = store, room, acts_on, {}, set()
+
+    def report(self, body, group, at):
+        check_report(body)
+        now, about, objection = seconds(at), body["about"], body["class"] == "objection"
+        self.stored = {n: x for n, x in self.stored.items() if x["state"] == "received" or now < seconds(x["at"]) + 30 * DAY}
+        x = self.stored.get(body["report_id"])
+        if not x:
+            state = self.store.state_of(about, at, self.store.shown(body["report_id"], at) if objection else None)
+            if state != ("refused" if objection else "kept"):  # nothing that the operator has to decide
+                return {"report_id": body["report_id"], "state": state, "at": at, "text": None}
+            waiting = [y["group"] for y in self.stored.values() if y["state"] == "received"]
+            need(len(waiting) < self.room and waiting.count(group) < self.room // 4, "BUSY", "undecided reports")
+            x = self.stored[body["report_id"]] = {"body": body, "group": group, "state": "received", "at": at, "text": None}
+            if body["class"] in self.acts_on and canonical(about) not in self.acted:
+                self.acted.add(canonical(about))
+                self.store.decide(about, at, until=(core.instant(at) + 7 * core.DAY).strftime("%Y-%m-%dT%H:%M:%SZ"), reason=body["class"])
+        need(x["body"] == body, "BINDING_MISMATCH", "another report with this name")
+        return {"report_id": body["report_id"], "state": x["state"], "at": x["at"], "text": x["text"]}
+
+    def decided(self, about, refuse, at, text=None, reason=None):
+        """The operator decides about everything that was reported on this subject."""
+        self.store.end(about, at)
+        if refuse:
+            self.store.decide(about, at, reason=reason)
+        elif self.store.report_finds(about, at)[1]:  # by a list, or as one of all listings of an issuer
+            self.store.decide(about, at, keep=True)
+        for x in self.stored.values():
+            if x["body"]["about"] == about and x["state"] == "received":
+                x.update(state="refused" if refuse else "kept", at=at, text=text)

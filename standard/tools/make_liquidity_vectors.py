@@ -9,6 +9,7 @@ import os
 
 import wwap_liquidity as liquidity
 from wwap_core import HERE, Refused, canonical, digest, raw_digest
+from wwap_ledger import check_form
 from wwap_liquidity import PARTS, group_label
 
 SIGNED = [{"suite": "urn:example:form-only/1", "key_id": "k" + "0" * 32, "value": "AAAA"}]
@@ -300,12 +301,12 @@ def make_cases():
     case("need-just-below-one", [22, 25], "One unit was free for one second more than in the reference. The range is 999999 to 1000000.", ppm(1), state="IN_BAND")
     case("need-exactly-at-the-band", [22, 25], "Work of 42 instead of 40 units. The ratio is exactly 1050000, and the band includes its ends.", exact105, state="IN_BAND")
     case("need-just-above-the-band", [22, 25], "The same with one unit of money less for one second. The range is 1050000 to 1050001. It is neither above nor inside.",
-         both(exact105, lambda x: x.update(balances=[r for r in x["balances"] if not (r["group"] == "b1" and r["class"] == "free")] + [lot("b1", "free", 39999), lot("b1", "free", 1, day(10, 0, 0, 1)), lot("t1", "outside", 1, day(9), day(10, 0, 0, 1))])), state="MIXED")
+         both(exact105, lambda x: x.update(balances=[r for r in x["balances"] if not (r["group"] == "b1" and r["class"] == "free")] + [lot("b1", "free", 39999), lot("b1", "free", 1, day(10, 0, 0, 1)), lot("t1", "outside", 1, z=day(10, 0, 0, 1))])), state="MIXED")
     case("reference-with-a-wide-range", [22, 25], "The work of the reference lies between 32 and 50 units, and the cut has 40. The ratio lies between 0.8 and 1.25.", None, "wide-reference", state="MIXED")
     case("no-money-in-the-market", [22, 24], "Free, held and bond are zero in the whole cut. The ratio has no value. That differs from missing books.", ch(balances=[lot("t1", "outside", 1000000)]), state="UNKNOWN")
     case("no-qualified-work", [22, 24], "Measured zero work. The cut stops and does not report a falling need.", ch(sales=[]), state="UNKNOWN")
     case("very-large-ratio", [4, 22], "The need ratio is above a million times the reference and is written as 1000000000000.",
-         ch(balances=[lot("b1", "free", 1, day(10, 23, 59, 59)), lot("t1", "outside", 1, day(9), day(10, 23, 59, 59)), lot("t1", "outside", 999999)]))
+         ch(balances=[lot("b1", "free", 1, day(10, 23, 59, 59)), lot("t1", "outside", 1, z=day(10, 23, 59, 59)), lot("t1", "outside", 999999)]))
     case("requests-not-available", [6, 11, 24], "The array is null. Nobody asked is a different statement from nobody knows.", ch(unserved=None), state="UNKNOWN")
     case("room-not-available", [6, 11, 24], "No provider said how much room it has.", ch(capacity=None), state="UNKNOWN")
     case("books-not-available", [11, 12, 24], "Without balances the supply is empty as well.", ch(balances=None, supply=[]), state="UNKNOWN")
@@ -325,8 +326,8 @@ def make_cases():
     case("poor-and-no-room", [25], "The policy tolerates no unmet need. b4 lacks money, but no provider has room for it, so money alone would change nothing.", ch(capacity=FULL, unserved=[want(1, "b4", "funds", 10, 12000)]), "no-tolerance")
     case("room-was-there", [21, 25], "Five units found no provider, and ten free units existed at that time. Nothing counts as lack of room.", ch(unserved=[want(1, "b1", "capacity", 5, None)]), state="IN_BAND")
     case("idle-exactly-at-the-limit", [25], "Half of the free money has not moved for 30 days.", both(one("balances", 0, **{"from": day(-20)}), one("balances", 1, **{"from": day(-20)})), state="MIXED")
-    case("idle-for-exactly-30-days", [16, 25], "The free lots of b1 and b2 begin exactly 30 days before the end. They are half of the free money.", both(one("balances", 0, **{"from": day(-19)}), one("balances", 1, **{"from": day(-19)})), state="MIXED")
-    case("idle-for-one-second-less", [16, 25], "The same lots begin one second later.", both(one("balances", 0, **{"from": day(-19, 0, 0, 1)}), one("balances", 1, **{"from": day(-19, 0, 0, 1)})), state="IN_BAND")
+    case("idle-for-exactly-30-days", [5, 16, 25], "The free lots of b1 and b2 begin exactly 30 days before the end. They are half of the free money.", both(one("balances", 0, **{"from": day(-19)}), one("balances", 1, **{"from": day(-19)})), state="MIXED")
+    case("idle-for-one-second-less", [5, 16, 25], "The same lots begin one second later.", both(one("balances", 0, **{"from": day(-19, 0, 0, 1)}), one("balances", 1, **{"from": day(-19, 0, 0, 1)})), state="IN_BAND")
     case("old-hold-is-not-idle", [16, 25], "60000 of 160000 are free and old. An old hold of 24000 does not count here. With it the limit of one half would be reached.",
          both(one("balances", 0, **{"from": day(-20)}), one("balances", 4, **{"from": day(-20)}), one("balances", 7, **{"from": day(-20)}), lambda x: x["balances"].pop(8) and None), state="IN_BAND")
     case("four-sales-where-five-are-needed", [19, 24], "Enough buyers, providers and venues, and one sale too few for a price.", None, "five-trades", state="UNKNOWN")
@@ -353,6 +354,7 @@ def make_cases():
     # Refusals, one fault each
     bad = lambda cid, rules, note, change=None, **k: case(cid, rules, note, change, state="refused", **k)
     bad("refuse-other-policy", [10], "The digest names another policy.", ch(policy_digest=digest(POLICIES["cold"])))
+    bad("refuse-evidence-with-an-issuer", [9], "The evidence is not a statement of anybody.", ch(issuer=name("observer")))
     bad("refuse-wrong-length", [10], "The cut is one hour short.", lambda x: x.update(end=day(10, 23)) or [r.update(complete_to=day(10, 23)) for r in x["sources"]] and None)
     bad("refuse-unsorted-rows", [10], "Two rows of sales are out of order.", after=lambda x: x["sales"].reverse())
     bad("refuse-repeated-row", [10], "One lot appears twice with the same bytes.", lambda x: x["balances"].append(copy.deepcopy(x["balances"][0])))
@@ -434,8 +436,144 @@ def write(group, about, cases, records=None):
     print(f"{group}: {len(cases)} cases")
 
 
+# A book of WWAP Ledger as the source of the balances. The expected rows are written by hand from LQO-011 and LQO-012.
+BOOK, OTHER, THIRD = name("book"), name("other book"), name("third book")
+who = lambda g: name("group " + g)
+
+
+def pages(*rows, book=BOOK):
+    """Entries from rows (when, kind, postings as "account part amount" and perhaps "euro", further members)."""
+    out = []
+    for n, (when, kind, moves, *more) in enumerate(rows):
+        moves = [m.split() for m in moves.split(", ") if m]
+        named = {"own": "own", "reversible": "reversible", "missing": "missing", "other": "book:" + OTHER, "third": "book:" + THIRD}
+        e = {"type": "wwap.entry", "version": 1, "book": book, "position": str(n), "kind": kind, "records": [], "names": [], "spent": [], "by": None, "from": None, "to": None, "limits": [],
+             "postings": [{"account": named.get(a) or (a if a.startswith("old:") else who(a)), "part": part, "asset_id": "test:euro" if euro else "test:credit", "exponent": 2, "delta": amount} for a, part, amount, *euro in moves], "results": [], "since": None, "nonce": "n%d" % n, "recorded_at": when}
+        for m in more:
+            e.update(copy.deepcopy(m))
+        for x in e["names"]:            # LDG-041: the last entry before this one with the same name
+            x["last"] = next((b["position"] for b in reversed(out) if x["name"] in [y["name"] for y in b["names"]]), None)
+        assert sum(int(p["delta"]) for p in e["postings"]) == 0
+        e["postings"].sort(key=lambda p: (p["account"], p["part"], p["asset_id"]))
+        out.append(e)
+    return out
+
+
+def tile(entries):
+    """LDG-006 for at most 16 entries: one tile."""
+    assert len(entries) <= 16
+    return raw_digest(b"".join(bytes.fromhex(digest(e).split(":")[1]) for e in entries))
+
+
+def make_books():
+    outside = lambda n: {"names": [{"name": "outside:test-bank/" + n, "last": None, "until": None}], "records": [name("paid in " + n)]}
+    back = lambda n: {"names": [{"name": "outside:test-bank/" + n, "last": None, "until": None}, {"name": "outside:test-bank/return of " + n, "last": None, "until": None}], "records": sorted([name("paid in " + n), name("paid out " + n)])}
+    order = lambda n, by=None: {"names": [{"name": name("order " + n), "last": None, "until": None}], "records": [name("order " + n)], "by": by and who(by)}
+    sent = lambda n, by: {"names": [{"name": name("transfer %d" % n), "last": None, "until": day(1, 12)}], "records": [name("transfer %d" % n)], "by": who(by), "to": {"book": OTHER, "sequence": str(n), "account": who(by), "entry": None, "open": None}}
+    got = lambda n, still, refused=0: {"records": [name("transfer %d" % n)], "from": {"book": BOOK, "sequence": str(n), "entry": name("sent %d" % n), "open": [str(still)], "refused": str(refused)}}
+    closed = lambda n, account=None, still=None: {"to": {"book": OTHER, "sequence": str(n), "account": account and who(account), "entry": name("answer %d" % n), "open": still and [str(still)]}}
+    outer, inner = (sorted(name("order %s, name %d" % (x, i)) for i in (1, 2)) for x in "ab")          # two orders with an acceptance and a quote each
+    def deal(acceptance, quote=None, rest=False):
+        """The entry that sets money aside names both, and a later one only the acceptance. rest is true when money stays on hold."""
+        return {"names": [{"name": n, "last": None, "until": None if n == acceptance and (quote or rest) else day(1, 13)} for n in sorted(x for x in (acceptance, quote) if x)], "records": [acceptance], "by": quote and who("b1")}
+    def paused(matter, since):
+        return {**matter, "names": [{"name": "pause", "last": None, "until": None}] + matter["names"], "since": since}
+    limit = {"limits": [{"book": OTHER, "asset_id": "test:credit", "exponent": 2, "amount": "1000"}]}
+    t = lambda h, m=0, s=0: day(1, h, m, s)
+    first = pages((t(8), "post", "own free -5000, b1 free 5000", outside("opening")), (t(8), "limit", "", limit), (t(10), "out", "b1 free -700, other held 700", sent(0, "b1")), (t(10, 1), "out", "b1 free -400, other held 400", sent(1, "b1")),
+                  (t(10, 2), "out", "b1 free -300, other held 300", sent(2, "b1")), (t(10, 10), "back", "other held -400, b1 free 400", closed(1, "b1")), (t(10, 11), "taken", "other held -1000, other free 1000", closed(2, still=3)))
+    last = pages((t(8), "post", "own free -100, p2 free 100", outside("opening")), (t(8), "limit", "", limit), (t(10, 5), "in", "other free -700, p1 free 700", got(0, 1)), (t(10, 6), "refused", "", got(1, 2, 1)), (t(10, 7), "in", "other free -300, p1 free 300", got(2, 3, 1)), book=OTHER)
+    # In a clearing book, other pays third
+    through = lambda n: {**got(n, n + 1), "to": {"book": THIRD, "sequence": str(n), "account": who("b1"), "entry": None, "open": None}}
+    begin = (t(8), "post", "own free -1500, other free 1500", outside("from the first book")), (t(8), "limit", "", limit)
+    clearing = pages(*begin, (t(10, 2), "pass", "other free -700, third held 700", through(0)), (t(10, 9), "taken", "third held -700, third free 700", closed(0, still=1)))
+    returned = pages(*begin, (t(10, 2), "pass", "other free -700, third held 700", through(0)), (t(10, 3), "pass", "other free -600, third held 600", through(1)), (t(10, 10), "back", "third held -600, b1 free 600", closed(1, "b1")), (t(10, 11), "out", "b1 free -250, other held 250", sent(2, "b1")))
+    labels = {**{g: LABELS[g] for g in ("b1", "p1", "p2")}, "b1 and p1 together": group_label([who("b1"), who("p1")])}
+    lots = lambda *rows: sorted(({"group": g and labels[g], "payee": None, "class": kind, "amount": str(n), "from": a, "to": z} for g, kind, n, a, z in rows), key=canonical)
+    cases = []
+
+    def book(i, note, entries, balances, supply, after=0, start=day(1), end=day(2), size=None, covered_at=None, complete_to=None, rules=(11, 12), **more):
+        """size is the number of entries before the end of the cut. Without it that is all of them."""
+        size = len(entries) if size is None else size
+        source = {"issuer": entries[0]["book"], "after": str(after), "to": str(size), "records": str(size - after), "complete_to": complete_to or end, "digest": tile(entries[:size])}
+        cases.append({"id": i, "requirements": ["LQO-%03d" % r for r in rules], "note": note, "book": entries[0]["book"], "asset": ["test:credit", 2], "entries": entries, "covered_at": covered_at or day(3), "after": str(after), "start": start, "end": end, **more,
+                      "expect": {"supply": [{"at": a, "amount": str(n)} for a, n in supply], "balances": balances if balances is None else lots(*balances), "source": source}})
+
+    gone = [("b1", "free", 700, t(8), t(10)), ("b1", "free", 400, t(8), t(10, 1)), ("b1", "free", 300, t(8), t(10, 2))]
+    left, went = ("b1", "free", 3600, t(8), None), [(t(10), 4300), (t(10, 1), 3900), (t(10, 2), 3600)]
+    here, both_parts = ("p2", "free", 100, t(8), None), [("p1", "free", 700, t(10, 5), None), ("p1", "free", 300, t(10, 7), None)]
+    book("payments-leave-the-first-book", "b1 sends 700, 400 and 300 to another book. The 400 come back as a new lot.", first, [left, *gone, ("b1", "free", 400, t(10, 10), None)], [(day(1), 0), (t(8), 5000), *went, (t(10, 10), 4000)])
+    book("payments-reach-the-last-book", "The other book enters 700 and 300 and refuses 400.", last, [here, *both_parts], [(day(1), 0), (t(8), 100), (t(10, 5), 800), (t(10, 7), 1100)])
+    on_its_way = dict(after=2, start=t(9, 5), end=t(10, 5), size=5)
+    book("cut-ends-while-payments-are-on-their-way", "The cut ends at 10:05. The first book no longer counts 1400.", first, [left, *gone], [(t(8), 5000), *went], rules=(2, 11, 12), **on_its_way)
+    book("the-same-cut-in-the-last-book", "The other book does not count the 1400 yet. What it enters at 10:05 belongs to the next cut.", last, [here], [(t(8), 100)], after=2, start=t(9, 5), end=t(10, 5), size=2, rules=(2, 11, 12))
+    book("the-same-cut-with-an-earlier-checkpoint", "An observer that asked at 10:05 has fewer entries and gets the same rows.", first[:5], [left, *gone], [(t(8), 5000), *went], covered_at=t(10, 5), **on_its_way)
+    book("checkpoint-one-second-before-the-end", "Another entry can still come before the end, so the part is not available.", first[:5], [left, *gone], [(t(8), 5000), *went], covered_at=t(10, 4, 59), complete_to=t(10, 4, 59), **on_its_way)
+    late = dict(after=2, start=t(9, 11), end=t(10, 11))
+    book("cut-ends-before-taken-in-the-first-book", "The other book has the 1000. The entry `taken` comes at the end of the cut and would change nothing.", first, [left, *gone, ("b1", "free", 400, t(10, 10), None)], [(t(8), 5000), *went, (t(10, 10), 4000)], size=6, **late)
+    book("cut-ends-before-taken-in-the-last-book", "The 1000 are counted here only.", last, [here, *both_parts], [(t(8), 100), (t(10, 5), 800), (t(10, 7), 1100)], size=5, **late)
+    book("lots-that-ended-before-the-cut", "The cut begins at 10:01. The lot of 700 ended before and the lot of 400 in that instant, so neither has a row.", first,
+         [left, gone[2], ("b1", "free", 400, t(10, 10), None)], [(t(10, 1), 3900), (t(10, 2), 3600), (t(10, 10), 4000)], after=3, start=t(10, 1), end=t(10, 11), size=6)
+    book("clearing-book-has-no-money-of-its-own", "A payment passes through. Nobody has an account here.", clearing, [], [(day(1), 0)])
+    book("payment-returned-to-the-clearing-book", "600 come back and belong to b1 here. b1 sends 250 of them on.", returned, [("b1", "free", 350, t(10, 10), None), ("b1", "free", 250, t(10, 10), t(10, 11))], [(day(1), 0), (t(10, 10), 600), (t(10, 11), 350)])
+
+    book("money-that-can-still-be-taken-back", "b1 can use 100 from 9:00 on. They are final at 12:00, and nothing changes then.",
+         pages((t(9), "post", "reversible free -100, b1 free 100", outside("a")), (t(12), "post", "own free -100, reversible free 100", outside("a"))), [("b1", "free", 100, t(9), None)], [(day(1), 0), (t(9), 100)])
+    book("two-payments-that-wait", "60 wait from 9:00 and are final at 11:00. 40 wait from 9:30 and can be used from 12:00. A held lot ends with its own payment, here the older one first.",
+         pages((t(9), "post", "reversible held -60, b1 held 60", outside("a")), (t(9, 30), "post", "reversible held -40, b1 held 40", outside("b")),
+               (t(11), "post", "b1 held -60, own free -60, b1 free 60, reversible held 60", outside("a")), (t(12), "post", "b1 held -40, reversible free -40, b1 free 40, reversible held 40", outside("b"))),
+         [("b1", "held", 60, t(9), t(11)), ("b1", "held", 40, t(9, 30), t(12)), ("b1", "free", 60, t(11), None), ("b1", "free", 40, t(12), None)], [(day(1), 0), (t(9), 60), (t(9, 30), 100)])
+    book("taken-back-after-most-of-it-was-spent", "b1 uses 100 and pays 70 to p1. Then the 100 are taken back. b1 loses the 30 that it still has, and 70 are missing. At 12:00 the record keeper replaces them. p1 keeps its money.",
+         pages((t(9), "post", "reversible free -100, b1 free 100", outside("a")), (t(10), "post", "b1 free -70, p1 free 70", order("1", "b1")), (t(11), "post", "reversible free 100, b1 free -30, missing free -70", back("a")), (t(12), "post", "own free -70, missing free 70", outside("b"))),
+         [("b1", "free", 70, t(9), t(10)), ("b1", "free", 30, t(9), t(11)), ("p1", "free", 70, t(10), None)], [(day(1), 0), (t(9), 100), (t(11), 70)])
+    book("money-ordered-out", "b1 orders 40 out, and they leave. It orders 25 out, and they are not sent. The 25 are a new lot then.",
+         pages((t(8), "post", "own free -100, b1 free 100", outside("a")), (t(9), "post", "b1 free -40, b1 held 40", order("1", "b1")), (t(10), "post", "b1 held -40, own free 40", order("1")),
+               (t(11), "post", "b1 free -25, b1 held 25", order("2", "b1")), (t(12), "post", "b1 held -25, b1 free 25", order("2"))),
+         [("b1", "free", 40, t(8), t(9)), ("b1", "held", 40, t(9), t(10)), ("b1", "free", 25, t(8), t(11)), ("b1", "held", 25, t(11), t(12)), ("b1", "free", 35, t(8), None), ("b1", "free", 25, t(12), None)], [(day(1), 0), (t(8), 100), (t(10), 60)])
+    old = day(-20)
+    book("the-newest-units-leave-first", "b1 has 100 since February and 50 since yesterday. It pays 50 to p1 today, and the 100 go on resting.",
+         pages((old, "post", "own free -100, b1 free 100", outside("a")), (day(9), "post", "own free -50, b1 free 50", outside("b")), (day(10, 12), "post", "b1 free -50, p1 free 50", order("1", "b1"))),
+         [("b1", "free", 100, old, None), ("b1", "free", 50, day(9), day(10, 12)), ("p1", "free", 50, day(10, 12), None)], [(day(9), 150)], after=2, start=S, end=E, covered_at=E)
+    book("in-and-out-in-one-second", "At 10:00 b1 gets 50 from p1 and pays 50 to p2. Its total is the same after this second, so its lot goes on.",
+         pages((t(8), "post", "own free -150, b1 free 100, p1 free 50", outside("a")), (t(10), "post", "p1 free -50, b1 free 50", order("1", "p1")), (t(10), "post", "b1 free -50, p2 free 50", order("2", "b1"))),
+         [("b1", "free", 100, t(8), None), ("p1", "free", 50, t(8), t(10)), ("p2", "free", 50, t(10), None)], [(day(1), 0), (t(8), 150)])
+    book("another-asset-in-the-same-book", "b1 changes 40 for 30 of another asset with p1. The cut covers the first asset only.",
+         pages((t(8), "post", "own free -100, b1 free 100, own free -30 euro, p1 free 30 euro", outside("a")), (t(10), "post", "b1 free -40, p1 free 40, b1 free 30 euro, p1 free -30 euro", order("1", "b1"))),
+         [("b1", "free", 60, t(8), None), ("b1", "free", 40, t(8), t(10)), ("p1", "free", 40, t(10), None)], [(day(1), 0), (t(8), 100)], rules=(2, 12))
+    whole = [(day(1), 0), (t(8), 100)]
+    bought = [("b1", "free", 60, t(8), t(9)), ("b1", "free", 40, t(8), t(9, 30)), ("b1", "held", 60, t(9), t(11)), ("b1", "held", 40, t(9, 30), t(12)), ("p1", "free", 60, t(11), None), ("b1", "free", 40, t(12), None)]
+    for i, note, a, b in (("purchases-whose-acceptance-sorts-first", "The name of the acceptance comes before the digest of the quote", outer, inner), ("purchases-whose-quote-sorts-first", "The digest of the quote comes before the name of the acceptance", outer[::-1], inner[::-1])):
+        book(i, "b1 sets 60 aside for one purchase and 40 for another. The first is paid at 11:00 and the second returns at 12:00. " + note + ", and the entry that ends a purchase names the acceptance alone.",
+             pages((t(8), "post", "own free -100, b1 free 100", outside("a")), (t(9), "post", "b1 free -60, b1 held 60", deal(*a)), (t(9, 30), "post", "b1 free -40, b1 held 40", deal(*b)),
+                   (t(11), "post", "b1 held -60, p1 free 60", deal(a[0])), (t(12), "post", "b1 held -40, b1 free 40", deal(b[0]))), bought, whole, rules=(12,))
+    book("entries-that-also-state-a-pause", "The entry that sets 60 aside and the one that returns 40 both have the name `pause`. That does not make them one purchase.",
+         pages((t(8), "post", "own free -100, b1 free 100", outside("a")), (t(9), "post", "b1 free -60, b1 held 60", paused(deal(*outer), t(8, 50))), (t(9, 30), "post", "b1 free -40, b1 held 40", deal(*inner)),
+               (t(11), "post", "b1 held -40, b1 free 40", paused(deal(inner[0]), t(10, 50))), (t(12), "post", "b1 held -60, p1 free 60", deal(outer[0]))),
+         [("b1", "free", 60, t(8), t(9)), ("b1", "free", 40, t(8), t(9, 30)), ("b1", "held", 60, t(9), t(12)), ("b1", "held", 40, t(9, 30), t(11)), ("b1", "free", 40, t(11), None), ("p1", "free", 60, t(12), None)], whole, rules=(12,))
+    book("order-that-is-paid-in-two-parts", "An order over 60 pays 20 and later 40. The 10 of a later order stay on hold.",
+         pages((t(8), "post", "own free -100, b1 free 100", outside("a")), (t(9), "post", "b1 free -60, b1 held 60", deal(*outer)), (t(9, 30), "post", "b1 free -10, b1 held 10", deal(*inner)),
+               (t(10), "post", "b1 held -20, p1 free 20", deal(outer[0], rest=True)), (t(11), "post", "b1 held -40, p1 free 40", deal(outer[0]))),
+         [("b1", "free", 30, t(8), None), ("b1", "free", 60, t(8), t(9)), ("b1", "free", 10, t(8), t(9, 30)), ("b1", "held", 20, t(9), t(10)), ("b1", "held", 40, t(9), t(11)), ("b1", "held", 10, t(9, 30), None), ("p1", "free", 20, t(10), None), ("p1", "free", 40, t(11), None)], whole, rules=(12,))
+    book("two-accounts-of-one-group", "b1 and p1 belong together. b1 pays 30 to p1, and the group has as much as before. Then b1 pays 50 to p2. The newest units of the group leave, which p1 got at 9:00.",
+         pages((t(8), "post", "own free -100, b1 free 100", outside("a")), (t(9), "post", "own free -50, p1 free 50", outside("b")), (t(10), "post", "b1 free -30, p1 free 30", order("1", "b1")), (t(11), "post", "b1 free -50, p2 free 50", order("2", "b1"))),
+         [("b1 and p1 together", "free", 100, t(8), None), ("b1 and p1 together", "free", 50, t(9), t(11)), ("p2", "free", 50, t(11), None)], [*whole, (t(9), 150)], rules=(10, 12), together=[sorted([who("b1"), who("p1")])])
+    shown = lambda n, by: {"names": [{"name": name("older account " + n), "last": None, "until": None}], "records": [name("older account " + n)], "by": who(by)}
+    book("accounts-of-an-older-ledger", "The book took over 100 of Anna, 20 of b1 and later 50 of Bert. Anna and Bert had not shown an identity. At 10:00 b1 proves that the account of Anna is its own.",
+         pages((t(8), "carry", "own free -120, old:anna free 100, b1 free 20"), (t(8, 1), "carry", "own free -50, old:bert free 50"), (t(10), "post", "old:anna free -100, b1 free 100", shown("anna", "b1"))),
+         [(None, "unknown", 100, t(8), t(10)), (None, "unknown", 50, t(8, 1), None), ("b1", "free", 20, t(8), None), ("b1", "free", 100, t(10), None)], [(day(1), 0), (t(8), 120), (t(8, 1), 170)], rules=(12,))
+    most = 10 ** 24 - 1
+    book("supply-with-24-digits", "The largest amount that fits.", pages((t(8), "post", "own free -%d, b1 free %d" % (most, most), outside("a"))), [("b1", "free", most, t(8), None)], [(day(1), 0), (t(8), most)], rules=(4, 12))
+    book("supply-with-25-digits", "One unit more does not fit. The balances are not available, and the row of sources stays.", pages((t(8), "post", "own free -%d, b1 free %d" % (most, most), outside("a")), (t(9), "post", "own free -1, b1 free 1", outside("b"))), None, [], rules=(4, 12))
+    for c in cases:
+        for e in c["entries"]:
+            check_form(e, "wwap.entry")
+    write("books", "The entries of a book of WWAP Ledger, one asset with its exponent, one cut, and what an observer reads from them: supply, balances and the row of sources without its part. The entries come from a covered history and keep the rules of that book. covered_at is the issued_at of the newest covered checkpoint that extends the entries. "
+          "after is the `to` of the previous cut. together has the groups of more than one identity, and is left out when there is none. balances is null when it is not available. payee is always null, because the entries alone do not tell it. The notes use short names. groups gives the label of each.", cases, {"groups": labels})
+
+
 def main():
     make_cases()
+    make_books()
     for c in CASES:                # the state that a person expects, beside the numbers of the reference
         got, wanted = expected(c["id"]), WANTED[c["id"]]
         assert wanted is None or ("error" in got if wanted == "refused" else got.get("result", {}).get("state") == wanted), (c["id"], wanted, got)

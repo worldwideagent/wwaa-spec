@@ -21,6 +21,8 @@ from slh_dsa import SLHDSA  # noqa: E402
 
 FAST = "slh-dsa-shake-128f"
 FUTURE = "urn:example:future-suite/1"
+SECOND = "test-shake256-512"  # the digest algorithm for vectors only
+BOTH = {"algorithms": ["shake256-512", SECOND]}  # the reader of this case implements both
 OUT = os.path.join(core.HERE, "vectors", "core")
 KEYS, PENDING = {}, []
 
@@ -94,8 +96,8 @@ def ident(text):
     return core.b64(hashlib.shake_256(b"WWAP test identifier " + text.encode()).digest(16))
 
 
-def commitment(threshold, *names):
-    return {"keys_digest": core.key_set_digest(entries(*names), threshold), "threshold": threshold}
+def commitment(threshold, *names, algorithm="shake256-512"):
+    return {"keys_digest": core.digest({"type": "wwap.key-set", "version": 1, "keys": entries(*names), "threshold": threshold}, algorithm), "threshold": threshold}
 
 
 def first(label, threshold, now, following, at="2026-12-01T00:00:00Z", signers=None):
@@ -182,6 +184,7 @@ def digests():
         case("record", ["WIR-011", "WIR-012"], show(record), record=record),
         case("signatures-do-not-count", ["WIR-011", "WIR-012"], show(record), record=signed),
         case("version-changes-the-label", ["WIR-011"], show(other), record=other),
+        case("second-algorithm", ["WIR-012", "WIR-013"], {"digest": SECOND + ":" + hashlib.shake_256(SECOND.encode() + b"\x00" + b"wwap.lookup/1\x00" + core.canonical(record)).hexdigest(64)}, record=record, algorithm=SECOND, **BOTH),
         raw("empty-bytes", b""), raw("raw-bytes", b"WWAP"), raw("raw-json-is-not-a-record", core.canonical(record)),
         case("key-id", ["WIR-015"], {"key_id": core.key_id(FAST, public)}, suite=FAST, public_key=core.b64(public)),
         case("key-id-names-the-suite", ["WIR-015"], {"key_id": core.key_id("slh-dsa-shake-128s", public)},
@@ -263,8 +266,17 @@ def forms():
     receipt = {"type": "wwap.receipt", "version": 1, "receipt_id": ident("form receipt"), "revision": "2", "previous": c, "issuer": c, "caller": a, "provider": b, "operation_key": ident("form"),
                "acceptance_digest": c, "answer_digest": None, "rail": "clearing", "charged": money(0), "returned": money(0), "still_chargeable": money(5),
                "payees": [{"identity": b, "role": "provider", "amount": "0"}], "status": "booked", "recorded_at": "2026-12-22T10:20:00Z", "signatures": mark}
+    paid_in = {"type": "wwap.paid-in", "version": 1, "issuer": b, "book": None, "name": "outside:bank-1/17", "account": a, "amount": money(2000), "rule": "Invented rule 7, a payer can ask for its money",
+               "reversible_until": "2027-03-01T00:00:00Z", "issued_at": "2026-12-22T10:00:00Z", "signatures": mark}
+    paid_out = {"type": "wwap.paid-out", "version": 1, "issuer": b, "book": None, "name": "outside:bank-1/18", "account": a, "amount": money(2000), "for": c, "rule": "Invented rule 7, the payer asked for its money", "issued_at": "2026-12-23T10:00:00Z", "signatures": mark}
+    named = lambda title, expect, text: case(title, ["WIR-059"], expect, expected_type="wwap.paid-in", record={**paid_in, "name": text})
     without = lambda record, name: {k: v for k, v in record.items() if k != name}
     bad, unknown = refused("MALFORMED"), refused("UNSUPPORTED_RECORD")
+    service = {"service_id": "survey-check", "kind": "answer", "title": "Survey check", "description": "Answers one question about a survey", "input_types": ["text/plain"], "output_types": ["text/plain"], "rights": ["read"]}
+    serves = lambda name, expect, item: form(name, ["WIR-026"], expect, manifest, services=[item])
+    reached = lambda name, expect, **places: form(name, ["WIR-025"], expect, manifest, endpoints={k.replace("_", "-"): [v] for k, v in places.items()})
+    stop = {"type": "wwap.revocation", "version": 1, "identity": a, "identity_sequence": "0", "delegation_ids": [ident("form delegation")], "effective_at": "2026-12-22T10:00:00Z", "reason": "Lost", "signatures": mark}
+    renamed = lambda name, expect, algorithm, critical=(), **more: dict(form(name, ["WIR-052"], expect, start, extensions={"rehash/1": {"algorithm": algorithm, "digests": [algorithm + ":" + hexes]}}, critical_extensions=list(critical)), **more)
     form = lambda name, rules, expect, record, **changes: case(name, rules, expect, expected_type=record["type"], record={**record, **changes})
     less = lambda name, rules, expect, value, critical=("charge/1",): form(name, rules, expect, answer, extensions={"charge/1": value}, critical_extensions=list(critical))
     lost = lambda name, rules, expect, value, critical=(): form(name, rules, expect, manifest, extensions={"records-lost/1": value}, critical_extensions=list(critical))
@@ -275,8 +287,12 @@ def forms():
     sell = lambda name, rules, expect, **changes: case(name, rules, expect, expected_type="wwap.quote", record={**quote, **changes})
     give = lambda name, rules, expect, **changes: case(name, rules, expect, expected_type="wwap.delegation", record={**delegation, **changes})
     note, gift = "urn:example:note/1", "urn:example:gift/1"
+    replaced = ["TRD-014", "WIR-034"]
+    implemented = lambda name, expect, value, rules=replaced: dict(look(name, ["WIR-005"], expect, extensions={note: value}, critical_extensions=[note]), implements={note: {"replaces": rules, "definition": c}})
     hexes = a.split(":")[1]
     write("forms", "The structure of one record. The signatures are placeholders in an unknown suite and are not checked here. "
+          "algorithms names the digest algorithms that the reader implements, and is left out when it is shake256-512 alone. "
+          "implements holds the extensions under a URI that the reader implements, each with the rules that it replaces and the digest of its definition. "
           "fill says that the text replace is repeated until the canonical record has size bytes.", [
         look("lookup", ["WIR-004"], GOOD), sell("quote-of-90-days", ["WIR-029"], GOOD), give("delegation-of-400-days", ["WIR-022"], GOOD),
         look("unknown-type", ["WIR-003"], unknown, type="wwap.unheard-of"), look("unknown-version", ["WIR-003"], unknown, version=2),
@@ -290,9 +306,14 @@ def forms():
         look("signature-with-padding", ["WIR-014"], bad, signatures=[dict(mark[0], value="AAA=")]), look("signature-with-unused-bits", ["WIR-014"], bad, signatures=[dict(mark[0], value="AB")]),
         look("longest-signature-of-any-suite", ["WIR-014"], GOOD, signatures=[dict(mark[0], suite="slh-dsa-shake-256f", value=core.b64(bytes(49856)))]),
         look("signature-too-short-for-its-suite", ["WIR-014"], bad, signatures=[dict(mark[0], suite=FAST)]),
+        look("signature-of-an-impossible-length", ["WIR-014"], bad, signatures=[dict(mark[0], value="AAAAA")]),
+        look("known-extension-in-another-record-type", ["WIR-005"], GOOD, extensions={"charge/1": "blue"}), look("known-critical-extension-in-another-record-type", ["WIR-005"], refused("UNSUPPORTED_CRITICAL"), extensions={"charge/1": ["5"]}, critical_extensions=["charge/1"]),
         look("extension", ["WIR-005"], GOOD, extensions={note: "blue"}), look("extension-with-empty-critical-list", ["WIR-005"], GOOD, extensions={note: "blue"}, critical_extensions=[]),
         look("critical-extension-unknown", ["WIR-005"], refused("UNSUPPORTED_CRITICAL"), extensions={note: "blue"}, critical_extensions=[note]),
         look("critical-extension-absent", ["WIR-005"], refused("UNSUPPORTED_CRITICAL"), extensions={}, critical_extensions=["keep-delegations/1"]),
+        implemented("extension-that-replaces-rules", GOOD, {"replaces": replaced, "definition": c, "days": 3}), implemented("replaced-rules-not-named", bad, {"days": 3}), implemented("replacement-in-a-text", bad, "blue"),
+        implemented("one-replaced-rule-not-named", bad, {"replaces": replaced[1:], "definition": c}), implemented("definition-changed-after-the-signature", bad, {"replaces": replaced, "definition": b}),
+        implemented("definition-not-named", bad, {"replaces": replaced}), implemented("extension-that-replaces-nothing", GOOD, "blue", rules=[]),
         look("critical-extensions-not-sorted", ["WIR-005"], bad, extensions={note: 1, gift: 1}, critical_extensions=[note, gift]),
         look("critical-extension-twice", ["WIR-005"], bad, extensions={note: 1}, critical_extensions=[note, note]),
         look("identifier-with-space", ["WIR-010"], bad, nonce="a b"), look("identifier-of-128", ["WIR-010"], GOOD, nonce="a" * 128),
@@ -301,6 +322,7 @@ def forms():
         look("digest-algorithm-unknown", ["WIR-013"], refused("UNSUPPORTED_SUITE"), caller="future-512:" + hexes),
         look("leap-day", ["WIR-008"], GOOD, issued_at="2028-02-29T00:00:00Z"), look("no-leap-day", ["WIR-008"], bad, issued_at="2027-02-29T00:00:00Z"),
         look("day-that-does-not-exist", ["WIR-008"], bad, issued_at="2026-02-30T00:00:00Z"), look("leap-second", ["WIR-008"], bad, issued_at="2026-12-31T23:59:60Z"),
+        look("year-0000", ["WIR-008"], bad, issued_at="0000-01-01T00:00:00Z"), look("year-0001", ["WIR-008"], GOOD, issued_at="0001-01-01T00:00:00Z"),
         look("fraction-of-a-second", ["WIR-008"], bad, issued_at="2026-12-22T10:00:00.0Z"), look("time-offset", ["WIR-008"], bad, issued_at="2026-12-22T10:00:00+00:00"),
         look("lower-case-z", ["WIR-008"], bad, issued_at="2026-12-22T10:00:00z"),
         sell("period-is-empty", ["WIR-008"], bad, expires_at="2026-12-22T10:00:00Z"), sell("quote-above-90-days", ["WIR-029"], bad, expires_at="2027-03-22T10:00:01Z"),
@@ -318,6 +340,7 @@ def forms():
         sell("documents-of-2097152-bytes", ["WIR-030"], GOOD, terms=sized(2097151, 1)), sell("documents-above-2097152-bytes", ["WIR-030"], bad, terms=sized(2097151, 2)),
         look("null-in-place-of-an-absent-member", ["WIR-004"], bad, extensions=None),
         give("one-asset-twice", ["WIR-022"], bad, limits=[limits[0], limits[0]]), give("no-purpose", ["WIR-022"], bad, purposes=[]),
+        give("name-of-256-characters", ["WIR-048"], GOOD, purposes=["a" * 256]), give("name-of-257-characters", ["WIR-048"], bad, purposes=["a" * 257]),
         give("recovery-for-30-days", ["WIR-022"], GOOD, **month, expires_at="2027-01-21T10:00:00Z"), give("recovery-above-30-days", ["WIR-022"], bad, **month, expires_at="2027-01-21T10:00:01Z"),
         form("manifest", ["WIR-025"], GOOD, manifest), case("manifest-without-payment", ["WIR-025"], bad, expected_type="wwap.manifest", record=without(manifest, "payment")),
         form("manifest-with-no-way-to-pay", ["WIR-025"], bad, manifest, payment=[]), form("manifest-with-one-pair-twice", ["WIR-025"], bad, manifest, payment=[pairs[0], pairs[0]]),
@@ -325,6 +348,14 @@ def forms():
         form("manifest-with-32-pairs", ["WIR-025"], GOOD, manifest, payment=[dict(pairs[1], record_keeper=who(str(n))) for n in range(32)]),
         form("manifest-with-33-pairs", ["WIR-025"], bad, manifest, payment=[dict(pairs[1], record_keeper=who(str(n))) for n in range(33)]),
         form("pair-without-a-record-keeper", ["WIR-025"], bad, manifest, payment=[without(pairs[0], "record_keeper")]),
+        serves("service", GOOD, service), serves("service-with-a-price-hint-and-an-extension", GOOD, {**service, "price_hint": money(5), "extensions": {note: "blue"}}),
+        serves("service-without-rights", bad, without(service, "rights")), serves("service-with-another-member", bad, {**service, "discount": 5}), serves("service-with-a-hint-that-names-no-asset", bad, {**service, "price_hint": "5"}),
+        reached("locators", GOOD, https="https://provider.example", frame_websocket="wss://provider.example:8443", frame_stream="tls://192.0.2.7:9754"), reached("locator-with-a-path", bad, https="https://provider.example/wwap"),
+        reached("locator-with-another-scheme", bad, https="http://provider.example"), form("binding-that-is-not-registered", ["WIR-048"], GOOD, manifest, endpoints={"urn:example:radio/1": ["station 7, every evening"]}),
+        form("suite-that-is-not-registered", ["WIR-048"], GOOD, manifest, suites=[FAST, FUTURE]), give("purpose-that-is-not-registered", ["WIR-048"], GOOD, purposes=["ask", "urn:example:paint/1"]),
+        form("revocation", ["WIR-023"], GOOD, stop), form("revocation-with-an-extension", ["WIR-023"], GOOD, stop, extensions={note: "blue"}), form("revocation-with-a-critical-extension", ["WIR-023"], bad, stop, extensions={note: "blue"}, critical_extensions=[note]),
+        renamed("rehash-in-an-unknown-algorithm", GOOD, "future-512"), renamed("rehash", GOOD, SECOND, **BOTH), renamed("rehash-is-never-critical", bad, SECOND, ["rehash/1"], **BOTH),
+        form("answer-of-2097152-bytes", ["WIR-035"], GOOD, answer, content={"media_type": "text/plain", "size": "2097152", "digest": c}), form("answer-above-2097152-bytes", ["WIR-035"], bad, answer, content={"media_type": "text/plain", "size": "2097153", "digest": c}),
         lost("records-lost", ["WIR-053"], GOOD, "2026-12-22T09:00:00Z"), lost("records-lost-without-an-instant", ["WIR-053"], bad, True), lost("records-lost-is-never-critical", ["WIR-005"], bad, "2026-12-22T09:00:00Z", ["records-lost/1"]),
         form("request", ["WIR-028"], GOOD, request), form("request-with-ways-to-pay", ["WIR-028"], GOOD, request, payment=pairs), case("request-without-payment", ["WIR-028"], bad, expected_type="wwap.request", record=without(request, "payment")),
         less("lower-charge", ["WIR-041"], GOOD, ["5", "0"]), less("lower-charge-with-numbers", ["WIR-041"], bad, [5, 0]), less("lower-charge-is-always-critical", ["WIR-005"], bad, ["5", "0"], ()),
@@ -336,7 +367,22 @@ def forms():
         form("balances-not-sorted", ["WIR-055"], bad, reply, balances=reply["balances"][::-1]), form("two-balances-in-one-asset", ["WIR-055"], bad, reply, balances=[money(9), money(8)]),
         form("row-without-a-provider", ["WIR-055"], bad, reply, operations=[without(row, "provider")]), form("row-without-a-record-keeper", ["WIR-055"], bad, reply, operations=[without(row, "record_keeper")]),
         form("row-with-an-amount-that-names-no-asset", ["WIR-055"], bad, reply, operations=[{**row, "still_chargeable": "5"}]), form("row-of-a-refused-operation", ["WIR-055"], bad, reply, operations=[{**row, "state": "refused"}]),
-        form("balance-of-nothing", ["WIR-055"], bad, reply, balances=[money(0)]),
+        form("balance-of-nothing", ["WIR-055"], bad, reply, balances=[money(0)]), form("payment-that-was-booked", ["WIR-055"], GOOD, reply, other=[{"type": "wwap.payment", "digest": low, "open": money(0)}]),
+        form("payment-from-outside-that-waits", ["WIR-055"], GOOD, reply, other=[{"type": "wwap.paid-in", "digest": low, "open": money(2000)}]),
+        form("payment-taken-back-that-the-caller-still-owes", ["WIR-055"], GOOD, reply, other=[{"type": "wwap.paid-out", "digest": low, "open": money(1500)}]),
+        form("paid-in", ["WIR-059"], GOOD, paid_in), form("paid-in-for-a-book", ["WIR-059"], GOOD, paid_in, book=c), form("paid-in-without-an-end", ["WIR-059"], GOOD, paid_in, reversible_until=None),
+        form("paid-in-for-what-is-missing", ["WIR-059"], GOOD, paid_in, book=c, account="missing"), form("paid-in-for-another-book", ["WIR-059"], GOOD, paid_in, book=c, account="book:" + b),
+        form("receipt-with-revision-zero", ["WIR-036"], bad, receipt, revision="0"),
+        *(form("operation-with-revision-" + word, ["WIR-034"], expect, {"type": "wwap.operation", "version": 1, "operation_id": ident("form operation"), "operation_key": ident("form"), "issuer": c, "caller": a, "acceptance_digest": c, "state": "accepted",
+                                                                         "recorded_at": "2026-12-22T10:01:00Z", "answer_digest": None, "receipt_digest": None, "code": None, "signatures": mark}, revision=number) for word, number, expect in (("one", "1", GOOD), ("zero", "0", bad))),
+        form("paid-in-for-what-is-missing-without-a-book", ["WIR-059"], refused("BINDING_MISMATCH"), paid_in, account="missing"), form("paid-in-for-another-book-without-a-book", ["WIR-059"], refused("BINDING_MISMATCH"), paid_in, account="book:" + b),
+        form("lost-outside-without-a-book", ["WIR-059"], refused("BINDING_MISMATCH"), paid_out, account="missing", **{"for": None}), form("paid-out-of-another-book-without-a-book", ["WIR-059"], refused("BINDING_MISMATCH"), paid_out, account="book:" + b),
+        form("paid-in-without-a-rule", ["WIR-059"], bad, paid_in, rule=""), form("paid-in-nothing", ["WIR-004", "WIR-059"], bad, paid_in, amount=money(0)), form("paid-in-for-the-record-keeper", ["WIR-059"], bad, paid_in, account="own"),
+        form("paid-in-with-an-unknown-member", ["WIR-059"], bad, paid_in, colour="blue"), dict(form("paid-in-without-the-member-book", ["WIR-059"], bad, paid_in), record=without(paid_in, "book")),
+        named("name-without-a-reference", bad, "outside:bank-1"), named("name-with-an-empty-account", bad, "outside:/17"), named("reference-with-spaces-and-slashes", GOOD, "outside:bank-1/2027-03-01 / 17"),
+        named("account-outside-with-65-characters", bad, "outside:" + "a" * 65 + "/17"),
+        form("paid-out", ["WIR-059"], GOOD, paid_out), form("paid-out-nothing", ["WIR-004", "WIR-059"], bad, paid_out, amount=money(0)), form("lost-outside", ["WIR-059"], GOOD, paid_out, book=c, account="missing", **{"for": None}),
+        form("lost-outside-from-the-account-of-somebody", ["WIR-059"], refused("BINDING_MISMATCH"), paid_out, **{"for": None}), form("what-is-missing-for-a-payment", ["WIR-059"], refused("BINDING_MISMATCH"), paid_out, book=c, account="missing"),
         until("new-delivery-time", ["WIR-057"], GOOD, "2026-12-22T11:25:20Z"), until("new-delivery-time-as-a-number", ["WIR-057"], bad, 600), until("new-delivery-time-is-never-critical", ["WIR-005"], bad, "2026-12-22T11:25:20Z", ["charge-until/1"]),
         case("record-of-262144-bytes", ["WIR-047"], GOOD, expected_type="wwap.lookup", record=dict(lookup, extensions={note: "~"}), fill={"replace": "~", "size": 262144}),
     ])
@@ -349,7 +395,24 @@ def identities():
     bob = first("bob", 1, ["b-shared"], commitment(2, "b-shared", "b-second"))
     mixed = first("mixed", 1, ["m1", "future-m"], None)
     crowd = [f"future-{n}" for n in range(9)]
+    gift = "urn:example:gift/1"
+    a1_with = lambda signers=("b1", "a1", "a2"), keys="b1", following=commitment(1, "c1"), **more: later(a0, a0, 1, [keys], following, list(signers), **more)
+    short = {"suite": FAST, "public_key": core.b64(bytes(range(31)))}
+    short = {"key_id": core.key_id(FAST, bytes(range(31))), **short}
+    # An identity that moves to a second digest algorithm: r1 names r0 again, r2 is the first record that uses the new algorithm
+    r0 = first("rehash", 1, ["r-a"], commitment(1, "r-b"))
+    again = lambda named: later(r0, r0, 1, ["r-b"], commitment(1, "r-c"), ["r-b", "r-a"], extensions={"rehash/1": {"algorithm": SECOND, "digests": [core.digest(named, SECOND)]}})
+    r1 = again(r0)
+    r2 = later(r1, r0, 1, ["r-c"], commitment(1, "r-d", algorithm=SECOND), ["r-c", "r-b"], at="2026-12-20T00:00:00Z", previous=core.digest(r1, SECOND))
+    r3 = later(r2, r0, 1, ["r-d"], None, ["r-d", "r-c"], at="2026-12-21T00:00:00Z", previous=core.digest(r2, SECOND))
     records = {
+        "r0": r0, "r1": r1, "r2": r2, "r3": r3, "r1-wrong-digest": again(bob),
+        "a1-unknown-extension": a1_with(extensions={gift: "a box of tea"}, critical_extensions=[gift]), "a1-version-2": a1_with(version=2, shape="round"),
+        "a1-version-2-wrong-previous": a1_with(version=2, shape="round", previous=core.digest(bob)), "a1-version-2-one-old-key": a1_with(["b1", "a1"], version=2, shape="round"),
+        "a1-unknown-extension-one-old-key": a1_with(["b1", "a1"], extensions={gift: "a box of tea"}, critical_extensions=[gift]),
+        "a1-unknown-digest": a1_with(following={"keys_digest": "future-512:" + "0f" * 64, "threshold": 1}), "a1-thief-with-an-unknown-extension": a1_with(["a1", "a2"], "a1", extensions={gift: "a box of tea"}, critical_extensions=[gift]),
+        "a1-without-identity": a1_with(identity=None), "a1-without-previous": a1_with(previous=None), "a0-with-identity": sign(dict(a0, identity=core.digest(bob)), "a1", "a2"),
+        "a0-short-key": sign(dict(a0, keys=sorted([*a0["keys"], short], key=lambda e: e["key_id"])), "a1", "a2"),
         "crowd-8": first("crowd", 8, crowd, commitment(8, *crowd)), "crowd-9": first("crowd", 9, crowd, commitment(8, *crowd)), "a0": a0, "a1": a1, "a2": a2, "a1-fork": later(a0, a0, 1, ["b1"], commitment(1, "d1"), ["b1", "a1", "a2"]),
         "a1-other-signers": later(a0, a0, 1, ["b1"], commitment(1, "c1"), ["b1", "a2", "a3"]),
         "a1-thief": later(a0, a0, 1, ["a1"], commitment(1, "d1"), ["a1", "a2"]),
@@ -374,7 +437,10 @@ def identities():
     state = lambda r, start=a0: {"identity": core.digest(start), "sequence": r["sequence"], "key_ids": sorted(k["key_id"] for k in r["keys"]), "threshold": r["threshold"]}
     c = lambda name, rules, expect, chain, **more: case(name, rules, expect, identity_records=chain, **more)
     no, unsigned, unlinked = refused("NOT_AUTHORIZED"), refused("SIGNATURE_INVALID"), refused("BINDING_MISMATCH")
-    write("identities", "Identity records in order. The result is the current key set or a refusal. confirmed lists records that the verifier had accepted before.", [
+    OLD = {"retired": ["shake256-512"], **BOTH}
+    write("identities", "Identity records in order. The result is the current key set or a refusal. confirmed lists records that the verifier had accepted before. "
+          "algorithms names the digest algorithms that it implements, and is left out when it is shake256-512 alone. retired names the algorithms and suites that it accepts no longer, "
+          "and recorded lists the records whose digests it had noted before that.", [
         c("first-record", ["WIR-017", "WIR-018"], state(a0), ["a0"]), c("one-change", ["WIR-019"], state(a1), ["a0", "a1"]),
         c("last-change", ["WIR-017", "WIR-019"], state(a2), ["a0", "a1", "a2"]), c("more-signatures-than-needed", ["WIR-017"], state(a0), ["a0-three-signatures"]),
         c("key-in-both-sets", ["WIR-019"], state(records["bob-1"], bob), ["bob-0", "bob-1"]),
@@ -395,7 +461,139 @@ def identities():
         c("fork", ["WIR-020"], refused("IDENTITY_FORKED"), ["a0", "a1-fork"], confirmed=["a0", "a1"]), c("other-signers-are-no-fork", ["WIR-020"], state(a1), ["a0", "a1-other-signers"], confirmed=["a0", "a1"]),
         c("older-than-confirmed", ["WIR-021", "WIR-024"], state(a1), ["a0"], confirmed=["a0", "a1"]), c("same-as-confirmed", ["WIR-021"], state(a1), ["a0", "a1"], confirmed=["a0", "a1"]),
         c("only-the-new-record", ["WIR-024"], state(a1), ["a1"], confirmed=["a0"]), c("nothing-new", ["WIR-024"], state(a1), [], confirmed=["a0", "a1"]),
+        c("starts-with-a-confirmed-record", ["WIR-024"], state(a2), ["a1", "a2"], confirmed=["a0", "a1"]), c("starts-two-above-the-confirmed", ["WIR-024"], unlinked, ["a2"], confirmed=["a0"]),
+        c("both-sides-of-a-fork", ["WIR-020", "WIR-024"], refused("IDENTITY_FORKED"), ["a0", "a1", "a1-fork"]),
+        c("later-record-without-identity", ["WIR-017", "WIR-019"], unlinked, ["a0", "a1-without-identity"]), c("later-record-without-previous", ["WIR-017", "WIR-019"], unlinked, ["a0", "a1-without-previous"]),
+        c("first-record-with-identity", ["WIR-017"], unlinked, ["a0-with-identity"]), c("key-of-the-wrong-length", ["WIR-014"], refused("MALFORMED"), ["a0-short-key"]),
+        c("change-with-an-unknown-critical-extension", ["WIR-019"], refused("UNSUPPORTED_CRITICAL"), ["a0", "a1-unknown-extension"]), c("change-in-an-unknown-version", ["WIR-019"], refused("UNSUPPORTED_RECORD"), ["a0", "a1-version-2"]),
+        c("change-in-an-unknown-version-with-a-wrong-link", ["WIR-019"], unlinked, ["a0", "a1-version-2-wrong-previous"]), c("change-in-an-unknown-version-below-the-old-threshold", ["WIR-019"], unsigned, ["a0", "a1-version-2-one-old-key"]),
+        c("change-with-an-unknown-critical-extension-below-the-old-threshold", ["WIR-019"], unsigned, ["a0", "a1-unknown-extension-one-old-key"]),
+        c("change-with-an-unknown-digest", ["WIR-013", "WIR-019"], refused("UNSUPPORTED_SUITE"), ["a0", "a1-unknown-digest"]), c("unknown-critical-extension-and-keys-without-a-commitment", ["WIR-019"], no, ["a0", "a1-thief-with-an-unknown-extension"]),
+        c("rehash-and-the-records-after-it", ["WIR-013", "WIR-052"], state(r3, r0), ["r0", "r1", "r2", "r3"], **BOTH), c("rehash-with-a-wrong-digest", ["WIR-052"], unlinked, ["r0", "r1-wrong-digest"], **BOTH),
+        c("rehash-for-a-reader-without-the-new-algorithm", ["WIR-013", "WIR-052"], state(r1, r0), ["r0", "r1"]), c("after-the-rehash-for-a-reader-without-the-new-algorithm", ["WIR-013", "WIR-019", "WIR-052"], refused("UNSUPPORTED_SUITE"), ["r0", "r1", "r2"]),
+        c("retired-digest-and-the-records-were-noted-before", ["WIR-051", "WIR-052"], state(r3, r0), ["r0", "r1", "r2", "r3"], recorded=["r1", "r2"], **OLD), c("retired-digest-and-the-identity-was-confirmed-before", ["WIR-051", "WIR-052"], state(r3, r0), ["r3"], confirmed=["r0", "r1", "r2"], **OLD),
+        c("first-met-after-the-digest-was-retired", ["WIR-051", "WIR-052"], refused("UNSUPPORTED_SUITE"), ["r0", "r1", "r2", "r3"], **OLD), c("only-the-rehash-was-noted-before", ["WIR-051", "WIR-052"], refused("UNSUPPORTED_SUITE"), ["r0", "r1", "r2", "r3"], recorded=["r1"], **OLD),
+        c("retired-suite-and-the-records-were-noted-before", ["WIR-051"], state(a1), ["a0", "a1"], recorded=["a0", "a1"], retired=[FAST]), c("retired-suite-and-the-newest-record-came-later", ["WIR-051"], refused("UNSUPPORTED_SUITE"), ["a0", "a1"], recorded=["a0"], retired=[FAST]),
     ], records)
+
+
+def memories():
+    """What a verifier keeps about one identity. The delegations and revocations show only the members that the rules use."""
+    day = lambda text: f"{text}T00:00:00Z" if "T" not in text else text + "Z"
+    key = lambda name, ends, sequence="0": {"delegation_id": name, "identity_sequence": sequence, "expires_at": day(ends)}
+    stop = lambda name, *ids, sequence="0": {"digest": name, "identity_sequence": sequence, "delegation_ids": list(ids)}
+    step = lambda do, at, expect, **more: {"do": do, "at": day(at), **more, "expect": expect}
+    kept = lambda time, *stops, sequence="0": {"sequence": sequence, "revocations": sorted(stops), "time": time and day(time)}
+    receive = lambda at, expect, **more: step("receive", at, expect, **{k: day(v) if k in ("asked_at", "issued_at") else v for k, v in more.items()})
+    use = lambda at, expect, name="phone", recent=86400, **more: step("use", at, expect, delegation_id=name, recent_seconds=recent, **more)
+    spends = lambda at, expect, name="phone": use(at, expect, name, spend=True)
+    tidy = lambda at, expect: step("tidy", at, expect)
+    case = lambda name, rules, *steps, room=2: {"id": name, "requirements": rules, "room": room, "steps": list(steps)}
+    fresh, late = {"report": "current"}, lambda time: {"report": "as-of", "time": day(time)}
+    begin = receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("phone", "2027-06-01"), key("tablet", "2027-02-01"), key("desk", "2027-03-01")])
+    two = receive("2027-01-02", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "tablet", "desk")])
+    write("memories", "What a verifier keeps about one identity, and whether it takes a delegation as current. It has room for this number of revocations. Every record was verified before. A delegation that was never received here does not come with the statement either. "
+          "use asks for the report of WIR-023 about a delegation for a statement at this instant. With spend the statement is an acceptance with a price. "
+          "After lose the verifier shows what it still holds, and it knows that newer records can be missing. "
+          "time is the instant from which the age of its information counts.", [
+        case("current-until-the-policy-asks-for-something-newer", ["WIR-023"], begin, use("2027-01-02", fresh), use("2027-01-02T00:00:01", late("2027-01-01"))),
+        case("an-old-revocation-of-another-key-makes-nothing-current", ["WIR-023"], begin, receive("2027-01-05", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "tablet")]), use("2027-01-05", late("2027-01-01"))),
+        case("a-newer-identity-record-that-nobody-asked-for-makes-nothing-current", ["WIR-023"], begin, receive("2027-01-05", kept("2027-01-01", sequence="1"), sequence="1", keeps=["phone"]), use("2027-01-05", late("2027-01-01"))),
+        case("an-answer-counts-from-its-question", ["WIR-023"], begin, receive("2027-01-05", kept("2027-01-04"), asked_at="2027-01-04"), use("2027-01-05", fresh), use("2027-01-05T00:00:01", late("2027-01-04"))),
+        case("after-a-loss-the-verifier-has-to-ask", ["WIR-021"], begin, step("lose", "2027-01-01T06:00:00", kept("2027-01-01")), use("2027-01-01T07:00:00", late("2027-01-01")), spends("2027-01-01T07:00:00", refused("BUSY")),
+             receive("2027-01-01T08:00:00", kept("2027-01-01T07:30:00"), asked_at="2027-01-01T07:30:00"), use("2027-01-01T08:00:00", fresh), spends("2027-01-01T08:00:00", fresh)),
+        case("the-code-does-not-depend-on-a-forgotten-revocation", ["WIR-022"], begin, two, use("2027-02-01", refused("NOT_CURRENT"), "tablet"), use("2027-02-01", refused("NOT_AUTHORIZED"), "desk"), use("2027-03-01", refused("NOT_CURRENT"), "desk"),
+             tidy("2027-03-01", kept("2027-01-01")), use("2027-03-01", refused("NOT_CURRENT"), "desk")),
+        case("a-record-dated-after-the-loss-shows-nothing", ["WIR-009", "WIR-021"], begin, step("lose", "2027-01-01T06:00:00", kept("2027-01-01")),
+             receive("2027-01-01T06:00:01", kept("2027-01-01", sequence="1"), sequence="1", keeps=["phone"], issued_at="2027-01-01T06:05:00"), use("2027-01-01T06:00:02", late("2027-01-01"))),
+        case("an-answer-to-a-question-from-before-the-loss-shows-nothing", ["WIR-021"], begin, step("lose", "2027-01-01T06:00:00", kept("2027-01-01")),
+             receive("2027-01-01T06:00:01", kept("2027-01-01T05:59:59"), asked_at="2027-01-01T05:59:59"), use("2027-01-01T06:00:02", late("2027-01-01T05:59:59"))),
+        case("a-revocation-stays-while-one-of-its-delegations-lasts", ["WIR-021"], begin, two, tidy("2027-02-28T23:59:59", kept("2027-01-01", "stop-1")), tidy("2027-03-01", kept("2027-01-01")), use("2027-03-01", refused("NOT_CURRENT"), "desk")),
+        case("a-revocation-of-an-unknown-delegation-stays", ["WIR-021"], begin, receive("2027-01-02", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "car", "tablet")]), tidy("2028-01-01", kept("2027-01-01", "stop-1")),
+             receive("2028-01-02", kept("2027-01-01", "stop-1"), delegations=[key("car", "2028-02-01")]), use("2028-01-02", refused("NOT_AUTHORIZED"), "car")),
+        case("a-newer-identity-record-ends-the-revocations-too", ["WIR-021"], begin, two, receive("2027-01-03", kept("2027-01-01", sequence="1"), sequence="1", delegations=[key("phone-2", "2027-06-01", "1")]), use("2027-01-03", refused("NOT_AUTHORIZED"))),
+        case("the-revocation-of-a-kept-delegation-stays", ["WIR-021", "WIR-023"], begin, two, receive("2027-01-03", kept("2027-01-01", "stop-1", sequence="1"), sequence="1", keeps=["desk"]), use("2027-01-03", refused("NOT_AUTHORIZED"), "desk")),
+        case("no-room-for-one-more-revocation", ["WIR-021"], begin, two, use("2027-01-02", fresh), receive("2027-01-02T01:00:00", kept("2027-01-01", "stop-1"), revocations=[stop("stop-2", "car")]),
+             receive("2027-01-02T02:00:00", kept("2027-01-02T02:00:00", "stop-1"), asked_at="2027-01-02T02:00:00"), use("2027-01-02T02:00:00", late("2027-01-02T02:00:00")), spends("2027-01-02T02:00:00", refused("NOT_AUTHORIZED")),
+             receive("2027-01-02T03:00:00", kept("2027-01-02T02:00:00", sequence="1"), sequence="1", delegations=[key("phone-2", "2027-06-01", "1")]), use("2027-01-02T03:00:00", fresh, "phone-2"), room=1),
+        case("a-kept-delegation-stays-stopped-when-a-revocation-found-no-room", ["WIR-021", "WIR-023"], begin, two, receive("2027-01-02T01:00:00", kept("2027-01-01", "stop-1"), revocations=[stop("stop-2", "phone")]),
+             receive("2027-01-02T03:00:00", kept("2027-01-02T03:00:00", sequence="1"), sequence="1", keeps=["phone"], asked_at="2027-01-02T03:00:00", delegations=[key("phone-2", "2027-06-01", "1")]),
+             use("2027-01-02T04:00:00", late("2027-01-02T03:00:00")), spends("2027-01-02T04:00:00", refused("NOT_AUTHORIZED")), spends("2027-01-02T04:00:00", fresh, "phone-2"), room=1),
+        case("a-revocation-without-room-stops-no-delegation-of-a-newer-identity-record", ["WIR-021", "WIR-023"], begin, two,
+             receive("2027-01-02T01:00:00", kept("2027-01-02T01:00:00", "stop-1", sequence="1"), sequence="1", keeps=["desk", "phone"], asked_at="2027-01-02T01:00:00", delegations=[key("phone-2", "2027-06-01", "1")]),
+             receive("2027-01-02T02:00:00", kept("2027-01-02T01:00:00", "stop-1", sequence="1"), revocations=[stop("stop-2", "phone")]),
+             spends("2027-01-02T03:00:00", refused("NOT_AUTHORIZED")), spends("2027-01-02T03:00:00", fresh, "phone-2"), room=1),
+        case("no-room-comes-before-a-loss", ["WIR-021"], begin, two, receive("2027-01-02T01:00:00", kept("2027-01-01", "stop-1"), revocations=[stop("stop-2", "car")]),
+             step("lose", "2027-01-02T02:00:00", kept("2027-01-01", "stop-1")), spends("2027-01-02T03:00:00", refused("NOT_AUTHORIZED")), room=1),
+        case("the-highest-sequence-of-two-revocations-without-room-counts", ["WIR-021"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("old", "2027-12-01")]),
+             receive("2027-01-02", kept("2027-01-01", sequence="1"), sequence="1", keeps=["old"], delegations=[key("desk", "2027-12-01", "1"), key("stolen", "2027-12-01", "1")]),
+             receive("2027-01-03", kept("2027-01-01", "stop-1", sequence="1"), revocations=[stop("stop-1", "desk", sequence="1")]),
+             receive("2027-01-04", kept("2027-01-01", "stop-1", sequence="1"), revocations=[stop("stop-2", "stolen", sequence="1")]),
+             receive("2027-01-05", kept("2027-01-05", "stop-1", sequence="1"), revocations=[stop("stop-old", "old")], asked_at="2027-01-05"),
+             spends("2027-01-05T01:00:00", refused("NOT_AUTHORIZED"), "stolen"), room=1),
+        case("a-revocation-of-a-kept-delegation-that-comes-later-stays", ["WIR-021", "WIR-023"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("desk", "2027-12-01")]),
+             receive("2027-01-03", kept("2027-01-01", sequence="1"), sequence="1", keeps=["car", "desk"]), receive("2027-01-04", kept("2027-01-04", "stop-car", sequence="1"), revocations=[stop("stop-car", "car")], asked_at="2027-01-04"),
+             tidy("2027-01-04T00:30:00", kept("2027-01-04", "stop-car", sequence="1")), receive("2027-01-05", kept("2027-01-05", "stop-car", sequence="1"), delegations=[key("car", "2027-12-01")], asked_at="2027-01-05"),
+             spends("2027-01-05T01:00:00", refused("NOT_AUTHORIZED"), "car"), spends("2027-01-05T01:00:00", fresh, "desk")),
+        case("a-missing-revocation-stops-a-kept-delegation-that-comes-later", ["WIR-021", "WIR-023"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("desk", "2027-12-01")]),
+             receive("2027-01-02", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "desk")]), receive("2027-01-03", kept("2027-01-01", "stop-1", sequence="1"), sequence="1", keeps=["car", "desk"]),
+             receive("2027-01-04", kept("2027-01-04", "stop-1", sequence="1"), revocations=[stop("stop-car", "car")], asked_at="2027-01-04"),
+             receive("2027-01-05", kept("2027-01-05", "stop-1", sequence="1"), delegations=[key("car", "2027-12-01")], asked_at="2027-01-05"), spends("2027-01-05T01:00:00", refused("NOT_AUTHORIZED"), "car"), room=1),
+        case("a-kept-delegation-that-comes-after-the-key-change-counts", ["WIR-023"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("desk", "2027-12-01")]),
+             receive("2027-01-03", kept("2027-01-01", sequence="1"), sequence="1", keeps=["car", "desk"]), receive("2027-01-05", kept("2027-01-05", sequence="1"), delegations=[key("car", "2027-12-01")], asked_at="2027-01-05"),
+             spends("2027-01-05T01:00:00", fresh, "car")),
+        case("replaced-keys-cannot-fill-the-room", ["WIR-021"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("desk", "2027-12-01")]),
+             receive("2027-01-02", kept("2027-01-01", sequence="1"), sequence="1", keeps=["desk"], delegations=[key("honest", "2027-12-01", "1"), key("stolen", "2027-12-01", "1")]),
+             receive("2027-01-03", kept("2027-01-01", "thief-1", sequence="1"), revocations=[stop("thief-1", "desk"), stop("thief-2", "desk"), stop("thief-3", "desk")]),
+             receive("2027-01-04", kept("2027-01-04", "stop-stolen", "thief-1", sequence="1"), revocations=[stop("stop-stolen", "stolen", sequence="1")], asked_at="2027-01-04"),
+             spends("2027-01-04T01:00:00", fresh, "honest"), spends("2027-01-04T01:00:00", refused("NOT_AUTHORIZED"), "stolen")),
+        case("a-revocation-with-a-higher-sequence-is-kept-beside-the-earlier-one", ["WIR-021", "WIR-023"], receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("desk", "2027-12-01")]),
+             receive("2027-01-02", kept("2027-01-01", sequence="1"), sequence="1", keeps=["desk"]),
+             receive("2027-01-03", kept("2027-01-01", "stop-1", sequence="1"), revocations=[stop("stop-1", "desk")]),
+             receive("2027-01-04", kept("2027-01-01", "stop-1", "stop-2", sequence="1"), revocations=[stop("stop-2", "desk", sequence="1")])),
+        case("an-ended-revocation-makes-room", ["WIR-021"], begin, receive("2027-01-02", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "tablet")]), receive("2027-02-01", kept("2027-01-01", "stop-2"), revocations=[stop("stop-2", "desk")]),
+             use("2027-02-01", fresh, recent=31 * 86400), room=1),
+        case("the-highest-sequence-is-forgotten-after-400-days", ["WIR-021"], receive("2027-01-01", kept("2027-01-01", sequence="3"), sequence="3", delegations=[key("phone", "2027-02-01", "3")]), tidy("2027-02-01", kept("2027-01-01", sequence="3")),
+             tidy("2028-03-06T23:59:59", kept("2027-01-01", sequence="3")), tidy("2028-03-07", kept(None, sequence=None)), receive("2028-03-08", kept("2028-03-08", sequence="2"), sequence="2")),
+        case("business-in-between-keeps-the-sequence", ["WIR-021"], receive("2027-01-01", kept("2027-01-01", sequence="3"), sequence="3"), use("2027-12-01", refused("SIGNATURE_INVALID")), tidy("2028-02-05", kept("2027-01-01", sequence="3"))),
+    ])
+    gift = "urn:example:gift/1"
+    short = lambda kind, with_it=False, **members: {"type": "wwap." + kind, "version": 1, **members, **({"critical_extensions": [gift]} if with_it else {})}
+    order = lambda with_it=False: short("order", with_it, issuer="seller", caller="buyer")
+    sold = lambda with_it=False, what=None: short("quote", with_it, issuer="seller", caller="buyer", request_digest=core.raw_digest(b"request"), extensions={"order/1": {"order_digest": core.digest(what or order())}})
+    accepted = lambda what, with_it=False: short("acceptance", with_it, caller="buyer", audience="seller", quote_digest=core.digest(what))
+    booked = lambda what, with_it=False: short("receipt", with_it, issuer="bank", acceptance_digest=core.digest(what))
+
+    def case(name, expect, in_quote, in_acceptance, in_record, record=booked):
+        quote = sold(in_quote)
+        acceptance = accepted(quote, in_acceptance)
+        return {"id": name, "requirements": ["WIR-005"], "extension": gift, "quote": quote, "acceptance": acceptance, "record": record(acceptance, in_record), "expect": expect}
+
+    several = lambda acceptance, with_it: short("open-operations-list", with_it, issuer="bank", caller="buyer", operations=[{"acceptance_digest": core.digest(acceptance)}])
+    another = lambda acceptance, with_it: short("receipt", with_it, issuer="bank", acceptance_digest=core.raw_digest(b"another acceptance"))
+    known = "The records are shortened to the members that this rule reads, and their signatures were checked before this step. "
+    write("reaches", "A quote, its acceptance and one more record. The result says whether the rules of the extension apply to this record because of the purchase (purchase), because of the record itself (record), or not at all (nothing). " + known.strip(), [
+        case("quote-and-acceptance", "purchase", True, True, False), case("only-the-quote", "purchase", True, False, False), case("only-the-acceptance", "purchase", False, True, False),
+        case("only-the-other-record", "record", False, False, True), case("no-record", "nothing", False, False, False),
+        case("a-list-of-open-operations-is-no-record-of-the-purchase", "nothing", True, True, False, several), case("the-list-itself-carries-it", "record", True, True, True, several),
+        case("a-record-of-another-purchase", "nothing", True, True, False, another),
+    ])
+
+    def case(name, expect, loses, signed=(), quote=None, acceptance=None):
+        quote = quote or sold(True)
+        return {"id": name, "requirements": ["WIR-005"], "extension": gift, "quote": quote, "acceptance": acceptance or accepted(quote), "signed": list(signed), "loses": loses, "expect": {"allowed": True} if expect else {"allowed": False, "error": "NOT_AUTHORIZED"}}
+
+    consent = lambda what, with_it=False: short("order-consent", with_it, issuer="author", order_digest=core.digest(what))
+    earlier = short("order", issuer="seller", caller="buyer", order_id="earlier")
+    late = accepted(sold(), True)
+    write("agreements", "Whether an extension can replace rules in one purchase. loses names everybody from whom this takes money, a right or a protection, or to whom it gives a duty. signed holds further records that the people of this purchase signed. " + known.strip(), [
+        case("a-payee-gets-less-and-has-signed-nothing", False, ["author"]), case("a-payee-gets-more", True, []),
+        case("the-payee-consents-with-the-extension", True, ["author"], [consent(order(), True)]), case("the-payee-consents-to-an-order-with-the-extension", True, ["author"], [order(True), consent(order(True))], sold(True, order(True))),
+        case("the-payee-consents-to-an-order-without-it", False, ["author"], [order(), consent(order())]), case("the-payee-agreed-in-an-earlier-purchase", False, ["author"], [consent(earlier, True)]),
+        case("the-buyer-accepts-a-quote-with-the-extension", True, ["buyer"]), case("only-the-acceptance-has-it-and-the-seller-has-signed-nothing-since", False, ["seller"], quote=sold(), acceptance=late),
+        case("only-the-acceptance-has-it-and-the-seller-records-it", True, ["seller"], [short("operation", issuer="seller", acceptance_digest=core.digest(late))], sold(), late),
+        case("one-of-two-has-not-agreed", False, ["author", "buyer"]),
+    ])
 
 
 def exchange():
@@ -443,8 +641,14 @@ def exchange():
     second, for_author = other_quote("second"), other_quote("author", caller=author)
     cents = other_quote("cents", price=dict(money(200), exponent=2), terms=terms(payees=[{"identity": them, "role": "provider", "amount": "200"}]))
     mover = first("mover", 1, ["mover-1"], commitment(2, "mover-2", "future-mover"))
+    trio = first("trio", 2, ["trio-1", "trio-2", "future-trio"], commitment(1, "trio-next"))
+    other = "urn:example:gift/1"
+    strange = {"extensions": {other: "a box of tea"}, "critical_extensions": [other]}
+    follow = lambda signers, keys="caller-next", following=None, **more: later(caller, caller, 1, [keys], following, list(signers), **more)
+    both_sets = ("caller-next", "caller-root")
     by_bank = {"rail": "clearing", "record_keeper": bank}
     kept_apart, gift = other_quote("kept apart", **by_bank), "urn:example:gift/1"
+    kept_too = other_quote("kept apart too", **by_bank)
     with_gift = other_quote("gift", **by_bank, extensions={gift: "a box of tea"}, critical_extensions=[gift])
     pays_by_bank = sign(dict(ask, payment=[by_bank]), "caller-agent")
     three_ways = sign(dict(ask, payment=[dict(by_bank, record_keeper=author), {"rail": "urn:example:shells/1", "record_keeper": bank}, {"rail": "prepaid", "record_keeper": them}]), "caller-agent")
@@ -501,6 +705,7 @@ def exchange():
     nothing = receipt(1, 0, 0, 0)
     bank_receipt = lambda *given, **more: receipt(*given, signer="keeper-root", issuer=bank, taken=apart, rail="clearing", **more)
     set_apart = bank_receipt(1, 0, 0, 2000000)
+    bank_paid = bank_receipt(2, 2000000, 0, 0, set_apart)
 
     def operation(state, revision, signer="provider-desk", taken=acceptance, **changes):
         return sign({"type": "wwap.operation", "version": 1, "operation_id": ident("operation id"), "operation_key": agree["operation_key"], "issuer": them,
@@ -538,6 +743,16 @@ def exchange():
     records = {
         "caller": caller, "provider": provider, "source": source, "pair": pair, "keeper": keeper, "agent": agent, "desk": desk, "small": small,
         "caller-1": change(), "caller-1-keeps-agent": keep(agent), "caller-1-keeps-thief": keep(thief),
+        "caller-1-unknown-extension": follow(both_sets, **strange), "caller-1-version-2": follow(both_sets, version=2, shape="round"),
+        "caller-1-unknown-digest": follow(both_sets, following={"keys_digest": "future-512:" + "0f" * 64, "threshold": 1}), "caller-1-version-2-by-new-keys": follow(["caller-next"], version=2, shape="round"),
+        "caller-1-thief-with-an-unknown-extension": follow(["caller-thief", "caller-root"], "caller-thief", **strange),
+        "trio": trio, "trio-1": later(trio, trio, 1, ["trio-next"], None, ["trio-1", "future-trio", "trio-next"]), "lookup-trio": look("2026-12-22T10:01:00Z", signer=["trio-1", "trio-2"], caller=core.digest(trio)),
+        "painter": delegate(me, "caller-root", "caller-painter", ["ask", "urn:example:paint/1"]), "lookup-by-painter": look("2026-12-22T10:01:00Z", signer="caller-painter"),
+        "pair-agent-skipped": delegate(core.digest(pair), ["future-pair"], "pair-agent", ["ask", "spend"], limit), "revocation-of-a-later-sequence": sign(dict(stop, identity_sequence="1"), "caller-next"),
+        "acceptance-same-quote-second-digest": accept(operation_key=second_key, quote_digest=core.digest(quote, SECOND)), "close-second-digest": shut("2026-12-22T10:01:30Z", acceptance_digest=core.digest(acceptance, SECOND)),
+        "answer-kept-apart-gift": answer_to(apart, **strange), "receipt-by-keeper-gift": bank_receipt(2, 2000000, 0, 0, set_apart, **strange), "receipt-by-keeper-above-the-answer": bank_receipt(2, 2000000, 0, 0, set_apart, answer_digest=core.digest(lower)),
+        "operation-accepted-with-an-answer": operation("accepted", 1, answer_digest=core.digest(answer)), "open-list-of-others": reply_list(operations=[dict(row(acceptance), provider=author, record_keeper=bank)]),
+        "open-list-two-revocations": reply_list(revocations=sorted([core.digest(stop_before), core.digest(stop_agent)])),
         "asker": delegate(me, "caller-root", "caller-asker", ["ask"]), "no-limits": delegate(me, "caller-root", "caller-free", ["ask", "spend"]),
         "only-the-bank": delegate(me, "caller-root", "caller-bank", ["ask", "spend"], allow(2500000, 20000000, bank)),
         "less-here": delegate(me, "caller-root", "caller-less", ["ask", "spend"], allow(2500000, 20000000) + allow(1999999, 20000000, them)),
@@ -564,11 +779,13 @@ def exchange():
         "quote-mixes-two-ways": other_quote("mixed ways", **by_bank, request_digest=core.digest(three_ways)),
         "quote": quote, "quote-free": free, "quote-2": second, "quote-for-source": for_author, "quote-kept-apart": kept_apart,
         "acceptance": acceptance, "acceptance-generous": generous, "acceptance-kept-apart": apart, "acceptance-kept-apart-changed": accept(quote_digest=core.digest(kept_apart), max_total=money(2000001)),
+        "quote-kept-apart-too": kept_too, "acceptance-kept-apart-too": accept(quote_digest=core.digest(kept_too), max_total=money(2100000), operation_key=second_key),
         "acceptance-kept-apart-2": accept(quote_digest=core.digest(kept_apart), max_total=money(2100000), operation_key=second_key), "answer": answer,
         "quote-kept-apart-gift": with_gift, "acceptance-kept-apart-gift": accept(quote_digest=core.digest(with_gift)), "table": order, "quote-table": for_order, "acceptance-table": ordered,
         "table-2": sign(dict(order, order_id=ident("order 2")), "provider-desk"), "table-elsewhere": order_elsewhere, "quote-table-elsewhere": for_order_elsewhere, "acceptance-table-elsewhere": accept(operation_key=second_key, quote_digest=core.digest(for_order_elsewhere)),
         "answer-kept-apart": answer_to(apart), "answer-kept-apart-lower": lower, "answer-kept-apart-nothing": asks_for(0, 0), "answer-kept-apart-above": asks_for(1700001, 0), "answer-kept-apart-short": asks_for(1700000),
-        "bank-lookup": ask_bank("2026-12-22T10:02:00Z"), "bank-lookup-by-provider": ask_bank("2026-12-22T10:02:00Z", "provider-root", caller=them), "bank-lookup-by-source": ask_bank("2026-12-22T10:02:00Z", "source-root", caller=author),
+        "bank-lookup": ask_bank("2026-12-22T10:02:00Z"), "bank-lookup-by-provider": ask_bank("2026-12-22T10:02:00Z", "provider-root", caller=them), "bank-lookup-at-the-end": ask_bank("2026-12-22T10:15:20Z"),
+        **{"bank-lookup-by-provider-" + time: ask_bank("2026-12-22T" + time + "Z", "provider-root", caller=them) for time in ("10:15:19", "10:15:20", "11:25:19", "11:25:20")}, "bank-lookup-by-source": ask_bank("2026-12-22T10:02:00Z", "source-root", caller=author),
         "bank-lookup-of-table-by-source": ask_table("source-root", author, ordered), "bank-lookup-of-table-by-arbiter": ask_table(["pair-1", "pair-2"], core.digest(pair), ordered),
         "table-seen": order_seen, "quote-table-seen": for_order_seen, "acceptance-table-seen": ordered_seen, "bank-lookup-of-table-by-witness": ask_table("mover-1", witness, ordered_seen),
         "quote-table-full": full, "quote-table-too-full": too_full, "acceptance-table-full": accept(operation_key=second_key, quote_digest=core.digest(full)), "acceptance-table-too-full": accept(operation_key=second_key, quote_digest=core.digest(too_full)),
@@ -601,6 +818,8 @@ def exchange():
         "quote-unknown-role": other_quote("q9", terms=terms(payees=[{"identity": them, "role": "urn:example:friend/1", "amount": "2000000"}])),
         "quote-wrong-keeper": other_quote("q10", record_keeper=bank), "quote-other-exponent": other_quote("q11", price=money(2000000, exponent=2)),
         "quote-unknown-asset": other_quote("q12", price=money(2000000, asset="fiat:XXX")),
+        "quote-kept-by-the-caller": other_quote("q13", rail="clearing", record_keeper=me), "quote-kept-by-the-provider": other_quote("q14", rail="clearing"),
+        "answer-generous-nothing": asks_for(0, 0, taken=generous), "acceptance-by-new-key": accept("caller-next"),
         "lookup-10:01": look("2026-12-22T10:01:00Z"), "lookup-10:02": look("2026-12-22T10:02:00Z"), "lookup-10:10:29": look("2026-12-22T10:10:29Z"), "lookup-10:10:30": look("2026-12-22T10:10:30Z"),
         "lookup-other-digest": look("2026-12-22T10:02:00Z", acceptance_digest=core.digest(quote)), "lookup-by-source": look("2026-12-22T10:02:00Z", signer="source-root", caller=author),
         "open-10:02": listing("2026-12-22T10:02:00Z"), "open-10:03": listing("2026-12-22T10:03:00Z"), "open-after-first": listing("2026-12-22T10:04:00Z", after=core.digest(low)), "open-last-day": listing("2027-01-21T10:00:59Z"), "open-day-after": listing("2027-01-21T10:01:00Z"), "open-too-old": listing("2027-01-21T10:01:00Z"), "open-by-agent": listing("2026-12-22T10:01:00Z", "caller-agent"),
@@ -615,15 +834,20 @@ def exchange():
         "open-list-old-operation": reply_list("2026-12-22T10:04:00Z", operations=[row(low), row(high)], other=others[1:]), "open-list-old-debt": reply_list("2026-12-22T10:04:00Z", operations=[row(high)], other=others),
         "lookup-10:02:30": look("2026-12-22T10:02:30Z"), "lookup-of-mine-by-source": look("2026-12-22T10:02:30Z", signer="source-root", caller=author), "lookup-with-the-late-copy": look("2027-03-22T10:02:01Z", nonce=ident("late copy")),
         "quote-new": new_quote, "quote-new-free": new_free, "acceptance-new": accept_later(new_quote, "operation 3"), "acceptance-new-free": accept_later(new_free, "operation 4", "caller-free", max_total=money(0)),
+        "answer-in-the-last-second": answer_to(issued_at="2026-12-22T10:10:29Z"), "answer-too-late": answer_to(issued_at="2026-12-22T10:10:30Z"),
+        "answer-too-late-for-nothing": answer_to(issued_at="2026-12-22T10:10:30Z", extensions={"charge/1": ["0", "0"]}, critical_extensions=["charge/1"]),
         "answer-lower": asks_for(1700000, 0, taken=acceptance), "answer-above": asks_for(1700001, 0, taken=acceptance),
         "lookup-90-days-less": look("2027-03-22T10:01:59Z"), "lookup-90-days": look("2027-03-22T10:02:00Z"), "lookup-90-days-more": look("2027-03-22T10:02:01Z"),
         "close": shut("2026-12-22T10:01:30Z"), "close-other-digest": shut("2026-12-22T10:01:30Z", acceptance_digest=core.digest(quote)),
         "answer-by-source": answer_to(signer="source-root", issuer=author), "answer-to-source": answer_to(audience=author), "answer-to-another-acceptance": answer_to(generous),
-        "operation-accepted": operation("accepted", 1), "operation-ready": operation("ready", 2, **done), "operation-failed": operation("failed", 2, receipt_digest=core.digest(nothing), code="NOT_DELIVERED_IN_TIME"),
+        "operation-first": operation("accepted", 1, recorded_at="2026-12-22T10:00:30Z"), "operation-accepted": operation("accepted", 1), "operation-ready": operation("ready", 2, **done), "operation-failed": operation("failed", 2, receipt_digest=core.digest(nothing), code="NOT_DELIVERED_IN_TIME"),
         "operation-refused": operation("refused", 1, code="CLOSED_BY_CALLER"), "operation-refused-by-source": operation("refused", 1, signer="source-root", issuer=author),
         "operation-refused-other": operation("refused", 1, taken=generous), "operation-ready-no-answer": operation("ready", 2, receipt_digest=core.digest(paid)),
         "operation-failed-no-receipt": operation("failed", 2), "operation-failed-kept-apart": operation("failed", 2, taken=apart), "operation-ready-no-receipt": operation("ready", 2, answer_digest=core.digest(answer)), "operation-accepted-with-code": operation("accepted", 1, code="NO_CAPACITY"),
-        "operation-free-ready": operation("ready", 2, taken=accept_free, answer_digest=core.digest(answer)),
+        "operation-free-ready": operation("ready", 2, taken=accept_free, answer_digest=core.digest(answer)), "lookup-free": look("2026-12-22T10:02:30Z", acceptance_digest=core.digest(accept_free)),
+        "operation-ready-after-the-refund": operation("ready", 3, answer_digest=core.digest(answer), receipt_digest=core.digest(returned)),
+        "operation-accepted-kept-apart": operation("accepted", 1, taken=apart), "lookup-kept-apart": look("2026-12-22T10:02:30Z", acceptance_digest=core.digest(apart)),
+        "receipt-by-keeper-paid": bank_paid, "receipt-by-keeper-refunded": bank_receipt(3, 2000000, 500000, 0, bank_paid, status="settled"),
         "refused-by-provider": operation("refused", 1, taken=apart), "refused-by-keeper": operation("refused", 1, taken=apart, signer="keeper-root", issuer=bank),
         "receipt-nothing": nothing, "receipt-open": receipt(1, 0, 0, 2000000), "receipt-half": receipt(1, 1000000, 200000, 1000000), "receipt-generous": receipt(1, 2000000, 0, 0, taken=generous),
         "receipt-too-much": receipt(1, 2000000, 0, 1), "receipt-returned-too-much": receipt(1, 1000000, 1000001, 0), "receipt-stranger": receipt(1, 0, 0, 0, signer="source-root", issuer=author),
@@ -652,6 +876,7 @@ def exchange():
     show = lambda **changes: sign(dict(manifest, **changes), "provider-desk")
     records.update({"manifest": show(), "manifest-6": show(revision="6"), "manifest-7-other": show(services=[]), "manifest-8": show(revision="8"), "manifest-now": show(revision=str(core.seconds(manifest["issued_at"]))), "manifest-ahead": show(revision=str(core.seconds(manifest["issued_at"]) + 1)), "manifest-other-issuer": show(issuer=author), "manifest-without-a-price": show(payment=[{"rail": "none", "record_keeper": them}], services=manifest["services"][:1]),
                     "manifest-no-identity-0": sign(dict(manifest, issuer=me, identity_records=[records["caller-1"]], delegations=[]), "caller-next"),
+                    "manifest-service-twice": show(services=[manifest["services"][0]] * 2), "manifest-asset-twice": show(assets=[manifest["assets"][0], dict(manifest["assets"][0], exponent=2)]),
                     "manifest-small-limit": show(limits=dict(manifest["limits"], max_body_bytes="1048575")), "manifest-revoked-key": show(revocations=[ended]),
                     "manifest-records-lost": show(revision="8", issued_at="2026-12-22T10:02:00Z", extensions={"records-lost/1": "2026-12-22T10:00:00Z"})})
     settle()
@@ -662,7 +887,8 @@ def exchange():
     show = lambda name, rules, expect, record, at=noon, **more: case(name, rules, expect, manifest=record, at=at, **more)
     state = {"identity": them, "sequence": "0"}
     write("manifests", "A manifest and the time. held is the manifest of this issuer that the receiver verified before.", [
-        show("manifest", ["WIR-025"], state, "manifest"), show("newer-revision", ["WIR-025"], state, "manifest-8", held="manifest"), show("same-manifest-again", ["WIR-025"], state, "manifest", held="manifest"),
+        show("manifest", ["WIR-025", "WIR-026"], state, "manifest"), show("one-service-twice", ["WIR-025"], refused("MALFORMED"), "manifest-service-twice"), show("one-asset-twice", ["WIR-025"], refused("MALFORMED"), "manifest-asset-twice"),
+        show("newer-revision", ["WIR-025"], state, "manifest-8", held="manifest"), show("same-manifest-again", ["WIR-025"], state, "manifest", held="manifest"),
         show("highest-revision", ["WIR-025"], state, "manifest-now"), show("revision-ahead-of-the-clock", ["WIR-025"], refused("MALFORMED"), "manifest-ahead"),
         show("terms-of-the-balance-are-missing", ["WIR-025"], state, "manifest-7-other"),
         show("older-revision", ["WIR-025"], refused("NOT_CURRENT"), "manifest-6", held="manifest"), show("same-revision-other-content", ["WIR-025"], refused("NOT_CURRENT"), "manifest-7-other", held="manifest"),
@@ -685,14 +911,16 @@ def exchange():
         need("free-service-and-another-way-to-pay", ["WIR-028"], GOOD, "request-pays-by-another-bank", free=True), need("provider-without-any-price", ["WIR-025", "WIR-028"], GOOD, "request-pays-by-bank", manifest="manifest-without-a-price"),
     ], records)
 
-    def signer(name, rules, expect, record, kind="wwap.acceptance", at=noon, chain=("caller",), by=("agent",), stopped=(), held=None):
-        more = {"held": held} if held else {}
+    def signer(name, rules, expect, record, kind="wwap.acceptance", at=noon, chain=("caller",), by=("agent",), stopped=(), held=None, seen=None, noted=None):
+        more = {**({"held": held} if held else {}), **({"seen": list(seen)} if seen else {}), **({"noted": noted} if noted else {})}
         return case(name, rules, expect, record=record, expected_type=kind, at=at,
                     evidence={"identity_records": list(chain), "delegations": list(by), "revocations": list(stopped)}, **more)
 
     served = {"chain": ("provider",), "by": ("desk",)}
     moved = ("caller", "caller-1")
-    write("signers", "One record, the evidence sent with it and the time. held is what the receiver had verified before. The result says whether the signer may make this statement.", [
+    after = lambda name, expect, *seen, record="acceptance-root", kind="wwap.acceptance", chain=("caller",): signer(name, ["WIR-019"], expect, record, kind, chain=(), by=(), held={"identity_records": list(chain)}, seen=seen)
+    write("signers", "One record, the evidence sent with it and the time. held is what the receiver had verified before. seen lists later identity records that arrived before this record, each in a message of its own, whatever became of it. noted says that the receiver had recorded the digest of this record of the group while this identity_sequence was the newest. "
+          "The result says whether the signer may make this statement. The period of the record itself is not checked in this step.", [
         signer("request-by-agent", ["WIR-022"], GOOD, "request", "wwap.request"), signer("quote-by-provider", ["WIR-022"], GOOD, "quote", "wwap.quote", **served),
         signer("answer-by-provider", ["WIR-022"], GOOD, "answer", "wwap.answer", **served), signer("receipt-by-provider", ["WIR-022"], GOOD, "receipt", "wwap.receipt", **served),
         signer("acceptance-by-agent", ["WIR-022"], GOOD, "acceptance"), signer("acceptance-by-identity-key", ["WIR-016"], GOOD, "acceptance-root", by=()),
@@ -717,15 +945,30 @@ def exchange():
         signer("delegation-of-another-identity", ["WIR-016"], unsigned, "acceptance-by-agent-of-source", chain=("caller", "source"), by=("source-agent",)),
         signer("before-the-change-to-an-unknown-suite", ["WIR-019"], GOOD, "lookup-mover", "wwap.lookup", chain=("mover",), by=()),
         signer("after-the-change-to-an-unknown-suite", ["WIR-019"], refused("UNSUPPORTED_SUITE"), "lookup-mover", "wwap.lookup", chain=("mover",), by=(), held={"identity_records": ["mover", "mover-1"]}),
+        after("before-any-change", GOOD), after("after-a-change-with-an-unknown-critical-extension", refused("UNSUPPORTED_CRITICAL"), "caller-1-unknown-extension"), after("after-a-change-in-an-unknown-version", refused("UNSUPPORTED_RECORD"), "caller-1-version-2"),
+        after("after-a-change-with-an-unknown-digest", refused("UNSUPPORTED_SUITE"), "caller-1-unknown-digest"), after("unknown-version-without-the-earlier-keys-ends-nothing", GOOD, "caller-1-version-2-by-new-keys"),
+        after("keys-without-a-commitment-end-nothing", GOOD, "caller-1-thief-with-an-unknown-extension"), after("new-key-after-a-record-that-can-be-read", GOOD, "caller-1-unknown-extension", "caller-1", record="open-by-new-key", kind="wwap.open-operations"),
+        after("before-a-change-that-earlier-keys-of-an-unknown-suite-signed", GOOD, record="lookup-trio", kind="wwap.lookup", chain=("trio",)),
+        after("after-a-change-that-earlier-keys-of-an-unknown-suite-signed", refused("UNSUPPORTED_SUITE"), "trio-1", record="lookup-trio", kind="wwap.lookup", chain=("trio",)),
+        signer("first-identity-record-twice", ["WIR-024"], refused("MALFORMED"), "acceptance", chain=("caller", "caller")), signer("later-identity-record-twice", ["WIR-024"], refused("MALFORMED"), "acceptance-by-new-key", chain=(*moved, "caller-1"), by=()),
+        signer("identity-records-out-of-order", ["WIR-024"], refused("MALFORMED"), "acceptance", chain=("caller-1", "caller")), signer("identity-records-that-do-not-stand-together", ["WIR-024"], refused("MALFORMED"), "acceptance", chain=("caller", "provider", "caller-1")),
+        signer("fork-of-the-signer", ["WIR-020", "WIR-024"], refused("IDENTITY_FORKED"), "acceptance", chain=("caller", "caller-1", "caller-1-keeps-agent")),
+        signer("fork-of-somebody-else", ["WIR-020", "WIR-024"], GOOD, "quote", "wwap.quote", chain=("caller", "caller-1", "caller-1-keeps-agent", "provider"), by=("desk",)),
+        signer("delegation-names-a-later-identity-record", ["WIR-022"], bad, "acceptance", by=("agent-later",)), signer("revocation-names-a-later-identity-record", ["WIR-022", "WIR-023"], bad, "acceptance", stopped=("revocation-of-a-later-sequence",)),
+        signer("skipped-signature-that-could-not-reach-the-threshold", ["WIR-016"], unsigned, "pair-acceptance-agent", chain=("pair",), by=("pair-agent-skipped",)),
+        signer("purpose-that-the-receiver-does-not-know", ["WIR-022", "WIR-048"], GOOD, "lookup-by-painter", "wwap.lookup", by=("painter",)),
         signer("revocation-by-working-key", ["WIR-022"], unsigned, "acceptance", stopped=("revocation-by-agent",)),
         signer("newer-identity-record", ["WIR-023"], no, "acceptance", chain=moved), signer("newer-identity-record-held-but-not-sent", ["WIR-021", "WIR-024"], no, "acceptance", held={"identity_records": list(moved)}),
-        signer("replaced-identity-key", ["WIR-021"], unsigned, "acceptance-root", chain=moved, by=()), signer("delegation-kept", ["WIR-023"], GOOD, "acceptance", chain=("caller", "caller-1-keeps-agent")),
+        signer("replaced-identity-key", ["WIR-021"], unsigned, "acceptance-root", chain=moved, by=()),
+        signer("noted-while-the-replaced-key-was-current", ["WIR-021"], GOOD, "acceptance-root", chain=moved, by=(), noted={"record": "acceptance-root", "identity_sequence": "0"}),
+        signer("another-record-was-noted-while-the-key-was-current", ["WIR-021"], unsigned, "acceptance-root", chain=moved, by=(), noted={"record": "acceptance-2", "identity_sequence": "0"}), signer("delegation-kept", ["WIR-023"], GOOD, "acceptance", chain=("caller", "caller-1-keeps-agent")),
         signer("kept-delegation-revoked-by-replaced-keys", ["WIR-023"], no, "acceptance", chain=("caller", "caller-1-keeps-agent"), stopped=("revocation",), at="2026-12-22T12:00:00Z"),
         signer("same-delegation-id-is-not-enough", ["WIR-023"], no, "acceptance", chain=("caller", "caller-1-keeps-thief")),
         signer("question-for-open-operations", ["WIR-055"], GOOD, "open-10:02", "wwap.open-operations", by=()), signer("open-operations-by-a-key-without-recover", ["WIR-022", "WIR-055"], no, "open-by-agent", "wwap.open-operations"),
         signer("open-operations-by-a-recovery-key", ["WIR-022", "WIR-055"], GOOD, "open-by-rescuer", "wwap.open-operations", by=("rescuer",)), signer("recovery-key-cannot-spend", ["WIR-022"], no, "acceptance-by-rescuer", by=("rescuer",)),
         signer("list-of-open-operations", ["WIR-055"], GOOD, "open-list", "wwap.open-operations-list", **served),
         signer("another-record-type", ["WIR-011"], bad, "lookup-10:01"),
+        signer("same-acceptance-signed-again-with-new-keys", ["WIR-038"], GOOD, "acceptance-by-new-key", chain=moved, by=()),
     ], records)
 
     assets = [{"asset_id": "fiat:EUR", "exponent": 6}]
@@ -738,7 +981,8 @@ def exchange():
         q("quote-for-another-request", ["WIR-050"], bad, "quote-other-request"), q("requested-right-missing", ["WIR-030"], bad, "quote-missing-right"),
         q("payees-do-not-add-up", ["WIR-030"], bad, "quote-payees"), q("required-profile-dropped", ["WIR-027"], refused("UNSUPPORTED_PROFILE"), "quote-dropped-profile"),
         q("profile-added", ["WIR-027"], refused("UNSUPPORTED_PROFILE"), "quote-added-profile"), q("price-without-payment-method", ["WIR-029"], bad, "quote-free-with-price"),
-        q("record-keeper-does-not-fit-the-rail", ["WIR-029"], bad, "quote-wrong-keeper"), q("unknown-rail", ["WIR-048"], refused("UNSUPPORTED_CRITICAL"), "quote-unknown-rail"),
+        q("record-keeper-does-not-fit-the-rail", ["WIR-029"], bad, "quote-wrong-keeper"), q("caller-is-its-own-record-keeper", ["WIR-029"], bad, "quote-kept-by-the-caller"),
+        q("provider-is-the-record-keeper-of-a-clearing-rail", ["WIR-029"], bad, "quote-kept-by-the-provider"), q("unknown-rail", ["WIR-048"], refused("UNSUPPORTED_CRITICAL"), "quote-unknown-rail"),
         q("unknown-refund-rule", ["WIR-048"], refused("UNSUPPORTED_CRITICAL"), "quote-unknown-refund"), q("unknown-payee-role", ["WIR-048"], refused("UNSUPPORTED_CRITICAL"), "quote-unknown-role"),
         q("another-exponent", ["WIR-007"], refused("ASSET_MISMATCH"), "quote-other-exponent"), q("asset-not-in-the-manifest", ["WIR-007"], refused("ASSET_MISMATCH"), "quote-unknown-asset"),
         q("a-way-to-pay-that-the-request-names", ["WIR-029"], GOOD, "quote-by-bank", request="request-pays-by-bank"), q("a-way-to-pay-that-the-request-does-not-name", ["WIR-029", "WIR-050"], bad, "quote-not-by-bank", request="request-pays-by-bank"),
@@ -747,16 +991,26 @@ def exchange():
     ], records)
 
     r = lambda name, rules, expect, record, kind, **more: case(name, rules, expect, quote="quote", acceptance=more.pop("to", "acceptance"), record=record, expected_type="wwap." + kind, **more)
+    late = lambda name, proven: r(name, ["WIR-034"], {"accepted": True, "late_charge": proven}, name, "answer", first="operation-first")
     at_bank = lambda *given: dict(r(*given, to="acceptance-kept-apart"), quote="quote-kept-apart")
-    write("replies", "A caller compares one record of the reply with its stored quote and acceptance. content holds the answer bytes. The signatures were checked before this step.", [
+    counts = lambda name, expect, record, *beside, by=at_bank: dict(by(name, ["WIR-050"], {"accepted": True, "counts": expect}, record, "answer"), beside=list(beside))
+    write("replies", "A caller compares one record of the reply with its stored quote and acceptance. content holds the answer bytes, and answer the one that the caller holds beside a receipt. With beside, counts says whether these records of the same purchase make the answer count. With first, the first record of the operation, late_charge says whether the two prove that the provider asks for money after its delivery time. The signatures were checked before this step.", [
         r("answer", ["WIR-050"], GOOD, "answer", "answer", content=text.hex()), r("answer-bytes-changed", ["WIR-050"], bad, "answer", "answer", content=(text[:-1] + b"!").hex()),
         r("answer-bytes-missing", ["WIR-050"], bad, "answer", "answer", content=text[:-1].hex()), r("answer-by-someone-else", ["WIR-050"], bad, "answer-by-source", "answer"),
         r("answer-for-someone-else", ["WIR-050"], bad, "answer-to-source", "answer"), r("answer-to-another-acceptance", ["WIR-050"], bad, "answer-to-another-acceptance", "answer"),
+        counts("answer-beside-the-operation-that-names-it", True, "answer", "operation-ready", by=r), counts("answer-beside-an-operation-that-is-not-ready", False, "answer", "operation-accepted", by=r), counts("answer-alone", False, "answer", by=r),
+        counts("answer-beside-the-receipt-that-names-it", True, "answer-kept-apart-lower", "receipt-by-keeper-lower"), counts("answer-beside-the-receipt-for-another-answer", False, "answer-kept-apart", "receipt-by-keeper-lower"),
+        counts("answer-beside-a-receipt-without-a-charge", False, "answer-kept-apart", "receipt-by-keeper"),
+        late("answer-in-the-last-second", False), late("answer-too-late", True), late("answer-too-late-for-nothing", False),
         r("operation-accepted", ["WIR-034"], GOOD, "operation-accepted", "operation"), r("operation-ready", ["WIR-034"], GOOD, "operation-ready", "operation"), r("operation-failed", ["WIR-034"], GOOD, "operation-failed", "operation"),
         r("failed-without-receipt", ["WIR-034"], bad, "operation-failed-no-receipt", "operation"),
         at_bank("failed-without-receipt-and-the-answer-was-never-sent", ["WIR-034"], GOOD, "operation-failed-kept-apart", "operation"),
         at_bank("answer-with-a-lower-charge", ["WIR-041"], GOOD, "answer-kept-apart-lower", "answer"), at_bank("answer-that-charges-a-payee-too-much", ["WIR-041"], bad, "answer-kept-apart-above", "answer"),
         at_bank("answer-that-leaves-out-a-payee", ["WIR-041"], bad, "answer-kept-apart-short", "answer"), at_bank("receipt-with-a-lower-charge", ["WIR-036", "WIR-041"], GOOD, "receipt-by-keeper-lower", "receipt"),
+        dict(at_bank("receipt-with-the-charge-of-the-answer", ["WIR-041"], GOOD, "receipt-by-keeper-lower", "receipt"), answer="answer-kept-apart-lower"),
+        dict(at_bank("receipt-with-more-than-the-answer-states", ["WIR-041"], bad, "receipt-by-keeper-above-the-answer", "receipt"), answer="answer-kept-apart-lower"),
+        at_bank("receipt-with-an-unknown-critical-extension", ["WIR-005", "WIR-027"], refused("UNSUPPORTED_CRITICAL"), "receipt-by-keeper-gift", "receipt"),
+        r("accepted-with-an-answer", ["WIR-034"], bad, "operation-accepted-with-an-answer", "operation"),
         at_bank("receipt-with-a-new-delivery-time", ["WIR-036", "WIR-057"], GOOD, "receipt-by-keeper-after-a-pause", "receipt"),
         r("ready-without-answer", ["WIR-034"], bad, "operation-ready-no-answer", "operation"), r("ready-without-receipt", ["WIR-034"], bad, "operation-ready-no-receipt", "operation"), r("accepted-with-error-code", ["WIR-034"], bad, "operation-accepted-with-code", "operation"),
         r("receipt", ["WIR-036"], GOOD, "receipt", "receipt"), r("corrected-receipt", ["WIR-036"], GOOD, "receipt-2", "receipt"), r("part-charged-part-open", ["WIR-036"], GOOD, "receipt-half", "receipt"),
@@ -773,6 +1027,8 @@ def exchange():
           "Before that the caller buys no replacement. ask_after is the digest for the next question when the list was cut. The signatures were checked before this step.", [
         has("list", learned(), "open-list"), has("revocation-not-applied", learned(False), "open-list", revocations=["revocation"]), has("revocation-applied", learned(), "open-list-revoked-at-10:01", revocations=["revocation-at-10:01"]),
         has("revocation-from-the-instant-of-the-list", learned(), "open-list-revoked-at-10:02", revocations=["revocation-at-10:02"]), has("revocation-still-to-come", learned(False), "open-list-revoked", revocations=["revocation"]),
+        has("unrelated-revocation-still-to-come", learned(), "open-list-two-revocations", revocations=["revocation-at-10:01"]), has("one-of-two-revocations-still-to-come", learned(False), "open-list-two-revocations", revocations=["revocation-at-10:01", "revocation"]),
+        has("operation-of-others", bad, "open-list-of-others"),
         has("new-keys-not-applied", learned(False), "open-list", sequence="1"), has("new-keys-applied", learned(), "open-list-new-keys", sequence="1"),
         has("answer-to-another-question", bad, "open-list-other-nonce"), has("list-by-someone-else", bad, "open-list-by-source"), has("list-for-someone-else", bad, "open-list-to-source"),
         has("list-was-cut", learned(ask_after=core.digest(low)), "open-list-cut"), has("list-was-cut-after-a-debt", learned(ask_after=others[1]["digest"]), "open-list-cut-after-other"),
@@ -782,8 +1038,10 @@ def exchange():
     step = lambda op, expect, at, **more: {"do": op, **more, "at": at, "expect": expect}
     take = lambda record, expect, at="2026-12-22T10:00:30Z", by="agent": step("accept", expect, at, acceptance=record, delegation=by)
     is_ = lambda state: {"state": state}
-    run = lambda name, rules, *steps, **more: {"id": name, "requirements": rules, "quotes": more.get("quotes", ["quote"]), "balance": more.get("balance", "10000000"), **({"other": more["other"]} if "other" in more else {}), "steps": list(steps)}
+    run = lambda name, rules, *steps, **more: {"id": name, "requirements": rules, "quotes": more.get("quotes", ["quote"]), "balance": more.get("balance", "10000000"), **{k: more[k] for k in ("other", "payments", "algorithms") if k in more}, "steps": list(steps)}
     finish = lambda state, expect=None, at=noon, **more: step("finish", expect or is_(state), at, state=state, **more)
+    store = lambda time, expect, **more: step("store", expect, "2026-12-22T" + time + "Z", **more)
+    last_day = lambda balance: step("open_operations", shown(finished, balance=balance), "2027-01-21T10:00:59Z", record="open-last-day")
     find = lambda record, expect, at=None: step("lookup", expect, at or "2026-12-22T" + (record[7:] if len(record) > 13 else record[7:] + ":00") + "Z", record=record)
     done = take("acceptance", is_("accepted"))
     close = lambda expect, at="2026-12-22T10:01:30Z", record="close": step("close", expect, at, record=record)
@@ -797,10 +1055,22 @@ def exchange():
     two_open = shown(one_row, second_row, balance=6000000)
     lose = lambda *keep, count=0, at="2026-12-22T10:01:10Z": step("restore", {"operations": count}, at, keep=list(keep))
     publish = step("announce", {"operations": 0}, "2026-12-22T10:02:00Z", record="manifest-records-lost")
-    show_again = lambda at, lookup, expect=is_("ready"): step("give_back", expect, at, record="operation-ready", lookup=lookup)
-    write("operations", "Messages in the order in which one provider decides them. The provider is the record keeper, and balance is what the caller has there. "
+    show_again = lambda at, lookup, expect=is_("ready"), **more: step("give_back", expect, at, record="operation-ready", lookup=lookup, **(more or {"receipt": "receipt"}))
+    day = lambda time: "2026-12-22T" + time + "Z"
+    back_up, come_back, says_so = step("back_up", {"operations": 1}, day("10:01:02")), step("restore", {"operations": 1}, day("10:01:10")), dict(publish, expect={"operations": 1})
+    bring = lambda record, lookup, expect, **more: step("give_back", expect, day("10:02:30"), record=record, lookup=lookup, **more)
+    refund = lambda expect, time, **more: step("refund", expect if "error" in expect else {"returns": expect["returns"]}, day(time), amount="500000", **more)
+    back, no_more = {"returns": "500000"}, {"returns": "0"}
+    shows = lambda name, record, time: step("show_receipt", {"receipt": core.digest(records[name])}, day(time), record=record)
+    apart_too, elsewhere = {"of": "acceptance-kept-apart"}, {"quotes": ["quote-kept-apart"]}
+    refused_there = lambda expect, time, **more: step("charge_refused", expect if isinstance(expect, dict) else is_(expect), day(time), **apart_too, **more)
+    booked = [{"digest": core.raw_digest(b"payment 1"), "amount": money(300000), "booked_at": "2026-12-22T10:01:00Z"}]
+    write("operations", "Messages in the order in which one provider decides them. The provider is the record keeper, unless the quote names another one, and balance is what the caller has there. "
           "Each step starts from the state that the steps before it left. The signatures were checked before this step, and delegation is null for a signature with an identity key. "
-          "other has the rows for everything else that the provider holds for the caller. Their digests stand for records that are not shown.", [
+          "state is the one that a signed record of the provider would give at this instant. store and finish are steps of the provider itself, and an error there means that it must not take this step. "
+          "operations after a pause, a loss or a rebuild is the number of operations that the provider holds. "
+          "other has the rows for everything else that the provider holds for the caller, and payments the payments of the caller that it booked. Their digests stand for records that are not shown. "
+          "algorithms names the digest algorithms that the provider implements, and is left out when it is shake256-512 alone.", [
         run("accept-then-lookup", ["WIR-033", "WIR-038"], done, finish("ready"), find("lookup-10:01", is_("ready"))),
         run("same-acceptance-twice", ["WIR-033"], done, done), run("repeat-after-expiry", ["WIR-033"], done, take("acceptance", is_("accepted"), "2026-12-22T10:05:20Z")),
         run("same-key-other-bytes", ["WIR-033"], done, take("acceptance-changed", conflict)),
@@ -808,6 +1078,7 @@ def exchange():
         run("acceptance-longer-than-the-quote", ["WIR-031"], take("acceptance-longer-than-quote", bad)),
         run("correct-after-a-failed-check", ["WIR-033"], take("acceptance-low", refused("LIMIT_TOO_LOW")), find("lookup-10:01", missing), done),
         run("one-quote-two-keys", ["WIR-033"], done, take("acceptance-same-quote", conflict)), run("quote-free-again-after-a-refusal", ["WIR-033"], close(is_("refused")), take("acceptance-same-quote", is_("accepted"), noon)),
+        run("one-quote-under-two-digests", ["WIR-013", "WIR-033"], done, take("acceptance-same-quote-second-digest", conflict), **BOTH), run("close-names-the-acceptance-by-its-second-digest", ["WIR-013", "WIR-040"], done, close(is_("accepted"), record="close-second-digest"), **BOTH),
         run("one-key-two-callers", ["WIR-033"], done, take("acceptance-by-source", is_("accepted"), by=None), quotes=["quote", "quote-for-source"]),
         run("acceptance-of-another-callers-quote", ["WIR-031"], take("acceptance-other-caller", bad, by=None)), run("lookup-by-another-caller", ["WIR-038"], done, find("lookup-by-source", missing, "2026-12-22T10:02:00Z")),
         run("lookup-before-delivery", ["WIR-039"], find("lookup-10:01", missing), take("acceptance", is_("accepted"), noon)),
@@ -820,6 +1091,13 @@ def exchange():
         run("lookup-301-seconds-early", ["WIR-038"], done, find("lookup-10:10:29", stale, "2026-12-22T10:05:28Z")),
         run("not-delivered-in-time", ["WIR-034"], done, find("lookup-10:10:29", is_("accepted")), find("lookup-10:10:30", is_("failed")), finish("ready", bad, "2026-12-22T10:10:31Z")),
         run("open-charge-is-not-a-failure", ["WIR-034"], done, finish("unknown"), find("lookup-10:10:30", is_("unknown")), finish("failed", at="2026-12-22T10:20:00Z")),
+        run("answer-stored-in-time-and-charged-later", ["WIR-034"], done, store("10:10:29", is_("accepted")), find("lookup-10:10:30", is_("accepted")), finish("ready", at="2026-12-22T10:20:00Z"), last_day(8000000)),
+        run("answer-stored-at-the-end-of-the-time", ["WIR-034"], done, store("10:10:30", is_("failed")), finish("ready", bad, "2026-12-22T10:10:31Z")),
+        run("answer-stored-too-late-under-another-record-keeper", ["WIR-034", "WIR-057"], take("acceptance-kept-apart", is_("accepted")), step("pause", {"operations": 1}, "2026-12-22T10:09:00Z", begins="2026-12-22T10:02:00Z"),
+            store("10:10:30", is_("failed"), of="acceptance-kept-apart"), finish("ready", bad, "2026-12-22T10:10:31Z", of="acceptance-kept-apart"), quotes=["quote-kept-apart"]),
+        run("effect-known-after-the-end-of-the-time", ["WIR-034"], done, finish("unknown"), store("10:10:30", is_("unknown")), finish("ready", no, "2026-12-22T10:20:00Z"), finish("ready", at="2026-12-22T10:20:00Z", answer="answer-too-late-for-nothing"), last_day(10000000)),
+        run("effect-unknown-after-the-end-of-the-time-frees-the-amount", ["WIR-034"], done, finish("unknown"), step("open_operations", shown(row(acceptance, "unknown", 0), balance=10000000), "2027-01-21T10:00:59Z", record="open-last-day")),
+        run("effect-unknown-and-the-answer-in-time", ["WIR-034"], done, finish("unknown"), store("10:10:29", is_("unknown")), finish("ready", at="2026-12-22T10:20:00Z"), last_day(8000000)),
         run("unknown-then-ready", ["WIR-034"], done, finish("unknown"), finish("ready")), run("unknown-does-not-go-back", ["WIR-034"], done, finish("unknown"), finish("accepted", bad)),
         run("ready-is-final", ["WIR-034"], done, finish("ready"), finish("failed", bad), finish("unknown", bad)), run("failed-is-final", ["WIR-034"], done, finish("failed"), finish("ready", bad)),
         run("refused-is-final", ["WIR-034"], close(is_("refused")), finish("ready", bad)),
@@ -842,10 +1120,17 @@ def exchange():
         run("list-after-a-change-of-keys", ["WIR-055"], done, asked("open-10:02", shown(one_row, balance=8000000, revocations=["revocation"]), evidence=["revocation"]),
             asked("open-by-new-key", shown(one_row, balance=8000000, revocations=["revocation"], sequence="1"), evidence=["caller-1"])),
         run("own-pause-moves-nothing", ["WIR-057"], done, step("pause", {"operations": 1}, "2026-12-22T10:12:00Z", begins="2026-12-22T10:05:00Z"), finish("ready", bad, "2026-12-22T10:12:00Z"), find("lookup-10:10:30", is_("failed"), "2026-12-22T10:12:00Z")),
+        run("list-since-shows-a-booked-payment", ["WIR-055"], done, asked("open-10:02", shown(one_row, balance=8000000)), asked("open-since-ten", shown(one_row, balance=8000000, other=[{"type": "wwap.payment", "digest": booked[0]["digest"], "open": money(0)}])), payments=booked),
+        run("sign-an-expired-quote-again", ["WIR-029"], step("sign_again", {"digest": core.digest(quote)}, "2026-12-22T10:10:04Z", record="quote"), step("sign_again", refused("QUOTE_EXPIRED"), "2026-12-22T10:10:05Z", record="quote")),
         run("sign-a-quote-again", ["WIR-029"], step("sign_again", {"digest": core.digest(quote)}, noon, record="quote")), run("sign-an-unknown-quote-again", ["WIR-029"], step("sign_again", bad, noon, record="quote-2")),
+        run("sign-stored-records-again", ["WIR-038"], done, finish("ready"), *(step("sign_again", {"digest": core.digest(records[name])}, "2027-03-22T10:02:00Z", record=name) for name in ("operation-ready", "answer", "receipt")),
+            step("sign_again", bad, "2027-03-22T10:02:00Z", record="operation-accepted")),
+        run("sign-a-record-of-another-operation-again", ["WIR-038"], done, step("sign_again", bad, noon, record="operation-refused-other")),
+        run("undecided-acceptance-with-another-signature", ["WIR-038"], find("lookup-10:01", missing), take("acceptance-root", is_("accepted"), noon, None), take("acceptance", is_("accepted"), noon)),
         run("no-list-while-decisions-are-missing", ["WIR-053"], done, lose(), asked("open-10:02", busy), step("rebuild", {"operations": 1}, "2026-12-22T10:02:30Z"), asked("open-10:03", shown(one_row, balance=8000000))),
         run("lost-record-comes-back", ["WIR-053"], done, finish("ready"), lose(), close(busy), publish, show_again("2026-12-22T10:02:30Z", "lookup-10:02:30"), close(is_("ready"), "2026-12-22T10:02:40Z")),
-        run("lost-record-shown-by-somebody-else", ["WIR-053"], done, finish("ready"), lose(), publish, show_again("2026-12-22T10:02:30Z", "lookup-of-mine-by-source", busy), close(busy, "2026-12-22T10:02:40Z")),
+        run("lost-record-without-the-receipt-that-it-names", ["WIR-053"], done, finish("ready"), lose(), publish, show_again("2026-12-22T10:02:30Z", "lookup-10:02:30", bad, receipt=None), close(busy, "2026-12-22T10:02:40Z")),
+        run("lost-record-shown-by-somebody-else", ["WIR-053"], done, finish("ready"), lose(), publish, show_again("2026-12-22T10:02:30Z", "lookup-of-mine-by-source", no), close(busy, "2026-12-22T10:02:40Z")),
         run("new-quotes-while-records-are-incomplete", ["WIR-053"], done, lose(), publish, take("acceptance-new-free", is_("accepted"), "2026-12-22T10:02:30Z", "no-limits"), take("acceptance-new", busy, "2026-12-22T10:02:30Z"),
             step("rebuild", {"operations": 2}, "2026-12-22T10:03:00Z"), take("acceptance-new", is_("accepted"), "2026-12-22T10:03:00Z"), quotes=["quote", "quote-new", "quote-new-free"]),
         run("lost-record-that-nobody-shows", ["WIR-053"], done, finish("ready"), lose(), publish, find("lookup-90-days-less", busy, "2027-03-22T10:01:59Z"), find("lookup-90-days", missing, "2027-03-22T10:02:00Z")),
@@ -853,10 +1138,37 @@ def exchange():
         run("backup-without-the-last-purchase", ["WIR-053"], done, take("acceptance-2", is_("accepted")), step("restore", {"operations": 1}, noon, keep=["acceptance-2"]),
             take("acceptance", refused("QUOTE_EXPIRED"), noon), find("lookup-10:01", busy), close(busy), take("acceptance-2", is_("accepted"), noon),
             step("rebuild", {"operations": 2}, "2026-12-22T10:01:45Z"), close(is_("accepted"), "2026-12-22T10:01:50Z"), take("acceptance", is_("accepted"), "2026-12-22T10:01:55Z"), **both),
+        run("open-in-the-backup-and-failed-afterwards", ["WIR-053"], done, back_up, finish("failed", at=day("10:01:05"), receipt="receipt-nothing"), come_back, finish("ready", busy, day("10:01:20")), find("lookup-10:01", is_("accepted"), day("10:01:25")),
+            store("10:01:30", busy), says_so, bring("operation-failed", "lookup-10:02:30", is_("failed"), receipt="receipt-nothing"), finish("ready", bad, day("10:02:40")),
+            step("rebuild", {"operations": 1}, day("10:02:50")), asked("open-10:03", shown(balance=10000000))),
+        run("refunded-after-the-backup", ["WIR-053"], done, finish("ready", receipt="receipt"), back_up, refund(back, "10:01:05", receipt="receipt-2"), come_back, shows("receipt", "lookup-10:01", "10:01:20"), refund(busy, "10:01:30", receipt="receipt-2"),
+            says_so, bring("operation-ready-after-the-refund", "lookup-10:02:30", is_("ready"), receipt="receipt-2"), shows("receipt-2", "lookup-10:02", "10:02:40"), refund(no_more, "10:02:45"),
+            step("rebuild", {"operations": 1}, day("10:02:50")), asked("open-10:03", shown(finished, balance=8500000))),
+        run("free-work-open-in-the-backup-and-done-afterwards", ["WIR-053"], take("acceptance-free", is_("accepted"), by="no-limits"), back_up, finish("ready", at=day("10:01:05")), come_back, finish("ready", busy, day("10:01:20")), says_so,
+            bring("operation-free-ready", "lookup-free", is_("ready")), finish("ready", bad, day("10:02:40")), quotes=["quote-free"], balance="0"),
+        run("open-in-the-backup-and-still-open", ["WIR-053"], done, back_up, come_back, finish("ready", busy, day("10:01:20")), says_so, bring("operation-accepted", "lookup-10:02:30", is_("accepted")), finish("ready", at=day("10:02:40"))),
+        run("open-in-the-backup-and-nobody-shows-anything", ["WIR-034", "WIR-053"], done, back_up, come_back, says_so, find("lookup-90-days-less", is_("accepted"), "2027-03-22T10:01:59Z"), find("lookup-90-days", is_("failed"), "2027-03-22T10:02:00Z")),
+        run("decided-after-the-restore-goes-on", ["WIR-053"], done, back_up, come_back, says_so, take("acceptance-new-free", is_("accepted"), day("10:02:30"), "no-limits"), finish("ready", at=day("10:02:40"), of="acceptance-new-free"),
+            finish("ready", busy, day("10:02:50")), quotes=["quote", "quote-new-free"]),
+        run("refund-while-the-record-keeper-is-silent", ["WIR-053"], take("acceptance-kept-apart", is_("accepted")), finish("ready", **apart_too), back_up, refund(back, "10:01:05", **apart_too), come_back, refund(busy, "10:01:20", **apart_too),
+            refund(no_more, "10:01:30", newest="receipt-by-keeper-refunded", **apart_too), **elsewhere),
+        run("refund-that-the-record-keeper-does-not-know", ["WIR-053"], take("acceptance-kept-apart", is_("accepted")), finish("ready", **apart_too), back_up, come_back, refund(back, "10:01:30", newest="receipt-by-keeper-paid", **apart_too), **elsewhere),
+        run("charge-while-the-record-keeper-is-silent", ["WIR-053"], take("acceptance-kept-apart", is_("accepted")), back_up, come_back, says_so, bring("operation-accepted-kept-apart", "lookup-kept-apart", is_("accepted")), finish("ready", busy, day("10:02:40"), **apart_too),
+            finish("ready", at=day("10:02:50"), newest="receipt-by-keeper", **apart_too), **elsewhere),
+        run("answer-that-reaches-the-record-keeper-too-late", ["WIR-034"], take("acceptance-kept-apart", is_("accepted")), store("10:10:29", is_("accepted"), **apart_too), refused_there("accepted", "10:15:20"), refused_there("failed", "10:15:21", refusal="refused-by-keeper"),
+            finish("ready", bad, day("10:15:30"), **apart_too), **elsewhere),
+        run("refusal-before-the-moved-end-of-the-time", ["WIR-034", "WIR-057"], take("acceptance-kept-apart", is_("accepted")), store("10:10:29", is_("accepted"), **apart_too), refused_there("accepted", "11:25:19", newest="receipt-by-keeper-after-a-pause"),
+            refused_there("accepted", "11:25:20", newest="receipt-by-keeper-after-a-pause"), refused_there("failed", "11:25:21", newest="receipt-by-keeper-after-a-pause", refusal="refused-by-keeper"), **elsewhere),
+        run("refusal-that-the-record-keeper-did-not-sign", ["WIR-034"], take("acceptance-kept-apart", is_("accepted")), store("10:10:29", is_("accepted"), **apart_too), refused_there(bad, "10:15:21", refusal="refused-by-provider"),
+            finish("ready", at=day("10:15:30"), newest="receipt-by-keeper-paid", **apart_too), **elsewhere),
+        run("refusal-beside-a-receipt-with-the-charge", ["WIR-034"], take("acceptance-kept-apart", is_("accepted")), store("10:10:29", is_("accepted"), **apart_too), refused_there("accepted", "10:15:20", newest="receipt-by-keeper-paid"),
+            refused_there("accepted", "10:15:21", newest="receipt-by-keeper-paid", refusal="refused-by-keeper"),
+            finish("ready", at=day("10:15:30"), **apart_too), **elsewhere),
         run("list-in-two-parts", ["WIR-055"], done, take("acceptance-2", is_("accepted")), asked("open-10:02", shown(row(low), balance=6000000, other=others[:1], more=True), room=2),
             asked("open-after-first", shown(row(high), balance=6000000, other=others[1:]), room=2), other=others, **both),
         run("above-delegated-total", ["WIR-022"], take("acceptance-small", is_("accepted"), by="small"), take("acceptance-small-2", no, by="small"), **both),
         run("delegated-total-free-after-failure", ["WIR-022"], take("acceptance-small", is_("accepted"), by="small"), finish("failed"), take("acceptance-small-2", is_("accepted"), noon, "small"), **both),
+        run("one-acceptance-counts-for-both-keys", ["WIR-022"], take("acceptance-small", is_("accepted")), take("acceptance-small", is_("accepted"), noon, "small"), take("acceptance-small-2", no, noon, "small"), take("acceptance-small-2", is_("accepted"), noon), **both),
         run("two-delegations-for-one-key-count-together", ["WIR-022"], take("acceptance-small", is_("accepted"), by="small"), take("acceptance-small-2", no, by="small-again"), **both),
         run("limit-in-another-exponent", ["WIR-022"], take("acceptance-cents", no), quotes=["quote-cents"]),
         run("balance-too-low", ["WIR-033"], take("acceptance", refused("FUNDS_NOT_AVAILABLE")), balance="1999999"),
@@ -873,7 +1185,6 @@ def exchange():
     set_aside = view("accepted", 0, 2000000)
     reserve, charge, paid_all = for_("reserve", set_aside), for_("charge", view("accepted", 2000000)), view("accepted", 2000000)
     late, just = "2026-12-22T10:15:20Z", "2026-12-22T10:15:19Z"
-    day = lambda time: "2026-12-22T" + time + "Z"
     pause = lambda begins, ends, count=1: step("pause", {"operations": count}, day(ends), begins=day(begins))
     charged_at = lambda time: for_("charge", paid_all, day(time))
     too_late = lambda time: for_("charge", no, day(time))
@@ -884,9 +1195,15 @@ def exchange():
     moved_to = lambda time: view("accepted", 0, 2000000, charge_until=day(time))
     account = {"balance": "5000000"}
     tables = {"quotes": ["quote-kept-apart", "quote-table"]}
+    next_day = lambda ends: step("pause", {"operations": 1}, "2026-12-23T" + ends + "Z", begins=day("10:09:00"))
+    came_back = for_("pause", moved_to("11:25:20"), day("10:20:00"), begins=day("10:10:00"))
+    crash = lambda time: step("crash", {"operations": 1}, day(time))
+    twin = lambda name: step("copy", {"copies": 2}, day("10:00:50"), **{"as": name})
+    on = lambda name, item: {**item, "copy": name}
     write("record-keepers", "What a record keeper that is not the provider decides. In a close, acceptance only names the operation. The delivery time is counted from the end of the acceptance. "
           "charged, still_chargeable and payees are those of the current receipt. When no amount was ever set aside there is no receipt, so they are null and empty. "
-          "charge_until is the value of charge-until/1 in this receipt after a pause. balance is what the caller of the first quote has there.", [
+          "charge_until is the value of charge-until/1 in this receipt after a pause. balance is what the caller of the first quote has there. "
+          "operations after a pause is the number of operations that it holds. For the quote of an order these cases show only how the price is set aside, because WWAP Trade decides the rest.", [
         apart("quote-names-another-record-keeper", ["WIR-041"], for_("reserve", bad), by=them), apart("reserve-then-charge", ["WIR-033", "WIR-034"], reserve, charge),
         apart("reserve-twice", ["WIR-041"], reserve, reserve, charge, for_("reserve", paid_all)),
         apart("one-key-other-bytes", ["WIR-033", "WIR-041"], reserve, for_("reserve", conflict, to="acceptance-kept-apart-changed"), for_("charge", conflict, to="acceptance-kept-apart-changed"), charge),
@@ -903,10 +1220,11 @@ def exchange():
         apart("order-names-another-record-keeper", ["WIR-041"], for_("reserve", bad, to="acceptance-table-elsewhere", order="table-elsewhere"), quotes=["quote-table-elsewhere"]),
         apart("documents-and-goods-of-2097152-bytes", ["WIR-030"], for_("reserve", set_aside, to="acceptance-table-full", order="table"), quotes=["quote-table-full"]),
         apart("documents-and-goods-above-2097152-bytes", ["WIR-030"], for_("reserve", refused("MALFORMED"), to="acceptance-table-too-full", order="table"), quotes=["quote-table-too-full"]),
+        apart("answer-with-an-unknown-critical-extension", ["WIR-005", "WIR-027"], reserve, less(refused("UNSUPPORTED_CRITICAL"), "gift"), charge),
         apart("answer-asks-for-less", ["WIR-041"], reserve, less(view("accepted", 1700000, payees=["1700000", "0"]), "lower"), less(view("accepted", 1700000, payees=["1700000", "0"]), "lower", late)),
         apart("answer-asks-for-nothing", ["WIR-041"], reserve, less(view("accepted"), "nothing"), less(view("accepted"), "nothing", late)),
         apart("answer-asks-too-much-for-one-payee", ["WIR-041"], reserve, less(bad, "above"), charge), apart("answer-leaves-out-a-payee", ["WIR-041"], reserve, less(bad, "short"), charge),
-        apart("close-first", ["WIR-054"], for_("close", barred), for_("reserve", no), for_("charge", no)), apart("close-while-reserved", ["WIR-054"], reserve, for_("close", set_aside), charge),
+        apart("close-first", ["WIR-033", "WIR-054"], for_("close", barred), for_("reserve", barred), for_("reserve", no, to="acceptance-kept-apart-changed"), for_("charge", no)), apart("close-while-reserved", ["WIR-054"], reserve, for_("close", set_aside), charge),
         apart("close-with-other-digest", ["WIR-038", "WIR-054"], reserve, for_("close", conflict, to="acceptance-kept-apart-changed", provider_agrees=True), charge),
         apart("close-when-the-provider-agrees", ["WIR-054"], reserve, for_("close", view("refused"), provider_agrees=True), for_("charge", no)),
         apart("last-second-of-the-delivery-time", ["WIR-054"], reserve, for_("close", set_aside, just), for_("charge", paid_all, just)),
@@ -916,16 +1234,38 @@ def exchange():
         apart("close-after-a-pause", ["WIR-054", "WIR-057"], reserve, pause("10:10:00", "10:20:00"), for_("close", moved_to("11:25:20"), day("11:25:19")), for_("close", view("refused"), day("11:25:20"))),
         apart("pause-of-300-seconds", ["WIR-057"], reserve, pause("10:12:00", "10:17:00"), too_late("10:17:00")), apart("pause-of-301-seconds", ["WIR-057"], reserve, pause("10:11:59", "10:17:00"), charged_at("11:20:20")),
         apart("too-late-after-301-seconds", ["WIR-057"], reserve, pause("10:11:59", "10:17:00"), too_late("11:20:21")),
-        apart("pause-begins-in-the-last-second", ["WIR-057"], reserve, pause("10:15:19", "10:25:20"), charged_at("11:25:20")), apart("pause-begins-at-the-end", ["WIR-057"], reserve, pause("10:15:20", "10:25:20"), too_late("10:25:20")),
-        apart("two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), charged_at("12:27:19")), apart("too-late-after-two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), too_late("12:27:20")),
+        apart("pause-begins-in-the-last-second", ["WIR-057"], reserve, pause("10:15:19", "10:25:20"), charged_at("11:25:20")), apart("pause-begins-at-the-end", ["WIR-057"], reserve, pause("10:15:20", "10:25:20"), charged_at("11:25:19")),
+        apart("too-late-after-a-pause-that-begins-at-the-end", ["WIR-057"], reserve, pause("10:15:20", "10:25:20"), too_late("11:25:20")), apart("pause-begins-one-second-after-the-end", ["WIR-057"], reserve, pause("10:15:21", "10:25:21"), too_late("10:25:21")),
+        apart("two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), charged_at("11:27:19")), apart("too-late-after-two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), too_late("11:27:20")),
+        apart("the-hour-comes-again-after-a-day", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:08:00"), for_("charge", paid_all, "2026-12-23T12:20:19Z")), apart("too-late-although-the-hour-came-again", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:08:00"), for_("charge", no, "2026-12-23T12:20:20Z")),
+        apart("no-second-hour-within-a-day", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:07:59"), for_("charge", paid_all, "2026-12-23T11:20:18Z")), apart("too-late-without-a-second-hour", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:07:59"), for_("charge", no, "2026-12-23T11:20:19Z")),
+        apart("one-operation-comes-back-before-the-others", ["WIR-053", "WIR-057"], reserve, table, came_back, pause("10:10:00", "10:50:00", 2), for_("close", moved_to("11:25:20"), day("11:25:19")), too_late("11:25:20"),
+              for_("close", moved_to("11:55:20"), day("11:55:19"), "acceptance-table"), for_("close", view("refused"), day("11:55:20"), "acceptance-table"), **tables),
+        apart("two-copies-one-note", ["WIR-053"], twin("second"), on("first", reserve), *(on("second", for_("reserve", busy, day(time), "acceptance-table", order="table")) for time in ("10:01:00", "10:01:05")),
+              on("first", for_("charge", view("accepted", 2000000), day("10:01:10"))), balance="2000000", **tables),
+        apart("backup-with-an-older-note", ["WIR-053"], twin("backup"), reserve, on("backup", step("start", busy, day("10:01:05"))), on("backup", for_("reserve", busy, day("10:01:10"))), for_("charge", paid_all, day("10:01:15"))),
+        apart("the-note-is-gone", ["WIR-053"], reserve, step("lose_note", {"operations": 1}, day("10:01:05")), step("start", busy, day("10:01:10")), for_("charge", busy, day("10:01:15"))),
+        apart("start-with-the-note-of-the-last-change", ["WIR-053"], reserve, step("start", {"operations": 1}, day("10:01:05")), for_("charge", paid_all, day("10:01:10"))),
+        apart("stopped-between-a-change-and-its-note", ["WIR-053"], reserve, crash("10:01:02"), step("start", {"operations": 1}, day("10:01:05")), for_("charge", paid_all, day("10:01:10")), crash("10:01:12"), step("start", {"operations": 1}, day("10:01:15")), looks("bank-lookup", paid_all)),
+        apart("stored-records-are-shown-without-the-note", ["WIR-053"], reserve, step("lose_note", {"operations": 1}, day("10:01:05")), step("start", busy, day("10:01:10")), for_("reserve", busy, day("10:01:15")), looks("bank-lookup", set_aside), asked("bank-open", busy),
+              for_("close", busy, day("10:02:10"), "acceptance-table"), for_("reserve", busy, day("10:02:15"), "acceptance-table", order="table"), looks("bank-lookup-of-table-by-source", busy, day("10:03:00"), "acceptance-table"),
+              for_("close", set_aside, late), looks("bank-lookup-by-provider-10:15:20", set_aside, late), **tables),
+        apart("second-copy-takes-its-change-back", ["WIR-053"], reserve, twin("second"), for_("charge", paid_all, day("10:01:10")), on("second", for_("close", busy, day("10:01:15"), provider_agrees=True)), on("second", looks("bank-lookup", set_aside)), looks("bank-lookup", paid_all)),
+        apart("another-copy-went-on-before-the-note", ["WIR-053"], reserve, twin("second"), for_("charge", paid_all, day("10:01:10")), crash("10:01:12"), on("second", for_("close", view("refused"), day("10:01:15"), provider_agrees=True)),
+              step("start", busy, day("10:01:20")), looks("bank-lookup", set_aside), on("second", looks("bank-lookup", view("refused")))),
         apart("two-short-silences-do-not-add-up", ["WIR-057"], reserve, pause("10:02:00", "10:07:00"), pause("10:08:00", "10:13:00"), too_late("10:15:20")),
         apart("pause-does-not-move-the-end-of-an-acceptance", ["WIR-057"], pause("10:00:00", "10:05:20", 0), for_("reserve", stale, day("10:05:20"))),
         apart("lookup-by-the-caller", ["WIR-038"], reserve, looks("bank-lookup", set_aside), looks("bank-lookup", stale)), apart("lookup-by-the-provider", ["WIR-033", "WIR-038"], reserve, looks("bank-lookup-by-provider", set_aside)),
         apart("lookup-by-a-stranger", ["WIR-038"], reserve, looks("bank-lookup-by-source", missing)), apart("lookup-before-anything-was-set-aside", ["WIR-038"], looks("bank-lookup-by-provider", missing)),
+        apart("lookup-by-the-provider-frees-what-came-too-late", ["WIR-034", "WIR-054"], reserve, looks("bank-lookup-by-provider-10:15:19", set_aside, just), looks("bank-lookup-at-the-end", set_aside, late), looks("bank-lookup-by-provider-10:15:20", view("refused"), late), for_("charge", no, late)),
+        apart("lookup-by-the-provider-after-a-pause", ["WIR-054", "WIR-057"], reserve, pause("10:10:00", "10:20:00"), looks("bank-lookup-by-provider-11:25:19", moved_to("11:25:20"), day("11:25:19")), looks("bank-lookup-by-provider-11:25:20", view("refused"), day("11:25:20"))),
+        apart("lookup-by-the-provider-after-the-charge", ["WIR-054"], reserve, charge, looks("bank-lookup-by-provider-10:15:20", paid_all, late)),
         apart("lookup-by-the-provider-after-a-close", ["WIR-038", "WIR-054"], for_("close", barred), looks("bank-lookup-by-provider", barred)),
         apart("lookup-by-a-payee-of-an-order", ["WIR-038"], table, looks("bank-lookup-of-table-by-source", set_aside, day("10:03:00"), "acceptance-table"), **tables),
         apart("lookup-by-the-arbiter-of-an-order", ["WIR-038"], table, looks("bank-lookup-of-table-by-arbiter", set_aside, day("10:03:00"), "acceptance-table"), **tables),
         apart("lookup-by-the-person-who-states-an-event", ["WIR-038"], for_("reserve", set_aside, to="acceptance-table-seen", order="table-seen"), looks("bank-lookup-of-table-by-witness", set_aside, day("10:03:00"), "acceptance-table-seen"), quotes=["quote-table-seen"]),
+        apart("sign-a-receipt-again", ["WIR-038"], reserve, step("sign_again", {"digest": core.digest(records["receipt-by-keeper"])}, "2027-03-22T10:02:00Z", record="receipt-by-keeper"),
+              step("sign_again", bad, "2027-03-22T10:02:00Z", record="answer-kept-apart")),
         apart("lookup-with-other-digest", ["WIR-038"], reserve, looks("bank-lookup-other-digest", missing)),
         apart("list-for-the-caller", ["WIR-055"], by_agent, asked("bank-open", shown(ours, balance=3000000)), **account), apart("list-for-the-provider", ["WIR-055"], by_agent, asked("bank-open-by-provider", shown(ours)), **account),
         apart("list-for-a-stranger", ["WIR-055"], by_agent, asked("bank-open-by-source", shown()), **account),
@@ -940,7 +1280,7 @@ def exchange():
     amounts = lambda spent, held, free, *errors: {"spent": str(spent), "held": str(held), "free": str(free), **({"errors": list(errors)} if errors else {})}
     mismatch, separate = "BINDING_MISMATCH", {"quote": "quote-kept-apart", "to": "acceptance-kept-apart"}
     write("set-aside", "What a caller has spent, still holds back and can use again after it checked these records in this order. errors has the code of each record that was refused.", [
-        hold("no-evidence", amounts(0, 2000000, 0)), hold("limit-above-the-price", amounts(0, 2100000, 0), to="acceptance-generous"), hold("limit-above-the-price-paid", amounts(2000000, 0, 100000), "receipt-generous", to="acceptance-generous"),
+        dict(hold("no-evidence", amounts(0, 2000000, 0)), requirements=["WIR-032", "WIR-037", "WIR-041"]), dict(hold("limit-above-the-price", amounts(0, 2100000, 0), to="acceptance-generous"), requirements=["WIR-032", "WIR-037", "WIR-041"]), hold("limit-above-the-price-paid", amounts(2000000, 0, 100000), "receipt-generous", to="acceptance-generous"),
         hold("still-running", amounts(0, 2000000, 0), "operation-accepted"), hold("ready-but-no-receipt", amounts(0, 2000000, 0), "operation-ready"), hold("failed-but-no-receipt", amounts(0, 2000000, 0), "operation-failed"),
         hold("failed-with-receipt", amounts(0, 0, 2000000), "operation-failed", "receipt-nothing"), hold("refused", amounts(0, 0, 2000000), "operation-refused"),
         hold("not-charged-yet", amounts(0, 2000000, 0), "receipt-open"), hold("paid", amounts(2000000, 0, 0), "operation-ready", "receipt"), hold("part-charged-part-open", amounts(800000, 1000000, 200000), "receipt-half"),
@@ -950,13 +1290,56 @@ def exchange():
         hold("good-and-bad-records", amounts(2000000, 0, 0, mismatch), "receipt-stranger", "receipt"), hold("charge-beside-a-refusal", amounts(2000000, 0, 0), "operation-refused", "receipt"),
         hold("two-first-receipts", amounts(2000000, 0, 0), "receipt-nothing", "receipt"), hold("correction-of-one-of-two-first-receipts", amounts(800000, 1000000, 200000), "receipt", "receipt-half", "receipt-2"),
         hold("correction-that-still-frees-less", amounts(1500000, 0, 500000), "receipt-nothing", "receipt", "receipt-2"), hold("correction-lowers-the-charge", amounts(2000000, 0, 0, mismatch), "receipt", "receipt-2-falls"),
-        hold("correction-raises-the-charge", amounts(0, 0, 2000000, mismatch), "receipt-nothing", "receipt-2-rises"), hold("correction-of-another-receipt", amounts(2000000, 0, 0, mismatch), "receipt", "receipt-2-of-another"),
+        hold("correction-raises-the-charge", amounts(0, 0, 2000000, mismatch), "receipt-nothing", "receipt-2-rises"), hold("correction-of-another-receipt", amounts(2000000, 0, 0), "receipt", "receipt-2-of-another"), hold("correction-of-a-missing-receipt-frees-less", amounts(1500000, 0, 500000), "receipt-nothing", "receipt-2-of-another"),
+        hold("correction-of-a-missing-receipt-came-first", amounts(1500000, 0, 500000), "receipt-2-of-another", "receipt-nothing"),
         hold("provider-refuses-but-does-not-keep-the-record", amounts(0, 2100000, 0), "refused-by-provider", **separate), hold("record-keeper-refuses", amounts(0, 0, 2100000), "refused-by-keeper", **separate),
         hold("record-keeper-refuses-after-it-set-the-price-aside", amounts(0, 0, 2100000), "receipt-by-keeper", "refused-by-keeper", **separate), hold("record-keeper-set-the-price-aside", amounts(0, 2000000, 100000), "receipt-by-keeper", **separate),
         hold("record-keeper-states-a-new-delivery-time", amounts(0, 2000000, 100000), "receipt-by-keeper", "receipt-by-keeper-after-a-pause", **separate),
         hold("provider-failed-after-the-record-keeper-refused", amounts(0, 0, 2100000), "refused-by-keeper", "operation-failed-kept-apart", **separate),
+        hold("receipt-charges-more-than-the-answer-states", amounts(0, 2000000, 100000, mismatch), "answer-kept-apart-lower", "receipt-by-keeper", "receipt-by-keeper-above-the-answer", **separate),
+        hold("answer-to-another-acceptance-beside-the-receipt", amounts(2000000, 0, 0, mismatch), "answer-generous-nothing", "receipt"),
         hold("record-keeper-charged-less", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-by-keeper-lower", **separate), hold("free-service", amounts(0, 0, 0), "operation-free-ready", quote="quote-free", to="acceptance-free"),
     ], records)
+
+
+def balances():
+    """WIR-059: the payment of 2000 can be taken back until the first of March."""
+    end, waiting = "2027-03-01T00:00:00Z", lambda x, number=1: {"digest": f"payment-{number}", "open": str(x)}
+    view = lambda free, waits=0, owes=0, listed=None, lost=0: {"free": str(free), "waits": str(waits), "owes": str(owes), "lost": str(lost), "listed": [waiting(waits)] if listed is None else listed}
+    debt = lambda x, number=1: {"digest": f"return-{number}", "open": str(x)}
+    step = lambda do, day, expect, **given: {"do": do, "at": f"2027-{day}T12:00:00Z", **given, "expect": expect}
+    comes = lambda expect, waits=False, until=end, day="01-02", number=1, amount=2000: step("paid_in", day, expect, payment={"digest": f"payment-{number}", "amount": str(amount), "reversible_until": until}, waits=waits)
+    back = lambda day, expect, amount=2000, number=1, what="payment-1", **more: step("taken_back", day, expect, paper={"digest": f"return-{number}", "name": f"outside:bank/{number}", "for": what, "amount": str(amount), **more})
+    spend = lambda day, amount, expect: step("spend", day, expect, amount=str(amount))
+    wrong, poor, end_day = refused("BINDING_MISMATCH"), refused("FUNDS_NOT_AVAILABLE"), "03-01"
+    run = lambda name, *steps, free="0", rules=("WIR-059",): {"id": name, "requirements": [*rules], "free": free, "steps": list(steps)}
+    both = ("WIR-055", "WIR-059")
+    write("balances", "What one owner has at a party without a book when a bank takes back what came in. free is the free part at the start. at is also issued_at of the record that arrives. "
+          "In a result, free can be spent, waits cannot, owes is the debt of the owner to the party, lost is what the party carries alone, and listed shows, as in the list of WIR-055, the payments that can still be taken back, each with its part that waits, and the returns for which the owner owes something.", [
+        run("waits-until-it-is-final", comes(view(300, 2000), True), spend("02-01", 301, poor), step("tick", end_day, view(2300, listed=[])), spend("03-02", 2300, view(0, listed=[])), free="300", rules=both),
+        run("used-before-it-is-final", comes(view(2000)), spend("01-03", 1500, view(500)), step("tick", end_day, view(500, listed=[])), rules=both),
+        run("let-use-later", comes(view(0, 2000), True), step("let_use", "01-05", view(2000), payment="payment-1")),
+        run("final-when-it-comes", comes(view(2000, listed=[]), True, "2027-01-01T00:00:00Z")),
+        run("rule-names-no-end", comes(view(0, 2000), True, None), step("tick", end_day, view(0, 2000))),
+        run("rule-names-no-end-and-the-owner-gets-the-money-back", comes(view(0, 2000), True, None), back("05-01", view(0, listed=[]))),
+        run("taken-back-while-it-waits", comes(view(300, 2000), True), back("01-09", view(300, listed=[])), free="300"),
+        run("part-taken-back-while-it-waits", comes(view(300, 2000), True), back("01-09", view(300, 1200), 800), step("tick", end_day, view(1500, listed=[])), free="300"),
+        run("taken-back-after-it-was-spent", comes(view(2000)), spend("01-03", 1500, view(500)), back("01-09", view(0, owes=1500, listed=[debt(1500)])), spend("01-10", 1, poor), rules=both),
+        run("taken-back-from-other-money-of-the-owner", comes(view(2700)), spend("01-03", 500, view(2200)), back("01-09", view(200, listed=[])), free="700"),
+        run("taken-back-after-the-end-of-the-rule", comes(view(2000)), back("09-01", view(2000, listed=[], lost=2000))),
+        run("taken-back-in-the-second-of-the-end", comes(view(2000)), {**back("03-01", view(2000, listed=[], lost=2000)), "at": end}),
+        run("taken-back-one-second-before-the-end", comes(view(2000)), {**back("02-28", view(0, listed=[])), "at": "2027-02-28T23:59:59Z"}),
+        run("taken-back-in-two-parts", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", view(0, listed=[]), 1200, 2)),
+        run("same-return-twice", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", view(1200), 800)),
+        run("same-name-for-another-return", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", refused("OPERATION_KEY_CONFLICT"), 700)),
+        run("more-than-the-payment", comes(view(5000)), back("01-09", view(3000, listed=[], lost=1), 2001), free="3000"),
+        run("sent-back-and-then-taken-back", comes(view(700, 2000), True), back("01-09", view(700, listed=[])), back("01-20", view(700, listed=[], lost=2000), number=2), free="700"),
+        run("return-of-an-unknown-payment", comes(view(2000)), back("01-09", wrong, what="payment-2")),
+        run("owner-pays-later", comes(view(2000)), spend("01-03", 1500, view(500)), back("01-09", view(0, owes=1500, listed=[debt(1500)])),
+            comes(view(1000, owes=1500, listed=[debt(1500)]), until="2027-01-20T00:00:00Z", day="01-20", number=2, amount=1000), step("collect", "01-20", view(0, owes=500, listed=[debt(500)])), rules=both),
+        run("money-that-waits-pays-no-debt", comes(view(2000)), spend("01-03", 2000, view(0)), back("01-09", view(0, owes=2000, listed=[debt(2000)])),
+            comes(view(0, 1000, 2000, [waiting(1000, 2), debt(2000)]), True, day="01-20", number=2, amount=1000), step("collect", "01-21", view(0, 1000, 2000, [waiting(1000, 2), debt(2000)]))),
+    ])
 
 
 def conversions():
@@ -977,6 +1360,7 @@ def bodies():
     state = lambda name, about=None: {"type": "wwap.operation", "version": 1, "state": name, "answer_digest": about and core.digest(about), "signatures": []}
     ready, text = state("ready", answer), core.b64(b"The beam carries 4 kN.")
     outcome = lambda **parts: {"operation": None, "answer": None, "content": None, "receipt": None, "with": [], "objects": [], "evidence": none, **parts}
+    charged = lambda about, amount: {"type": "wwap.receipt", "version": 1, "answer_digest": core.digest(about), "charged": money(amount), "signatures": []}
     problem = {"type": "about:blank", "title": "Busy", "status": 503, "code": "BUSY"}
     without = lambda body, name: {k: v for k, v in body.items() if k != name}
     file = lambda data: {"media_type": "text/plain", "size": str(len(data)), "digest": core.raw_digest(data)}
@@ -984,6 +1368,7 @@ def bodies():
     offer = {"type": "wwap.quote", "version": 1, "terms": {"documents": [{"title": "Conditions", "content": file(rules)}, {"title": "Privacy", "content": file(privacy)}]}, "signatures": []}
     order = {"type": "wwap.order", "version": 1, "goods": file(table), "signatures": []}
     event = {"type": "wwap.event", "version": 1, "evidence": [core.raw_digest(photo)], "signatures": []}
+    sale = {**offer, "extensions": {"order/1": {"order_digest": core.digest(order)}}, "critical_extensions": ["order/1"]}
     kind = lambda name: {"type": "wwap." + name, "version": 1, "signatures": []}
     papers, plain = {"record": thing, "with": [], "evidence": none}, {"record": thing, "evidence": none}
     sends = lambda record=thing, extra=(), *files: {"record": record, "with": list(extra), "objects": [core.b64(x) for x in files], "evidence": none}
@@ -1011,7 +1396,8 @@ def bodies():
         r("quote-reply", "quote", sends(), good), r("quote-reply-without-with", "quote", without(sends(), "with"), form), r("quote-reply-without-objects", "quote", papers, form),
         r("quote-reply-with-documents", "quote", sends(offer, [], rules, privacy), good, ("WIR-030", "WIR-043")), r("objects-in-another-order", "quote", sends(offer, [], privacy, rules), good),
         r("quote-reply-without-one-document", "quote", sends(offer, [], rules), link, ("WIR-030", "WIR-043")), r("object-that-a-record-in-with-names", "quote", sends(offer, [order], rules, privacy, table), good),
-        r("quote-reply-without-the-goods-of-its-order", "quote", sends(offer, [order], rules, privacy), link, ("WIR-030", "WIR-043")),
+        r("quote-reply-without-the-goods-of-its-order", "quote", sends(sale, [order], rules, privacy), link, ("WIR-030", "WIR-043")),
+        r("quote-reply-with-its-order", "quote", sends(sale, [order], rules, privacy, table), good, ("WIR-030", "WIR-043")), r("quote-reply-without-its-order", "quote", sends(sale, [], rules, privacy), link, ("WIR-030", "WIR-043")),
         r("object-that-no-record-names", "quote", sends(offer, [], rules, privacy, table), link), r("changed-document", "quote", sends(offer, [], rules, privacy + b"!"), link),
         r("same-object-twice", "quote", sends(offer, [], rules, privacy, privacy), form), r("object-with-padding", "quote", {**sends(), "objects": [core.b64(b"a") + "=="]}, form),
         r("object-with-unused-bits", "quote", {**sends(), "objects": ["AB"]}, form),
@@ -1031,6 +1417,9 @@ def bodies():
         r("nothing", "close", outcome(), form), r("member-left-out", "accept", without(outcome(operation=ready, receipt=thing), "content"), form),
         r("answer-too-early", "lookup", outcome(operation=state("accepted"), answer=answer, content=text), link, ("WIR-050",)),
         r("answer-without-operation", "lookup", outcome(answer=answer, content=text, receipt=thing), link, ("WIR-050",)),
+        r("answer-beside-the-receipt-that-names-it", "lookup", outcome(answer=answer, receipt=charged(answer, 5)), link, ("WIR-038", "WIR-043")), r("answer-beside-a-receipt-without-a-charge", "lookup", outcome(answer=answer, receipt=charged(answer, 0)), link, ("WIR-043", "WIR-050")),
+        r("answer-beside-the-receipt-for-another-answer", "lookup", outcome(answer=answer, receipt=charged({**answer, "operation_key": ident("other body")}, 5)), link, ("WIR-043", "WIR-050")),
+        r("answer-too-early-beside-the-receipt-that-names-it", "lookup", outcome(operation=state("unknown"), answer=answer, receipt=charged(answer, 5)), link, ("WIR-043", "WIR-050")),
         r("another-answer", "lookup", outcome(operation=ready, answer={**answer, "operation_key": ident("other body")}, content=text, receipt=thing), link, ("WIR-050",)),
         r("content-without-answer", "lookup", outcome(operation=ready, content=text, receipt=thing), link, ("WIR-043", "WIR-050")),
         err("error", {}, says("BUSY")), err("error-with-every-member", {"code": "NOT_CURRENT", "status": 422, "operation_key": ident("body"), "missing": ["wwap:provider/1"], "retry_after_seconds": 30, "provider_time": "2026-12-22T10:00:00Z"}, says("NOT_CURRENT")),
@@ -1057,7 +1446,7 @@ def frames():
     ])
 
 
-GROUPS = {f.__name__: f for f in (encoding, digests, signatures, forms, identities, exchange, conversions, bodies, frames)}
+GROUPS = {f.__name__: f for f in (encoding, digests, signatures, forms, identities, memories, exchange, balances, conversions, bodies, frames)}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

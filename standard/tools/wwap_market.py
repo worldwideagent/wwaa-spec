@@ -9,6 +9,7 @@ from wwap_core import Refused, canonical, digest, raw_digest, seconds
 MILLION, DAY = 1000000, 86400
 TIME_TO_OBJECT = 2 * DAY
 RULES = ("first", "lowest-price", "draw", "evidence")
+DRAWN = ("wwap:call-draw/1", "wwap:evidence-choice/1")
 NAMES = {n: {r["name"] for r in core._load(f"registries/{n}.json")["entries"]} for n in ("refund-rules", "uses", "events")}
 
 
@@ -32,9 +33,10 @@ def fits_an_amount(number):
 
 
 # 1 Calls
-def check_call(call):
-    """MKT-001 to MKT-003 and MKT-011. Returns the size of the call and the money that a hold for it needs."""
-    core.check_record(call, "wwap.call")
+def check_call(call, definitions=None, profiles=DRAWN):
+    """MKT-001 to MKT-003 and MKT-011. Returns the size of the call and the money that a hold for it needs.
+    definitions holds the extensions under a URI that this reader implements (WIR-005), and profiles those of MKT-036 that it has for a draw and for evidence."""
+    core.check_record(call, "wwap.call", definitions=definitions)
     size, settle, rule = len(canonical(without(call, "signatures"))), call.get("settle"), call["rule"]
     need(size <= 4096 and len(call["title"].encode()) <= 120 and len(call["summary"].encode()) <= 1000, "MALFORMED", "size")
     need(sum(int(call[k]["size"]) for k in ("test", "details") if k in call) <= core.MOST_BYTES, "MALFORMED", "files")
@@ -45,9 +47,11 @@ def check_call(call):
     begin, close, end = (seconds(call[k]) for k in ("issued_at", "offers_close", "decide_by"))
     need(begin < close < end <= begin + 90 * DAY, "BINDING_MISMATCH", "instants")
     known, keeper = "open_to" in call or "must_show" in call, call["record_keeper"]
-    need(known or settle and keeper not in (None, call["issuer"]), "BINDING_MISMATCH", "strangers need an order and a record keeper")
+    need(known or settle and keeper is not None, "BINDING_MISMATCH", "strangers need an order and a record keeper")
+    need(keeper != call["issuer"], "BINDING_MISMATCH", "the issuer keeps the record")
     if settle:
         need(settle["arbiter"] not in (call["issuer"], call["decider"], settle["event_by"]), "BINDING_MISMATCH", "the arbiter has another part")
+        need(settle["arbiter"] is None or settle["decide_within_seconds"] >= DAY, "BINDING_MISMATCH", "the arbiter has less than a day")
         fair = settle["arbiter"] is not None and settle["object_within_seconds"] >= TIME_TO_OBJECT and (settle["if_silent"], settle["if_undecided"]) == ("release", "payee")
         need(fair or settle["event_by"] not in (call["issuer"], call["decider"]), "BINDING_MISMATCH", "the issuer judges and the worker cannot object")
         need(settle["event"] in NAMES["events"], "UNSUPPORTED_CRITICAL", "event")
@@ -57,6 +61,7 @@ def check_call(call):
     need(keeper is not None or not call["held"], "BINDING_MISMATCH", "nobody can hold the money")
     choose, draw = rule["choose"], rule.get("draw")
     need(choose in RULES, "UNSUPPORTED_CRITICAL", "rule")
+    need(set(DRAWN[:1] if draw else ()) | set(DRAWN if choose == "evidence" else ()) <= set(profiles), "UNSUPPORTED_CRITICAL", "MKT-036: this reader makes no draw or reads no evidence")
     need(call["slots"] <= rule["max_offers"] and rule["min_offers"] <= rule["max_offers"] and (choose != "first" or rule["min_offers"] == 1), "BINDING_MISMATCH", "numbers")
     need(draw is None if choose == "first" else draw is not None or choose == "lowest-price", "BINDING_MISMATCH", "draw")
     need(draw is None or draw["issuer"] not in (call["issuer"], call["decider"]), "BINDING_MISMATCH", "the drawer is independent")
@@ -72,13 +77,21 @@ def check_files(call, objects):
 
 
 def check_consents(call, offer, order, consents, notices):
-    """MKT-005 with TRD-008. consents maps a person to the two lists that it signed. A notice about this call does the same for the judge and the arbiter, and either of the two is enough."""
-    agreed = dict(consents)
+    """MKT-005 with TRD-008. consents maps a person to the two lists that it signed, for the arbiter also to its statement. A notice about this call does the same for the judge and the arbiter, and either of the two is enough. One of the arbiter without its statement counts as missing, and so does one that its issuer has withdrawn (TRD-010)."""
+    settle, gone = call["settle"], {(n["issuer"], n["subject"]) for n in notices if n["kind"] == "withdrawn"}
+    agreed = {who: c for who, c in consents.items() if who != settle["arbiter"] or c.get("statement")}
     for n in notices:
         core.check_record(n, "wwap.notice")
-        if n["kind"] == "confirmed" and n["subject"] == digest(call) and n["issuer"] in (call["settle"]["event_by"], call["settle"]["arbiter"]):
-            agreed[n["issuer"]] = trade.duties(order, n["issuer"])
-    trade.check_order(order, agreed, offer["terms"]["payees"])
+        trade.check_members(n)
+        if n["kind"] == "confirmed" and n["subject"] == digest(call) and n["issuer"] in (settle["event_by"], settle["arbiter"]) and (n["issuer"], digest(n)) not in gone:
+            if n["issuer"] == settle["arbiter"]:
+                statement = n.get("extensions", {}).get(trade.STATED)
+                if statement is None or n["issuer"] in agreed:
+                    continue
+                judged = {call["issuer"], call["decider"], settle["event_by"]} | ({call["rule"]["draw"]["issuer"]} if call["rule"].get("draw") else set())
+                trade.check_statement(statement, n["issuer"], judged, call["record_keeper"])
+            agreed[n["issuer"]] = dict(trade.duties(order, n["issuer"]), by_notice=True)
+    trade.check_order(order, agreed, offer["terms"]["payees"], under_a_call=True)
 
 
 # 2 Offers
@@ -335,7 +348,7 @@ def has_ended(offer, acceptance, record):
 
 
 def set_aside(call, quote, results, at, ended=(), offer=None, accepted=()):
-    """MKT-015 and MKT-020: the check in the step that sets the money aside. results holds every result of this call that this party has. offer is the one that a final quote replaces. accepted holds the offers with another acceptance, of themselves or of their final quote."""
+    """MKT-015 and MKT-020: the check in the step that sets the money aside. results holds every result of this call that this party has. ended holds the offers whose place is free under MKT-014, or under what replaces it in this call. offer is the one that a final quote replaces. accepted holds the offers with another acceptance, of themselves or of their final quote."""
     ext = quote["extensions"]["call/1"]
     if ext["replaces"] is None:
         need(quote["request_digest"] == digest(call), "BINDING_MISMATCH", "another call")
@@ -349,7 +362,7 @@ def set_aside(call, quote, results, at, ended=(), offer=None, accepted=()):
     need(len({digest(r) for r in results}) == 1, "BINDING_MISMATCH", "one result")
     result = results[0]
     need(result["issuer"] == call["decider"] and result["call_digest"] == digest(call), "BINDING_MISMATCH", "result of another call")
-    check_instant(call, result)
+    check_instant(call, result, withdrawn=not result["ranking"])       # without a ranking the call can have been withdrawn
     need(not result["ranking"] or sorted(result["ranking"]) == sorted(e["offer_digest"] for e in result["entries"] if e["code"] is None), "BINDING_MISMATCH", "ranking and entries")
     need(seconds(at) < seconds(call["decide_by"]), "QUOTE_EXPIRED", "too late")
     need(name in entitled(call["slots"], result["ranking"], ended), "QUOTE_EXPIRED", "not entitled")
@@ -451,6 +464,11 @@ def score(policy, worker, observations, given_by, jobs, as_of, setup_since=None)
     return {"known": known, "owners": len(by_owner), "score_ppm": value, "evidence_digest": raw_digest(canonical(sorted(used)))}
 
 
+def counts(shown):
+    """MKT-025: whether a reader can count a score as it is shown."""
+    return all(shown.get(k) is not None for k in ("policy_digest", "as_of"))
+
+
 # 5 Budgets
 def check_budget(budget):
     """MKT-026"""
@@ -532,7 +550,7 @@ class Budget:
         judges, slices = self.b["judges"], order["slices"]
         unpaid = {member} | {s["event_by"] for s in slices}
         return (all(s["event_by"] in judges and s["event_by"] != member and s["payee"] not in unpaid and s["if_silent"] == "return" for s in slices)
-                and order["arbiter"] in [None] + judges and order["if_undecided"] == "caller")
+                and order["arbiter"] in [None] + judges and order["arbiter"] not in unpaid and order["if_undecided"] == "caller")
 
     def settlement(self, purchase, to_payee, at):
         """MKT-038. to_payee is null when the settlement moves a deadline. WWAP Trade decides the rest."""
@@ -610,3 +628,15 @@ def check_key(record, delegation):
     amount = str(int(money["amount"]) * times)
     trade.allowed(delegation, ["spend"], {**money, "amount": amount}, record["record_keeper"])
     return {"on_hold": amount}
+
+
+def obliges(record):
+    """MKT-035: whether this record alone obliges somebody to work, whatever the text in it says. The hold of a call or a budget names no acceptance (TRD-010)."""
+    core.check_record(record, record["type"])
+    return (record["type"], record.get("state")) in (("wwap.operation", "accepted"), ("wwap.hold", "confirmed")) and record["acceptance_digest"] is not None
+
+
+# 8 Conformance
+def is_about_these(claim, index):
+    """MKT-036 with WIR-049: whether a claim is about this document and these vectors. index has the bytes of vectors/index.json."""
+    return (claim["document"], claim["document_version"], claim["vectors"]) == ("WWAP-MARKET", 1, raw_digest(index))

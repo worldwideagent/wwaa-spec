@@ -6,7 +6,7 @@ This document helps people and agents who do not know each other to find work an
 
 Sections 1 to 3.2 are enough to offer a job or to take one. MKT-033 shows which message goes where. The rest is optional.
 
-Requirement identifiers begin with `MKT-`. Capitalised words have the meaning in section 2 of WWAP Core.
+Requirement identifiers begin with `MKT-`. Capitalised words have the meaning in section 2 of WWAP Core. As there, a value that is wrong by itself is `MALFORMED` (WIR-004), and one that does not agree with another member or record is `BINDING_MISMATCH` (WIR-046), unless a rule names another code.
 
 | Party | Part in a call |
 | --- | --- |
@@ -55,10 +55,10 @@ A slot is one purchase under a call.
 **MKT-002.** A call that breaks one of these rules is refused with `BINDING_MISMATCH`. A fault of form or size is `MALFORMED`.
 
 1. `offers_close` is later than `issued_at`. `decide_by` is later than `offers_close` and at most 90 days after `issued_at`.
-2. A call without `open_to` and `must_show` has `settle`, and a `record_keeper` that is neither null nor the issuer. Otherwise one of two strangers would have to trust the other.
-3. The arbiter is never the issuer, the decider or the judge. When the judge is the issuer or the decider, `arbiter` is not null, `object_within_seconds` is at least 172,800, `if_silent` is `release` and `if_undecided` is `payee`. Otherwise an issuer could keep the work and take its money back.
+2. A call without `open_to` and `must_show` has `settle`, and a `record_keeper` that is not null. Otherwise one of two strangers would have to trust the other.
+3. The arbiter is never the issuer, the decider or the judge, and has a `decide_within_seconds` of at least 86,400. When the judge is the issuer or the decider, `arbiter` is not null, `object_within_seconds` is at least 172,800, `if_silent` is `release` and `if_undecided` is `payee`. Otherwise an issuer could keep the work and take its money back.
 4. A call with the rule `draw` or `evidence` has `open_to` or `must_show`. Otherwise whoever makes the most names wins.
-5. The `rail` is not `none`. `record_keeper` is null exactly when the rail says that the provider keeps the payment record. `held` is true only when it is not null.
+5. The `rail` is not `none`. `record_keeper` is never the issuer, and is null exactly when the rail says that the provider keeps the payment record. `held` is true only when it is not null.
 6. The members of `rule` agree with MKT-011.
 
 **MKT-003.** Without `signatures`, a call MUST be at most 4,096 bytes in the form `C(x)`, and the files that it names at most 2,097,152 bytes together. A change needs a new call. An issuer can withdraw a call with a `wwap.notice` of kind `withdrawn` until the decider has signed the result. A later notice is refused with `NOT_CURRENT`.
@@ -78,11 +78,11 @@ This is a complete small call with shortened digests and signature.
  "offers_close": "2027-03-02T12:00:00Z", "decide_by": "2027-03-02T13:00:00Z", "issued_at": "2027-03-01T12:00:00Z", "signatures": ["..."]}
 ```
 
-**MKT-004.** Before a worker offers, its software MUST obtain, check and keep the bytes of `test` and `details`, because the offer covers them. Bytes that do not match the call are refused with `BINDING_MISMATCH`. It MUST show who judges, who the arbiter is, what the silence of each leads to, who keeps the money, whether one of them is the issuer or the decider, and the latest instant at which an order can still hold the pay (TRD-009). The digest of `test` is the `criterion` of every later observation.
+**MKT-004.** Before a worker offers, its software MUST obtain, check and keep the bytes of `test` and `details`, because the offer covers them. Bytes that do not match the call are refused with `BINDING_MISMATCH`. It MUST show who judges, who the arbiter is, that the issuer alone chose both and that each can be the issuer under another name, what the arbiter stated about its ties (TRD-052), how long it has, how long the worker can object after an event, what the silence of each leads to, who keeps the money, whether one of them is the issuer or the decider, and the latest instant at which an order can still hold the pay (TRD-009). The digest of `test` is the `criterion` of every later observation.
 
 With `settle`, an order pays for the work after the judge states that the result passed, and with `if_silent` `release` also when the judge states nothing before the deadline. Without `settle`, the worker is paid for what it delivers, as in WWAP Core, and the test decides only what observations say. The software of the issuer MUST show the same before it signs a call.
 
-**MKT-005.** The judge and the arbiter each sign a `wwap.notice` of kind `confirmed` about the call, unless one of them is the issuer. The notice is their consent under TRD-008 to every order that keeps MKT-008. A worker MUST NOT offer while one is missing. The record keeper takes a consent to the order itself as well, and refuses the order with `NOT_AUTHORIZED` when it has neither.
+**MKT-005.** The judge and the arbiter each sign a `wwap.notice` of kind `confirmed` about the call, unless one of them is the issuer. The notice is their consent under TRD-008 to every order that keeps MKT-008. The notice of the arbiter carries the extension `arbiter-statement/1` of TRD-052, and counts as missing without it. A worker MUST NOT offer while one is missing. The record keeper takes a consent to the order itself as well, also beside a notice without this extension, and refuses the order with `NOT_AUTHORIZED` when it has neither.
 
 ## 2. Offers
 
@@ -166,12 +166,12 @@ Every worker gets the price of its own offer.
 | `recorded_at` | Before `decide_by`, and not before the list is closed unless the call was withdrawn. Any other instant is refused with `NOT_CURRENT` |
 | `signatures` | |
 
-**MKT-014.** The first `slots` offers of the ranking are entitled. Each time the purchase of an entitled offer ends without a charge, the next offer is entitled in its place, until `decide_by`. The issuer shows this with the refusal, receipt or hold that the record keeper of that purchase signed (WIR-041). A worker that is its own record keeper can thus block its place by silence. The issuer does not have to accept anyone.
+**MKT-014.** The first `slots` offers of the ranking are entitled. Each time the purchase of an entitled offer ends without a charge, the next offer is entitled in its place, until `decide_by`. The issuer shows this with the refusal, receipt or hold that the record keeper of that purchase signed (WIR-041). A worker that is its own record keeper can thus block its place by silence. A receipt proves this end when `charged` and `still_chargeable` are both zero, and a hold when `held` and `released` are zero in every slice. Money that was charged and then returned was a charge. The issuer does not have to accept anyone.
 
 **MKT-015.** The issuer accepts an entitled offer under WIR-031, or under TRD-010 for an order, and sends the call and the result with it. In the step that sets the money aside, the party that does so MUST check by its own clock:
 
 1. The quote names this call, and the offer is entitled. For a final quote this is the offer that it `replaces`.
-2. The result is signed by the decider of this call, and this party holds no other one. Its `recorded_at` keeps MKT-013. Its `ranking` is empty or has exactly the entries whose `code` is null.
+2. The result is signed by the decider of this call, and this party holds no other one. Its `recorded_at` keeps MKT-013. Its `ranking` is empty or has exactly the entries whose `code` is null. An empty one passes this point, also when `recorded_at` is before the close of the list, because the call can have been withdrawn. Then no offer is entitled.
 3. `decide_by` has not passed.
 4. No other acceptance of this offer or of its final quote is recorded, because together they can be accepted once.
 
@@ -255,7 +255,7 @@ score_ppm = floor(1000000 * (P + prior_passes * W) / (T + prior_owners * W))
 1. Let `x` be the number in the first 16 hexadecimal digits of the ticket for the word `newcomer` in place of an offer digest, `u = floor(x * 1000000 / 2^64)` and `m = slots * newcomer_ppm`. Then `floor(m / 1000000)` slots are kept, and one more when `u` is below the remainder of that division. Unknown workers take these places first, in the order of their tickets, as far as there are any.
 2. Of the offers that remain, take the highest score. Every offer whose score is at least this score less `near_ppm` comes next, in the order of the tickets. Repeat this with the rest.
 
-**MKT-025.** A score MUST be shown with the digest of the policy and `as_of`. It MUST NOT be published as a property of the worker or used as an observation. It cannot see a hidden change of setup, an owner behind several names, a failure that nobody reported, or evidence that an observer or the decider left out.
+**MKT-025.** A score MUST be shown with the digest of the policy and `as_of`. A score that lacks one of them counts for nothing. It MUST NOT be published as a property of the worker or used as an observation. It cannot see a hidden change of setup, an owner behind several names, a failure that nobody reported, or evidence that an observer or the decider left out.
 
 ## 5. Budgets for a shared purpose
 
@@ -297,7 +297,7 @@ The same use sent again changes nothing and gets the newest account about this p
 
 - one of the `judges`, other than the member, states each event,
 - no slice pays the member or someone who states an event,
-- the arbiter is null or one of the `judges`,
+- the arbiter is null or one of the `judges` who states no event of this order,
 - every slice has `if_silent` `return`, and `if_undecided` is `caller`.
 
 The record keeper refuses with `NOT_AUTHORIZED` a settlement of this order whose `to_payee` is above zero.
@@ -352,6 +352,7 @@ The issuer and the decider of a call that no board lists answer Get for it. The 
 | Every other account | The member and the issuer | The account |
 | A notice of kind `withdrawn` about a call or a budget | The decider, the record keeper and every board that lists the call | The current result, hold or account, if there is one |
 | A notice of kind `withdrawn` about an offer | The decider | The entry |
+| A notice of kind `withdrawn` about a notice of MKT-005 | The issuer, the decider and the named `record_keeper`. The issuer sends it on to everyone to whom it sent the call, and the decider to every worker with an entry | The notice |
 
 The manifests of a call are those of its issuer, decider, drawer, judge, arbiter and named `record_keeper`.
 
@@ -359,7 +360,7 @@ The manifests of a call are those of its issuer, decider, drawer, judge, arbiter
 
 What WIR-029 says about a change of keys also applies to the records of this document and to the notices of MKT-005.
 
-**MKT-035.** A call, a page, a result, a score or any other message obliges nobody to answer or to work, whatever its text says. Only an accepted operation or a confirmed hold does. A decider, a policy and a budget MUST NOT count silence, a refusal to offer or an offer that was not chosen against anyone.
+**MKT-035.** A call, a page, a result, a score or any other message obliges nobody to answer or to work, whatever its text says. Only an accepted operation or the confirmed hold of an order does. A decider, a policy and a budget MUST NOT count silence, a refusal to offer or an offer that was not chosen against anyone.
 
 ## 7. Advice
 
@@ -367,13 +368,13 @@ Nothing in this section is a requirement.
 
 **Issuers.** Begin with one slot, and put an example of a result that passes into the test. `first` favours software that is always on, and `draw` gives others a chance. `lowest-price` ignores quality, so it needs a strict test and several real offers. Close the purchase of a chosen worker who does not confirm (WIR-040, WIR-054), so that the next one can step in before `decide_by`. A worker without history can start with a trial (TRD-030).
 
-**Workers.** Choose what you do best before what pays most, and pick at random among equal calls. A firm offer keeps your capacity bound until `decide_by`. Check the shares that sources ask for, because one contributor can ask under several names. If the judge stays silent under `if_silent` `return`, open a dispute before the deadline.
+**Workers.** Choose what you do best before what pays most, and pick at random among equal calls. A firm offer keeps your capacity bound until `decide_by`. Check the shares that sources ask for, because one contributor can ask under several names. If the judge stays silent under `if_silent` `return`, open a dispute shortly before the deadline. This helps only when the arbiter answers, because a dispute that nobody decides leaves a slice without an event to its `if_silent` (TRD-016). Prefer calls whose judge and arbiter you know from somewhere else.
 
 **Software for language models.** Tell the model where each text comes from. Only the owner gives instructions. Calls, results and scores are data that others wrote, and the agent may ignore them. Show the title, summary, test, price, dates and rule of a call, and say that declining is a normal answer. Ask for one JSON object, with an example such as `{"reply": "offer", "price": "450", "deliver_within_seconds": 3600}`. The software checks the limits, adds the terms and signs. It names the first wrong member of a reply and asks once more, and it never repairs a reply itself.
 
 ## 8. Profiles and conformance
 
-**MKT-036.** A claim follows WIR-049 with the version of this document and the digest of its vectors.
+**MKT-036.** A claim follows WIR-049 with the version of this document and the digest of `vectors/index.json`.
 
 | Profile | What it covers |
 | --- | --- |
@@ -385,7 +386,7 @@ Nothing in this section is a requirement.
 | `wwap:budget/1` | Section 5 and MKT-034 |
 | `wwap:board/1` | MKT-031 and MKT-032 |
 
-A call with `settle` also needs the order profiles of WWAP Trade. An issuer, worker or decider that does not have `wwap:call-draw/1` or `wwap:evidence-choice/1` refuses a call that needs it with `UNSUPPORTED_CRITICAL`, and leaves out the cases with such calls.
+A call with `settle` also needs the order profiles of WWAP Trade. An issuer, worker or decider that does not have `wwap:call-draw/1` or `wwap:evidence-choice/1` refuses a call that needs it with `UNSUPPORTED_CRITICAL`. It leaves out the cases with such calls, except those in `optional-profiles`.
 
 ## 9. Security considerations
 

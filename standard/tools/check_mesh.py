@@ -104,11 +104,100 @@ class _Store(mesh.Store):
 
     def asked(self, question, at):
         found = self.find(question, at)
-        return {"items": [item["name"] for item in found["items"]], "with": len(found["with"]), "more": found["more"], "covers": found["covers"]}
+        return {"items": [item["name"] for item in found["items"]], "with": len(found["with"]), "more": found["more"], "covers": found["covers"], **found.get("extensions", {})}
+
+    def refuse(self, about, at, until=None, reason=None):
+        self.decide(about, at, until=until, reason=reason)
+
+    def keep_by_choice(self, about, at):
+        self.decide(about, at, keep=True)
+
+    def refusal_ends(self, about, at):
+        self.end(about, at)
+
+    def get_object(self, name, at):
+        self.get(name, at)
+
+    def agrees_to_keep(self, file, pieces):
+        self.agree(file, pieces)
+
+    def offered_object(self, name, at):
+        return {k: v for k, v in self.take_object(name, at).items() if k != "name"}
+
+    def new_revision(self, listing, entries, at, agreed=False, classes=None):
+        return self.follow(listing, entries, at, agreed, classes)
+
+    def leave_list(self, issuer, listing_id, at):
+        self.leave(issuer, listing_id, at)
+
+    def offered_many(self, record, count, at):
+        """So many listings that differ only in listing_id."""
+        for i in range(count):
+            assert self.take({**record, "listing_id": f"offer-{i}"}, at)["status"] == "kept"
 
 
 def slots(case, records):
     return _steps(_Store(signers=case.get("signers")), case["steps"], records)
+
+
+def refusal_lists(case, _):
+    return {"entries": len(mesh.refusal_list(case["listing"], case["file"].encode() if isinstance(case["file"], str) else _bytes(case["file"])))}
+
+
+class _Reports(_Store):
+    """A node with its store and its reports."""
+
+    def __init__(self, room, acts_on):
+        super().__init__()
+        self.reports = mesh.Reports(self, room, acts_on)
+
+    def reported(self, report, group, at):
+        reply = self.reports.report(report, group, at)
+        assert core.fits(reply, "body.report-reply") and reply["report_id"] == report["report_id"]
+        return {k: v for k, v in reply.items() if k != "report_id"}
+
+    def reported_many(self, report, group, count, at):
+        """So many reports that differ only in report_id. The states that they brought."""
+        out = []
+        for i in range(count):
+            try:
+                out.append(self.reports.report({**report, "report_id": f"{group.replace('/', '-')}-{i:020d}"}, group, at)["state"])
+            except core.Refused as error:
+                out.append(error.code)
+        return {word: out.count(word) for word in dict.fromkeys(out)}
+
+    def operator_decides(self, about, refuse, at, text=None, reason=None):
+        self.reports.decided(about, refuse, at, text, reason)
+
+
+def reports(case, records):
+    if "answers" in case:
+        return {"sends_to": mesh.report_to(case["class"] == "objection", case["returned"], case["answers"])}
+    return _steps(_Reports(case["room"], case.get("acts_on", ())), case["steps"], records)
+
+
+class _Advisories(mesh.Advisories):
+    def advisory_arrives(self, notice, at, by=None, feed=None, brought_by=None):
+        mesh.need(core.fits(notice, "wwap.notice"), "MALFORMED", "notice")
+        self.arrives(notice, at, by, feed)
+
+    def many_arrive(self, notice, count, at, feed=None):
+        """So many advisories that differ from this one only in name and issued_at. The first has the instant at, and each other one comes a second later."""
+        for i in range(count):
+            when = (core.instant(at) + i * core.DAY / 86400).strftime("%Y-%m-%dT%H:%M:%SZ")
+            value = {**notice["extensions"]["advisory/1"], "name": f"w{i:04d}"}
+            self.arrives({**notice, "issued_at": when, "subject": raw_digest(core.canonical(value)), "extensions": {"advisory/1": value}}, when, feed=feed)
+
+    def kept_of(self, issuer, names, at):
+        state = self.state(at)
+        kept = [x["name"] for x in state["kept"] if x["issuer"] == issuer]
+        return {"kept": len(kept), "of_these": [name for name in names if name in kept], "effects": state["effects"], "told": state["told"]}
+
+
+def advisories(case, _):
+    if "notice" in case:
+        return {"fits": mesh.advisory(case["notice"]) is not None}
+    return _steps(_Advisories(case.get("suites", ["ml-dsa-65", "slh-dsa-shake-128s"])), case["steps"])
 
 
 def finds(case, records):
@@ -138,6 +227,9 @@ def filters(case, records):
 
 
 def bodies(case, _):
+    if case["operation"] == "report":
+        mesh.check_report(case["body"], case.get("reply"))
+        return {"accepted": True}
     if case["operation"] == "get":
         return {"object": mesh.check_get(case["body"], case["reply"])}
     if "reply" in case:
@@ -330,6 +422,10 @@ def timers(case, _):
     if "first_contact" in case:
         new = mesh.is_new(case["actions"], case["before_the_start"], case["live"], case["copies"])
         return {"at_once": mesh.at_once(new, case["actions"], case["copies"])}
+    if "met" in case:
+        return mesh.first_offers(case["first_turn"], case["key"], case["met"], case["found_by_lookup"], case.get("chooses", False))
+    if "since" in case:
+        return {"asks_for_notices": mesh.copies_notices(case["since"], case["others_wait"])}
     if "copies" in case:
         return {"new": mesh.is_new(case["actions"], case["before_the_start"], case["live"], case["copies"], case.get("before_the_card"))}
     if "copies_and_refusals" in case:
@@ -348,7 +444,7 @@ def timers(case, _):
     if "moved" in case:
         return {"wait": mesh.wait_range(case["live"], case["moved"], case["new"], case.get("leaves", False), case.get("first", False))}
     if "life" in case:
-        return {"signs_next": mesh.signs_next(case["life"], case["withdrawn"])}
+        return {"signs_next": mesh.signs_next(case["life"], case["withdrawn"], case.get("delegation"))}
     if "passed" in case:
         return {"after": mesh.publish_after(case["passed"], case["withdrawn"])}
     if "readings" in case:
@@ -363,7 +459,7 @@ def timers(case, _):
         return {"keys": out}
     last, out, few = case["last"], [], case.get("done", 0)
     for turn in range(case["turns"]):
-        task = mesh.next_task(last, case["work"], case["live"], few, case["new"], case.get("first", False) and turn == 0)
+        task = mesh.next_task(last, case["work"], case["live"], few, case["new"] and turn < case.get("new_for", case["turns"]), case.get("first", False) and turn == 0)
         few += case["live"] < 4
         last = task if type(task) is int else last
         out.append(task)
@@ -378,7 +474,7 @@ def books(case, records):
     terms = {core.digest(records[n]): records[n] for n in case["listed"]}
     terms.update({f"another {i}": {"term": f"another {i}"} for i in range(case.get("other_terms", 0))})
     record = records.get(case["record"]) if isinstance(case["record"], str) else case["record"]
-    mesh.check_book_record(record, core.digest(records["book"]), terms, case.get("consents", ()), case.get("given", ()))
+    mesh.check_book_record(record, core.digest(records[case.get("of", "book")]), terms, case.get("consents", ()), case.get("given", ()), case.get("statements", ()))
     return {"accepted": True}
 
 
@@ -394,6 +490,9 @@ class _Heads(mesh.Heads):
 
     def term_begins(self, term):
         self.begins(term)
+
+    def rescue_begins(self, record, start):
+        self.rescued(record, start)
 
     def list_heads(self):
         return {"listed": self.listed(), "proof": bool(self.proof)}
@@ -447,15 +546,36 @@ def bundles(case, _):
     return {"bytes": mesh.bundle(**{**case["bundle"], "payload": bytes.fromhex(case["bundle"]["payload"])}).hex()}
 
 
-READER, NODE, DIRECTORY, MAILBOX, KEEPER, BPV7 = (["wwap:" + name] for name in ("mesh-reader/1", "mesh-node/1", "directory/1", "mailbox/1", "keeper/1", "bpv7/1"))
+READER, NODE, DIRECTORY, MAILBOX, KEEPER, BPV7, LISTS = (["wwap:" + name] for name in ("mesh-reader/1", "mesh-node/1", "directory/1", "mailbox/1", "keeper/1", "bpv7/1", "refusal-list/1"))
 GROUPS = {
     "names": (names, READER), "copies": (copies, READER), "keys": (keys, READER), "regions": (regions, READER), "roots": (roots, READER), "paths": (paths, READER),
     "earlier-roots": (earlier_roots, READER), "files": (files, READER), "feeds": (feeds, READER), "forms": (forms, READER), "founds": (founds, READER), "bodies": (bodies, READER), "levels": (levels, READER),
     "addresses": (addresses, READER), "contacts": (contacts, READER), "sources": (sources, READER), "attempts": (attempts, READER), "clocks": (clocks, READER), "lookups": (lookups, READER),
-    "packs": (packs, READER), "slots": (slots, NODE), "finds": (finds, NODE), "states": (states, NODE), "repairs": (repairs, NODE), "restarts": (restarts, NODE), "timers": (timers, NODE),
+    "packs": (packs, READER), "slots": (slots, NODE), "refusals": (slots, NODE), "reports": (reports, NODE), "refusal-lists": (refusal_lists, LISTS), "followed-lists": (slots, LISTS), "advisories": (advisories, ["wwap:advisories/1"]), "finds": (finds, NODE), "states": (states, NODE), "repairs": (repairs, NODE), "restarts": (restarts, NODE), "timers": (timers, NODE),
     "places": (places, NODE), "books": (books, NODE + KEEPER), "heads": (heads, NODE + KEEPER), "filters": (filters, DIRECTORY), "parcels": (parcels, MAILBOX), "bundles": (bundles, BPV7),
 }
 STEPS = {
+    "refuse": "The operator refuses what about names. until is the end that it set, and reason the report class, if any",
+    "keep-by-choice": "The operator decides to keep what about names",
+    "refusal-ends": "The operator ends its refusal or its decision to keep",
+    "get-object": "Somebody asks for the object with this name with get. At a mailbox it is a tile or piece of a file",
+    "agrees-to-keep": "The operator agrees to keep this file, or the node needs these objects for a book, feed or parcel. pieces has the names of the objects",
+    "offered-object": "An object with this name that is no record is offered with put",
+    "offered-many": "So many listings are offered that differ from this one only in listing_id, and all are kept",
+    "new-revision": "A verified revision of a refusal list that the operator follows has arrived with its file. agreed is true when the operator has seen how many records it would refuse, as when it chose the list. classes has those to which the operator limited it",
+    "leave-list": "The operator leaves this list",
+    "follow": "The operator follows the advisories that this issuer puts into this feed",
+    "leave": "The operator no longer follows this issuer",
+    "choose": "The operator sets how many issuers must ask for the same effect",
+    "keep": "The operator decides to keep this suite or profile",
+    "advisory-arrives": "A verified notice arrives, from anybody. by names the delegation that signed it, and is missing for identity keys. feed is the feed in which the software has found it, and is missing for a copy that it has found in none, from whoever is in brought_by",
+    "many-arrive": "So many advisories arrive that differ from this one only in subject, name and issued_at. The names are w0000, w0001 and so on. The first one is issued and arrives at the instant at, and each other one a second later. feed as above",
+    "delegation-ends": "The software first holds a revocation or a newer identity record of this issuer that ends this delegation. effective_at is the instant in that record",
+    "state": "What the operator can see: the effects that have begun and since when, the suites that the software accepts, the advisories shown so far, those that count, and what it was told. no-effect: enough issuers ask for this and it does nothing. limit: so many advisories of this issuer had to leave",
+    "kept-of": "How many advisories of this issuer count, which of these names are among them, the effects, and what the operator was told",
+    "reported": "A report arrives from this address group",
+    "reported-many": "So many reports arrive from one address group that differ from this one only in report_id. The answer counts states and error codes",
+    "operator-decides": "The operator decides about what was reported on this subject. text goes to those who reported it",
     "offered": "A record is offered with put. by names the delegation that signed it, and is missing for identity keys. book is the name of the book to which a consent belongs",
     "evidence-arrives": "The node now also has the evidence of these signers",
     "asked": "A question arrives. with is the number of records that come with the answer",
@@ -496,10 +616,10 @@ STEPS = {
     "fetched": "The holder has fetched these tiles by name",
     "offer-record": "Another new record of the book is offered. Nothing is wrong with it under MSH-044",
     "term-begins": "The holder lists the wwap.book record of this term, which ends the one before",
+    "rescue-begins": "The holder lists this wwap.book record and the proof that a rescue ended the term before. start is the history from which the rescue goes on, `from` in LDG-061",
     "list-heads": "The checkpoints of the book that the holder returns",
     "deliver": "A parcel arrives from this address group",
     "deliver-object": "A tile or piece of a file arrives with put, from any address group, in hexadecimal or as a pattern that is repeated",
-    "get-object": "Somebody asks for the tile or piece with this name with get",
     "ask-mailbox": "A question about this region arrives, signed by asker or anonymous",
     "received": "This wwap.held record arrives",
     "get-by-name": "Somebody asks for this parcel with get",
