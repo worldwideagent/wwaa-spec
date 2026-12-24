@@ -20,7 +20,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fixtures"))
 from make import jcs_serialize, nine_keys, ed25519_sign, signing_input_bytes  # noqa: E402
-from run import ImplProcess, compare_two_responses, pad_after_brace, parse_impl_arg, trim_long  # noqa: E402
+from run import (ImplProcess, compare_two_responses, final_clock, final_trust, handover_checks,
+                 has_trust_step, pad_after_brace, parse_impl_arg, restart_baseline_steps,
+                 trim_long, validate_handover_state)  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 KEYS = json.loads((HERE / "fixtures/KEYS.json").read_text(encoding="utf-8"))["keys"]
@@ -313,7 +315,7 @@ def witnessed(rng, programs):
     """One body with up to nine signatures, sometimes a newer one, and restarts."""
     body = offer(rng, "demo:service-b", rng.choice([1, 2]))
     steps = []
-    for seed, _ in rng.sample(get_nine(), rng.choice([2, 8, 9, 9])):
+    for seed, _ in rng.sample(get_nine(), rng.choice([2, 8, 8])):
         ok, answer = rng.choice(programs).call("offer.sign", {"raw": json.dumps(body), "secret_key": seed})
         if ok and answer["status"] == "ok":
             steps.append({"ingest": answer["value"]["record"], "source": "a"})
@@ -330,14 +332,46 @@ def json_ok(raw):
         return False
 
 
+def generated_record(rng, issuer="demo:service", sequence=1):
+    body = offer(rng, issuer, sequence, wild=False)
+    key = WHO[issuer]
+    return jcs_serialize(body | {"signature": ed25519_sign(KEYS[key]["seed"], signing_input_bytes(body))[1]})
+
+
+def key_entry(record, sequence):
+    body = json.loads(record)
+    return {name: body[name] for name in ("issuer", "role", "capability", "audience")} | {"sequence": sequence}
+
+
+def initial_handover(rng):
+    records = [generated_record(rng, rng.choice(["demo:service", "demo:service-b"]), rng.choice([1, 2]))
+               for _ in range(rng.randrange(1, 4))]
+    entries = [key_entry(record, json.loads(record)["sequence"]) for record in records]
+    dropped = [dict(entry, sequence=entry["sequence"] + rng.choice([0, 1]))
+               for entry in entries if rng.random() < .6]
+    floors = [dict(entry, sequence=entry["sequence"] + rng.choice([0, 1, 2]))
+              for entry in entries if rng.random() < .5]
+    unreadable = rng.random() < .4
+    if unreadable:
+        records.append(rng.choice(["{", '{"a":1,"a":2}', "not JSON"]))
+    return {"records": records, "refused": rng.random() < .5,
+            "dropped": dropped, "floors": floors, "unreadable": unreadable}
+
+
 def directory(rng, programs):
     steps = []
     for _ in range(rng.randrange(1, 9)):
         roll = rng.random()
-        if roll < .08:
+        if roll < .06:
             steps.append({"restart": True})
-        elif roll < .16:
+        elif roll < .12:
             steps.append({"now": NOW + rng.choice([0, 1, 499, 500, 501])})
+        elif roll < .18:
+            records = [generated_record(rng, rng.choice(list(WHO)), rng.choice([1, 2, 3]))
+                       for _ in range(rng.randrange(0, 5))]
+            steps.append({"all_sources": records})
+        elif roll < .23:
+            steps.append({"trust": trust(rng) if rng.random() < .7 else []})
         else:
             record = signed(rng, offer(rng, rng.choice(list(WHO)), rng.choice([1, 1, 2, 2, 3]), rng.random() < .12), programs, rng.random() < .1)
             if rng.random() < .05:
@@ -386,6 +420,8 @@ def directory(rng, programs):
             query[name] = rng.choice(values)
     if rng.random() < .03:
         query["scope"] = "internal"
+    if rng.random() < .22:
+        steps.insert(0, {"handover": initial_handover(rng)})
     return {"now": NOW, "trust": trusted, "steps": steps, "query": query}
 
 
@@ -493,6 +529,66 @@ def requests(rng, programs, slugs):
     return op, {"raw": raw} | ({"secret_key": KEYS["service_a"]["seed"]} if op == "offer.sign" else {})
 
 
+def exchange_directories(inp, programs, direct):
+    """Export every state and compare each successor with the proper predecessor baseline."""
+    found = []
+    checks_done = 0
+    export_inp = {name: inp[name] for name in ("now", "trust", "steps")}
+    exported = {p.name: p.call("directory.export", export_inp) for p in programs}
+    for p in programs:
+        ok, answer = exported[p.name]
+        error = None
+        if not ok:
+            error = "no answer"
+        elif answer.get("status") == "unsupported":
+            continue
+        elif answer.get("status") != "ok":
+            error = "export status"
+        else:
+            state_error = validate_handover_state(answer.get("value"))
+            if state_error:
+                error = "invalid export: " + state_error
+        if error:
+            return [{"op": "directory.run", "kind": error, "input": trim_long(export_inp),
+                     "answers": {p.name: trim_long(answer) if ok else {"error": trim_long(answer)}}}], checks_done
+    if any(ok and answer.get("status") == "unsupported" for ok, answer in exported.values()):
+        return found, checks_done
+
+    final_now = final_clock(inp["now"], inp["steps"])
+    final_trust_value = final_trust(inp["trust"], inp["steps"])
+    for predecessor in programs:
+        state = exported[predecessor.name][1]["value"]
+        for successor in programs:
+            if successor.name == predecessor.name:
+                continue
+            for phase, steps in handover_checks(state, inp["steps"]):
+                baseline = direct[predecessor.name]
+                if has_trust_step(inp["steps"]):
+                    baseline_inp = {
+                        "now": inp["now"], "trust": inp["trust"],
+                        "steps": restart_baseline_steps(inp["steps"], steps), "query": inp["query"],
+                    }
+                    baseline_ok, baseline = predecessor.call("directory.run", baseline_inp)
+                    if not baseline_ok:
+                        found.append({"op": "directory.run", "kind": "handover baseline no answer",
+                                      "input": trim_long(baseline_inp), "answers": {predecessor.name: {"error": trim_long(baseline)}}})
+                        break
+                successor_inp = {"now": final_now, "trust": final_trust_value, "steps": steps, "query": inp["query"]}
+                successor_ok, successor_answer = successor.call("directory.run", successor_inp)
+                checks_done += 1
+                if not successor_ok:
+                    found.append({"op": "directory.run", "kind": "handover no answer", "input": trim_long(successor_inp),
+                                  "answers": {successor.name: {"error": trim_long(successor_answer)}}})
+                    break
+                same, kind, _ = compare_two_responses("directory.run", baseline, successor_answer)
+                if not same:
+                    found.append({"op": "directory.run", "kind": "handover " + kind + " (" + phase + ")",
+                                  "input": trim_long(successor_inp),
+                                  "answers": {predecessor.name: trim_long(baseline), successor.name: trim_long(successor_answer)}})
+                    break
+    return found, checks_done
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--impl", action="append", required=True)
@@ -509,6 +605,7 @@ def main():
              if c["clause"].endswith("examples.MATCH")}
     rng = random.Random(args.seed)
     asked, answers, kinds, found = collections.Counter(), collections.Counter(), collections.Counter(), []
+    handover_checks_done = 0
     for number in range(args.count):
         op, inp = requests(rng, programs, slugs)
         asked[op] += 1
@@ -529,11 +626,23 @@ def main():
                           "answers": {p.name: trim_long(a) if ok else {"error": trim_long(a)} for p, (ok, a) in zip(programs, got)}})
             if kinds[f"{op}: {problem}"] <= args.show:
                 print(json.dumps(found[-1], ensure_ascii=True)[:4000])
+        if (op == "directory.run" and all(ok for ok, _ in got)
+                and all(answer.get("status") == "ok" for _, answer in got) and rng.random() < .25):
+            direct = {p.name: answer for p, (_, answer) in zip(programs, got)}
+            exchanged, done = exchange_directories(inp, programs, direct)
+            handover_checks_done += done
+            for difference in exchanged:
+                difference["number"] = number
+                kinds[f"directory.run: {difference['kind']}"] += 1
+                found.append(difference)
+                if kinds[f"directory.run: {difference['kind']}"] <= args.show:
+                    print(json.dumps(difference, ensure_ascii=True)[:4000])
     for p in programs:
         p.close()
     report = {"schema": "WWAA-IMPL-DIFFERENTIAL/0.1", "programs": [p.name for p in programs], "seed": args.seed, "count": args.count,
               "generator": "sha256:" + hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "asked": dict(sorted(asked.items())), "answers_of_the_first_program": dict(sorted(answers.items())),
+              "handover_checks": handover_checks_done,
               "disagreements": len(found), "kinds": dict(sorted(kinds.items())), "found": found}
     if args.out:
         args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")

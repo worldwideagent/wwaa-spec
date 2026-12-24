@@ -57,7 +57,7 @@ ALL_QUERY_OPTIONS = [
     "include_sponsored",
     "paid",
 ]
-TOOL_VERSION = "0.3"
+TOOL_VERSION = "0.4"
 LONG_TEXT_LIMIT = 4096
 REPO_ROOT = SUITE_DIR.parents[1]
 SPEC_FILES = (
@@ -123,7 +123,6 @@ class ImplProcess:
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=None,
-            bufsize=0,
         )
         self.out_q = queue.Queue()
         self.reader_thread = threading.Thread(
@@ -319,6 +318,10 @@ def match_outcome(resp, spec, op):
         return True, ""
     if exp_status == "unsupported":
         return True, ""
+    if op == "directory.export":
+        state_error = validate_handover_state(resp.get("value"))
+        if state_error:
+            return False, f"invalid successor state: {state_error}"
     if "value" in spec:
         if "value" not in resp:
             return False, "missing 'value' in ok response"
@@ -549,8 +552,69 @@ def final_clock(now_init, steps):
     return cur
 
 
+def final_trust(trust_init, steps):
+    cur = trust_init
+    for st in steps:
+        if isinstance(st, dict) and "trust" in st:
+            cur = st["trust"]
+    return cur
+
+
 def has_trust_step(steps):
     return any(isinstance(st, dict) and "trust" in st for st in steps)
+
+
+def validate_handover_state(value):
+    """Return an error for anything but the exact five-member successor state."""
+    if not isinstance(value, dict):
+        return "state is not an object"
+    expected = {"records", "refused", "dropped", "floors", "unreadable"}
+    if set(value) != expected:
+        return f"state members differ: expected {sorted(expected)!r}, got {sorted(value)!r}"
+    if not isinstance(value["records"], list) or not all(
+        isinstance(record, str) and record for record in value["records"]
+    ):
+        return "records is not a list of nonempty strings"
+    for name in ("refused", "unreadable"):
+        if not isinstance(value[name], bool):
+            return f"{name} is not a Boolean"
+    entry_members = {"issuer", "role", "capability", "audience", "sequence"}
+    for name in ("dropped", "floors"):
+        entries = value[name]
+        if not isinstance(entries, list):
+            return f"{name} is not a list"
+        for index, entry in enumerate(entries):
+            if not isinstance(entry, dict) or set(entry) != entry_members:
+                return f"{name}[{index}] does not have exactly the five key members"
+            if any(not isinstance(entry[key], str) for key in entry_members - {"sequence"}):
+                return f"{name}[{index}] has a non-text key member"
+            if isinstance(entry["sequence"], bool) or not isinstance(entry["sequence"], int) or entry["sequence"] < 1:
+                return f"{name}[{index}].sequence is not a positive integer"
+    return ""
+
+
+def original_ingests(steps):
+    return [dict(st) for st in steps if isinstance(st, dict) and "ingest" in st]
+
+
+def handover_checks(state, steps):
+    """The export alone, each distinct original ingest, and all original ingests."""
+    ingests = original_ingests(steps)
+    first = {"handover": state}
+    checks = [("export", [first])]
+    seen = set()
+    for st in ingests:
+        if st["ingest"] not in seen:
+            seen.add(st["ingest"])
+            checks.append(("replay-step", [first, st]))
+    if len(ingests) > 1:
+        checks.append(("replay-all", [first] + ingests))
+    return checks
+
+
+def restart_baseline_steps(steps, successor_steps):
+    """A handover has the same gap semantics as a restart before the same replay."""
+    return steps + [{"restart": True}] + successor_steps[1:]
 
 
 # ---------------------------------------------------------------------------
@@ -660,7 +724,6 @@ def run_suite(args):
                 "handover_pass": 0,
                 "handover_fail": 0,
                 "handover_unsupported": 0,
-                "handover_not_examined": 0,
             }
         return dir_stats[key]
 
@@ -973,32 +1036,13 @@ def run_suite(args):
                     exp_status = None if is_open else case["expect"].get("status")
                     if exp_status in ("unsupported", "refused"):
                         continue
-                    if has_trust_step(resolved_inp["steps"]):
-                        for from_p in impls:
-                            for to_p in impls:
-                                if to_p.name == from_p.name:
-                                    continue
-                                d_ho = get_dir(from_p.name, to_p.name)
-                                d_ho["handover_not_examined"] += 1
-                                handovers.append({
-                                    "case_id": cid,
-                                    "signer": sname,
-                                    "from_impl": from_p.name,
-                                    "to_impl": to_p.name,
-                                    "outcome": "not_examined",
-                                    "detail": "case has a trust step; directory.export has no member for retired keys or floors",
-                                })
-                        continue
                     export_inp = {
                         "now": resolved_inp["now"],
                         "trust": resolved_inp["trust"],
                         "steps": resolved_inp["steps"],
                     }
                     f_now = final_clock(resolved_inp["now"], resolved_inp["steps"])
-                    orig_ingests = [
-                        dict(st) for st in resolved_inp["steps"]
-                        if isinstance(st, dict) and "ingest" in st
-                    ]
+                    f_trust = final_trust(resolved_inp["trust"], resolved_inp["steps"])
                     exports = {}
                     for from_p in impls:
                         if per_impl_outcome.get(from_p.name) == "unsupported":
@@ -1038,12 +1082,13 @@ def run_suite(args):
                                     "detail": f"{from_p.name} does not support directory.export",
                                 })
                                 continue
-                            if (
-                                eresp.get("status") != "ok"
-                                or not isinstance(eresp.get("value"), dict)
-                                or not isinstance(eresp["value"].get("records"), list)
-                                or not all(isinstance(r, str) and len(r) > 0 for r in eresp["value"]["records"])
-                            ):
+                            state_error = None
+                            if eresp.get("status") == "ok":
+                                state_error = validate_handover_state(eresp.get("value"))
+                            if eresp.get("status") != "ok" or state_error:
+                                detail = f"invalid directory.export response: {trim_long(eresp)!r}"
+                                if state_error:
+                                    detail += f" ({state_error})"
                                 d_ho["handover_fail"] += 1
                                 handovers.append({
                                     "case_id": cid,
@@ -1051,7 +1096,7 @@ def run_suite(args):
                                     "from_impl": from_p.name,
                                     "to_impl": to_p.name,
                                     "outcome": "fail",
-                                    "detail": trim_long(f"invalid directory.export response: {trim_long(eresp)!r}"),
+                                    "detail": trim_long(detail),
                                 })
                                 continue
                             if src_resp is None or src_resp.get("status") != "ok":
@@ -1066,33 +1111,36 @@ def run_suite(args):
                                 })
                                 continue
 
-                            exported_records = eresp["value"]["records"]
-                            ho_steps = [
-                                {"ingest": rec, "source": f"handover:{from_p.name}"}
-                                for rec in exported_records
-                            ]
-
-                            # Check 1: plain handover without replay.
-                            # Check 2: replay each distinct original ingest on top of the export,
-                            # and all original ingests in original order.
-                            ho_checks = [("export", ho_steps)]
-                            seen_ingests = set()
-                            for st in orig_ingests:
-                                rec_text = st["ingest"]
-                                if rec_text not in seen_ingests:
-                                    seen_ingests.add(rec_text)
-                                    ho_checks.append(("replay-step", ho_steps + [st]))
-                            if len(orig_ingests) > 1:
-                                ho_checks.append(("replay-all", ho_steps + orig_ingests))
+                            ho_checks = handover_checks(eresp["value"], resolved_inp["steps"])
 
                             ho_outcome = "pass"
                             ho_detail = ""
                             ho_fail_resp = None
+                            ho_baseline_resp = src_resp
                             ho_fail_phase = ""
                             for phase, steps_to_run in ho_checks:
+                                baseline_resp = src_resp
+                                if has_trust_step(resolved_inp["steps"]):
+                                    baseline_inp = {
+                                        "now": resolved_inp["now"],
+                                        "trust": resolved_inp["trust"],
+                                        "steps": restart_baseline_steps(resolved_inp["steps"], steps_to_run),
+                                        "query": resolved_inp["query"],
+                                    }
+                                    btok, bresp = from_p.call("directory.run", baseline_inp)
+                                    if not btok:
+                                        ho_outcome = "fail"
+                                        ho_detail = trim_long(f"predecessor restart transport error ({phase}): {bresp}")
+                                        break
+                                    if bresp.get("status") != "ok":
+                                        ho_outcome = "fail"
+                                        ho_detail = trim_long(f"predecessor had no ok restart baseline ({phase}): {bresp!r}")
+                                        break
+                                    baseline_resp = bresp
+                                ho_baseline_resp = baseline_resp
                                 ho_inp = {
                                     "now": f_now,
-                                    "trust": resolved_inp["trust"],
+                                    "trust": f_trust,
                                     "steps": steps_to_run,
                                     "query": resolved_inp["query"],
                                 }
@@ -1106,7 +1154,7 @@ def run_suite(args):
                                     _record_runtime_unsup(to_p.name, "directory.run", ho_inp, runtime_unsup_ops, runtime_unsup_qopts)
                                     ho_detail = f"{to_p.name} returned unsupported on handover ({phase})"
                                     break
-                                agree_ho, _, detail_ho = compare_two_responses("directory.run", src_resp, hresp)
+                                agree_ho, _, detail_ho = compare_two_responses("directory.run", baseline_resp, hresp)
                                 if not agree_ho:
                                     ho_outcome = "fail"
                                     ho_detail = trim_long(f"{phase}: {detail_ho}")
@@ -1151,7 +1199,7 @@ def run_suite(args):
                                         "kind": "handover",
                                         "open_case": is_open,
                                         "impls": {
-                                            f"{from_p.name} (direct)": trim_long(src_resp),
+                                            f"{from_p.name} (baseline)": trim_long(ho_baseline_resp),
                                             f"{to_p.name} (from {from_p.name} {ho_fail_phase})": trim_long(ho_fail_resp),
                                         },
                                         "detail": trim_long(f"handover {from_p.name} -> {to_p.name} ({ho_fail_phase}): {ho_detail}"),
@@ -1194,7 +1242,6 @@ def run_suite(args):
     ho_pass = sum(1 for h in handovers if h["outcome"] == "pass")
     ho_fail = sum(1 for h in handovers if h["outcome"] == "fail")
     ho_unsup = sum(1 for h in handovers if h["outcome"] == "unsupported")
-    ho_not_examined = sum(1 for h in handovers if h["outcome"] == "not_examined")
     non_open_dis = sum(1 for d in disagreements if not d["open_case"])
     open_dis = sum(1 for d in disagreements if d["open_case"])
 
@@ -1269,7 +1316,6 @@ def run_suite(args):
             "handover_pass": ho_pass,
             "handover_fail": ho_fail,
             "handover_unsupported": ho_unsup,
-            "handover_not_examined": ho_not_examined,
             "programs_without_pass": programs_without_pass,
             "directions_without_pass": directions_without_pass,
             "exit_code": exit_code,
@@ -1313,7 +1359,7 @@ def _record_runtime_unsup(impl_name, op, resolved_inp, runtime_unsup_ops, runtim
 
 def print_summary(report):
     print("Directions:")
-    header = f"{'Signer/From':<14} {'Consumer/To':<14} {'Pass':>5} {'Fail':>5} {'Unsup':>5} {'Open':>5} {'HO-Ok':>5} {'HO-Fl':>5} {'HO-Un':>5} {'HO-NE':>5}"
+    header = f"{'Signer/From':<14} {'Consumer/To':<14} {'Pass':>5} {'Fail':>5} {'Unsup':>5} {'Open':>5} {'HO-Ok':>5} {'HO-Fl':>5} {'HO-Un':>5}"
     print(header)
     print("-" * len(header))
     for d in report["directions"]:
@@ -1321,8 +1367,7 @@ def print_summary(report):
         print(
             f"{s:<14} {d['consumer']:<14} "
             f"{d['pass']:>5} {d['fail']:>5} {d['unsupported']:>5} {d['open']:>5} "
-            f"{d['handover_pass']:>5} {d['handover_fail']:>5} {d['handover_unsupported']:>5} "
-            f"{d.get('handover_not_examined', 0):>5}"
+            f"{d['handover_pass']:>5} {d['handover_fail']:>5} {d['handover_unsupported']:>5}"
         )
 
     s = report["summary"]
@@ -1332,8 +1377,7 @@ def print_summary(report):
         f"unsupported={s['unsupported']} open={s['open']} (open_cases={s['open_cases']}) skipped={s['skipped']} "
         f"disagreements={s['disagreements']} (open={s['disagreements_open']}) "
         f"handover_pass={s['handover_pass']} handover_fail={s['handover_fail']} "
-        f"handover_unsupported={s['handover_unsupported']} "
-        f"handover_not_examined={s.get('handover_not_examined', 0)} exit={s['exit_code']}"
+        f"handover_unsupported={s['handover_unsupported']} exit={s['exit_code']}"
     )
 
     if s.get("programs_without_pass"):

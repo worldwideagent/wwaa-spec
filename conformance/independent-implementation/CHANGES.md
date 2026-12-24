@@ -161,7 +161,30 @@ No existing case ID changed. Four existing cases had empty object expectations r
 - A run fails when any program or active direction passes zero cases (`programs_without_pass`, `directions_without_pass`).
 - `compare_two_responses` compares refusal classes for `refused` and `unresolved` answers (removed duplicate check in `differential.py`).
 - `specification_digest()` covers all six normative files with repository-relative paths, and `runner_digest()` covers `runners/*.py` in `examiner.tool_digest` (enforced by `examination-result.schema.json`, `check_schemas.py` and `matrix.py`).
-- Cases with a `trust` step skip handover and record `not_examined` (`handover_not_examined`), never `pass`.
 - Added `$pad` and `pad_bytes` for exact UTF-8 byte padding without storing 1 MiB strings in fixtures, and trimmed long strings out of result reports.
 - Extended `differential.py` with the new endpoint, row, raw JSON, need, `trust`-retirement, `capabilities`, `profile`, bad-number, deep-nesting and size-limit forms.
 
+
+## Complete successor state
+
+No existing case identifier or expected outcome changed. Quotes were corrected in `DIR-123` to `DIR-127`, `DIR-143`, `DIR-144`, `DIR-146`, `DIR-218` and `DIR-219` to match the current handover and dropped-signature sentences.
+
+### New cases
+
+| Tag | Cases | Subject |
+| --- | --- | --- |
+| `XD-052` | `DIR-224` to `DIR-234` | Nine handed-over signatures with the accepted signature first or last, replacement of a retired signature, retirement and reacceptance, higher sequences and complete source rereads |
+| `XD-053` | `DIR-235` to `DIR-246` | A held record without an accepted signature after restart or handover, a new accepted signature, retirement and reacceptance, a restart at which the key is accepted again, later-version records and the ends of the gap |
+| `XD-054` | `DIR-247` to `DIR-257` | Floors, stale records, source rereads with and without the floor record, unrelated needs, held-record sequences and settlement operators |
+| `XD-055` | `DIR-258` to `DIR-270` | Unreadable handed-over records, export of that state, records that other needs can still use, refused keys, complete source rereads and a refused record in one of them |
+| `XD-056` | `DIR-271` to `DIR-285` | Missing request members, handover position, malformed successor states, missing and zero sequences, `restart` that is false, sources and entries of `trust` with a wrong value, and `capabilities` with a non-object input |
+| none | `DIR-286` to `DIR-291` | A successor that exports its own handed-over state, entries that become floors, and a handed-over conflict with one accepted record, none and a higher sequence |
+
+### Runner and generated inputs
+
+- Handovers start with the exact five-member export state. The runner validates that state in one place.
+- Trust-changing cases are handed over. The predecessor baseline is the original case, a restart and the same record replay.
+- The obsolete skipped-handover outcome and its counters were removed from reports, schemas, examples and qualification checks.
+- Generated directory inputs include trust changes, restarts, complete source rereads and first-step states. Some inputs are exported and exchanged between programs. A seed fixes the inputs, and generated multi-signature bodies have at most eight signatures.
+- The runner reads the answers of a program in blocks. It read them byte by byte before, so an answer of 1 MiB took about two seconds and could pass the time limit on a busy computer. The self-test asks for an answer of 8 MiB.
+- The self-test exports complete state and checks planted faults involving floors, unreadable records, dropped signatures, refused keys and complete source rereads.

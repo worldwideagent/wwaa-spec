@@ -80,7 +80,7 @@ def passed(data, path, row, wanted):
     cases, digests = suite()
     require(not any(data["summary"].get(k) for k in BAD) and not data["disagreements"]
             and {r["outcome"] for r in data["results"]} == {"pass"}
-            and {h["outcome"] for h in data["handovers"]} <= {"pass", "not_examined"},
+            and {h["outcome"] for h in data["handovers"]} <= {"pass"},
             f"{name}: {path} has failures, differences or open cases")
     require(data.get("qualification", {}).get("status") not in ("contested", "withdrawn"), f"{name}: {path} is contested or withdrawn")
     used = {f["file"]: f["sha256"] for f in data["inputs"]["fixtures"]}
@@ -115,7 +115,7 @@ def exchanged(data, row, wanted):
     kinds = {r["case_id"]: r["kind"] for r in data["results"]}
     for pair in ((a, b) for a in wanted for b in wanted if a != b):
         states = [h for h in data["handovers"] if (h["from_impl"], h["to_impl"]) == pair]
-        require(states and {h["outcome"] for h in states} <= {"pass", "not_examined"},
+        require(states and {h["outcome"] for h in states} <= {"pass"},
                 f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
         done = [h for h in states if h["outcome"] == "pass"]
         require(done, f"{name}: no handover from {pair[0]} to {pair[1]} passed")

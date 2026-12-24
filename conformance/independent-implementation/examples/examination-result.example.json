@@ -71,7 +71,6 @@
     "handover_pass": 0,
     "handover_fail": 0,
     "handover_unsupported": 0,
-    "handover_not_examined": 0,
     "programs_without_pass": [],
     "directions_without_pass": [],
     "exit_code": 0
@@ -86,8 +85,7 @@
       "open": 0,
       "handover_pass": 0,
       "handover_fail": 0,
-      "handover_unsupported": 0,
-      "handover_not_examined": 0
+      "handover_unsupported": 0
     },
     {
       "signer": "acme-wwap-engine",
@@ -98,8 +96,7 @@
       "open": 0,
       "handover_pass": 0,
       "handover_fail": 0,
-      "handover_unsupported": 0,
-      "handover_not_examined": 0
+      "handover_unsupported": 0
     }
   ],
   "results": [

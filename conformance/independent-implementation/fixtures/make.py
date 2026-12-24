@@ -2311,8 +2311,8 @@ def build_directory():
     answer("XD-033", q_none, contested, base_query(paid="free", operations=[]), False)
 
     # What a predecessor dropped concerns one key (XD-034).
-    q_drop = "A dropped signature, or a held record without an accepted signature, can hide only the record of its own key, and only while no signature over that record is accepted."
-    q_end = "A higher sequence of the key ends that."
+    q_drop = "| A dropped signature | Those that need its key, while no kept signature is accepted | A higher sequence, or reading the sources again |"
+    q_end = "A higher sequence, or reading the sources again"
     nine = nine_keys()
     witnessed = base_offer(issuer="demo:witnessed", sequence=1, expires=EXP, rails=[])
     ninefold = [{"ingest": jcs_serialize(witnessed | {"signature": ed25519_sign(seed, signing_input_bytes(witnessed))[1]}),
@@ -2401,7 +2401,7 @@ def build_directory():
     answer("XD-043", q_retire, [first, wd2_k2, retire_step, {"restart": True}, first],
            base_query(), False, kind="unresolved", clause=cl_ho, trust=trust_two_keys)
     # Without restart, then seq 1 arrives again -> no candidate. The reader still knows what the record said
-    answer("XD-043", "The reader has checked this record and knows what it said, so this alone makes no answer incomplete.",
+    answer("XD-043", "The reader has accepted this record itself and sees that its keys are no longer accepted, so this alone makes no answer incomplete.",
            [first, wd2_k2, retire_step, first], base_query(), True, kind="negative", clause=cl_upd, trust=trust_two_keys)
     # Does not taint another key's completeness
     answer("XD-043", q_drop, [first, wd2_k2, retire_step, {"restart": True}, first],
@@ -2410,7 +2410,7 @@ def build_directory():
     answer("XD-043", q_replace_sig, [first, wd2_k2, retire_step, {"restart": True}, first, wd2_k1],
            base_query(), True, kind="positive", clause=cl_upd, trust=trust_two_keys)
     # And an authentic higher offer -> candidate seq 3, complete
-    answer("XD-043", q_end, [first, wd2_k2, retire_step, {"restart": True}, first, free3_k1],
+    answer("XD-043", q_higher, [first, wd2_k2, retire_step, {"restart": True}, first, free3_k1],
            base_query(), True, cand_free(seq=3, release="v3"), kind="positive", clause=cl_ho, trust=trust_two_keys)
 
     # --- XD-044: Conflict whose two keys are both retired, before and after restart, then ended by higher sequence ---
@@ -2587,7 +2587,7 @@ def build_directory():
            kind="positive", clause=cl_if)
 
     # --- Untagged: >8 signatures and retirement of all that a reader may have kept (two permitted outcomes) ---
-    q_nine_limit = "A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. When it dropped a signature and accepts none of those it kept, its answer is incomplete."
+    q_nine_limit = "A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. Every signature that it does not keep counts as dropped, also one that lost its place. While it accepts none of those it kept, its answer is incomplete."
     trust_only_ninth = TRUST + [{"issuer": "demo:witnessed", "public_key": nine[8][1], "roles": ["service"], "audiences": ["demo"]}]
     trust_first_and_ninth = TRUST + [
         {"issuer": "demo:witnessed", "public_key": nine[0][1], "roles": ["service"], "audiences": ["demo"]},
@@ -2613,11 +2613,202 @@ def build_directory():
         answer("XD-050", q_kept, ninefold[:8] + [{"trust": TRUST}, {"restart": True}, {"trust": one_back}], own, True, held,
                kind="positive", clause=cl_ho, trust=many)
 
+    # --- XD-052 to XD-056: complete successor state and source rereads ---
+    def successor_state(records=(), refused=False, dropped=(), floors=(), unreadable=False):
+        return {"records": list(records), "refused": refused, "dropped": list(dropped),
+                "floors": list(floors), "unreadable": unreadable}
+
+    def state_key(body, sequence):
+        return {name: body[name] for name in ("issuer", "role", "capability", "audience")} | {"sequence": sequence}
+
+    def handover_steps(state, *following):
+        return [{"handover": state}, *following]
+
+    def witnessed_trust(indices):
+        return TRUST + [{"issuer": "demo:witnessed", "public_key": nine[index][1],
+                         "roles": ["service"], "audiences": ["demo"]} for index in indices]
+
+    q_third_row = "| An accepted signature over a record, when none was accepted at the restart or the handover | Those that need its key, while no kept signature is accepted | An authentic record of the key with this sequence or a higher one arrives, or reading the sources again |"
+    q_floor_row = "| The record of a floor | Those that need its key | An authentic record with this sequence or a higher one arrives |"
+    q_unreadable_row = "| A record that came with a handover and that nobody can read | All | Nothing that arrives. It takes a new handover |"
+    q_reread = "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it."
+    q_retire_process = "The reader has accepted this record itself and sees that its keys are no longer accepted, so this alone makes no answer incomplete. That holds for a record of a later version too."
+    q_reaccept = "A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired."
+    q_restart_ends = "A restart or a handover at which a kept signature is accepted ends it too."
+    q_drop_row = "| A dropped signature | Those that need its key, while no kept signature is accepted | A higher sequence, or reading the sources again |"
+    q_accepted_first = "When it cannot keep every signature over one body, it keeps the accepted ones first, whatever the order was."
+    q_floor_form = "An entry below the sequence of the held record of its key says nothing, and an entry of `floors` with the same sequence neither. An entry of `dropped` above that sequence, or for a key without a held record, is a floor."
+    q_other_issuer = "A gap that belongs to one key can last for ever when its issuer is gone. A need that names other acceptable issuers does not meet it."
+
+    # Nine handed-over signatures keep the accepted one first, at either end of records.
+    nine_records = [step["ingest"] for step in ninefold]
+    for accepted_index, reordered in ((0, nine_records), (8, list(reversed(nine_records)))):
+        accepted_state = successor_state(reordered)
+        answer("XD-052", q_accepted_first, handover_steps(accepted_state), own, True, held,
+               kind="positive", clause=cl_ho, trust=witnessed_trust([accepted_index]))
+        answer("XD-052", q_drop, handover_steps(accepted_state, {"trust": TRUST}), own, False,
+               clause=cl_ho, trust=witnessed_trust([accepted_index]))
+
+    # Eight kept signatures, one retired key, and an accepted ninth that takes its place.
+    without_first = witnessed_trust(range(1, 9))
+    replacement = ninefold[:8] + [{"trust": without_first}, ninefold[8]]
+    answer("XD-052", q_replace_sig, replacement, own, True, held,
+           kind="positive", clause=cl_upd, trust=many)
+    retired_after_replacement = replacement + [{"trust": TRUST}]
+    answer("XD-052", q_drop, retired_after_replacement, own, False, clause=cl_upd, trust=many)
+    answer("XD-052", q_drop_row, retired_after_replacement + [{"trust": witnessed_trust([0])}],
+           own, False, clause=cl_ho, trust=many)
+    answer("XD-052", q_end, retired_after_replacement + [{"trust": witnessed_trust([8])}, newer_step],
+           own, True, held | {"sequence": 2}, kind="positive", clause=cl_ho, trust=many)
+    answer("XD-052", q_reread, retired_after_replacement + [{"all_sources": []}],
+           own, True, kind="positive", clause=cl_ho, trust=many)
+    reading_nine = ninefold[:8] + [{"trust": witnessed_trust([8])}, {"all_sources": nine_records}]
+    answer("XD-052", q_accepted_first, reading_nine, own, True, held,
+           kind="positive", clause=cl_ho, trust=many)
+    answer("XD-052", q_reread, reading_nine + [{"trust": TRUST}], own, False, clause=cl_ho, trust=many)
+
+    # A record without an accepted signature at restart or handover.
+    inactive_state = successor_state([sign_ref(free1, "other_a")])
+    answer("XD-053", q_retire, [first, {"trust": []}, {"restart": True}], base_query(), False, clause=cl_ho)
+    answer("XD-053", q_third_row, handover_steps(inactive_state), base_query(), False,
+           clause=cl_ho, trust=trust_svc_only_a)
+    accepted_again = {"ingest": sign_ref(free1, "service_a"), "source": "mirror-c"}
+    newly_accepted = handover_steps(inactive_state, accepted_again, {"trust": []})
+    answer("XD-053", q_third_row, newly_accepted, base_query(), True,
+           kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+    answer("XD-053", q_reaccept, newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}],
+           base_query(), True, cand_free(), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+    answer("XD-053", q_reaccept, newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}, {"trust": []}],
+           base_query(), False, clause=cl_ho, trust=trust_svc_only_a)
+    answer("XD-053", q_reaccept, handover_steps(inactive_state, {"trust": trust_two_keys}),
+           base_query(), True, cand_free(), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+    answer("XD-053", q_restart_ends,
+           newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}, {"restart": True}, {"trust": []}],
+           base_query(), True, kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+    accepted_handover = handover_steps(successor_state([sign_ref(free1, "service_a")]), {"trust": []})
+    answer("XD-053", q_retire_process, accepted_handover, base_query(), True,
+           kind="positive", clause=cl_ho)
+    answer("XD-053", q_third_row, accepted_handover + [{"restart": True}], base_query(), False, clause=cl_ho)
+    answer("XD-053", q_reread, accepted_handover + [{"restart": True}, {"all_sources": []}], base_query(), True,
+           kind="positive", clause=cl_ho)
+    retired_v02 = [{"ingest": rec_v02, "source": "mirror-a"}, {"trust": []}]
+    answer("XD-053", q_retire_process, retired_v02, base_query(), True, kind="positive", clause=cl_upd)
+    answer("XD-053", q_third_row, retired_v02 + [{"restart": True}], base_query(), False, clause=cl_ho)
+
+    # Floors, their ends, and needs that they cannot affect.
+    floor5 = state_key(free1, 5)
+    floor_state = successor_state(floors=[floor5])
+    free5 = base_offer(sequence=5, release="v5", expires=EXP, rails=[])
+    free6 = base_offer(sequence=6, release="v6", expires=EXP, rails=[])
+    answer("XD-054", q_floor_row, handover_steps(floor_state, first), base_query(), False, clause=cl_ho)
+    answer("XD-054", q_floor_row, handover_steps(floor_state, {"all_sources": []}), base_query(), False, clause=cl_ho)
+    answer("XD-054", q_floor_row,
+           handover_steps(floor_state, {"all_sources": [sign_ref(free5, "service_a")]}),
+           base_query(), True, cand_free(seq=5, release="v5"), kind="positive", clause=cl_ho)
+    answer("XD-054", q_floor_row,
+           handover_steps(floor_state, {"all_sources": [sign_ref(free6, "service_a")]}),
+           base_query(), True, cand_free(seq=6, release="v6"), kind="positive", clause=cl_ho)
+    answer("XD-054", q_floor_row, handover_steps(floor_state), base_query(capability="other.cap"), True,
+           kind="positive", clause=cl_ho)
+    answer("XD-054", q_other_issuer, handover_steps(floor_state, {"ingest": sign_ref(svc_b1, "service_b"), "source": "m"}),
+           base_query(issuers=["demo:service-b"]), True, cand_free(issuer="demo:service-b", release="vb1"),
+           kind="positive", clause=cl_ho)
+    answer("XD-054", q_floor_form, handover_steps(successor_state([sign_ref(free2, "service_a")], floors=[state_key(free1, 1)])),
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause="INTERFACE.md, The state for a successor")
+    answer("XD-054", q_floor_form, handover_steps(successor_state([sign_ref(free2, "service_a")], floors=[state_key(free1, 2)])),
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause="INTERFACE.md, The state for a successor")
+    answer("XD-054", q_floor_form, handover_steps(successor_state([sign_ref(free1, "service_a")], dropped=[state_key(free1, 2)])),
+           base_query(), False, clause="INTERFACE.md, The state for a successor")
+    settlement_floor = successor_state(floors=[state_key(set1, 5)])
+    answer("XD-054", q_hide, handover_steps(settlement_floor, {"ingest": sign_ref(svc1, "service_a"), "source": "m"}),
+           base_query(), False, clause=cl_s3_6)
+    other_settler_service = base_offer(rails=[base_rail(allowed_issuers=["demo:settlement-b"])])
+    answer("XD-054", q_hide,
+           handover_steps(settlement_floor, {"ingest": sign_ref(other_settler_service, "service_a"), "source": "m"}),
+           base_query(), True, kind="positive", clause=cl_s3_6)
+
+    # Unreadable handed-over records taint every need and survive a source reread.
+    bad_handed_records = ["{", '{"issuer":"demo:service","issuer":"demo:settlement"}', raw_json(free1)]
+    unreadable_states = [successor_state([sign_ref(free1, "service_a")], unreadable=True)]
+    unreadable_states += [successor_state([sign_ref(free1, "service_a"), bad]) for bad in bad_handed_records]
+    for bad_state in unreadable_states:
+        answer("XD-055", q_unreadable_row, handover_steps(bad_state, {"all_sources": []}),
+               base_query(), False, cand_free(), clause=cl_ho)
+    answer("XD-055", q_unreadable_row, handover_steps(unreadable_states[-1]), base_query(issuers=["demo:service-b"]),
+           False, clause=cl_ho)
+    for bad_state in unreadable_states[1:]:
+        add("unresolved", cl_ho, q_unreadable_row, handover_steps(bad_state, {"all_sources": []}), None,
+            op="directory.export", regression="XD-055",
+            expect={"status": "ok", "value": {"records": {"$type": "list_of_nonempty_str", "min_items": 1},
+                                               "refused": False, "unreadable": True}})
+    refused_state = successor_state([sign_ref(free1, "service_a")], refused=True)
+    answer("XD-055", "| A refused key | All | Reading the sources again |", handover_steps(refused_state),
+           base_query(), False, cand_free(), clause=cl_ho)
+    answer("XD-055", "| A refused key | All | Reading the sources again |", handover_steps(refused_state),
+           base_query(issuers=["demo:service-b"]), False, clause=cl_ho)
+    answer("XD-055", q_reread, handover_steps(refused_state, {"all_sources": []}),
+           base_query(), True, cand_free(), kind="positive", clause=cl_ho)
+    answer("XD-055", q_reread, handover_steps(refused_state, {"all_sources": []}),
+           base_query(issuers=["demo:service-b"]), True, kind="positive", clause=cl_ho)
+    # A refused record was read all the same.
+    answer("XD-055", q_reread, handover_steps(refused_state, {"all_sources": [sign_ref(free2, "other_a")]}),
+           base_query(), True, cand_free(), kind="positive", clause=cl_ho)
+
+    # Request shape, including the exact successor-state members.
+    q_request = "After that, everything has exactly the form that this page gives, or it is `MALFORMED`: a request has the members `id`, `op` and `input`, an input, a step and an entry have the members named below with their types, and a name in them, such as `source` or the `issuer` of an entry of `trust`, is an identifier of the profile."
+    q_first = "It can only be the first step."
+    malformed = {"status": "refused", "class": ["MALFORMED"]}
+
+    def request(quote, op, inp, clause="INTERFACE.md, Operations"):
+        nonlocal n
+        n += 1
+        c.append(case(f"DIR-{n:03d}", "negative", clause, quote, op, inp, malformed, regression="XD-056"))
+
+    request(q_request, "offer.verify", {"record": sign_ref(free1, "service_a")})
+    request(q_request, "directory.export", {})
+    add("negative", cl_if, q_first, [{"now": NOW}, {"handover": successor_state()}], base_query(),
+        expect=malformed, regression="XD-056")
+    for bad_state in (
+        {"records": [], "refused": False, "dropped": [], "unreadable": False},
+        successor_state() | {"extra": False},
+        successor_state() | {"records": "not-a-list"},
+        successor_state(floors=[{name: free1[name] for name in ("issuer", "role", "capability", "audience")}]),
+        successor_state(floors=[state_key(free1, 0)]),
+    ):
+        add("negative", "INTERFACE.md, The state for a successor", q_request,
+            [{"handover": bad_state}], base_query(), expect=malformed, regression="XD-056")
+    for wrong_step in ({"restart": False}, {"ingest": sign_ref(free1, "service_a"), "source": ""},
+                       {"ingest": sign_ref(free1, "service_a"), "source": "a b"}):
+        add("negative", "INTERFACE.md, Operations", q_request, [wrong_step], base_query(),
+            expect=malformed, regression="XD-056")
+    for wrong_entry in ({"issuer": ""}, {"roles": ["reader"]}, {"public_key": "zz"}):
+        add("negative", "INTERFACE.md, Operations", q_request, [first], base_query(),
+            trust=[TRUST[0] | wrong_entry], expect=malformed, regression="XD-056")
+    n += 1
+    c.append(case(f"DIR-{n:03d}", "positive", "INTERFACE.md, Operations", "`capabilities` needs no input and does not look at it.",
+                  "capabilities", "not an object", {"status": "ok", "value": {}}, regression="XD-056"))
+
+    # A successor can be a predecessor, and a handed-over conflict stays one.
+    chained_floor = state_key(free1, 4)
+    chained_drop = state_key(svc_b1, 1)
+    chained_state = successor_state([sign_ref(free1, "service_a"), sign_ref(svc_b1, "service_b")], dropped=[chained_drop],
+                                    floors=[chained_floor], unreadable=True)
+    add("unresolved", cl_ho, "The predecessor adds what the records do not show:",
+        handover_steps(chained_state), None, op="directory.export",
+        expect={"status": "ok", "value": {"records": {"$type": "list_of_nonempty_str", "min_items": 1},
+                                           "dropped": [chained_drop], "floors": [chained_floor], "unreadable": True}})
+    for higher in ([state_key(free1, 3)], [state_key(svc_b1, 1)]):
+        add("unresolved", "INTERFACE.md, The state for a successor", q_floor_form,
+            handover_steps(successor_state([sign_ref(free1, "service_a")], dropped=higher)), None, op="directory.export",
+            expect={"status": "ok", "value": {"dropped": [], "floors": higher, "refused": False, "unreadable": False}})
+    conflict_state = successor_state([sign_ref(free1, "service_a"), sign_ref(free1_alt, "other_a")])
+    answer(None, q_conf_ho, handover_steps(conflict_state), base_query(), False,
+           clause=cl_ho, trust=trust_svc_only_a)
+    answer(None, q_conf_ho, handover_steps(conflict_state), base_query(), False, clause=cl_ho, trust=[])
+    answer(None, q_conf_ho, handover_steps(conflict_state, {"ingest": sign_ref(free2, "service_a"), "source": "m"}),
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+
     return c
-
-
-# ---------------------------------------------------------------------------
-# 5. evidence.json
 # ---------------------------------------------------------------------------
 def build_evidence():
     c = []

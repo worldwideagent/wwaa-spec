@@ -16,10 +16,11 @@ Checks the runner against planted faults and verifies every rule of the examinat
  12. nothing examined fails when a program or direction passes no case
  13. refusal class difference is caught by compare_two_responses and run.py
  14. specification digest (6 normative files) and runner digest (runners/*.py)
- 15. trust step in directory.run skips handover and counts it as not_examined
+ 15. trust step in directory.run is handed over against a restart baseline
  16. long texts ($pad and pad_bytes) reach exact byte sizes and stay out of results
  17. SIG-005, SIG-006, DIR-066 and DIR-087 reject empty objects and empty strings/lists
- 18. differential.py determinism, class comparison and coverage of all generated forms
+ 18. differential.py determinism, class comparison, generated forms and state exchange
+ 19. successor state faults and complete-source-reread faults are caught
 
 Also checks the runner's JSON output against examination-result.schema.json.
 """
@@ -95,9 +96,159 @@ def input_digest(op, inp):
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def _object_without_duplicates(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate member")
+        obj[key] = value
+    return obj
+
+
+_SIGNER_CACHE = {}
+
+
+def _witnessed_public(body, signature):
+    if body.get("issuer") != "demo:witnessed":
+        return None
+    identity = json.dumps(body, sort_keys=True, separators=(",", ":"))
+    cache_key = (identity, signature)
+    if cache_key not in _SIGNER_CACHE:
+        sys.path.insert(0, str(FIXTURES_DIR))
+        from make import ed25519_sign, nine_keys, signing_input_bytes
+        public = None
+        for seed, candidate in nine_keys():
+            if ed25519_sign(seed, signing_input_bytes(body))[1] == signature:
+                public = candidate
+                break
+        _SIGNER_CACHE[cache_key] = public
+    return _SIGNER_CACHE[cache_key]
+
+
+def stub_export_state(steps, initial_trust=None):
+    state = {"records": [], "refused": False, "dropped": [], "floors": [], "unreadable": False}
+    groups = {}
+    signatures = {}
+    current_trust = initial_trust or []
+
+    def accepted(raw):
+        body = json.loads(raw)
+        signature = body.pop("signature")
+        public = _witnessed_public(body, signature)
+        return public is not None and any(
+            entry.get("public_key") == public and entry.get("issuer") == body.get("issuer")
+            and body.get("role") in entry.get("roles", []) and body.get("audience") in entry.get("audiences", [])
+            and body.get("capability") in entry.get("capabilities", [body.get("capability")])
+            for entry in current_trust
+        )
+
+    def prune(identity):
+        group = groups[identity]
+        if len(group) <= 8:
+            return
+        group.sort(key=lambda raw: not accepted(raw))
+        for raw in group[8:]:
+            state["records"].remove(raw)
+            body = json.loads(raw)
+            entry = {name: body[name] for name in ("issuer", "role", "capability", "audience")} | {"sequence": body["sequence"]}
+            if entry not in state["dropped"]:
+                state["dropped"].append(entry)
+        del group[8:]
+
+    def add_record(raw, handed_over=False, delay_pruning=False):
+        if raw in state["records"]:
+            return
+        try:
+            body = json.loads(raw, object_pairs_hook=_object_without_duplicates)
+            if not isinstance(body, dict) or "signature" not in body:
+                raise ValueError("no signature")
+        except (ValueError, TypeError):
+            if handed_over:
+                state["records"].append(raw)
+                state["unreadable"] = True
+            return
+        signature = body.pop("signature")
+        identity = json.dumps(body, sort_keys=True, separators=(",", ":"))
+        seen = signatures.setdefault(identity, set())
+        marker = json.dumps(signature, sort_keys=True)
+        if marker in seen:
+            return
+        seen.add(marker)
+        state["records"].append(raw)
+        groups.setdefault(identity, []).append(raw)
+        if not delay_pruning:
+            prune(identity)
+        key = tuple(body.get(name) for name in ("issuer", "role", "capability", "audience"))
+        sequence = body.get("sequence")
+        if type(sequence) is int:
+            state["floors"] = [floor for floor in state["floors"]
+                               if tuple(floor.get(name) for name in ("issuer", "role", "capability", "audience")) != key
+                               or floor.get("sequence", 0) > sequence]
+
+    def held_sequence(entry):
+        names = ("issuer", "role", "capability", "audience")
+        bodies = [json.loads(group[0]) for group in groups.values() if group]
+        return max((body["sequence"] for body in bodies if all(body[name] == entry[name] for name in names)), default=0)
+
+    for step in steps:
+        if not isinstance(step, dict):
+            continue
+        if "trust" in step:
+            current_trust = step["trust"]
+        elif "handover" in step:
+            handed = step["handover"]
+            state["refused"] = handed["refused"]
+            state["dropped"] = list(handed["dropped"])
+            state["floors"] = list(handed["floors"])
+            state["unreadable"] = handed["unreadable"]
+            for raw in handed["records"]:
+                add_record(raw, handed_over=True, delay_pruning=True)
+            for identity in groups:
+                prune(identity)
+            unknown = [entry for entry in state["dropped"] if entry["sequence"] > held_sequence(entry)]
+            state["dropped"] = [entry for entry in state["dropped"] if entry not in unknown]
+            state["floors"].extend(entry for entry in unknown if entry not in state["floors"])
+        elif "ingest" in step:
+            add_record(step["ingest"])
+        elif "all_sources" in step:
+            state["refused"] = False
+            state["dropped"] = []
+            for raw in step["all_sources"]:
+                add_record(raw)
+    return state
+
+
+def planted_export_state(mode, steps, initial_trust=None):
+    value = stub_export_state(steps, initial_trust)
+    if mode == "export_no_floors":
+        del value["floors"]
+    if mode == "export_refused_retired" and value["records"] and any("trust" in step for step in steps if isinstance(step, dict)):
+        value["refused"] = True
+    return value
+
+
 def handover_key(now_val, trust, query, steps):
-    ingests = sorted({s["ingest"] for s in steps if isinstance(s, dict) and "ingest" in s})
-    raw = json.dumps([now_val, trust, query, ingests], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    original_steps = steps
+    restarts = [index for index, step in enumerate(steps) if isinstance(step, dict) and "restart" in step]
+    if restarts:
+        split = restarts[-1]
+        before, after = steps[:split], steps[split + 1:]
+    elif runner_mod.has_trust_step(steps):
+        before, after = steps, []
+    else:
+        before, after = None, None
+    if before is not None:
+        persisted = stub_export_state(before, trust)
+        trust_at_restart = runner_mod.final_trust(trust, before)
+        steps = [{"handover": persisted}] + after
+        trust = trust_at_restart
+    state = stub_export_state(steps, trust)
+    state["records"] = sorted(state["records"])
+    state["dropped"] = sorted(state["dropped"], key=lambda entry: json.dumps(entry, sort_keys=True))
+    state["floors"] = sorted(state["floors"], key=lambda entry: json.dumps(entry, sort_keys=True))
+    now_val = runner_mod.final_clock(now_val, original_steps)
+    trust = runner_mod.final_trust(trust, original_steps) if before is None else runner_mod.final_trust(trust, after)
+    raw = json.dumps([now_val, trust, query, state], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -123,10 +274,43 @@ def build_lookup_data(fixtures_dir):
             cases[cid] = slim
             resolved = resolve_stub_input(c["input"], keys)
             by_exact[input_digest(c["op"], resolved)] = cid
-            if c["op"] == "directory.run" and not runner_mod.has_trust_step(resolved["steps"]):
-                f_now = runner_mod.final_clock(resolved["now"], resolved["steps"])
-                hkey = handover_key(f_now, resolved["trust"], resolved["query"], resolved["steps"])
-                by_handover[hkey] = cid
+            if c["op"] == "directory.run" and c.get("expect", {}).get("status") == "ok":
+                hkey = handover_key(resolved["now"], resolved["trust"], resolved["query"], resolved["steps"])
+                lookup_cid = cid
+                value = c["expect"].get("value", {})
+                final_trust = runner_mod.final_trust(resolved["trust"], resolved["steps"])
+                if runner_mod.has_trust_step(resolved["steps"]) and value.get("complete") is True and not value.get("candidates"):
+                    query = resolved["query"]
+                    accepted_issuers = query.get("issuers")
+                    for raw in stub_export_state(resolved["steps"], resolved["trust"])["records"]:
+                        try:
+                            body = json.loads(raw)
+                        except ValueError:
+                            continue
+                        relevant = (body.get("role") == query["role"] and body.get("capability") == query["capability"]
+                                    and body.get("audience") == query["audience"]
+                                    and (accepted_issuers is None or body.get("issuer") in accepted_issuers))
+                        if relevant and not any(entry.get("issuer") == body.get("issuer") for entry in final_trust):
+                            lookup_cid = cid + "-HO"
+                            cases[lookup_cid] = json.loads(json.dumps(slim))
+                            cases[lookup_cid]["expect"]["value"]["complete"] = False
+                            break
+                other_cid = by_handover.get(hkey)
+                if other_cid is not None and other_cid != lookup_cid:
+                    old_case = cases[other_cid]
+                    new_case = cases[lookup_cid]
+                    same_outcome = (old_case.get("expect") == new_case.get("expect")
+                                    and old_case.get("allow") == new_case.get("allow"))
+                    old_value = old_case.get("expect", {}).get("value", {})
+                    new_value = new_case.get("expect", {}).get("value", {})
+                    restart_pair = (old_value.get("candidates") == new_value.get("candidates")
+                                    and old_value.get("complete") is not new_value.get("complete"))
+                    if restart_pair:
+                        by_handover[hkey] = other_cid if old_value.get("complete") is False else lookup_cid
+                    elif not same_outcome:
+                        raise ValueError(f"selftest handover key collision: {other_cid} and {lookup_cid}")
+                else:
+                    by_handover[hkey] = lookup_cid
     return {"cases": cases, "by_exact": by_exact, "by_handover": by_handover}
 
 
@@ -151,8 +335,7 @@ def expected_response(req_id, case, inp, choose_alt=0):
             rec = fake_sign(inp["raw"], inp["secret_key"])
             resp["value"] = {"record": rec}
         elif case["op"] == "directory.export":
-            recs = [s["ingest"] for s in inp["steps"] if isinstance(s, dict) and "ingest" in s]
-            resp["value"] = {"records": recs}
+            resp["value"] = stub_export_state(inp["steps"], inp["trust"])
         else:
             resp["value"] = spec.get("value", {})
     elif st in ("refused", "unresolved"):
@@ -165,6 +348,15 @@ def expected_response(req_id, case, inp, choose_alt=0):
 
 def mini_directory_eval(steps, now_init, query, drop_withdrawals=False, do_export=False):
     """Minimal real directory state machine for testing handover replay (forget_wd model)."""
+    expanded = []
+    for st in steps:
+        if "handover" in st:
+            expanded += [{"ingest": raw, "source": "handover"} for raw in st["handover"]["records"]]
+        elif "all_sources" in st:
+            expanded += [{"ingest": raw, "source": "all"} for raw in st["all_sources"]]
+        else:
+            expanded.append(st)
+    steps = expanded
     held = {}
     now = now_init
     for st in steps:
@@ -191,7 +383,7 @@ def mini_directory_eval(steps, now_init, query, drop_withdrawals=False, do_expor
             if drop_withdrawals and rec.get("withdrawn") is True and rec.get("profile") == "WWAP-SERVICE/0.1":
                 continue
             out.append(raw)
-        return {"records": out}
+        return {"records": out, "refused": False, "dropped": [], "floors": [], "unreadable": False}
     cands = []
     for _, rec, _ in held.values():
         if rec.get("withdrawn") is True:
@@ -300,6 +492,16 @@ def run_stub(mode, fixtures_dir, log_path=None, cache_path=None):
                 sys.stdout.flush()
                 continue
 
+            if mode == "diff_state" and op in ("directory.run", "directory.export"):
+                if op == "directory.run":
+                    value = {"candidates": [], "complete": True}
+                else:
+                    value = stub_export_state(inp["steps"], inp["trust"])
+                resp = {"id": rid, "status": "ok", "value": value}
+                sys.stdout.write(json.dumps(resp) + "\n")
+                sys.stdout.flush()
+                continue
+
             # Mini real directory modes (good vs forget_wd modeled on probes/forget.py).
             if mode in ("mini_dir", "mini_dir_forget"):
                 if op == "offer.sign":
@@ -328,23 +530,44 @@ def run_stub(mode, fixtures_dir, log_path=None, cache_path=None):
             # Handle internal offer.sign calls (probe or $sign resolution) not matching a fixture case.
             if case is None and op == "offer.sign":
                 rec = fake_sign(inp["raw"], inp["secret_key"])
-                resp = {"id": rid, "status": "ok", "value": {"record": rec}}
+                if rec is None:
+                    resp = {"id": rid, "status": "refused", "class": "MALFORMED", "reason": "stub cannot sign"}
+                else:
+                    resp = {"id": rid, "status": "ok", "value": {"record": rec}}
                 sys.stdout.write(json.dumps(resp) + "\n")
                 sys.stdout.flush()
                 continue
 
             # Handle handover directory.export calls.
             if case is None and op == "directory.export":
-                recs = [s["ingest"] for s in inp["steps"] if "ingest" in s]
-                resp = {"id": rid, "status": "ok", "value": {"records": recs}}
+                resp = {"id": rid, "status": "ok", "value": planted_export_state(mode, inp["steps"], inp["trust"])}
                 sys.stdout.write(json.dumps(resp) + "\n")
                 sys.stdout.flush()
                 continue
 
             # Handle handover directory.run calls.
+            handover_lookup = False
             if case is None and op == "directory.run":
+                handover_lookup = True
                 hkey = handover_key(inp["now"], inp["trust"], inp["query"], inp["steps"])
                 cid = by_handover.get(hkey, "")
+                if not cid:
+                    base_steps = None
+                    base_trust = inp["trust"]
+                    if inp["steps"] and isinstance(inp["steps"][0], dict) and "handover" in inp["steps"][0]:
+                        base_steps = [inp["steps"][0]]
+                    else:
+                        restarts = [index for index, step in enumerate(inp["steps"])
+                                    if isinstance(step, dict) and "restart" in step]
+                        if restarts:
+                            split = restarts[-1]
+                            before = inp["steps"][:split]
+                            persisted = stub_export_state(before, inp["trust"])
+                            base_trust = runner_mod.final_trust(inp["trust"], before)
+                            base_steps = [{"handover": persisted}]
+                    if base_steps is not None:
+                        hkey = handover_key(inp["now"], base_trust, inp["query"], base_steps)
+                        cid = by_handover.get(hkey, "")
                 case = cases_map.get(cid) if cid else None
 
             # Planted fault modes.
@@ -357,8 +580,7 @@ def run_stub(mode, fixtures_dir, log_path=None, cache_path=None):
 
             if mode == "accept_all":
                 if op == "directory.export":
-                    recs = [s["ingest"] for s in inp["steps"] if "ingest" in s]
-                    resp = {"id": rid, "status": "ok", "value": {"records": recs}}
+                    resp = {"id": rid, "status": "ok", "value": stub_export_state(inp["steps"], inp["trust"])}
                 else:
                     resp = {"id": rid, "status": "ok", "value": {"kind": "offer", "body": {}}}
                 sys.stdout.write(json.dumps(resp) + "\n")
@@ -418,6 +640,22 @@ def run_stub(mode, fixtures_dir, log_path=None, cache_path=None):
 
             alt_idx = 1 if mode == "good_alt_open" else 0
             resp = expected_response(rid, case, inp, choose_alt=alt_idx)
+            if op == "directory.export" and mode in ("export_no_floors", "export_refused_retired"):
+                resp["value"] = planted_export_state(mode, inp["steps"], inp["trust"])
+
+            if op == "directory.run" and resp.get("status") == "ok":
+                first = inp["steps"][0] if inp["steps"] and isinstance(inp["steps"][0], dict) else {}
+                handed = first.get("handover", {})
+                if handover_lookup and handed.get("refused"):
+                    resp["value"]["complete"] = False
+                ignored = ((mode == "ignore_floors" and handed.get("floors"))
+                           or (mode == "ignore_dropped" and handed.get("dropped"))
+                           or (mode == "ignore_unreadable" and handed.get("unreadable")))
+                if ignored:
+                    resp["value"]["complete"] = True
+                if (mode == "all_sources_ends_floor" and handed.get("floors")
+                        and any(isinstance(step, dict) and "all_sources" in step for step in inp["steps"])):
+                    resp["value"]["complete"] = True
 
             if mode == "swapped_candidate" and op == "directory.run" and cid == "DIR-001":
                 val = json.loads(json.dumps(resp["value"]))
@@ -487,7 +725,7 @@ def find_case(fname, cid):
 
 def run_selftest():
     global _DEFAULT_CACHE
-    total_tests = 18
+    total_tests = 19
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         cache_file = tmp_dir / "lookup_cache.json"
@@ -505,7 +743,6 @@ def run_selftest():
         assert s["fail"] == 0 and s["handover_fail"] == 0 and s["disagreements"] == 0, f"Unexpected failures: {s}"
         assert s["open_cases"] == 0, f"Expected no open case: {s}"
         assert s["handover_pass"] > 0, "Expected directory handovers to run and pass"
-        assert s["handover_not_examined"] > 0, "Expected trust-step cases to count as handover_not_examined"
         assert s["programs_without_pass"] == [] and s["directions_without_pass"] == []
         reg_results = [r for r in data["results"] if r.get("regression")]
         assert len(reg_results) > 0, "Expected regression tags on results"
@@ -513,7 +750,7 @@ def run_selftest():
         chk = subprocess.run([sys.executable, str(CHECK_SCHEMAS_PY), str(RESULT_SCHEMA), str(out_good)],
                              capture_output=True, text=True)
         assert chk.returncode == 0, f"Result failed schema check:\n{chk.stdout}\n{chk.stderr}"
-        print(f"PASS  1/{total_tests} good_a vs good_b (--signer all --expect-open 0): cases={s['total_cases']} pass={s['pass']} open_cases={s['open_cases']} ho_pass={s['handover_pass']} ho_ne={s['handover_not_examined']} schema=OK")
+        print(f"PASS  1/{total_tests} good_a vs good_b (--signer all --expect-open 0): cases={s['total_cases']} pass={s['pass']} open_cases={s['open_cases']} ho_pass={s['handover_pass']} schema=OK")
 
         # 2. Fault: accepts everything.
         out_acc = tmp_dir / "accept_all.json"
@@ -767,7 +1004,7 @@ def run_selftest():
                 pass
         print(f"PASS 14/{total_tests} specification_digest (6 files) and runner_digest checked and enforced")
 
-        # 15. Point 6: Trust step skips handover and counts it as not_examined, never as passed.
+        # 15. Trust-step handover uses a predecessor restart baseline.
         dir_doc = json.loads((FIXTURES_DIR / "directory.json").read_text(encoding="utf-8"))
         trust_case = next(c for c in dir_doc["cases"] if c["op"] == "directory.run" and runner_mod.has_trust_step(c["input"]["steps"]))
         trust_fdir = make_temp_fixtures(tmp_dir, "trust_fixtures", {
@@ -778,13 +1015,12 @@ def run_selftest():
         rc, stdout, _, data = invoke_runner(("good_a", "good"), ("good_b", "good"),
                                             out_path=out_trust, fixtures_dir=trust_fdir, log_a=log_ta)
         assert rc == 0, stdout
-        assert data["summary"]["handover_pass"] == 2
-        assert data["summary"]["handover_not_examined"] == 2
-        ne_entries = [h for h in data["handovers"] if h["case_id"] == trust_case["id"]]
-        assert len(ne_entries) == 2 and all(h["outcome"] == "not_examined" for h in ne_entries)
+        assert data["summary"]["handover_pass"] == 4
+        trust_entries = [h for h in data["handovers"] if h["case_id"] == trust_case["id"]]
+        assert len(trust_entries) == 2 and all(h["outcome"] == "pass" for h in trust_entries)
         export_calls = [json.loads(line) for line in log_ta.read_text(encoding="utf-8").splitlines() if json.loads(line)["op"] == "directory.export"]
-        assert len(export_calls) == 1, f"Expected directory.export only for DIR-001, got {len(export_calls)}"
-        print(f"PASS 15/{total_tests} trust-step case skipped handover and counted as not_examined ({trust_case['id']})")
+        assert len(export_calls) == 2, f"Expected directory.export for both cases, got {len(export_calls)}"
+        print(f"PASS 15/{total_tests} trust-step case handed over against restart baseline ({trust_case['id']})")
 
         # 16. Point 7: Long texts ($pad and pad_bytes) reach exact 1 MiB / 1 MiB + 1 bytes and stay out of results.
         off_doc = json.loads((FIXTURES_DIR / "offer.json").read_text(encoding="utf-8"))
@@ -810,6 +1046,17 @@ def run_selftest():
         raw_out = out_echo.read_text(encoding="utf-8")
         assert len(raw_out) < 100000, f"Result JSON held long text ({len(raw_out)} bytes)"
         assert "[truncated," in raw_out
+        # A long answer has to be read in blocks. Byte by byte, 8 MiB take longer than the time limit.
+        long_prog = tmp_dir / "long_prog.py"
+        long_prog.write_text(
+            "import json,sys\n"
+            "for line in sys.stdin: print(json.dumps({'id': json.loads(line)['id'], 'status': 'ok', 'value': 'a' * 8388608}), flush=True)\n",
+            encoding="utf-8",
+        )
+        long_impl = runner_mod.ImplProcess("long", f"{sys.executable} {long_prog}")
+        long_ok, long_answer = long_impl.call("capabilities")
+        long_impl.close()
+        assert long_ok and len(long_answer["value"]) == 8388608, long_answer
         print(f"PASS 16/{total_tests} $pad and pad_bytes produced exact 1048576/1048577 bytes and results stayed compact ({len(raw_out)} bytes)")
 
         # 17. Point 8: Empty expectations on SIG-005, SIG-006, DIR-066, DIR-087 reject empty values.
@@ -852,6 +1099,16 @@ def run_selftest():
             parts.append(diff_mod.directory(rng, [_Dummy()]))
             parts.append(diff_mod.presigned(rng, diff_mod.offer(rng, "demo:service", 2, wild=False)))
         parts.append(diff_mod.retire_steps(rng))
+        parts.append(diff_mod.initial_handover(rng))
+
+        class _Signer:
+            def call(self, op, inp):
+                return True, {"id": "r-1", "status": "ok", "value": {"record": fake_sign(inp["raw"], inp["secret_key"])}}
+
+        for _ in range(20):
+            steps = diff_mod.witnessed(rng, [_Signer()])
+            assert len([step for step in steps if "ingest" in step]) <= 8
+        parts.append({"handover": diff_mod.initial_handover(rng)})
         # Verify rare ~1 MiB padding triggers on seeded RNG.
         padded_seen = any(len(diff_mod.maybe_pad_limit(rng, '{"a":1}')) >= 1048576 for _ in range(1000))
         assert padded_seen, "differential.py maybe_pad_limit did not generate ~1 MiB record"
@@ -861,7 +1118,8 @@ def run_selftest():
         assert any(t in blob for t in ("/%20", "/%2f", "/%2F", "/%41", "/%2g", "/%ZZ", "/%2\"", "/%\"")), "differential.py did not generate % path"
         assert any(t in blob for t in ("a!b.example", "a~b.example", "a$b.example", "a,b.example")), "differential.py did not generate host with other chars"
         for token in ("censored", '"raw"', "WWAP-SERVICE/00.1", "WWAP-SERVICE/1..2",
-                      '"capabilities"', '"exponent"', '"proof_policy"', '"finality"', '"trust"', "[" * 63):
+                      '"capabilities"', '"exponent"', '"proof_policy"', '"finality"', '"trust"', '"handover"',
+                      '"floors"', '"dropped"', '"unreadable"', '"all_sources"', "[" * 63):
             assert token in blob, f"differential.py did not generate form: {token!r}"
 
         # Verify differential.py uses compare_two_responses to catch refusal class differences.
@@ -882,7 +1140,34 @@ def run_selftest():
             "--impl", f"b={sys.executable} {prog} UNSUPPORTED",
         ], capture_output=True, text=True)
         assert d_same.returncode == 0 and d_diff.returncode == 1
-        print(f"PASS 18/{total_tests} differential.py determinism, class comparison and new generated forms verified")
+
+        state_diff = tmp_dir / "state_differential.json"
+        d_state = subprocess.run([
+            sys.executable, str(DIFF_PY), "--count", "100", "--show", "0", "--seed", "1",
+            "--impl", f"a={stub_cmd('diff_state', FIXTURES_DIR)}",
+            "--impl", f"b={stub_cmd('diff_state', FIXTURES_DIR)}",
+            "--out", str(state_diff),
+        ], capture_output=True, text=True)
+        state_report = json.loads(state_diff.read_text(encoding="utf-8"))
+        assert d_state.returncode == 0, d_state.stdout + d_state.stderr
+        assert state_report["handover_checks"] > 0
+        print(f"PASS 18/{total_tests} differential.py determinism, generated forms and {state_report['handover_checks']} state handovers verified")
+
+        # 19. Complete successor state and source-reread faults.
+        fault_cases = (
+            ("ignore_floors", "DIR-247"),
+            ("ignore_unreadable", "DIR-258"),
+            ("ignore_dropped", "DIR-255"),
+            ("export_no_floors", "DIR-247"),
+            ("export_refused_retired", "DIR-144"),
+            ("all_sources_ends_floor", "DIR-248"),
+        )
+        for mode, prefix in fault_cases:
+            out_fault = tmp_dir / (mode + ".json")
+            rc, stdout, _, data = invoke_runner(("good_a", "good"), ("bad", mode),
+                                               extra_args=["--only", prefix], out_path=out_fault)
+            assert rc != 0 and (data["summary"]["fail"] or data["summary"]["handover_fail"]), (mode, stdout, data["summary"])
+        print(f"PASS 19/{total_tests} six successor-state and source-reread faults caught")
 
     print(f"\nAll {total_tests} self-test checks passed.")
 

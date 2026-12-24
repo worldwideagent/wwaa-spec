@@ -7,7 +7,7 @@ These files hold language-neutral examination cases derived from the corrected s
 - [canonical.json](canonical.json): `canonical` operation (RFC 8785 and the profile number rule).
 - [offer.json](offer.json): `offer.check` operation (offers, rails, withdrawals, limits, encodings, serialization).
 - [signature.json](signature.json): `offer.signing_input`, `offer.sign`, `offer.verify`, plus `rfc8032_known_answers` taken verbatim from RFC 8032 section 7.1.
-- [directory.json](directory.json): `directory.run` and `directory.export` operations (expiry, arrival order, conflicts, withdrawals, `WWAP-SERVICE/0.2` suppression, restarts, settlement join, sponsorship, hard requirements).
+- [directory.json](directory.json): `directory.run` and `directory.export` operations (expiry, arrival order, conflicts, withdrawals, `WWAP-SERVICE/0.2` suppression, restarts, settlement join, sponsorship, hard requirements, successor state and complete source rereads).
 - [evidence.json](evidence.json): `evidence.assess` operation (economic units, series, splits, corrections, disputes, maturity, expiry, safe integer row limits and exact decimal sums).
 - [cases.json](cases.json): `case.evaluate` operation (all 27 published cases from `vectors.json` plus type, empty text, range, missing, extra, mixed and unknown-slug checks).
 - [basis.json](basis.json): published test vectors for the portable evidentiary basis of `PROFILE.md` section 4 (`Evidence scope`).
@@ -34,7 +34,7 @@ Each entry in `cases` has:
 - `quote`: verbatim words from that cited file. `make.py` fails if any quote is not found verbatim.
 - `op`: operation name from [../INTERFACE.md](../INTERFACE.md).
 - `input`: JSON object sent as `input`. Raw JSON inputs are stored as text strings (`raw`) so duplicate keys, escapes, numbers and whitespace survive parsing.
-- `regression`: optional regression identifier (`XD-001` to `XD-051`) marking cases that cover confirmed differences between programs and the text.
+- `regression`: optional regression identifier (`XD-001` to `XD-056`) marking cases that cover confirmed differences between programs and the text.
 - `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`. Structural matchers inside `expect.value` (`{"$type": "nonempty_str"}` and `{"$type": "list_of_nonempty_str", "min_items": N}`) check nonempty strings and lists of nonempty strings.
 - `open` and `allow`: used instead of `expect` when the text permits more than one outcome. No case does that today.
 
@@ -53,6 +53,12 @@ Each vector gives:
 - `canonical_payload`: the RFC 8785 canonical UTF-8 JSON of `[offer without sequence and expires, rail]`.
 - `bytes_hex`: the lowercase hexadecimal encoding of `WWAP-SERVICE/0.1/basis` (ASCII), one zero byte (`0x00`), and `canonical_payload` in UTF-8.
 - `basis`: `sha256:` followed by the 64 lowercase hexadecimal digits of the SHA-256 digest of those exact bytes.
+
+## Successor state and source rereads
+
+A `directory.run` case can begin with `{"handover": {...}}`. The state has exactly `records`, `refused`, `dropped`, `floors` and `unreadable`. Records are JSON text. Dropped and floor entries name `issuer`, `role`, `capability`, `audience` and a positive `sequence`. Later steps can replace `trust`, restart the reader or use `{"all_sources": [...]}` for a complete reread of every source.
+
+The runner exports this state from every usable directory case. The successor receives it as the first step. For a case with a trust change, the predecessor baseline includes a restart before the same record replay.
 
 ## Signing placeholders (`$sign`), pre-signed records and patches
 

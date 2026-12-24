@@ -149,7 +149,6 @@
         "handover_pass": { "type": "integer", "minimum": 0 },
         "handover_fail": { "type": "integer", "minimum": 0 },
         "handover_unsupported": { "type": "integer", "minimum": 0 },
-        "handover_not_examined": { "type": "integer", "minimum": 0 },
         "programs_without_pass": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
@@ -185,8 +184,7 @@
           "open": { "type": "integer", "minimum": 0 },
           "handover_pass": { "type": "integer", "minimum": 0 },
           "handover_fail": { "type": "integer", "minimum": 0 },
-          "handover_unsupported": { "type": "integer", "minimum": 0 },
-          "handover_not_examined": { "type": "integer", "minimum": 0 }
+          "handover_unsupported": { "type": "integer", "minimum": 0 }
         }
       }
     },
@@ -236,7 +234,7 @@
           "signer": { "type": ["string", "null"] },
           "from_impl": { "type": "string", "minLength": 1 },
           "to_impl": { "type": "string", "minLength": 1 },
-          "outcome": { "enum": ["pass", "fail", "unsupported", "skipped", "not_examined"] },
+          "outcome": { "enum": ["pass", "fail", "unsupported", "skipped"] },
           "detail": { "type": "string" }
         }
       }

@@ -54,7 +54,7 @@ The [SDK repository](https://github.com/worldwideagent/wwaa) holds both programs
 | `--revision NAME` | Name the examined text in the result, for example by its commit. The result also holds a digest of the normative texts and a digest of the runner programs |
 | `--declaration NAME=FILE` | Name the [declaration of independence](independence-declaration.schema.json) of a program in the result |
 
-The exit code is 0 when nothing failed, no hand-over failed, no two programs differed on status, refusal class or value, and every examined program and direction passed at least one case. Requests carry neutral names (`r-1`, `r-2`, ...) so a program cannot infer the case or direction from the request id. During hand-over, the successor is checked both on the exported records alone and after replaying the original `ingest` records. Cases with a `trust` step are not handed over and are counted separately as `not_examined`. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.
+The exit code is 0 when nothing failed, no hand-over failed, no two programs differed on status, refusal class or value, and every examined program and direction passed at least one case. Requests carry neutral names (`r-1`, `r-2`, ...) so a program cannot infer the case or direction from the request id. `directory.export` must return exactly `records`, `refused`, `dropped`, `floors` and `unreadable`, with the types defined by the interface. During hand-over, the successor starts with that state in a first `handover` step. It is checked on the state alone, after each original `ingest`, and after all of them. A case without a `trust` step is compared with its original answer. For a case with a `trust` step, the predecessor runs the original steps, a restart and the same replay to make the baseline. An answer `unsupported` never counts as passed. The program prints for each implementation what it does not support, since these paths remain unexamined.
 
 ## Inputs that nobody has seen
 
@@ -67,7 +67,7 @@ python3 conformance/independent-implementation/runners/differential.py \
   --seed 1 --count 5000 --out differences.json
 ```
 
-There are no expected answers here. A difference says that a program or the text is wrong, never which one. Read the sentence, decide, correct, and add the smallest input as a case. In the [first examination](reports/core-104/README.md) both programs passed every case and still differed in 86 of 1,500 generated inputs. That led to ten corrections and 53 new cases. Use a new seed each time: a seed that was used for corrections shows nothing new.
+There are no expected answers here. A difference says that a program or the text is wrong, never which one. Generated directory inputs include trust changes, restarts, complete source rereads and first-step handovers with every member of the successor state. Some runs also export each program's state and continue it in every other program with the same checks as the case runner. One seed always produces the same inputs. A generated body has at most eight different signatures. Read the sentence, decide, correct, and add the smallest input as a case. In the [first examination](reports/core-104/README.md) both programs passed every case and still differed in 86 of 1,500 generated inputs. That led to ten corrections and 53 new cases. Use a new seed each time: a seed that was used for corrections shows nothing new.
 
 ## Add a program
 

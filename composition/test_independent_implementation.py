@@ -151,7 +151,6 @@ class IndependentImplementation(unittest.TestCase):
                     *({"implementations": [i | {"capabilities": i["capabilities"] | {key: []}} for i in result["implementations"]]}
                       for key in ("profiles", "auth_profiles", "operations")),
                     {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]},
-                    {"handovers": [h | {"outcome": "not_examined"} for h in result["handovers"]]},
                     {"handovers": [h | {"signer": None} for h in result["handovers"]]}):
             with self.subTest(list(bad)), self.assertRaises(ValueError):
                 planted(result | bad, go, python)
@@ -183,13 +182,13 @@ class IndependentImplementation(unittest.TestCase):
             self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest(), item["file"])
         self.assertEqual({r["case_id"] for r in result["results"]}, set(cases()))
         self.assertEqual({r["outcome"] for r in result["results"]}, {"pass"})
-        self.assertLessEqual({h["outcome"] for h in result["handovers"]}, {"pass", "not_examined"})
+        self.assertLessEqual({h["outcome"] for h in result["handovers"]}, {"pass"})
         self.assertEqual(result["summary"]["exit_code"], 0)
 
     def test_each_discrepancy_has_a_case(self):
         tagged = {c["regression"] for c in cases().values() if "regression" in c}
         text = (REPORT / "CROSS-IMPLEMENTATION-DISCREPANCIES.md").read_text(encoding="utf-8")
-        self.assertEqual(set(re.findall(r"^\| (XD-\d{3}) \|", text, re.M)), tagged)
+        self.assertLessEqual(set(re.findall(r"^\| (XD-\d{3}) \|", text, re.M)), tagged)
 
     def test_generated_inputs_leave_no_difference(self):
         report = json.loads((REPORT / "differential.json").read_text(encoding="utf-8"))

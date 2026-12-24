@@ -92,7 +92,7 @@ For each (issuer, role, capability, audience) a consumer holds the latest authen
 
 1. It has to be readable and authentic. Otherwise nothing changes. An unauthentic record never suppresses anything.
 2. A lower sequence than the held one is stale. Nothing changes.
-3. The same sequence and the same canonical body is the same record. Several valid signatures over it count once. The record stays usable while one of them is accepted. A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. When it dropped a signature and accepts none of those it kept, its answer is incomplete.
+3. The same sequence and the same canonical body is the same record. Several valid signatures over it count once. The record stays usable while one of them is accepted. A reader MAY limit how many it keeps, to no fewer than eight. An accepted signature then takes the place of one that is no longer accepted. Every signature that it does not keep counts as dropped, also one that lost its place. While it accepts none of those it kept, its answer is incomplete. (AMB-053)
 4. The same sequence and another body is a conflict. None of these bodies is usable until an authentic higher sequence arrives. Keep at least two of the different bodies as evidence. A held conflict stays one when the keys of its records are retired later.
 5. A higher sequence replaces what is held, also when the new record is a withdrawal, has expired, is refused by a rule above, belongs to a later version of this profile or is not wanted by the local policy. A record that this profile cannot use offers nothing and still suppresses its predecessor.
 
@@ -100,21 +100,44 @@ For step 5 an unsupported record has to be recognizable. Every version of this p
 
 The `profile` value that names a version is `WWAP-SERVICE/` followed by one or more groups of the digits 0 to 9, with a single dot between two groups. Every other value names no version of this profile. Two values name the same version only when all their characters are equal, so `WWAP-SERVICE/00.1` is not this version. (AMB-051)
 
-A held record whose signatures are no longer accepted, for example since the keys were retired, offers nothing. Its sequence and its body still count in steps 2 to 4. The reader has checked this record and knows what it said, so this alone makes no answer incomplete. After a restart or a handover it does, as the next section says.
+A held record whose signatures are no longer accepted, for example since the keys were retired, offers nothing, whatever it says. Its sequence and its body still count in steps 2 to 4. The reader has accepted this record itself and sees that its keys are no longer accepted, so this alone makes no answer incomplete. That holds for a record of a later version too. After a restart or a handover the answer is incomplete, as the next section says.
 
 Keep the latest sequence, its record and any conflict through a restart. Never evict them to free space. When space runs out, refuse new keys and report the answer as incomplete. (AMB-014) A new discovery path does not supersede status, charge or recovery obligations under a prior contract.
 
 ### Handing over to another implementation
 
-The state of this profile is portable. It consists of the held signed records: for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records. A key is here the four values (issuer, role, capability, audience). The predecessor adds what the records do not show: that it had to refuse a key, and the keys of which it dropped a signature, with their sequence. The successor takes this state only from its own predecessor and over a way that it trusts. Nobody else can establish a conflict or a sequence without an accepted signature. A restart follows the same rules. Internal storage stays private. (AMB-046)
+The state of this profile is portable. It consists of the held signed records: for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records. A key is here the four values (issuer, role, capability, audience). The predecessor adds what the records do not show:
+
+- that it had to refuse a key,
+- each key of which it dropped a signature, with the sequence of its record,
+- each key of which it knows a sequence without the record, with that sequence,
+- that it received a record from its own predecessor that nobody could read.
+
+The successor takes this state only from its own predecessor and over a way that it trusts. Nobody else can establish a conflict or a sequence without an accepted signature. A restart follows the same rules. Internal storage stays private. (AMB-046)
 
 The successor reads the records like records that arrive, in any order and with the same authentication profile. The predecessor has checked them already, so three things are different:
 
 - A conflict that the predecessor held stays a conflict until an authentic higher sequence arrives, also when the successor accepts only one of its records or none.
 - A record without an accepted signature, for example since its key was retired, stays held. It offers nothing. Its sequence and its body still count in steps 2 to 4 above.
-- A sequence that comes without its record is the floor of its key. A lower sequence is stale.
+- A sequence that comes without its record is the floor of its key. A lower sequence is stale. A key for which the successor has no space becomes such a floor too.
 
-An answer of the successor is incomplete when something that it misses could hide a candidate for it (section 3, step 6). A refused key can hide one from every need. A dropped signature, or a held record without an accepted signature, can hide only the record of its own key, and only while no signature over that record is accepted. A higher sequence of the key ends that. Reading the sources again ends both. A floor whose record no source has stays a gap, since the successor knows that a newer record exists and not what it says. It ends when a record with that sequence or a higher one arrives. The successor cannot see why a signature is not accepted, so its answer can be incomplete where the answer of the predecessor was complete. When it knows that something is missing, but not for which key, every answer is incomplete. Records that come without such a statement are everything that the predecessor held, and a handover alone makes no answer incomplete.
+When it cannot keep every signature over one body, it keeps the accepted ones first, whatever the order was.
+
+An answer of the successor is incomplete when something that it misses could hide a candidate for it (section 3, step 6). Each gap has its own reach and its own end: (AMB-053)
+
+| What is missing | Which answers | What ends it |
+| --- | --- | --- |
+| A refused key | All | Reading the sources again |
+| A dropped signature | Those that need its key, while no kept signature is accepted | A higher sequence, or reading the sources again |
+| An accepted signature over a record, when none was accepted at the restart or the handover | Those that need its key, while no kept signature is accepted | An authentic record of the key with this sequence or a higher one arrives, or reading the sources again |
+| The record of a floor | Those that need its key | An authentic record with this sequence or a higher one arrives |
+| A record that came with a handover and that nobody can read | All | Nothing that arrives. It takes a new handover |
+
+Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.
+
+The predecessor held the record of a floor and the record that nobody can read. The successor knows of them and not what they say, so a source that does not have them settles nothing. In the third row the successor cannot see why no signature is accepted, so its answer can be incomplete where the answer of the predecessor was complete. The gap ends when an authentic record arrives, since the successor has then accepted it itself. When the keys are retired after that, the gap opens again only at the next restart or handover. A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired. A restart or a handover at which a kept signature is accepted ends it too.
+
+Records that come without such additions are everything that the predecessor held, and a handover alone makes no answer incomplete. A gap that belongs to one key can last for ever when its issuer is gone. A need that names other acceptable issuers does not meet it.
 
 ## 3. Automatic search and safe selection
 
