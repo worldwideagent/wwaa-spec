@@ -45,7 +45,7 @@ The review branches of the start stay as they are. The history of both integrati
 | [Differences between the programs](CROSS-IMPLEMENTATION-DISCREPANCIES.md) | 0 | 12 | 30 | 14 | none |
 | [Architecture](CORE-104-ARCHITECTURE-REVIEW.md) | 0 | 5 | 1 | 1 | A-06, P2: a signed form for the checkpoint of a retired key |
 | [Economics](CORE-104-ECONOMIC-REVIEW.md) | 0 | 5 | 1 | 0 | none |
-| [Final review](FINAL-REVIEW.md) | 0 | 36 | 29 | 10 | R-09, P2: the suite does not examine names of sources, age and truncation. V-17, P2: three points that need a decision and not a correction |
+| [Final review](FINAL-REVIEW.md) | 0 | 36 | 30 | 10 | R-09, P2: the suite does not examine names of sources, age and truncation. V-17, P2: three points that need a decision and not a correction. X-10, P2: an issuer cannot come back after a stolen key or a lost sequence |
 | [Developer experience](CORE-104-DEVELOPER-EXPERIENCE.md) | 0 | 0 | 6 | 5 | DX-001 and DX-002, P2: a check of a folder cannot read terms or compare an offer with a program. The output says so |
 
 Some findings describe the same fault from two sides.
@@ -119,6 +119,7 @@ All nine areas (standing, memory, discovery, interoperability, payment, commerce
 | Two operators with separate administration, keys, records and business state (L4) | Not started. [Plan](TEMPORAL-STANDING-DELTA.md). The check of the matrix refuses L4 and L5 until the first evidence brings a format for it |
 | A participant in one area who runs its own adapter | None asked |
 | A signed form for the checkpoint of retired keys (A-06) | Open, P2 |
+| A way back for an issuer after a stolen key or a lost sequence (X-10) | Open, P2 |
 | One sequence for an offer and a `WWAP-ROUTE` advertisement of the same capability (profile, section 1) | Text only. Neither program reads a route |
 | Withdrawals are kept without an end (profile, section 5) | Open. The space for them has no limit in the text, and a full reader refuses new keys and says so |
 | Comparison of the reference of evidence between programs | Published vectors only. The interface has no operation for it |
