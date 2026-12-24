@@ -231,14 +231,14 @@ def run_stub(mode, fixtures_dir):
         sys.stdout.flush()
 
 
-def invoke_runner(impl_a, impl_b, extra_args=None, out_path=None, fixtures_dir=None):
+def invoke_runner(impl_a, impl_b, extra_args=None, out_path=None, fixtures_dir=None, timeout=30):
     fdir = fixtures_dir or FIXTURES_DIR
     cmd = [
         sys.executable, str(RUN_PY),
         "--impl", f"{impl_a[0]}={sys.executable} {__file__} --stub {impl_a[1]} --fixtures {fdir}",
         "--impl", f"{impl_b[0]}={sys.executable} {__file__} --stub {impl_b[1]} --fixtures {fdir}",
         "--fixtures", str(fdir),
-        "--timeout", "0.4",
+        "--timeout", str(timeout),
     ]
     if extra_args:
         cmd.extend(extra_args)
@@ -301,7 +301,7 @@ def run_selftest():
         # 5. Fault: silence (timeout).
         out_sil = tmp_dir / "silence.json"
         rc, _, _, data = invoke_runner(("good_a", "good"), ("bad", "silence"),
-                                       extra_args=["--only", "OFF-00"], out_path=out_sil)
+                                       extra_args=["--only", "OFF-00"], out_path=out_sil, timeout=3)
         assert rc != 0 and data["summary"]["fail"] == 1
         sil_res = [r for r in data["results"] if r["impl"] == "bad" and r["case_id"] == "OFF-001"][0]
         assert "timeout" in sil_res["detail"]

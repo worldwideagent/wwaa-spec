@@ -4,7 +4,7 @@ This register tracks ambiguities found in the specification text or [INTERFACE.m
 
 ## Open
 
-None. Every point from OP-01 to OP-26 is settled by the corrected specification (`../../docs/proposals/service-discovery/PROFILE.md`, `README.md`, `CONFORMANCE.md` and [INTERFACE.md](INTERFACE.md)). All 437 fixture cases have a single expected outcome.
+None. Every point from OP-01 to OP-26 is settled by the corrected specification (`../../docs/proposals/service-discovery/PROFILE.md`, `README.md`, `CONFORMANCE.md` and [INTERFACE.md](INTERFACE.md)). All 581 fixture cases have a single expected outcome.
 
 ## Settled
 

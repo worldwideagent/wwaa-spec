@@ -13,7 +13,7 @@ Anybody can run this, add a program, add a case and publish a result. Nobody has
 | Path | Content |
 | --- | --- |
 | [INTERFACE.md](INTERFACE.md) | The interface of an examined program: one JSON object per line on standard input and output |
-| [fixtures/](fixtures/README.md) | 521 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
+| [fixtures/](fixtures/README.md) | 581 cases in JSON, two vectors for the reference of evidence, public test keys, and [make.py](fixtures/make.py), which writes them and compares each quoted sentence with the text |
 | [runners/run.py](runners/run.py) | The examination. Python 3.9 or later, standard library only |
 | [runners/differential.py](runners/differential.py) | Gives several programs the same generated inputs and reports where they differ |
 | [runners/selftest.py](runners/selftest.py) | Shows with small faulty programs that the examination notices faults |

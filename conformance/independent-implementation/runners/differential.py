@@ -18,6 +18,8 @@ import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fixtures"))
+from make import jcs_serialize, nine_keys, ed25519_sign, signing_input_bytes  # noqa: E402
 from run import ImplProcess, compare_two_responses, parse_impl_arg  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
@@ -27,6 +29,10 @@ WHO = {"demo:service": "service_a", "demo:settlement": "settlement_a",
 CAP, PAY = "temporal-standing.examine", "settlement.clearing"
 OPERATIONS = ["reserve", "status", "reconcile", "refund"]
 NOW = 1_900_000_000
+NINE = nine_keys()  # one signature more than a reader has to keep
+START = ["SPEC_COMMONS_BOUNTY_POOL", "FOUNDER_CUSTODIAN_TREASURY", "worker_builtin_0", "worker_builtin_7", "worker_builtin_8",
+         "HUMAN_CONTINUITY_ENDOWMENT", "UPSTREAM_SPEC_RIGHTS_POOL", "VERIFIER_AUDIT_POOL"]
+DIGESTS = ["sha256:" + c * 64 for c in "abA"]
 TEXTS = ["", " x", "x ", "x\t", "a b", "a" * 256, "a" * 257, "\u00e4", "\ud7ff", "a\u0000b", "\U0001f600", "null",
          "é", "a\u200bb", "a\u00a0", "\ufeffa", "x\n", 7, None, True, ["x"]]
 NUMBERS = [0, 1, 2, 18, 19, 2**53 - 1, 2**53, -1, True, None, "1", 1.5]
@@ -125,6 +131,33 @@ def signed(rng, body, programs, wild):
     return record
 
 
+def presigned(rng, body):
+    """A signature over a record that no program would sign: too large, damaged or of another version."""
+    if rng.random() < .3:
+        body = body | {"extra": "x" * 131072}
+    if rng.random() < .3:
+        body = body | {"profile": rng.choice(["WWAP-SERVICE/0.2", "WWAP-SERVICE/12.0", "WWAP-OTHER/0.1"])}
+    seed = KEYS[WHO.get(str(body.get("issuer")), "service_a")]["seed"]
+    try:
+        signature = ed25519_sign(seed, signing_input_bytes(body))[1]
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+    return jcs_serialize(body | {"signature": signature if rng.random() < .7 else "00" * 64})
+
+
+def witnessed(rng, programs):
+    """One body with up to nine signatures, sometimes a newer one, and restarts."""
+    body = offer(rng, "demo:service-b", rng.choice([1, 2]))
+    steps = []
+    for seed, _ in rng.sample(NINE, rng.choice([2, 8, 9, 9])):
+        ok, answer = rng.choice(programs).call("offer.sign", {"raw": json.dumps(body), "secret_key": seed})
+        if ok and answer["status"] == "ok":
+            steps.append({"ingest": answer["value"]["record"], "source": "a"})
+    if rng.random() < .4:
+        steps.insert(rng.randrange(len(steps) + 1), {"restart": True})
+    return steps
+
+
 def json_ok(raw):
     try:
         json.loads(raw)
@@ -143,19 +176,27 @@ def directory(rng, programs):
             steps.append({"now": NOW + rng.choice([0, 1, 499, 500, 501])})
         else:
             record = signed(rng, offer(rng, rng.choice(list(WHO)), rng.choice([1, 1, 2, 2, 3]), rng.random() < .12), programs, rng.random() < .1)
+            if rng.random() < .05:
+                record = presigned(rng, offer(rng, rng.choice(list(WHO)), rng.choice([2, 3]), rng.random() < .3))
             if record:
                 steps.append({"ingest": record, "source": rng.choice("ab")})
                 if rng.random() < .1:
                     steps.append(dict(steps[-1], source="b"))
+    trusted = trust(rng)
+    if rng.random() < .06:
+        place = rng.randrange(len(steps) + 1)
+        steps[place:place] = witnessed(rng, programs)
+        trusted += [{"issuer": "demo:service-b", "public_key": public, "roles": ["service", "adapter"], "audiences": ["demo"]}
+                    for _, public in NINE]
     role = rng.choice(["service", "service", "service", "adapter", "settlement"])
     query = {"role": role, "capability": PAY if role == "settlement" else CAP, "audience": rng.choice(["demo"] * 9 + ["other"])}
     for name, values in {"effect": ["observe", "execute", "settle"], "terms": ["t1", "t2"], "proof": ["p1", "p2"], "release": ["v1", "v2"],
-                         "asset_id": ["KNC-GENESIS", "EUR"], "rail_id": ["clearing", "sepa"], "operations": [["refund"], ["status"], []],
+                         "asset_id": ["KNC-GENESIS", "EUR"], "rail_id": ["clearing", "sepa"], "operations": [["refund"], ["reserve"], ["status"], ["reserve", "refund"], []],
                          "issuers": [["demo:service"], ["demo:service-b", "demo:settlement"], []], "settlers": [["demo:settlement"], ["demo:settlement-b"], []],
                          "include_sponsored": [True, True, False], "paid": ["free", "paid"]}.items():
         if rng.random() < .15:
             query[name] = rng.choice(values)
-    return {"now": NOW, "trust": trust(rng), "steps": steps, "query": query}
+    return {"now": NOW, "trust": trusted, "steps": steps, "query": query}
 
 
 CHANGES = [{"net": "0"}, {"net": "1"}, {"net": "31"}, {"outcome": "adverse"}, {"outcome": "unknown"}, {"independent": False}, {"independent": True},
@@ -195,10 +236,21 @@ def evidence(rng):
                    payment_disputed=rng.random() < .1, funding=funding, final=rng.random() < .85,
                    funder=None if funding == "free" else rng.choice(["f1", "f2", "f3", "demo:service", "demo:service-b", "demo:settlement", None]),
                    net="0" if funding == "free" else rng.choice(["0", "1", "30", "9007199254740991"]))
+        if rng.random() < .06:
+            row["funder"] = rng.choice(START)
+        if rng.random() < .02:
+            row["subject"]["issuer"] = rng.choice(START)
+        if rng.random() < .02:
+            row[rng.choice(["authority", "operation", "unit", "series"])] = rng.choice(["", " u", "u" * 257, None])
         if rng.random() < .04:
             name = rng.choice(["net", "observed", "outcome", "disputed", "revision", "funder"])
             row[name] = rng.choice(["-1", "01", "1.0", "9007199254740992", 1, None, True, "", "maybe"])
         rows.append(row)
+    if rng.random() < .15:  # names that identify a row anywhere, sometimes two rows with one of them
+        for row in rows:
+            for name in ("revision", "corrects"):
+                if row[name] is not None and rng.random() < .4:
+                    row[name] = rng.choice(DIGESTS)
     return {"observer": "o", "scope": "s", "now": NOW, "rows": rows}
 
 
@@ -226,7 +278,7 @@ def requests(rng, programs, slugs):
         return op, comparison(rng, slugs)
     body = offer(rng, rng.choice(list(WHO)), rng.choice([1, 2]), rng.random() < .7)
     if op == "offer.verify":
-        record = signed(rng, body, programs, rng.random() < .5)
+        record = presigned(rng, body) if rng.random() < .4 else signed(rng, body, programs, rng.random() < .5)
         return (op, {"record": record, "trust": trust(rng)}) if record else ("offer.check", {"raw": json.dumps(body)})
     raw = text(rng, body, True)
     return op, {"raw": raw} | ({"secret_key": KEYS["service_a"]["seed"]} if op == "offer.sign" else {})

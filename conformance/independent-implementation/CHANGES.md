@@ -95,3 +95,18 @@ No earlier case changed.
 | XD-031 | `EVD-104` to `EVD-106` (3) | Two different rows of a history with one name |
 | none | `EVD-102`, `EVD-103` (2) | Two first rows with one name, and a correction |
 | none | `DIR-106` | Two settlement offers of one settler |
+
+## Cases from the second reader of the final review
+
+No earlier case changed its answer. One quoted sentence grew longer (`EVD-050` and the cases after it that quote rule 6).
+
+| Difference | Cases | Subject |
+| --- | --- | --- |
+| XD-032 | `DIR-110` to `DIR-112` (3) | An operation that only the settlement offer has to support |
+| XD-033 | `DIR-113` to `DIR-122` (10) | A need that no offer can meet |
+| XD-034 | `DIR-123` to `DIR-127` (5) | A dropped signature, a restart and a newer record |
+| XD-035 | `SIG-055` to `SIG-060` (6) | The first class of refusal that fits |
+| XD-036 | `EVD-107` to `EVD-117` (11) | A digest as the name of a row |
+| XD-037 | `EVD-118` to `EVD-134` (17) | The accounts of the start allocation |
+| XD-038 | `EVD-135` to `EVD-138` (4) | An empty member of the economic unit |
+| XD-039 | `DIR-128` to `DIR-131` (4) | What a contested record itself says. From generated inputs after these corrections |

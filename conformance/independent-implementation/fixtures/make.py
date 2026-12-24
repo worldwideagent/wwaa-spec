@@ -175,6 +175,15 @@ def signing_input_hex(body):
     return signing_input_bytes(body).hex()
 
 
+KEY_MEMBERS = ("issuer", "role", "capability", "audience", "sequence")
+
+
+def nine_keys():
+    """More key pairs than a reader has to keep signatures for one body. For this examination only."""
+    seeds = [hashlib.sha256(f"WWAA examination key {n}".encode()).hexdigest() for n in range(9)]
+    return [(seed, ed25519_sign(seed, b"")[0]) for seed in seeds]
+
+
 def presign_record(body, key="service_a"):
     """Pre-sign a record using RFC 8032 Ed25519 (for records a strict 0.1 offer.sign refuses)."""
     _, sig = ed25519_sign(KEYS[key]["seed"], signing_input_bytes(body))
@@ -1167,6 +1176,24 @@ def build_signature():
         "offer.signing_input", {"raw": raw_json(bad_body)},
         {"status": "refused", "class": ["MALFORMED"]})
 
+    # Which class decides when several fit (XD-035).
+    def first(quote, record, wanted):
+        add("negative", cl_ref, quote, "offer.verify", {"record": record, "trust": trust_std},
+            {"status": "refused", "class": [wanted]}, regression="XD-035")
+
+    cl_ref = "PROFILE.md section 3, Classes of refusal"
+    broken_sig = {"signature": "00" * 64}
+    unknown = presign_record({"profile": "WWAP-SERVICE/0.2", **{k: base_offer()[k] for k in KEY_MEMBERS}}, "service_a")
+    first("`UNAUTHENTIC`: it has no accepted signature.", jcs_serialize(json.loads(rec_131073) | broken_sig), "UNAUTHENTIC")
+    first("`UNAUTHENTIC`: it has no accepted signature.", jcs_serialize(json.loads(unknown) | broken_sig), "UNAUTHENTIC")
+    first("`UNSUPPORTED`: it belongs to another version of this profile.",
+          presign_record(body_131073 | {"profile": "WWAP-SERVICE/0.2"}, "service_a"), "UNSUPPORTED")
+    first("`UNSUPPORTED`: its `profile` value names no version of this profile, so its signing input is unknown.",
+          jcs_serialize(base_offer() | {"profile": "WWAP-OTHER/0.1"} | broken_sig), "UNSUPPORTED")
+    q_kept = "`MALFORMED`: it is not readable, or a member that every version keeps is missing or malformed."
+    first(q_kept, jcs_serialize(base_offer() | {"sequence": 0} | broken_sig), "MALFORMED")
+    first(q_kept, presign_record({k: v for k, v in json.loads(unknown).items() if k != "signature"} | {"sequence": None}, "service_a"), "MALFORMED")
+
     rfc_vectors = [
         {
             "source": "from RFC 8032",
@@ -1964,6 +1991,66 @@ def build_directory():
         add("unresolved", cl_s3_6, q_could, split, {**only_settlement, "issuers": issuers},
             expect={"status": "ok", "value": {"candidates": [], "complete": complete}}, regression="XD-026")
 
+    def answer(tag, quote, steps, query, complete, *candidates, kind="unresolved", clause=cl_s3_6, trust=None):
+        add(kind, clause, quote, steps, query, trust=trust,
+            expect={"status": "ok", "value": {"candidates": list(candidates), "complete": complete}}, regression=tag)
+
+    # The settlement offer has to support what the need names. The service rail need not (XD-032).
+    q_ops = "Its operations contain every operation that the service rail and the need name."
+    few = base_offer(sequence=1, expires=EXP, rails=[base_rail(operations=["status", "reconcile"])])
+    few_step = [{"ingest": sign_ref(few, "service_a"), "source": "mirror-a"}]
+    set1_step = [{"ingest": sign_ref(set1, "settlement_a"), "source": "mirror-a"}]
+    answer("XD-032", q_ops, few_step + split, base_query(operations=["refund"]), False, clause=cl_s3_3)
+    answer("XD-032", q_ops, few_step + set1_step, base_query(operations=["refund"]), True, cand_paid(), clause=cl_s3_3, kind="positive")
+    other_rail = [{"ingest": sign_ref(base_offer(sequence=1, expires=EXP, rails=[
+        base_rail(operations=["status", "reconcile"], allowed_issuers=["demo:settlement-b"])]), "service_a"), "source": "mirror-a"}]
+    answer("XD-032", q_hide, other_rail + split, base_query(operations=["refund"]), True)
+
+    # Nothing hides an offer from a need that none can meet (XD-033).
+    q_none = "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete."
+    contested = [{"ingest": sign_ref(base_offer(sequence=1, expires=EXP, release=r, rails=[]), "service_a"), "source": s}
+                 for r, s in (("v1", "mirror-a"), ("v2", "mirror-b"))]
+    answer("XD-033", q_none, split, {**only_settlement, "paid": "free"}, True)
+    answer("XD-033", q_none, split, {**only_settlement, "paid": "paid"}, False)
+    for impossible in ({"settlers": []}, {"issuers": []}, {"paid": "free", "asset_id": "KNC-GENESIS"},
+                       {"paid": "free", "rail_id": "clearing"}, {"paid": "free", "operations": ["refund"]},
+                       {"paid": "free", "settlers": ["demo:settlement"]}):
+        answer("XD-033", q_none, contested, base_query(**impossible), True)
+    answer("XD-033", q_none, contested, base_query(paid="free"), False)
+    answer("XD-033", q_none, contested, base_query(paid="free", operations=[]), False)
+
+    # What a predecessor dropped concerns one key (XD-034).
+    q_drop = "A dropped signature can hide only the record of its own key, and only while no signature over that record is accepted."
+    q_end = "A higher sequence of the key ends that."
+    nine = nine_keys()
+    witnessed = base_offer(issuer="demo:witnessed", sequence=1, expires=EXP, rails=[])
+    ninefold = [{"ingest": jcs_serialize(witnessed | {"signature": ed25519_sign(seed, signing_input_bytes(witnessed))[1]}),
+                 "source": "mirror-a"} for seed, _ in nine]
+    newer = witnessed | {"sequence": 2}
+    newer_step = {"ingest": jcs_serialize(newer | {"signature": ed25519_sign(nine[8][0], signing_input_bytes(newer))[1]}),
+                  "source": "mirror-a"}
+    many = TRUST + [{"issuer": "demo:witnessed", "public_key": public, "roles": ["service"], "audiences": ["demo"]}
+                    for _, public in nine]
+    free_step = [{"ingest": sign_ref(free1, "service_a"), "source": "mirror-a"}]
+    restart = [{"restart": True}]
+    own, other = base_query(issuers=["demo:witnessed"]), base_query(issuers=["demo:service"])
+    held = cand_free(issuer="demo:witnessed")
+    answer("XD-034", q_drop, free_step + ninefold + restart, other, True, cand_free(), kind="positive", clause=cl_upd, trust=many)
+    answer("XD-034", q_drop, ninefold + restart, own, True, held, kind="positive", clause=cl_upd, trust=many)
+    answer("XD-034", q_drop, ninefold, own, True, held, kind="positive", clause=cl_upd, trust=many)
+    answer("XD-034", q_end, ninefold + restart + [newer_step], own, True, held | {"sequence": 2}, kind="positive", clause=cl_upd, trust=many)
+    answer("XD-034", q_end, ninefold + [newer_step] + restart, base_query(), True, held | {"sequence": 2}, kind="positive", clause=cl_upd, trust=many)
+
+    # What a contested record says does not count (XD-039).
+    q_says = "What a contested or unusable record itself says does not count here, since nobody knows what its issuer offers now."
+    euro = base_rail(asset_id="EUR", exponent=2, rail_id="sepa", allowed_issuers=[])
+    elsewhere = [{"ingest": sign_ref(base_settlement(sequence=1, expires=EXP, release=r, rails=[euro]), "settlement_a"), "source": s}
+                 for r, s in (("s1", "mirror-a"), ("s2", "mirror-b"))]
+    answer("XD-039", q_says, paid_step + elsewhere, base_query(), False)
+    answer("XD-039", q_says, paid_step + elsewhere, base_query(asset_id="EUR"), True)
+    answer("XD-039", q_says, contested, base_query(release="v3"), False)
+    answer("XD-039", q_says, contested, base_query(terms="other-terms"), False)
+
     return c
 
 
@@ -2329,7 +2416,7 @@ def build_evidence():
     settler = subj(issuer="demo:settlement", role="settlement")
 
     # Circles and parties (XD-016).
-    q_party = "A funder is not independent when it is the issuer of a subject in the unit, or when the rows show a circle."
+    q_party = "A funder is not independent when it is the issuer of a subject in the unit, when it is an account of the start allocation or the endowment, or when the rows show a circle."
     q_leads = "When the payments in the series `KNC-GENESIS` lead from the issuer back to the funder, the support of that history counts for nobody."
     q_any = "The last row of an intact history counts, every row of a broken one, also when it is disputed, sponsored or not final."
     q_past = "A history that has expired no longer counts here, so an old purchase in the other direction does not cancel a current fee for ever."
@@ -2437,6 +2524,52 @@ def build_evidence():
     count("XD-031", q_name, [row(), again], out_entry(unknown=1))
     count("XD-031", q_name, [row(), later(), later(revision="rev-1", corrects="rev-2", net="20")], out_entry(unknown=1))
     count("XD-031", q_name, [row(), later(), later()], out_entry(useful=1, funders=1, net="30"), kind="positive")
+
+    # A digest identifies one row anywhere (XD-036).
+    q_digest = "A name of the form `sha256:` with 64 lowercase hexadecimal digits identifies one row anywhere: a correction of it can lead to a row of another unit or role."
+    q_twice = "When two different rows carry it, a correction of it leads nowhere."
+    q_local = "Every other name belongs to its unit and role"
+    ref = "sha256:" + "a" * 64
+    paid_entry = {"useful": 1, "funders": 1, "net": "30"}
+
+    def refers(kind, quote, rows, *entries):
+        add(kind, cl_if, quote, rows, expect={"status": "ok", "value": list(entries)}, regression="XD-036")
+
+    elsewhere = row(subject=second, unit="unit-2", corrects=ref)
+    refers("unresolved", q_digest, [row(revision=ref), elsewhere], out_entry(unknown=1), out_entry(unknown=1, subject=second))
+    refers("unresolved", q_digest, [elsewhere, row(revision=ref)], out_entry(unknown=1), out_entry(unknown=1, subject=second))
+    refers("unresolved", q_digest, [row(revision=ref), row(subject=adapter, corrects=ref, net="0", funder=None)],
+           out_entry(unknown=1), out_entry(unknown=1, subject=adapter))
+    refers("positive", q_digest, [row(revision=ref), later(corrects=ref)], out_entry(**paid_entry))
+    refers("unresolved", q_twice, [row(revision=ref), row(revision=ref, unit="unit-3"), elsewhere],
+           out_entry(useful=2, funders=1, net="60"), out_entry(unknown=1, subject=second))
+    refers("unresolved", q_twice, [row(revision=ref), row(revision=ref, subject=second, unit="unit-2"), later(corrects=ref)],
+           out_entry(unknown=1), out_entry(**paid_entry, subject=second))
+    refers("unresolved", q_digest, [row(revision=ref, observer="obs:b"), elsewhere], out_entry(unknown=1, subject=second))
+    refers("unresolved", q_digest, [row(revision=ref, observed=NOW + 1), elsewhere, row()],
+           out_entry(**paid_entry), out_entry(unknown=1, subject=second))
+    for name in ("sha256:" + "A" * 64, "sha256:" + "a" * 63, "sha512:" + "a" * 64):
+        refers("unresolved", q_local, [row(revision=name), row(subject=second, unit="unit-2", corrects=name)],
+               out_entry(**paid_entry), out_entry(unknown=1, subject=second))
+
+    # The start allocation is no customer (XD-037).
+    q_start = "These accounts are never an independent funder, and a subject whose issuer is one of them has no independent paid support."
+    start = ["SPEC_COMMONS_BOUNTY_POOL", "FOUNDER_CUSTODIAN_TREASURY", "UPSTREAM_SPEC_RIGHTS_POOL", "VERIFIER_AUDIT_POOL",
+             *(f"worker_builtin_{n}" for n in range(8)), "HUMAN_CONTINUITY_ENDOWMENT"]
+    cl_start = "PROFILE.md section 4, Accounts of the start"
+    for account in start:
+        add("negative", cl_start, q_start, [row(funder=account)], expect={"status": "ok", "value": [out_entry(useful=1)]}, regression="XD-037")
+    for account in ("worker_builtin_3", "HUMAN_CONTINUITY_ENDOWMENT"):
+        who = subj(issuer=account)
+        add("negative", cl_start, q_start, [row(subject=who)], expect={"status": "ok", "value": [out_entry(useful=1, subject=who)]}, regression="XD-037")
+    for account in ("worker_builtin_8", "founder_custodian_treasury"):
+        add("positive", cl_start, "The names are fixed", [row(funder=account)],
+            expect={"status": "ok", "value": [out_entry(**paid_entry)]}, regression="XD-037")
+
+    # An observer that misses a part of the unit passes no row (XD-038).
+    for member in ("authority", "operation", "unit", "series"):
+        add("negative", cl_if, "An observer that misses one of them holds the amount and passes no row. An empty one is `MALFORMED`.",
+            [row(), row(**{member: ""})], expect={"status": "refused", "class": ["MALFORMED"]}, regression="XD-038")
 
     return c
 

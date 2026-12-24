@@ -2,13 +2,19 @@
 """Check qualification-matrix.json and write QUALIFICATION-MATRIX.md from it.
 
 A level is a claim. This program refuses levels that the named evidence cannot carry.
+It reads files. It cannot see whether a report is true, and it opens no link.
 Standard library only.
 """
 import argparse
+import datetime
+import hashlib
 import json
 from pathlib import Path
 import re
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_schemas import validate  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
@@ -20,45 +26,90 @@ ROW = {"id", "area", "capability", "source", "level", "implementations", "native
        "evidence", "gap"}
 
 
+PINNED = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/blob/[0-9a-f]{40}/[^\s?#]+(#\S+)?")
+TEST = re.compile(r"(test_\w+\.py|\w+_test\.go)")
+DIMENSIONS = ("administration", "infrastructure", "evidence_custody")
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
 
 
 def local(path):
-    """Evidence in this repository has to exist. Other repositories are named in full."""
-    if path.startswith("https://"):
+    """Evidence in this repository has to exist. Evidence elsewhere is pinned to one commit."""
+    if "://" in path:
+        require(PINNED.fullmatch(path), f"Name a file at one commit: {path}")
         return
     require((ROOT / path.partition("#")[0]).is_file(), f"Missing evidence: {path}")
 
 
-def passed(data, result, row):
-    """L3 needs one result with every direction between two sources and nothing failed or open, handovers included."""
-    name = row["id"]
-    wanted = set(row["implementations"])
-    require(len(wanted) >= 2, f"{name}: L3 needs two implementations")
-    require(data.get("schema") == "WWAA-EXAM-RESULT/0.1", f"{name}: {result} is no examination result")
+def is_test(path):
+    return bool(TEST.fullmatch(path.partition("#")[0].rsplit("/", 1)[-1]))
+
+
+def suite():
+    """The cases of today, by operation, and the digest of each file."""
+    cases, digests = {}, {}
+    for path in sorted((HERE / "fixtures").glob("*.json")):
+        raw = path.read_bytes()
+        digests[path.name] = hashlib.sha256(raw).hexdigest()
+        for case in json.loads(raw).get("cases", ()):
+            cases.setdefault(case["op"], []).append(case)
+    return cases, digests
+
+
+def valid(data, name, message):
+    schema = json.loads((HERE / f"{name}.schema.json").read_text(encoding="utf-8"))
+    require(not validate(data, schema), message)
+
+
+def passed(data, path, row, wanted):
+    """Every case of the suite for these operations passed, in every direction between the programs."""
+    name, operations = row["id"], row["operations"]
+    valid(data, "examination-result", f"{name}: {path} is no examination result")
+    total = data["summary"]
+    require(not any(total[k] for k in ("exit_code", "fail", "open", "disagreements")), f"{name}: {path} has failures or open cases")
+    cases, digests = suite()
+    require(all(digests.get(f["file"]) == f["sha256"] for f in data["inputs"]["fixtures"]), f"{name}: {path} used other cases")
     names = {i["name"] for i in data["implementations"]}
-    require(wanted <= names, f"{name}: {result} does not cover {sorted(wanted - names)}")
-    chosen = [r for r in data["results"] if r["op"] in row["operations"]]
-    require(set(row["operations"]) <= {r["op"] for r in chosen}, f"{name}: {result} misses an operation")
-    require({r["kind"] for r in chosen} >= {"positive", "negative"}, f"{name}: {result} has cases of one kind only")
-    seen = {}
+    require(wanted <= names, f"{name}: {path} does not cover {sorted(wanted - names)}")
+    require(all(cases.get(op) for op in operations), f"{name}: the suite has no case for an operation")
+    needed = [c for op in operations for c in cases[op]]
     for who in wanted:
-        mine = [r for r in chosen if r["impl"] == who]
-        require(mine and all(r["outcome"] == "pass" for r in mine), f"{name}: {who} has a case that did not pass")
-        signers = {r["signer"] for r in mine if r["signer"]}
-        require(not signers or wanted <= signers, f"{name}: {who} did not read every signer")
-        seen[who] = {(r["case_id"], r["signer"]) for r in mine}
-    require(len({frozenset(v) for v in seen.values()}) == 1, f"{name}: the implementations had different cases")
-    if any(op.startswith("directory.") for op in row["operations"]):
-        for pair in ((a, b) for a in wanted for b in wanted if a != b):
-            states = [h["outcome"] for h in data["handovers"] if (h["from_impl"], h["to_impl"]) == pair]
-            require(states and set(states) == {"pass"}, f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
+        seen = {}
+        for r in data["results"]:
+            if r["impl"] == who and r["op"] in operations:
+                require(r["outcome"] == "pass", f"{name}: {who} has a case that did not pass")
+                seen.setdefault(r["case_id"], set()).add(r["signer"])
+        for case in needed:
+            signed = "$sign" in json.dumps(case["input"])
+            require(case["id"] in seen, f"{name}: {who} did not see {case['id']}")
+            require(not signed or wanted <= seen[case["id"]], f"{name}: {who} did not read every signer in {case['id']}")
+    return needed
+
+
+def exchanged(data, row, wanted):
+    """Each program continued with the state that each other one held."""
+    name = row["id"]
+    kinds = {r["case_id"]: r["kind"] for r in data["results"]}
+    for pair in ((a, b) for a in wanted for b in wanted if a != b):
+        states = [h for h in data["handovers"] if (h["from_impl"], h["to_impl"]) == pair]
+        require({h["outcome"] for h in states} == {"pass"}, f"{name}: a handover from {pair[0]} to {pair[1]} did not pass")
+        require({kinds[h["case_id"]] for h in states} >= {"positive", "negative"},
+                f"{name}: the handovers from {pair[0]} to {pair[1]} are of one kind only")
 
 
 def shown(data, dimension):
-    return data.get("dimensions", {}).get(dimension, {}).get("status") == "demonstrated"
+    return data["dimensions"].get(dimension, {}).get("status") == "demonstrated"
+
+
+def period(report):
+    try:
+        start, end = (datetime.date.fromisoformat(report["period"][k]) for k in ("from", "to"))
+    except (KeyError, TypeError, ValueError):
+        return False
+    return start < end
 
 
 def check(data):
@@ -79,30 +130,55 @@ def check(data):
         for path in [row["source"], *row["evidence"]]:
             local(path)
         rank = LEVELS.index(row["level"])
-        if rank >= 2:
-            tests = [p for p in row["evidence"] if p.partition("#")[0].endswith((".py", ".json"))]
-            require(tests and row["implementations"], f"{name}: L2 needs a program and a test or a result")
-        if rank < 3:
+        operators = row["operators"]
+        require(operators in ("none", "one") or type(operators) is list and len(set(operators)) == len(operators) >= 2
+                and all(type(o) is str and o.strip() for o in operators), f"{name}: operators is none, one or a list of names")
+        if rank < 2:
             continue
         files = {p: json.loads((ROOT / p).read_text(encoding="utf-8")) for p in row["evidence"]
-                 if p.endswith(".json") and not p.startswith("https://")}
-        results = {p: d for p, d in files.items() if "results" in d}
-        require(row.get("operations") and results, f"{name}: L3 needs a result file")
+                 if p.endswith(".json") and "://" not in p}
+        results = {p: d for p, d in files.items() if type(d) is dict and d.get("schema") == "WWAA-EXAM-RESULT/0.1"}
+        wanted = set(row["implementations"])
+        require(wanted, f"{name}: L2 names the program that passed")
+        require(results or any(map(is_test, row["evidence"])), f"{name}: L2 needs a test file or an examination result")
+        require(not results or row.get("operations"), f"{name}: name the operations of the result")
         for path, result in results.items():
-            passed(result, path, row)
-        declared = {d["subject_implementation"]["name"]: d for d in files.values() if "subject_implementation" in d}
-        for who in row["implementations"]:
-            require(who in declared and shown(declared[who], "source"),
-                    f"{name}: L3 needs a declaration of separate source for {who}")
-        generated = [r for d in files.values() for r in d.get("final", ())]
-        require(all(r["disagreements"] == 0 for r in generated), f"{name}: the programs still differ on generated inputs")
-        if rank >= 4:
-            require(all(shown(d, k) for d in declared.values() for k in ("administration", "infrastructure", "evidence_custody")),
-                    f"{name}: L4 needs separate administration, infrastructure and records")
-            require(row["operators"] not in ("none", "one"), f"{name}: L4 needs separate operators")
+            passed(result, path, row, wanted)
+        if rank < 3:
+            continue
+        require(results, f"{name}: L3 needs an examination result")
+        require(len(wanted) >= 2, f"{name}: L3 needs two implementations")
+        declared = {}
+        for path, d in files.items():
+            if type(d) is dict and d.get("schema") == "WWAA-INDEPENDENCE-DECLARATION/0.1":
+                valid(d, "independence-declaration", f"{name}: {path} is no declaration")
+                declared[d["subject_implementation"]["name"], d["subject_implementation"]["version"]] = d
+        for path, result in results.items():
+            if any(op.startswith("directory.") for op in row["operations"]):
+                exchanged(result, row, wanted)
+            versions = {i["name"]: i["version"] for i in result["implementations"] if i["name"] in wanted}
+            for who, version in versions.items():
+                own = declared.get((who, version))
+                require(own and shown(own, "source"), f"{name}: L3 needs a declaration of separate source for {who} {version}")
+                against = {(c["name"], c["version"]) for c in own["compared_against"]}
+                require({v for v in versions.items() if v[0] != who} <= against,
+                        f"{name}: the declaration of {who} does not speak about the programs of {path}")
+        for path, d in files.items():
+            if "final" in d:
+                require(d["final"] and all(r["disagreements"] == 0 and r["count"] > 0 for r in d["final"]),
+                        f"{name}: {path} shows no agreement on generated inputs")
+        if rank < 4:
+            continue
+        require(type(operators) is list, f"{name}: L4 needs separate operators by name")
+        require(all(shown(d, k) for d in declared.values() for k in DIMENSIONS),
+                f"{name}: L4 needs separate administration, infrastructure and records")
+        parties = {d["declarant"]["organization"] for d in declared.values()}
+        require(None not in parties and len(parties) >= 2, f"{name}: L4 needs a declaration from each operator")
         if rank >= 5:
-            require(any(all(d.get(k) for k in ("period", "incidents", "recovery", "limits")) for d in files.values()),
-                    f"{name}: L5 needs a report with period, incidents, recovery and limits")
+            reports = [d for d in files.values() if type(d) is dict and "period" in d]
+            require(any(period(d) and set(d.get("operators", ())) == set(operators) and type(d.get("incidents")) is list
+                        and d.get("recovery") and d.get("limits") for d in reports),
+                    f"{name}: L5 needs a report with period, operators, incidents, recovery and limits")
 
 
 def cell(text):
@@ -128,8 +204,8 @@ def render(data):
            "by [matrix.py](runners/matrix.py)**", "",
            "The levels are those of [CORE-105](../../docs/proposals/independent-implementation/README.md#qualification-levels). "
            "A level belongs to one capability, the named version and the named programs. It says nothing about a provider, "
-           "about another capability or about a permission. `native_library` records work with a real library of another "
-           "ecosystem. It does not raise the level.", "",
+           "about another capability or about a permission. The column for a native library records work with a real library "
+           "of another ecosystem. It does not raise the level. The column `Run by` counts separate operators.", "",
            "| Level | Rows |", "| --- | --- |",
            *[f"| {level} | {n} |" for level, n in count.items()], ""]
     for note in data["notes"]:
@@ -138,12 +214,12 @@ def render(data):
         rows = [r for r in data["rows"] if r["area"] == group["area"]]
         require(rows, f"Empty group {group['area']}")
         out += [f"## {group['title']}", "", group["text"], "",
-                "| Row | Capability | Text | Level | Programs | Native library | Operators | Evidence | Missing |",
+                "| Row | Capability | Text | Level | Programs | Native library | Run by | Evidence | Missing |",
                 "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for r in rows:
             out.append("| " + " | ".join(cell(x) for x in (
                 r["id"], r["capability"], link(r["source"]), r["level"], ", ".join(r["implementations"]) or "none",
-                r["native_library"], r["operators"], " · ".join(map(link, r["evidence"])) or "none", r["gap"])) + " |")
+                r["native_library"], r["operators"] if type(r["operators"]) is str else ", ".join(r["operators"]), " · ".join(map(link, r["evidence"])) or "none", r["gap"])) + " |")
         out.append("")
     known = {r["area"] for r in data["rows"]} - {g["area"] for g in data["groups"]}
     require(not known, f"Rows without a group: {sorted(known)}")

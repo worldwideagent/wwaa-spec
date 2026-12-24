@@ -56,8 +56,8 @@ Each row is one observation that the observer already authenticated:
 | --- | --- |
 | `subject` | `issuer`, `role`, `capability`, `release`, `basis` (reference of the evidentiary basis) |
 | `observer`, `scope` | for whom the row counts |
-| `authority`, `operation`, `unit`, `series` | the economic unit. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
-| `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null`. An exact copy of a row is the same row |
+| `authority`, `operation`, `unit`, `series` | the economic unit, four identifiers. An observer that misses one of them holds the amount and passes no row. An empty one is `MALFORMED`. One unit counts once. `series` is the asset or funding series. For KNC it is `KNC-GENESIS`. |
+| `revision`, `corrects` | identifiers as text. `corrects` names the revision of the same unit and subject that this row replaces, or `null`. An exact copy of a row is the same row. A name of the form `sha256:` with 64 lowercase hexadecimal digits identifies one row anywhere: a correction of it can lead to a row of another unit or role. When two different rows carry it, a correction of it leads nowhere. Every other name belongs to its unit and role |
 | `observed`, `mature`, `expires` | integer seconds. The payment is mature from the second `mature` on. Expiry is exclusive. A row observed after `now` is not used. |
 | `outcome` | `useful`, `adverse` or `unknown` |
 | `independent` | the outcome was checked independently |

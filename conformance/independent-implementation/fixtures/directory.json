@@ -10126,6 +10126,2634 @@
           "complete": false
         }
       }
+    },
+    {
+      "id": "DIR-110",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 3",
+      "quote": "Its operations contain every operation that the service rail and the need name.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "operations": [
+            "refund"
+          ]
+        }
+      },
+      "regression": "XD-032",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-111",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 3",
+      "quote": "Its operations contain every operation that the service rail and the need name.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "operations": [
+            "refund"
+          ]
+        }
+      },
+      "regression": "XD-032",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "clearing",
+                "asset_id": "KNC-GENESIS",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-112",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "A settlement record can hide a candidate for a service or an adapter only when a usable offer meets the need and one of its rails fits the need and allows the settlement issuer.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"status\",\"reconcile\"],\"allowed_issuers\":[\"demo:settlement-b\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "operations": [
+            "refund"
+          ]
+        }
+      },
+      "regression": "XD-032",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-113",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo",
+          "paid": "free"
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-114",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"terms-other\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "settlement",
+          "capability": "settlement.clearing",
+          "audience": "demo",
+          "paid": "paid"
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-115",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "settlers": []
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-116",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": []
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-117",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free",
+          "asset_id": "KNC-GENESIS"
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-118",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free",
+          "rail_id": "clearing"
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-119",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free",
+          "operations": [
+            "refund"
+          ]
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-120",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free",
+          "settlers": [
+            "demo:settlement"
+          ]
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-121",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free"
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-122",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Nothing can hide a candidate from a need that no offer can meet, so the empty answer to it is complete.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "paid": "free",
+          "operations": []
+        }
+      },
+      "regression": "XD-033",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-123",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A dropped signature can hide only the record of its own key, and only while no signature over that record is accepted.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5c2af58febf06de922df9b36bb4b36c17a1bce9150e0cf9435d4a4950b4ed119",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5ad3b5be43464a76bb5d23cf250e92f26d59c335738ea409e1275264b52e2a62",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "52491f7426e12109b150910b98a177ff14dbc0076e027bdf37f77360b55fefdd",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f37c2c2069be2175e39460c34977b02906f4dbd200040c59f281abc62c4fedf1",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "8fd504fa413bc241249b8a43e8320b6a84af7d342f405d97983157823b27a5b2",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "a6397375d0c6369872730a68daebf69a1a14b52d61a94e21e4b46c3998544583",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "887f57c37e9d3f442a4c50978adf5fda7b6dcde000a6ba78e7ece422ba938aec",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "4c00ad4f801ff7cd35ece2ae4acf9d48fcf81e3d4fc564ae7437ab137ec89292",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f316584e1dc4977a0d6dd49f613701556d0e16293ff1fc28dfff957bbfa39aee",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"93602a09e3801c043a0e5204fd29b702dfae5bc6437fd4288ae1d058bf822385c476a38480b701cb44f684a98314b270cbbff53a3cdcd51dead2a57d6414d002\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"55f7cac4340e92551b32661084797076be7707b6fcc4201879d153ccc578c2f293b1d6ab8f14280d8aa4874c250312063877510560a17ec021c6332bb960f102\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"f3cad01936ac5c3fba9d2bef029c2118079ee661f6da487aad369b1d06ee8d01c2a19dc5b2a8e24f72c76a7a26b733e1b5ff2c1279293378a38a87ceff704e06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"90d32a13aa0df9e85fe00637cfa62ca71f861d05a298a1f9999cbf50b4a98f1ce6bae7e3e8ebdd27416dee0fd72701e9d949ade8a6246b950e5060aef30a0504\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"6de04f9edff0be220bc84695157160bc031a65d9d4372e4c13e2a85eb34f7658fb78f4b5753a74067217992e3be60f700c4e19f06279bc4a97f1cd013eb03d06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"88eafa8b45f404d2129742a6769bb391c4d0638297a931cd2b86f692dc0ca39e783679bdd3644110434fd076e6281ce4d97f515d3e8a6349ac008c004253930a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"a14b358444b9f1d8f35da2b004f300f89bd6f75b8d52f41ddc0454fd81565bd08e6f24c778b0412ad2f156ca48d14e43354e9d0f8b9ff97de09e1c0b65776f0c\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"1143d68b86fa206aa92dbab4766cdc3f8b6a48e251ba81174076f21cfd9ae7d645ce3ce8174655f5e584e4e15ee40db5a9bbcea96271c7dcc05b083d5877af0a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"72718cc95fe074bd1ffc11feace731d6e60458d768a73926088263f80f002caa8ed094468d5f39f58dbd5716a3d6656b45b349d437e68cca1f6c87b4dab33f07\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "restart": true
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:service"
+          ]
+        }
+      },
+      "regression": "XD-034",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-124",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A dropped signature can hide only the record of its own key, and only while no signature over that record is accepted.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5c2af58febf06de922df9b36bb4b36c17a1bce9150e0cf9435d4a4950b4ed119",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5ad3b5be43464a76bb5d23cf250e92f26d59c335738ea409e1275264b52e2a62",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "52491f7426e12109b150910b98a177ff14dbc0076e027bdf37f77360b55fefdd",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f37c2c2069be2175e39460c34977b02906f4dbd200040c59f281abc62c4fedf1",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "8fd504fa413bc241249b8a43e8320b6a84af7d342f405d97983157823b27a5b2",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "a6397375d0c6369872730a68daebf69a1a14b52d61a94e21e4b46c3998544583",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "887f57c37e9d3f442a4c50978adf5fda7b6dcde000a6ba78e7ece422ba938aec",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "4c00ad4f801ff7cd35ece2ae4acf9d48fcf81e3d4fc564ae7437ab137ec89292",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f316584e1dc4977a0d6dd49f613701556d0e16293ff1fc28dfff957bbfa39aee",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"93602a09e3801c043a0e5204fd29b702dfae5bc6437fd4288ae1d058bf822385c476a38480b701cb44f684a98314b270cbbff53a3cdcd51dead2a57d6414d002\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"55f7cac4340e92551b32661084797076be7707b6fcc4201879d153ccc578c2f293b1d6ab8f14280d8aa4874c250312063877510560a17ec021c6332bb960f102\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"f3cad01936ac5c3fba9d2bef029c2118079ee661f6da487aad369b1d06ee8d01c2a19dc5b2a8e24f72c76a7a26b733e1b5ff2c1279293378a38a87ceff704e06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"90d32a13aa0df9e85fe00637cfa62ca71f861d05a298a1f9999cbf50b4a98f1ce6bae7e3e8ebdd27416dee0fd72701e9d949ade8a6246b950e5060aef30a0504\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"6de04f9edff0be220bc84695157160bc031a65d9d4372e4c13e2a85eb34f7658fb78f4b5753a74067217992e3be60f700c4e19f06279bc4a97f1cd013eb03d06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"88eafa8b45f404d2129742a6769bb391c4d0638297a931cd2b86f692dc0ca39e783679bdd3644110434fd076e6281ce4d97f515d3e8a6349ac008c004253930a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"a14b358444b9f1d8f35da2b004f300f89bd6f75b8d52f41ddc0454fd81565bd08e6f24c778b0412ad2f156ca48d14e43354e9d0f8b9ff97de09e1c0b65776f0c\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"1143d68b86fa206aa92dbab4766cdc3f8b6a48e251ba81174076f21cfd9ae7d645ce3ce8174655f5e584e4e15ee40db5a9bbcea96271c7dcc05b083d5877af0a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"72718cc95fe074bd1ffc11feace731d6e60458d768a73926088263f80f002caa8ed094468d5f39f58dbd5716a3d6656b45b349d437e68cca1f6c87b4dab33f07\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "restart": true
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:witnessed"
+          ]
+        }
+      },
+      "regression": "XD-034",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:witnessed",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-125",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A dropped signature can hide only the record of its own key, and only while no signature over that record is accepted.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5c2af58febf06de922df9b36bb4b36c17a1bce9150e0cf9435d4a4950b4ed119",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5ad3b5be43464a76bb5d23cf250e92f26d59c335738ea409e1275264b52e2a62",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "52491f7426e12109b150910b98a177ff14dbc0076e027bdf37f77360b55fefdd",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f37c2c2069be2175e39460c34977b02906f4dbd200040c59f281abc62c4fedf1",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "8fd504fa413bc241249b8a43e8320b6a84af7d342f405d97983157823b27a5b2",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "a6397375d0c6369872730a68daebf69a1a14b52d61a94e21e4b46c3998544583",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "887f57c37e9d3f442a4c50978adf5fda7b6dcde000a6ba78e7ece422ba938aec",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "4c00ad4f801ff7cd35ece2ae4acf9d48fcf81e3d4fc564ae7437ab137ec89292",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f316584e1dc4977a0d6dd49f613701556d0e16293ff1fc28dfff957bbfa39aee",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"93602a09e3801c043a0e5204fd29b702dfae5bc6437fd4288ae1d058bf822385c476a38480b701cb44f684a98314b270cbbff53a3cdcd51dead2a57d6414d002\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"55f7cac4340e92551b32661084797076be7707b6fcc4201879d153ccc578c2f293b1d6ab8f14280d8aa4874c250312063877510560a17ec021c6332bb960f102\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"f3cad01936ac5c3fba9d2bef029c2118079ee661f6da487aad369b1d06ee8d01c2a19dc5b2a8e24f72c76a7a26b733e1b5ff2c1279293378a38a87ceff704e06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"90d32a13aa0df9e85fe00637cfa62ca71f861d05a298a1f9999cbf50b4a98f1ce6bae7e3e8ebdd27416dee0fd72701e9d949ade8a6246b950e5060aef30a0504\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"6de04f9edff0be220bc84695157160bc031a65d9d4372e4c13e2a85eb34f7658fb78f4b5753a74067217992e3be60f700c4e19f06279bc4a97f1cd013eb03d06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"88eafa8b45f404d2129742a6769bb391c4d0638297a931cd2b86f692dc0ca39e783679bdd3644110434fd076e6281ce4d97f515d3e8a6349ac008c004253930a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"a14b358444b9f1d8f35da2b004f300f89bd6f75b8d52f41ddc0454fd81565bd08e6f24c778b0412ad2f156ca48d14e43354e9d0f8b9ff97de09e1c0b65776f0c\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"1143d68b86fa206aa92dbab4766cdc3f8b6a48e251ba81174076f21cfd9ae7d645ce3ce8174655f5e584e4e15ee40db5a9bbcea96271c7dcc05b083d5877af0a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"72718cc95fe074bd1ffc11feace731d6e60458d768a73926088263f80f002caa8ed094468d5f39f58dbd5716a3d6656b45b349d437e68cca1f6c87b4dab33f07\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:witnessed"
+          ]
+        }
+      },
+      "regression": "XD-034",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:witnessed",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-126",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A higher sequence of the key ends that.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5c2af58febf06de922df9b36bb4b36c17a1bce9150e0cf9435d4a4950b4ed119",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5ad3b5be43464a76bb5d23cf250e92f26d59c335738ea409e1275264b52e2a62",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "52491f7426e12109b150910b98a177ff14dbc0076e027bdf37f77360b55fefdd",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f37c2c2069be2175e39460c34977b02906f4dbd200040c59f281abc62c4fedf1",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "8fd504fa413bc241249b8a43e8320b6a84af7d342f405d97983157823b27a5b2",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "a6397375d0c6369872730a68daebf69a1a14b52d61a94e21e4b46c3998544583",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "887f57c37e9d3f442a4c50978adf5fda7b6dcde000a6ba78e7ece422ba938aec",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "4c00ad4f801ff7cd35ece2ae4acf9d48fcf81e3d4fc564ae7437ab137ec89292",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f316584e1dc4977a0d6dd49f613701556d0e16293ff1fc28dfff957bbfa39aee",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"93602a09e3801c043a0e5204fd29b702dfae5bc6437fd4288ae1d058bf822385c476a38480b701cb44f684a98314b270cbbff53a3cdcd51dead2a57d6414d002\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"55f7cac4340e92551b32661084797076be7707b6fcc4201879d153ccc578c2f293b1d6ab8f14280d8aa4874c250312063877510560a17ec021c6332bb960f102\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"f3cad01936ac5c3fba9d2bef029c2118079ee661f6da487aad369b1d06ee8d01c2a19dc5b2a8e24f72c76a7a26b733e1b5ff2c1279293378a38a87ceff704e06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"90d32a13aa0df9e85fe00637cfa62ca71f861d05a298a1f9999cbf50b4a98f1ce6bae7e3e8ebdd27416dee0fd72701e9d949ade8a6246b950e5060aef30a0504\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"6de04f9edff0be220bc84695157160bc031a65d9d4372e4c13e2a85eb34f7658fb78f4b5753a74067217992e3be60f700c4e19f06279bc4a97f1cd013eb03d06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"88eafa8b45f404d2129742a6769bb391c4d0638297a931cd2b86f692dc0ca39e783679bdd3644110434fd076e6281ce4d97f515d3e8a6349ac008c004253930a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"a14b358444b9f1d8f35da2b004f300f89bd6f75b8d52f41ddc0454fd81565bd08e6f24c778b0412ad2f156ca48d14e43354e9d0f8b9ff97de09e1c0b65776f0c\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"1143d68b86fa206aa92dbab4766cdc3f8b6a48e251ba81174076f21cfd9ae7d645ce3ce8174655f5e584e4e15ee40db5a9bbcea96271c7dcc05b083d5877af0a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"72718cc95fe074bd1ffc11feace731d6e60458d768a73926088263f80f002caa8ed094468d5f39f58dbd5716a3d6656b45b349d437e68cca1f6c87b4dab33f07\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "restart": true
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"0066abcb379b1dac8dc6bbe1704988975fc77f852c097b382ee5c401a2b6fcf22fd7146f5ee7f36fe2fbd97529656705b3aa4e09a2a3a65d733239d0d2fa3e09\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:witnessed"
+          ]
+        }
+      },
+      "regression": "XD-034",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:witnessed",
+              "sequence": 2,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-127",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A higher sequence of the key ends that.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5c2af58febf06de922df9b36bb4b36c17a1bce9150e0cf9435d4a4950b4ed119",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "5ad3b5be43464a76bb5d23cf250e92f26d59c335738ea409e1275264b52e2a62",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "52491f7426e12109b150910b98a177ff14dbc0076e027bdf37f77360b55fefdd",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f37c2c2069be2175e39460c34977b02906f4dbd200040c59f281abc62c4fedf1",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "8fd504fa413bc241249b8a43e8320b6a84af7d342f405d97983157823b27a5b2",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "a6397375d0c6369872730a68daebf69a1a14b52d61a94e21e4b46c3998544583",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "887f57c37e9d3f442a4c50978adf5fda7b6dcde000a6ba78e7ece422ba938aec",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "4c00ad4f801ff7cd35ece2ae4acf9d48fcf81e3d4fc564ae7437ab137ec89292",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:witnessed",
+            "public_key": "f316584e1dc4977a0d6dd49f613701556d0e16293ff1fc28dfff957bbfa39aee",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"93602a09e3801c043a0e5204fd29b702dfae5bc6437fd4288ae1d058bf822385c476a38480b701cb44f684a98314b270cbbff53a3cdcd51dead2a57d6414d002\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"55f7cac4340e92551b32661084797076be7707b6fcc4201879d153ccc578c2f293b1d6ab8f14280d8aa4874c250312063877510560a17ec021c6332bb960f102\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"f3cad01936ac5c3fba9d2bef029c2118079ee661f6da487aad369b1d06ee8d01c2a19dc5b2a8e24f72c76a7a26b733e1b5ff2c1279293378a38a87ceff704e06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"90d32a13aa0df9e85fe00637cfa62ca71f861d05a298a1f9999cbf50b4a98f1ce6bae7e3e8ebdd27416dee0fd72701e9d949ade8a6246b950e5060aef30a0504\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"6de04f9edff0be220bc84695157160bc031a65d9d4372e4c13e2a85eb34f7658fb78f4b5753a74067217992e3be60f700c4e19f06279bc4a97f1cd013eb03d06\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"88eafa8b45f404d2129742a6769bb391c4d0638297a931cd2b86f692dc0ca39e783679bdd3644110434fd076e6281ce4d97f515d3e8a6349ac008c004253930a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"a14b358444b9f1d8f35da2b004f300f89bd6f75b8d52f41ddc0454fd81565bd08e6f24c778b0412ad2f156ca48d14e43354e9d0f8b9ff97de09e1c0b65776f0c\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"1143d68b86fa206aa92dbab4766cdc3f8b6a48e251ba81174076f21cfd9ae7d645ce3ce8174655f5e584e4e15ee40db5a9bbcea96271c7dcc05b083d5877af0a\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":1,\"signature\":\"72718cc95fe074bd1ffc11feace731d6e60458d768a73926088263f80f002caa8ed094468d5f39f58dbd5716a3d6656b45b349d437e68cca1f6c87b4dab33f07\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "ingest": "{\"audience\":\"demo\",\"capability\":\"temporal-standing.examine\",\"effect\":\"observe\",\"endpoint\":\"https://service.example/api\",\"expires\":2000000000,\"issuer\":\"demo:witnessed\",\"profile\":\"WWAP-SERVICE/0.1\",\"proof\":\"proof-v1\",\"rails\":[],\"release\":\"v1\",\"role\":\"service\",\"sequence\":2,\"signature\":\"0066abcb379b1dac8dc6bbe1704988975fc77f852c097b382ee5c401a2b6fcf22fd7146f5ee7f36fe2fbd97529656705b3aa4e09a2a3a65d733239d0d2fa3e09\",\"sponsored\":false,\"terms\":\"terms-v1\",\"transport\":\"HTTPS\"}",
+            "source": "mirror-a"
+          },
+          {
+            "restart": true
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-034",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:witnessed",
+              "sequence": 2,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-128",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "What a contested or unusable record itself says does not count here, since nobody knows what its issuer offers now.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"sepa\",\"asset_id\":\"EUR\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"sepa\",\"asset_id\":\"EUR\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-039",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-129",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "What a contested or unusable record itself says does not count here, since nobody knows what its issuer offers now.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"clearing\",\"asset_id\":\"KNC-GENESIS\",\"exponent\":6,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[\"demo:settlement\"]}]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"sepa\",\"asset_id\":\"EUR\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:settlement\",\"role\":\"settlement\",\"capability\":\"settlement.clearing\",\"release\":\"s2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://settlement.example/api\",\"terms\":\"settle-terms-v1\",\"proof\":\"settle-proof-v1\",\"effect\":\"settle\",\"sponsored\":false,\"rails\":[{\"rail_id\":\"sepa\",\"asset_id\":\"EUR\",\"exponent\":2,\"proof_policy\":\"book-v1\",\"finality\":\"booked\",\"operations\":[\"reserve\",\"status\",\"reconcile\",\"refund\"],\"allowed_issuers\":[]}]}",
+                "key": "settlement_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "asset_id": "EUR"
+        }
+      },
+      "regression": "XD-039",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-130",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "What a contested or unusable record itself says does not count here, since nobody knows what its issuer offers now.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "release": "v3"
+        }
+      },
+      "regression": "XD-039",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-131",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "What a contested or unusable record itself says does not count here, since nobody knows what its issuer offers now.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement",
+            "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service-b",
+            "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:settlement-b",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "settlement"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "terms": "other-terms"
+        }
+      },
+      "regression": "XD-039",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
     }
   ]
 }

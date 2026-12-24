@@ -70,28 +70,50 @@ class IndependentImplementation(unittest.TestCase):
         import matrix
         base = "conformance/independent-implementation/reports/core-104/"
         result = json.loads((REPORT / "CROSS-IMPLEMENTATION-RESULTS.json").read_text(encoding="utf-8"))
-        both = [base + "declarations/go.json", base + "declarations/python.json"]
+        published = base + "CROSS-IMPLEMENTATION-RESULTS.json"
+        go, python = base + "declarations/go-corrected.json", base + "declarations/python.json"
         good = {"id": "X", "area": "x", "capability": "x", "source": "README.md", "level": "L3", "operators": "one",
                 "implementations": ["wwaa-sdk", "wwap-go"], "native_library": "none", "gap": "x", "operations": ["directory.run"],
-                "evidence": [base + "CROSS-IMPLEMENTATION-RESULTS.json", *both]}
+                "evidence": [published, base + "differential.json", go, python]}
         matrix.check({"rows": [good]})
+        two = ["demo:a", "demo:b"]
+        elsewhere = "https://github.com/worldwideagent/wwaa/blob/"
         false = [{"level": "L0", "source": "nowhere.md"}, {"level": "L1", "source": ""}, {"gap": ""},
                  {"level": "L2", "evidence": ["README.md"]}, {"level": "L2", "implementations": []},
-                 {"implementations": ["wwaa-sdk"]}, {"evidence": both}, {"evidence": good["evidence"][:2]},
-                 {"operations": ["quote.accept"]}, {"level": "L4", "operators": "two"}, {"level": "L5", "operators": "two"}]
+                 {"level": "L2", "evidence": ["https://nonexistent.invalid/test_fake.py"]},
+                 {"level": "L2", "evidence": [elsewhere + "main/tests/test_services.py"]},
+                 {"level": "L2", "evidence": [elsewhere + "0" * 40 + "/README.md"]},
+                 {"level": "L2", "evidence": ["conformance/independent-implementation/qualification-matrix.json"]},
+                 {"level": "L2", "evidence": ["composition/register.json"]},
+                 {"implementations": ["wwaa-sdk"]}, {"evidence": [go, python]}, {"evidence": [published, go]},
+                 {"evidence": [published, base + "declarations/go.json", python]},  # the first Go version
+                 {"operations": ["quote.accept"]}, {"operations": []}, {"operators": "zero"}, {"operators": "two"}, {"operators": ["demo:a"]},
+                 {"operators": ["demo:a", "demo:a"]}, {"level": "L4"}, {"level": "L4", "operators": two}, {"level": "L5", "operators": two}]
         for change in false:
             with self.subTest(change), self.assertRaises(ValueError):
                 matrix.check({"rows": [good | change]})
-        with tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
-            first, *others = result["handovers"]
-            for bad in ({"results": [r for r in result["results"] if r["signer"] != "wwap-go"]},
-                        {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]}):
-                file.seek(0)
-                file.truncate()
-                json.dump(result | bad, file)
+
+        def planted(document, *others):
+            with tempfile.NamedTemporaryFile("w", suffix=".json", dir=REPORT) as file:
+                json.dump(document, file)
                 file.flush()
-                with self.subTest(list(bad)), self.assertRaises(ValueError):
-                    matrix.check({"rows": [good | {"evidence": [base + Path(file.name).name, *both]}]})
+                matrix.check({"rows": [good | {"evidence": [base + Path(file.name).name, *others]}]})
+
+        first, *others = result["handovers"]
+        planted(result, go, python)
+        some = [r for r in result["results"] if r["op"] != "directory.run"]
+        chosen = [r for r in result["results"] if r["case_id"] in ("DIR-001", "DIR-002")]
+        for bad in ({"results": [r for r in result["results"] if r["signer"] != "wwap-go"]},
+                    {"results": [r | {"signer": None} for r in result["results"]]}, {"results": some + chosen},
+                    {"summary": result["summary"] | {"exit_code": 1}}, {"summary": result["summary"] | {"disagreements": 1}},
+                    {"inputs": {"fixtures": [f | {"sha256": "0" * 64} for f in result["inputs"]["fixtures"]]}},
+                    {"implementations": [i | {"version": "9.9"} for i in result["implementations"]]}, {"schema": "other"},
+                    {"handovers": []}, {"handovers": [first | {"outcome": "fail"}, *others]}):
+            with self.subTest(list(bad)), self.assertRaises(ValueError):
+                planted(result | bad, go, python)
+        for final in ([], [{"count": 5000, "disagreements": 1}], [{"count": 0, "disagreements": 0}]):
+            with self.subTest(final), self.assertRaises(ValueError):
+                planted({"final": final}, published, go, python)
 
     def test_published_result_belongs_to_these_fixtures(self):
         path = REPORT / "CROSS-IMPLEMENTATION-RESULTS.json"
