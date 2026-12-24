@@ -1197,7 +1197,7 @@
       "id": "DIR-013",
       "kind": "unresolved",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "quote": "`complete` is false when a known conflict, an authentic newer record that the program cannot use, or a gap of section 2 of the profile could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -1302,7 +1302,7 @@
       "id": "DIR-014",
       "kind": "positive",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "quote": "`complete` is false when a known conflict, an authentic newer record that the program cannot use, or a gap of section 2 of the profile could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -6859,7 +6859,7 @@
       "id": "DIR-075",
       "kind": "positive",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "quote": "`complete` is false when a known conflict, an authentic newer record that the program cannot use, or a gap of section 2 of the profile could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -6975,7 +6975,7 @@
       "id": "DIR-076",
       "kind": "positive",
       "clause": "INTERFACE.md, directory.run",
-      "quote": "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query.",
+      "quote": "`complete` is false when a known conflict, an authentic newer record that the program cannot use, or a gap of section 2 of the profile could hide a candidate for this query.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -21488,7 +21488,7 @@
     },
     {
       "id": "DIR-222",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
       "quote": "for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records.",
       "op": "directory.run",
@@ -21791,13 +21791,13 @@
               "sponsored": false
             }
           ],
-          "complete": true
+          "complete": false
         }
       }
     },
     {
       "id": "DIR-223",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
       "quote": "for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records.",
       "op": "directory.run",
@@ -22100,7 +22100,7 @@
               "sponsored": false
             }
           ],
-          "complete": true
+          "complete": false
         }
       }
     },
@@ -23752,7 +23752,7 @@
     },
     {
       "id": "DIR-231",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
       "quote": "A higher sequence, or reading the sources again",
       "op": "directory.run",
@@ -24186,7 +24186,7 @@
               "sponsored": false
             }
           ],
-          "complete": true
+          "complete": false
         }
       }
     },
@@ -25351,9 +25351,9 @@
     },
     {
       "id": "DIR-238",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired.",
+      "quote": "A signing key that is accepted again while nothing arrives makes the record usable. That does not end the gap of the third row, and it opens the gap of the first row, so the answers stay incomplete until the sources were read again.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -25439,7 +25439,7 @@
               "sponsored": false
             }
           ],
-          "complete": true
+          "complete": false
         }
       }
     },
@@ -25447,7 +25447,7 @@
       "id": "DIR-239",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired.",
+      "quote": "A signing key that is accepted again while nothing arrives makes the record usable. That does not end the gap of the third row, and it opens the gap of the first row, so the answers stay incomplete until the sources were read again.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -25532,9 +25532,9 @@
     },
     {
       "id": "DIR-240",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired.",
+      "quote": "A signing key that is accepted again while nothing arrives makes the record usable. That does not end the gap of the third row, and it opens the gap of the first row, so the answers stay incomplete until the sources were read again.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -25646,15 +25646,15 @@
               "sponsored": false
             }
           ],
-          "complete": true
+          "complete": false
         }
       }
     },
     {
       "id": "DIR-241",
-      "kind": "positive",
+      "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "A restart or a handover at which a kept signature is accepted ends it too.",
+      "quote": "A restart or a handover at which a kept signature is accepted ends the gap of the third row, and not that of the first.",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -25736,7 +25736,7 @@
         "status": "ok",
         "value": {
           "candidates": [],
-          "complete": true
+          "complete": false
         }
       }
     },
@@ -27999,7 +27999,7 @@
       "id": "DIR-266",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "| A refused key | All | Reading the sources again |",
+      "quote": "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -28094,7 +28094,7 @@
       "id": "DIR-267",
       "kind": "unresolved",
       "clause": "PROFILE.md section 2, Handing over to another implementation",
-      "quote": "| A refused key | All | Reading the sources again |",
+      "quote": "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |",
       "op": "directory.run",
       "input": {
         "now": 1999999000,
@@ -29861,6 +29861,3119 @@
             }
           ],
           "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-292",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-293",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              },
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                  "key": "other_a"
+                }
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-294",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-295",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-296",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "restart": true
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-297",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-298",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "restart": true
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              },
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                  "key": "other_a"
+                }
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-299",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              }
+            ]
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-300",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-301",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-302",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              },
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                  "key": "other_a"
+                }
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-303",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-304",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"vb1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_b"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service-b",
+                "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:service-b"
+          ]
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-305",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"vb1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_b"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service-b",
+                "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:service"
+          ]
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-306",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"vb1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_b"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service-b",
+                "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              },
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"vb1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_b"
+                }
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": [
+            "demo:service-b"
+          ]
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service-b",
+              "sequence": 1,
+              "release": "vb1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-307",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3, step 6",
+      "quote": "Such needs are exactly these: a settlement service for free, a free service or adapter together with an asset, a rail, another identifying member of a rail, an operation or a settlement operator, and an empty list of acceptable issuers or settlement operators. For every other need the reader assumes that an offer could meet it.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service-b\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"vb1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_b"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service-b",
+                "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo",
+          "issuers": []
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-308",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service",
+                  "adapter"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-309",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-310",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo",
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-311",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo",
+              "other"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-312",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "temporal-standing.examine"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ],
+                "capabilities": [
+                  "temporal-standing.examine",
+                  "other.cap"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-313",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "temporal-standing.examine",
+              "other.cap"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ],
+                "capabilities": [
+                  "temporal-standing.examine"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-314",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ],
+            "capabilities": [
+              "temporal-standing.examine"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-315",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ],
+                "capabilities": [
+                  "temporal-standing.examine"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-316",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "adapter"
+            ],
+            "audiences": [
+              "other"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service",
+                  "adapter"
+                ],
+                "audiences": [
+                  "demo",
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": false
+        }
+      }
+    },
+    {
+      "id": "DIR-317",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo",
+              "other"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "adapter"
+                ],
+                "audiences": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-318",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Updates and withdrawal",
+      "quote": "A change that only takes something away opens no gap.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-319",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "The order of the list, a repeated entry and an entry that is split in two change nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-320",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "The order of the list, a repeated entry and an entry that is split in two change nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          },
+          {
+            "issuer": "demo:service",
+            "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-321",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "The order of the list, a repeated entry and an entry that is split in two change nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-322",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "The order of the list, a repeated entry and an entry that is split in two change nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "adapter"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-323",
+      "kind": "positive",
+      "clause": "INTERFACE.md, directory.run",
+      "quote": "The order of the list, a repeated entry and an entry that is split in two change nothing.",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ],
+                "capabilities": [
+                  "temporal-standing.examine"
+                ]
+              }
+            ]
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-324",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2, Handing over to another implementation",
+      "quote": "| A dropped signature | Those that need its key, while no kept signature is accepted | A higher sequence, or reading the sources again |",
+      "op": "directory.run",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service",
+              "adapter"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "handover": {
+              "records": [
+                {
+                  "$sign": {
+                    "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                    "key": "other_a"
+                  }
+                }
+              ],
+              "refused": false,
+              "dropped": [
+                {
+                  "issuer": "demo:service",
+                  "role": "service",
+                  "capability": "temporal-standing.examine",
+                  "audience": "demo",
+                  "sequence": 1
+                }
+              ],
+              "floors": [],
+              "unreadable": false
+            }
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v2\",\"audience\":\"demo\",\"sequence\":2,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "m"
+          }
+        ],
+        "query": {
+          "role": "service",
+          "capability": "temporal-standing.examine",
+          "audience": "demo"
+        }
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "v2",
+              "settler": null,
+              "settler_sequence": null,
+              "rail": null,
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "id": "DIR-325",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, The state for a successor",
+      "quote": "| `refused` | `true` when a key had to be refused, or a signing key was accepted later, and the sources were not read again since |",
+      "op": "directory.export",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "refused": true,
+          "dropped": [],
+          "floors": [],
+          "unreadable": false
+        }
+      }
+    },
+    {
+      "id": "DIR-326",
+      "kind": "unresolved",
+      "clause": "INTERFACE.md, The state for a successor",
+      "quote": "| `refused` | `true` when a key had to be refused, or a signing key was accepted later, and the sources were not read again since |",
+      "op": "directory.export",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "restart": true
+          }
+        ]
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "refused": true,
+          "dropped": [],
+          "floors": [],
+          "unreadable": false
+        }
+      }
+    },
+    {
+      "id": "DIR-327",
+      "kind": "positive",
+      "clause": "INTERFACE.md, The state for a successor",
+      "quote": "| `refused` | `true` when a key had to be refused, or a signing key was accepted later, and the sources were not read again since |",
+      "op": "directory.export",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          },
+          {
+            "trust": [
+              {
+                "issuer": "demo:service",
+                "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              },
+              {
+                "issuer": "demo:service",
+                "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+                "roles": [
+                  "service"
+                ],
+                "audiences": [
+                  "demo"
+                ]
+              }
+            ]
+          },
+          {
+            "all_sources": [
+              {
+                "$sign": {
+                  "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                  "key": "service_a"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "refused": false,
+          "dropped": [],
+          "floors": [],
+          "unreadable": false
+        }
+      }
+    },
+    {
+      "id": "DIR-328",
+      "kind": "positive",
+      "clause": "INTERFACE.md, The state for a successor",
+      "quote": "| `refused` | `true` when a key had to be refused, or a signing key was accepted later, and the sources were not read again since |",
+      "op": "directory.export",
+      "input": {
+        "now": 1999999000,
+        "trust": [
+          {
+            "issuer": "demo:service",
+            "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "roles": [
+              "service"
+            ],
+            "audiences": [
+              "demo"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"release\":\"v1\",\"audience\":\"demo\",\"sequence\":1,\"expires\":2000000000,\"transport\":\"HTTPS\",\"endpoint\":\"https://service.example/api\",\"terms\":\"terms-v1\",\"proof\":\"proof-v1\",\"effect\":\"observe\",\"sponsored\":false,\"rails\":[]}",
+                "key": "service_a"
+              }
+            },
+            "source": "mirror-a"
+          },
+          {
+            "ingest": {
+              "$sign": {
+                "body": "{\"profile\":\"WWAP-SERVICE/0.1\",\"issuer\":\"demo:service\",\"role\":\"service\",\"capability\":\"temporal-standing.examine\",\"audience\":\"demo\",\"sequence\":2,\"withdrawn\":true}",
+                "key": "other_a"
+              }
+            },
+            "source": "mirror-b"
+          }
+        ]
+      },
+      "regression": "XD-057",
+      "expect": {
+        "status": "ok",
+        "value": {
+          "refused": false,
+          "dropped": [],
+          "floors": [],
+          "unreadable": false
         }
       }
     }

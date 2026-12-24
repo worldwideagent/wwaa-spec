@@ -189,3 +189,18 @@ No existing case identifier or expected outcome changed. Quotes were corrected i
 - The runner reads the answers of a program in blocks. It read them byte by byte before, so an answer of 1 MiB took about two seconds and could pass the time limit on a busy computer. The self-test asks for an answer of 8 MiB.
 - After the merge: the self-test waits ten seconds and not three for a program that starts again, since one run failed on a busy computer. The cause of that failure was not proven. No case changed.
 - The self-test exports complete state and checks planted faults involving floors, unreadable records, dropped signatures, refused keys and complete source rereads.
+
+## A signing key that is accepted later
+
+The profile has a new rule (AMB-054). A reader refuses what a signing key signs before it is accepted. When the key is accepted later, the reader can have missed a withdrawal, so its answers are incomplete until all sources were read again. The old text said the opposite for a key that is accepted again.
+
+| Case(s) | Previous | New | Reason |
+| --- | --- | --- | --- |
+| `DIR-222`, `DIR-223`, `DIR-231`, `DIR-238`, `DIR-240`, `DIR-241` | `complete: true` | `complete: false`, same candidates | Each of them accepts a key later and does not read the sources again |
+| `DIR-013`, `DIR-014`, `DIR-075`, `DIR-076`, `DIR-239`, `DIR-266`, `DIR-267` | | Quote updated | Expected outcomes unchanged |
+
+| Tag | Cases | Subject |
+| --- | --- | --- |
+| `XD-057` | `DIR-292` to `DIR-328` | A withdrawal that was refused before its key was accepted, a key accepted again after a pause, a key that takes the place of another, a new issuer, a wider role, audience or capability, the end by reading all sources again, restarts, the state for a successor, and the changes that open no gap: a retired key, another order, a repeated entry and a split entry |
+
+`differential.py` makes such histories too.
