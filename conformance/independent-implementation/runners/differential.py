@@ -311,6 +311,17 @@ def retire_steps(rng):
     return steps, [entry_a, entry_b]
 
 
+def accept_steps(rng):
+    """A key signs a newer record before it is accepted. Its record is refused, then the key is accepted."""
+    retired, (entry_a, entry_b) = retire_steps(rng)
+    first, second = [step for step in retired if "ingest" in step][:2]
+    steps = [first, second, {"trust": rng.choice([[entry_a, entry_b], [entry_b], [entry_b, entry_a, entry_a], [entry_a]])}]
+    for step in ({"restart": True}, second, {"trust": [entry_a]}, {"all_sources": [first["ingest"], second["ingest"]]}):
+        if rng.random() < .3:
+            steps.append(step)
+    return steps, [entry_a]
+
+
 def witnessed(rng, programs):
     """One body with up to nine signatures, sometimes a newer one, and restarts."""
     body = offer(rng, "demo:service-b", rng.choice([1, 2]))
@@ -385,6 +396,8 @@ def directory(rng, programs):
         r_steps, r_trust = retire_steps(rng)
         steps = r_steps + steps
         trusted = trusted + r_trust
+    elif rng.random() < .1:
+        steps, trusted = accept_steps(rng)
     if rng.random() < .06:
         place = rng.randrange(len(steps) + 1)
         steps[place:place] = witnessed(rng, programs)

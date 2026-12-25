@@ -20,7 +20,7 @@ Checks the runner against planted faults and verifies every rule of the examinat
  16. long texts ($pad and pad_bytes) reach exact byte sizes and stay out of results
  17. SIG-005, SIG-006, DIR-066 and DIR-087 reject empty objects and empty strings/lists
  18. differential.py determinism, class comparison, generated forms and state exchange
- 19. successor state faults and complete-source-reread faults are caught
+ 19. faults with successor states, complete source rereads and a key that is accepted later are caught
 
 Also checks the runner's JSON output against examination-result.schema.json.
 """
@@ -60,6 +60,10 @@ FIXTURE_FILES = [
 ALL_QUERY_OPTIONS = list(runner_mod.ALL_QUERY_OPTIONS)
 
 
+def fake_signature(body, secret_key):
+    return 2 * hashlib.sha256((secret_key + "|" + json.dumps(body, sort_keys=True)).encode("utf-8")).hexdigest()
+
+
 def fake_sign(raw_body, secret_key):
     """Deterministic fake 128-hex signature for self-testing the runner only."""
     try:
@@ -68,8 +72,7 @@ def fake_sign(raw_body, secret_key):
         return None
     if not isinstance(obj, dict):
         return None
-    digest = hashlib.sha256((secret_key + "|" + raw_body).encode("utf-8")).hexdigest()
-    obj["signature"] = digest + digest
+    obj["signature"] = fake_signature(obj, secret_key)
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -108,7 +111,11 @@ def _object_without_duplicates(pairs):
 _SIGNER_CACHE = {}
 
 
-def _witnessed_public(body, signature):
+def _public(body, signature):
+    """The public key behind a signature of this test, or None when nothing here made it."""
+    for key in json.loads((FIXTURES_DIR / "KEYS.json").read_text(encoding="utf-8"))["keys"].values():
+        if signature == fake_signature(body, key["seed"]):
+            return key["public_key"]
     if body.get("issuer") != "demo:witnessed":
         return None
     identity = json.dumps(body, sort_keys=True, separators=(",", ":"))
@@ -125,6 +132,12 @@ def _witnessed_public(body, signature):
     return _SIGNER_CACHE[cache_key]
 
 
+def allowed(trust):
+    """What a list lets a key sign for. An entry without capabilities stands for two that no list names."""
+    return {(e["issuer"], e["public_key"], role, audience, capability) for e in trust for role in e["roles"] for audience in e["audiences"]
+            for capability in [*e.get("capabilities", []), *([] if "capabilities" in e else ["*", "temporal-standing.examine"])]}
+
+
 def stub_export_state(steps, initial_trust=None):
     state = {"records": [], "refused": False, "dropped": [], "floors": [], "unreadable": False}
     groups = {}
@@ -134,8 +147,8 @@ def stub_export_state(steps, initial_trust=None):
     def accepted(raw):
         body = json.loads(raw)
         signature = body.pop("signature")
-        public = _witnessed_public(body, signature)
-        return public is not None and any(
+        public = _public(body, signature)
+        return public is None and body.get("issuer") != "demo:witnessed" or any(
             entry.get("public_key") == public and entry.get("issuer") == body.get("issuer")
             and body.get("role") in entry.get("roles", []) and body.get("audience") in entry.get("audiences", [])
             and body.get("capability") in entry.get("capabilities", [body.get("capability")])
@@ -167,6 +180,8 @@ def stub_export_state(steps, initial_trust=None):
                 state["records"].append(raw)
                 state["unreadable"] = True
             return
+        if not handed_over and not accepted(raw):
+            return
         signature = body.pop("signature")
         identity = json.dumps(body, sort_keys=True, separators=(",", ":"))
         seen = signatures.setdefault(identity, set())
@@ -194,6 +209,8 @@ def stub_export_state(steps, initial_trust=None):
         if not isinstance(step, dict):
             continue
         if "trust" in step:
+            if not allowed(step["trust"]) <= allowed(current_trust):
+                state["refused"] = True
             current_trust = step["trust"]
         elif "handover" in step:
             handed = step["handover"]
@@ -337,7 +354,7 @@ def expected_response(req_id, case, inp, choose_alt=0):
         elif case["op"] == "directory.export":
             resp["value"] = stub_export_state(inp["steps"], inp["trust"])
         else:
-            resp["value"] = spec.get("value", {})
+            resp["value"] = json.loads(json.dumps(spec.get("value", {})))
     elif st in ("refused", "unresolved"):
         resp["class"] = spec["class"][0]
         resp["reason"] = "stub expected refusal"
@@ -646,12 +663,12 @@ def run_stub(mode, fixtures_dir, log_path=None, cache_path=None):
             if op == "directory.run" and resp.get("status") == "ok":
                 first = inp["steps"][0] if inp["steps"] and isinstance(inp["steps"][0], dict) else {}
                 handed = first.get("handover", {})
-                if handover_lookup and handed.get("refused"):
+                if handover_lookup and handed.get("refused") and inp["query"].get("issuers") != []:
                     resp["value"]["complete"] = False
                 ignored = ((mode == "ignore_floors" and handed.get("floors"))
                            or (mode == "ignore_dropped" and handed.get("dropped"))
                            or (mode == "ignore_unreadable" and handed.get("unreadable")))
-                if ignored:
+                if ignored or mode == "ignore_later_key" and runner_mod.has_trust_step(inp["steps"]):
                     resp["value"]["complete"] = True
                 if (mode == "all_sources_ends_floor" and handed.get("floors")
                         and any(isinstance(step, dict) and "all_sources" in step for step in inp["steps"])):
@@ -1099,6 +1116,7 @@ def run_selftest():
             parts.append(diff_mod.directory(rng, [_Dummy()]))
             parts.append(diff_mod.presigned(rng, diff_mod.offer(rng, "demo:service", 2, wild=False)))
         parts.append(diff_mod.retire_steps(rng))
+        parts.extend(diff_mod.accept_steps(rng) for _ in range(10))
         parts.append(diff_mod.initial_handover(rng))
 
         class _Signer:
@@ -1161,13 +1179,14 @@ def run_selftest():
             ("export_no_floors", "DIR-247"),
             ("export_refused_retired", "DIR-144"),
             ("all_sources_ends_floor", "DIR-248"),
+            ("ignore_later_key", "DIR-292"),
         )
         for mode, prefix in fault_cases:
             out_fault = tmp_dir / (mode + ".json")
             rc, stdout, _, data = invoke_runner(("good_a", "good"), ("bad", mode),
                                                extra_args=["--only", prefix], out_path=out_fault)
             assert rc != 0 and (data["summary"]["fail"] or data["summary"]["handover_fail"]), (mode, stdout, data["summary"])
-        print(f"PASS 19/{total_tests} six successor-state and source-reread faults caught")
+        print(f"PASS 19/{total_tests} {len(fault_cases)} faults with successor states, source rereads and later keys caught")
 
     print(f"\nAll {total_tests} self-test checks passed.")
 
