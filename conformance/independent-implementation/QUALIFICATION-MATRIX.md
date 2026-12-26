@@ -1,6 +1,6 @@
 # Qualification matrix
 
-**State of 2026-12-24 · Generated from [qualification-matrix.json](qualification-matrix.json) by [matrix.py](runners/matrix.py)**
+**State of 2026-12-25 · Generated from [qualification-matrix.json](qualification-matrix.json) by [matrix.py](runners/matrix.py)**
 
 The levels are those of [CORE-105](../../docs/proposals/independent-implementation/README.md#qualification-levels). A level belongs to one capability, the named version and the named programs. It says nothing about a provider, about another capability or about a permission. The column for a native library records work with a real library of another ecosystem. It does not raise the level. The column `Run by` counts separate operators.
 
@@ -8,7 +8,7 @@ The levels are those of [CORE-105](../../docs/proposals/independent-implementati
 | --- | --- |
 | L0 | 1 |
 | L1 | 30 |
-| L2 | 53 |
+| L2 | 54 |
 | L3 | 7 |
 | L4 | 0 |
 | L5 | 0 |
@@ -49,7 +49,7 @@ Checked by programs in this repository.
 | CORE-4 | Evidence and reliance (CORE-103) | [evidence-reliance](../../docs/proposals/evidence-reliance/README.md) | L2 | wwaa-spec checks | none | one | [CONFORMANCE.md](../../docs/proposals/evidence-reliance/CONFORMANCE.md) · [test_reliance.py](../../composition/test_reliance.py) | One implementation of the synthetic cases. |
 | CORE-5 | Independent implementation (CORE-105) | [independent-implementation](../../docs/proposals/independent-implementation/README.md) | L2 | wwaa-spec suite | none | one | [independent-implementation](README.md) · [test_independent_implementation.py](../../composition/test_independent_implementation.py) | Applied to one profile so far. IIC-06 has no examination. IIC-10 is examined for records of a newer version, not for an accepted obligation. |
 
-## Nine example areas
+## Ten example areas
 
 Organizations named in the proposal are prospective participants. None has taken part.
 
@@ -64,6 +64,7 @@ Organizations named in the proposal are prospective participants. None has taken
 | VRT-7 | Scientific attribution (synthetic comparison) | [CONFORMANCE.md](../../docs/proposals/service-discovery/CONFORMANCE.md) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py) | No publisher, repository or identifier registry took part |
 | VRT-8 | Enterprise automation (synthetic comparison) | [CONFORMANCE.md](../../docs/proposals/service-discovery/CONFORMANCE.md) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py) | No automation platform was exercised |
 | VRT-9 | Knowledge economics (synthetic comparison) | [CONFORMANCE.md](../../docs/proposals/service-discovery/CONFORMANCE.md) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/763f9cad61c68ddf4be802816b8e90039a9adf54/tests/test_verticals.py) | A simulation with invented markets. No field data. |
+| VRT-10 | Distributed inference and compute exchange (synthetic comparison) | [INFERENCE.md](../../docs/proposals/service-discovery/INFERENCE.md) | L2 | wwaa-sdk | none | one | [test_verticals.py](https://github.com/worldwideagent/wwaa/blob/5744bb426e2e663d4b8541bd400e00caf2d6e81d/tests/test_verticals.py) · [inference](inference/README.md) | No independent worker, live lease or settlement. Python and Go compared supplied observations. |
 
 ## Chapters of the published master v5.6.2
 

@@ -1,0 +1,5195 @@
+{
+  "schema": "WWAA-EXAM-RESULT/0.1",
+  "examiner": {
+    "name": "local-examiner",
+    "tool": "conformance/independent-implementation/inference/examine.py",
+    "tool_version": "0.4",
+    "tool_digest": "sha256:1f67f12fe995cdc97f59edd992d4db434cb8af8570e031b2b55bb050aab85ece",
+    "run_at": "2026-12-26T00:17:39Z",
+    "base_tool_digest": "sha256:0fef99a1c3860f5a0364dac2fe4c13be0eaaafb8dfeb5226013fd67fe9e44a44",
+    "additional_files": {
+      "conformance/independent-implementation/inference/examine.py": "34b3ef496dd4b67e7cafbc1430b0ea57905734092109818d71d2c15196061058"
+    }
+  },
+  "specification": {
+    "revision": "VRT-10 supplement on bf478445833b8109212ff99818b91560193fd6b3",
+    "digest": "sha256:c1d368ed5e471911449025259e018b15709186bf3cecf3cd27e499cc8390b8c7",
+    "profile": "WWAP-SERVICE/0.1",
+    "auth_profile": "EXAM-ED25519/0.1",
+    "base_digest": "sha256:6b5ec0b2cc5191148cc3ba11b631aefc293a7e742803fc12bfca82f5ce08e2f3",
+    "additional_files": {
+      "docs/proposals/service-discovery/INFERENCE.md": "9b6c3512d1ac3325577f19c43e25fdb508a82f786e0c91da9586a96c8eccf2ea",
+      "docs/proposals/service-discovery/inference-vectors.json": "039a66aa0a448332b9b9b4e019f6c2625849d1d1fceff6ee463e22a8a20f631a"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "python_version": "3.12.16",
+    "notes": "timeout=5.0s"
+  },
+  "implementations": [
+    {
+      "name": "wwaa-sdk",
+      "version": "5.6.2",
+      "vendor": "WWAA",
+      "source_available": true,
+      "source_reference": "https://github.com/worldwideagent/wwaa",
+      "command": "python -B ../sdk/implementations/python/wwap_exam.py",
+      "capabilities": {
+        "schema": "WWAA-IMPL-CAPABILITIES/0.1",
+        "implementation": {
+          "name": "wwaa-sdk",
+          "version": "5.6.2",
+          "vendor": "WWAA",
+          "language": "Python",
+          "runtime": "CPython 3.12.16",
+          "source_available": true,
+          "source_reference": "https://github.com/worldwideagent/wwaa"
+        },
+        "interface": "WWAA-IMPL-EXAM/0.1",
+        "profiles": [
+          "WWAP-SERVICE/0.1"
+        ],
+        "auth_profiles": [
+          "EXAM-ED25519/0.1"
+        ],
+        "operations": [
+          "canonical",
+          "capabilities",
+          "case.evaluate",
+          "directory.export",
+          "directory.run",
+          "evidence.assess",
+          "offer.check",
+          "offer.sign",
+          "offer.signing_input",
+          "offer.verify"
+        ],
+        "roles": [
+          "adapter",
+          "service",
+          "settlement"
+        ],
+        "query_requirements": [
+          "role",
+          "capability",
+          "audience",
+          "effect",
+          "proof",
+          "terms",
+          "release",
+          "asset_id",
+          "rail_id",
+          "exponent",
+          "proof_policy",
+          "finality",
+          "issuers",
+          "settlers",
+          "include_sponsored",
+          "operations",
+          "paid"
+        ],
+        "limits": [
+          "Test adapter around the library. It opens no network connection and holds only public test keys."
+        ]
+      },
+      "independence_declaration": null,
+      "untested_operations": [],
+      "untested_query_options": []
+    },
+    {
+      "name": "wwap-go",
+      "version": "corrected",
+      "vendor": "WWAA",
+      "source_available": true,
+      "source_reference": "https://github.com/worldwideagent/wwaa",
+      "command": "../wwap-exam",
+      "capabilities": {
+        "auth_profiles": [
+          "EXAM-ED25519/0.1"
+        ],
+        "implementation": {
+          "language": "Go",
+          "name": "wwap-go",
+          "runtime": "go1.27.5",
+          "source_available": true,
+          "source_reference": "https://github.com/worldwideagent/wwaa",
+          "vendor": "WWAA",
+          "version": "corrected"
+        },
+        "interface": "WWAA-IMPL-EXAM/0.1",
+        "limits": [],
+        "operations": [
+          "canonical",
+          "capabilities",
+          "case.evaluate",
+          "directory.export",
+          "directory.run",
+          "evidence.assess",
+          "offer.check",
+          "offer.sign",
+          "offer.signing_input",
+          "offer.verify"
+        ],
+        "profiles": [
+          "WWAP-SERVICE/0.1"
+        ],
+        "query_requirements": [
+          "role",
+          "capability",
+          "audience",
+          "effect",
+          "terms",
+          "proof",
+          "release",
+          "asset_id",
+          "rail_id",
+          "exponent",
+          "proof_policy",
+          "finality",
+          "operations",
+          "issuers",
+          "settlers",
+          "include_sponsored",
+          "paid"
+        ],
+        "roles": [
+          "service",
+          "adapter",
+          "settlement"
+        ],
+        "schema": "WWAA-IMPL-CAPABILITIES/0.1"
+      },
+      "independence_declaration": null,
+      "untested_operations": [],
+      "untested_query_options": []
+    }
+  ],
+  "inputs": {
+    "fixtures": [
+      {
+        "file": "cases.json",
+        "sha256": "a5e7d840351c7f627495c1be27ac7d992c892f49f56c604eefb3c9b03f7f7b2f",
+        "case_count": 74
+      }
+    ],
+    "keys_sha256": "a0fafc3dfca8e6e51998520aea3ba92917b5043073482f8da38ebc53e1f45fd3",
+    "signers": [
+      "wwaa-sdk",
+      "wwap-go"
+    ],
+    "filter_prefix": null,
+    "expect_open": 0
+  },
+  "summary": {
+    "total_cases": 74,
+    "pass": 188,
+    "fail": 0,
+    "unsupported": 0,
+    "open": 0,
+    "open_cases": 0,
+    "skipped": 0,
+    "disagreements": 0,
+    "disagreements_open": 0,
+    "handover_pass": 80,
+    "handover_fail": 0,
+    "handover_unsupported": 0,
+    "programs_without_pass": [],
+    "directions_without_pass": [],
+    "exit_code": 0
+  },
+  "directions": [
+    {
+      "signer": null,
+      "consumer": "wwaa-sdk",
+      "pass": 54,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": null,
+      "consumer": "wwap-go",
+      "pass": 54,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": "wwaa-sdk",
+      "consumer": "wwaa-sdk",
+      "pass": 20,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": "wwaa-sdk",
+      "consumer": "wwap-go",
+      "pass": 20,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 40,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": "wwap-go",
+      "consumer": "wwaa-sdk",
+      "pass": 20,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 40,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    },
+    {
+      "signer": "wwap-go",
+      "consumer": "wwap-go",
+      "pass": 20,
+      "fail": 0,
+      "unsupported": 0,
+      "open": 0,
+      "handover_pass": 0,
+      "handover_fail": 0,
+      "handover_unsupported": 0
+    }
+  ],
+  "results": [
+    {
+      "case_id": "INF-TEXT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-8",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-3",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-17",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-17",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-26",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-26",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-35",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-35",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-44",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-44",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-53",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-53",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-62",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-62",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-71",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-71",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-80",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-80",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-86",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-86",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-92",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-92",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-99",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-99",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-107",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-106",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-113",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-113",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-119",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-119",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-123",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-123",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-128",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-127",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-134",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-134",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-140",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-140",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-146",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-146",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-152",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-152",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-158",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-158",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-165",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-164",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-171",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-171",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-177",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-177",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-183",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-183",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-189",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-189",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-195",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-195",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-202",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-201",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-209",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-209",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-217",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-216",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-224",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-224",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-231",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-231",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-238",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-238",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 2,
+              "release": "model-a:r1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-246",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-245",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-253",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-253",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-260",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-260",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-268",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "positive",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-268",
+        "status": "ok",
+        "value": {
+          "candidates": [
+            {
+              "issuer": "demo:service",
+              "sequence": 1,
+              "release": "v1",
+              "settler": "demo:settlement",
+              "settler_sequence": 1,
+              "rail": {
+                "rail_id": "demo:member-book",
+                "asset_id": "MEMBER-CREDIT",
+                "exponent": 6,
+                "proof_policy": "book-v1",
+                "finality": "booked"
+              },
+              "sponsored": false
+            }
+          ],
+          "complete": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-277",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwaa-sdk",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-276",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-284",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "file": "cases.json",
+      "op": "directory.run",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 3",
+      "signer": "wwap-go",
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-284",
+        "status": "ok",
+        "value": {
+          "candidates": [],
+          "complete": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-EXTRA-FIELD",
+      "file": "cases.json",
+      "op": "offer.check",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-291",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "missing or unknown offer fields"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-EXTRA-FIELD",
+      "file": "cases.json",
+      "op": "offer.check",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-291",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "SCHEMA"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-STATUS",
+      "file": "cases.json",
+      "op": "offer.check",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-292",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "missing recovery"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-STATUS",
+      "file": "cases.json",
+      "op": "offer.check",
+      "kind": "negative",
+      "clause": "PROFILE.md section 2",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-292",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "OPERATIONS"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CREDIT",
+      "file": "cases.json",
+      "op": "evidence.assess",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-293",
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "inference.text.generate",
+              "release": "model-a:r1",
+              "basis": "sha256:74d7af27c4f45a8dc5a77068a703305edb346af6c9916b71b5a1c4d7db86547b"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CREDIT",
+      "file": "cases.json",
+      "op": "evidence.assess",
+      "kind": "positive",
+      "clause": "PROFILE.md section 4",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-293",
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "inference.text.generate",
+              "release": "model-a:r1",
+              "basis": "sha256:74d7af27c4f45a8dc5a77068a703305edb346af6c9916b71b5a1c4d7db86547b"
+            },
+            "useful": 1,
+            "adverse": 0,
+            "unknown": 0,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RECEIPT-ONLY",
+      "file": "cases.json",
+      "op": "evidence.assess",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 4",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-294",
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "inference.text.generate",
+              "release": "model-a:r1",
+              "basis": "sha256:74d7af27c4f45a8dc5a77068a703305edb346af6c9916b71b5a1c4d7db86547b"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RECEIPT-ONLY",
+      "file": "cases.json",
+      "op": "evidence.assess",
+      "kind": "unresolved",
+      "clause": "PROFILE.md section 4",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-294",
+        "status": "ok",
+        "value": [
+          {
+            "subject": {
+              "issuer": "demo:service",
+              "role": "service",
+              "capability": "inference.text.generate",
+              "release": "model-a:r1",
+              "basis": "sha256:74d7af27c4f45a8dc5a77068a703305edb346af6c9916b71b5a1c4d7db86547b"
+            },
+            "useful": 0,
+            "adverse": 0,
+            "unknown": 1,
+            "expired": 0,
+            "funders": 0,
+            "net": "0"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MATCH",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "positive",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-295",
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MATCH",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "positive",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-295",
+        "status": "ok",
+        "value": {
+          "result": "MATCH"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CONTRADICTION",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-296",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CONTRADICTION",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-296",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INCONCLUSIVE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-297",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INCONCLUSIVE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-297",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-298",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-298",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-299",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-299",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASE-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-300",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASE-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-300",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASE-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-301",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASE-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-301",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASES-GRANTED-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-302",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASES-GRANTED-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-302",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASES-GRANTED-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-303",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-LEASES-GRANTED-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-303",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-STANDING-AT-COMMIT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-304",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-STANDING-AT-COMMIT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-304",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-STANDING-AT-COMMIT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-305",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-STANDING-AT-COMMIT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-305",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MODEL-REVISION-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-306",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MODEL-REVISION-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-306",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MODEL-REVISION-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-307",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MODEL-REVISION-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-307",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTION-ROUTE-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-308",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTION-ROUTE-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-308",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTION-ROUTE-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-309",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTION-ROUTE-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-309",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ENCLAVE-VERIFIED-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-310",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ENCLAVE-VERIFIED-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-310",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ENCLAVE-VERIFIED-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-311",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ENCLAVE-VERIFIED-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-311",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-FALLBACK-ATTEMPTS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-312",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-FALLBACK-ATTEMPTS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-312",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-FALLBACK-ATTEMPTS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-313",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-FALLBACK-ATTEMPTS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-313",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ACK-LOST-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-314",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ACK-LOST-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-314",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ACK-LOST-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-315",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ACK-LOST-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-315",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RECONCILED-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-316",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RECONCILED-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-316",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RECONCILED-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-317",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RECONCILED-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-317",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTIONS-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-318",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTIONS-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-318",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTIONS-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-319",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXECUTIONS-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-319",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASED-LEASE-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-320",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASED-LEASE-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-320",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASED-LEASE-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-321",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASED-LEASE-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-321",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASES-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-322",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASES-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-322",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASES-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-323",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-RELEASES-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-323",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INPUT-TOKENS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-324",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INPUT-TOKENS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-324",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INPUT-TOKENS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-325",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-INPUT-TOKENS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-325",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-OUTPUT-TOKENS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-326",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-OUTPUT-TOKENS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-326",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-OUTPUT-TOKENS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-327",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-OUTPUT-TOKENS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-327",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CEILING-MICROCREDITS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-328",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CEILING-MICROCREDITS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-328",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CEILING-MICROCREDITS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-329",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-CEILING-MICROCREDITS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-329",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ASSET-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-330",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ASSET-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-330",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ASSET-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-331",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-ASSET-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-331",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-332",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-JOB-ID-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-332",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-333",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-JOB-ID-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-333",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITS-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-334",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITS-THROUGH-RETRY-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-334",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITS-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-335",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITS-THROUGH-RETRY-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-335",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-MICROCREDITS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-336",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-MICROCREDITS-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-336",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-MICROCREDITS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-337",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DEBITED-MICROCREDITS-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-337",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DELIVERED-RESULT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-338",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DELIVERED-RESULT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-338",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DELIVERED-RESULT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-339",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-DELIVERED-RESULT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-339",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-USEFUL-RESULT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-340",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-USEFUL-RESULT-CHANGE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-340",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-USEFUL-RESULT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-341",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-USEFUL-RESULT-GAP",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "unresolved",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-341",
+        "status": "ok",
+        "value": {
+          "result": "INCONCLUSIVE"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MIXED",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-342",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-MIXED",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-342",
+        "status": "ok",
+        "value": {
+          "result": "CONTRADICTION"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-WRONG-TYPE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-343",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "invalid observation for leases_granted"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-WRONG-TYPE",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-343",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "OBSERVATION_TYPE"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXTRA",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwaa-sdk",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-344",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "unexpected observation fields: unrecognized"
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CASE-EXTRA",
+      "file": "cases.json",
+      "op": "case.evaluate",
+      "kind": "negative",
+      "clause": "CONFORMANCE.md comparison rule",
+      "signer": null,
+      "impl": "wwap-go",
+      "outcome": "pass",
+      "regression": null,
+      "open_chosen": null,
+      "response": {
+        "id": "r-344",
+        "status": "refused",
+        "class": "MALFORMED",
+        "reason": "EXTRA_OBSERVATION"
+      },
+      "detail": ""
+    }
+  ],
+  "disagreements": [],
+  "handovers": [
+    {
+      "case_id": "INF-TEXT",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-TEXT",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STATUS",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RESERVE",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-RELEASE",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OBSERVE-ONLY",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-SETTLER",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-REFUND",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-ASSET",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-WRONG-PRECISION",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-FREE",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-OTHER-PROVIDER",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-STALE-PROOF",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-MODEL",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NO-FALLBACK",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-NEW-TERMS",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RESERVE-WITHDRAWN",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-RELEASE-REMAINS",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "signer": "wwaa-sdk",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "signer": "wwap-go",
+      "from_impl": "wwaa-sdk",
+      "to_impl": "wwap-go",
+      "outcome": "pass",
+      "detail": ""
+    },
+    {
+      "case_id": "INF-CONFLICT",
+      "signer": "wwap-go",
+      "from_impl": "wwap-go",
+      "to_impl": "wwaa-sdk",
+      "outcome": "pass",
+      "detail": ""
+    }
+  ],
+  "skipped": [],
+  "unsupported": [],
+  "limits": [
+    "Synthetic test fixtures and public RFC 8032 test keys only.",
+    "Single-host stdio examination; does not demonstrate operator or infrastructure independence (IIC-06).",
+    "Sampling behavior cannot prove absence of faults.",
+    "Discovery and synthetic observations only. No compute, billing or operators examined."
+  ]
+}

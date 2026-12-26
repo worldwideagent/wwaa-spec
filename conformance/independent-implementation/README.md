@@ -24,6 +24,10 @@ Anybody can run this, add a program, add a case and publish a result. Nobody has
 | [OPEN-POINTS.md](OPEN-POINTS.md) | Points where the text allowed several answers, how each was settled, and the limits of the interface |
 | [CHANGES.md](CHANGES.md) | Each case that changed since the first version of the suite |
 
+## Vertical 10
+
+The [distributed inference and compute exchange examination](inference/README.md) adds signed discovery, member credits, directory handover and one more observation case. Run it separately from the historical nine-case suite. Its results cannot qualify live execution.
+
 ## Run it
 
 All commands run in the root of this repository. Without any implementation:

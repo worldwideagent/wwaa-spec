@@ -41,6 +41,7 @@ SERVICE_INSERTS = (
     ("37m", "core-105", INDEPENDENT / "README.md"),
     ("42e", "independent-integration", INDEPENDENT / "INTEGRATION.md"),
     ("265", "service-profile", SERVICES / "PROFILE.md"),
+    ("279a", "inference", SERVICES / "INFERENCE.md"),
     ("558h", "service-cases", SERVICES / "CONFORMANCE.md"),
     ("558h", "qualification", ROOT / "conformance/independent-implementation/QUALIFICATION-MATRIX.md"),
 )
@@ -80,7 +81,8 @@ SERVICE = Copy(
     "WWAA / CORE-104 and CORE-105 review candidate", "candidate-index",
     "**For integration review only.** This copy combines the proposed integration edition v5.6.3, "
     "which holds CORE-101 to CORE-103, with the proposed CORE-104, the profile WWAP-SERVICE/0.1 and "
-    "CORE-105. It creates no release, no ratified rule and no new wire authority.",
+    "CORE-105. Vertical 10 supplements the nine original examples with distributed inference and compute exchange. "
+    "It creates no release, no ratified rule and no new wire authority.",
     SERVICE_INSERTS, (MASTER, OUTPUT), CONTAINED)
 
 

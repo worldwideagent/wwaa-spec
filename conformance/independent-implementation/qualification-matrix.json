@@ -1,6 +1,6 @@
 {
  "schema": "WWAA-QUALIFICATION-MATRIX/0.1",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "notes": [
   "No row is above L3, and the check refuses L4 and L5, since no format for such evidence exists yet. No guarantee that depends on separate operators has been examined with separate operators. No production qualification exists. The [open points](OPEN-POINTS.md#limits-of-the-check-of-the-matrix) say what the check cannot see.",
   "SVC-1 to SVC-7 are L3 for the two named programs. Each version has a declaration: the first, frozen Go version was written from the text alone. The later ones were made by outside agents from the text, without the SDK, and with knowledge of the cases that existed. The inputs that no author had seen are in the [comparison with generated inputs](reports/core-104/differential.json).",
@@ -20,7 +20,7 @@
   },
   {
    "area": "vertical",
-   "title": "Nine example areas",
+   "title": "Ten example areas",
    "text": "Organizations named in the proposal are prospective participants. None has taken part."
   },
   {
@@ -502,6 +502,26 @@
    "gap": "A simulation with invented markets. No field data.",
    "runs": [
     "conformance/independent-implementation/reports/core-104/core-104-conformance-results.json#SDK-SUITE"
+   ]
+  },
+  {
+   "id": "VRT-10",
+   "area": "vertical",
+   "capability": "Distributed inference and compute exchange (synthetic comparison)",
+   "source": "docs/proposals/service-discovery/INFERENCE.md",
+   "level": "L2",
+   "implementations": [
+    "wwaa-sdk"
+   ],
+   "native_library": "none",
+   "operators": "one",
+   "evidence": [
+    "https://github.com/worldwideagent/wwaa/blob/5744bb426e2e663d4b8541bd400e00caf2d6e81d/tests/test_verticals.py",
+    "conformance/independent-implementation/inference/README.md"
+   ],
+   "gap": "No independent worker, live lease or settlement. Python and Go compared supplied observations.",
+   "runs": [
+    "conformance/independent-implementation/inference/runs.json#VRT-10-SDK"
    ]
   },
   {

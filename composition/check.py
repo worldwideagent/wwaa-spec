@@ -86,7 +86,7 @@ def manifests():
     entries = [reliance / f"{name}.md" for name in
                ("README", "INTEGRATION", "MATRIX", "RESEARCH", "CONFORMANCE")]
     entries.extend(proposal.parent / "service-discovery" / f"{name}.md" for name in
-                   ("README", "PROFILE", "CONFORMANCE"))
+                   ("README", "PROFILE", "CONFORMANCE", "INFERENCE"))
     entries.extend((proposal.parent / "independent-implementation").glob("*.md"))
     entries.extend((SPEC / "conformance/independent-implementation").rglob("*.md"))
     for path in [*ROOT.glob("*.md"), *entries, proposal / "README.md", proposal / "CONFORMANCE.md",

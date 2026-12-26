@@ -1,0 +1,95 @@
+{
+  "schema": "WWAA-REVIEW-RESULTS/0.1",
+  "environment": {
+    "python": "3.12.16",
+    "go": "1.27.5",
+    "platform": "linux/amd64",
+    "liboqs": "0.16.0"
+  },
+  "runs": [
+    {
+      "id": "VRT-10-SDK",
+      "repository": "https://github.com/worldwideagent/wwaa",
+      "commit": "5744bb426e2e663d4b8541bd400e00caf2d6e81d",
+      "programs": [
+        "wwaa-sdk"
+      ],
+      "command": "python -m pytest -q tests/test_verticals.py tests/test_exam_adapter.py",
+      "covers": [
+        "tests/test_verticals.py",
+        "tests/test_exam_adapter.py"
+      ],
+      "outcome": "pass",
+      "counts": {
+        "passed": 115,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failed_files": [],
+      "output_digest": "sha256:08d78eae2113e21ce7c3f80cd0f1f90d9f2b1e0e7e2c34e3f566e658782bf9d2"
+    },
+    {
+      "id": "SDK-FULL",
+      "repository": "https://github.com/worldwideagent/wwaa",
+      "commit": "5744bb426e2e663d4b8541bd400e00caf2d6e81d",
+      "programs": [
+        "wwaa-sdk"
+      ],
+      "command": "python -m pytest -q",
+      "covers": [
+        "tests/test_crypto_signer.py"
+      ],
+      "outcome": "fail",
+      "counts": {
+        "passed": 752,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failed_files": [
+        "tests/test_crypto_signer.py"
+      ],
+      "output_digest": "sha256:a10c66fa67f559965c9a214f839eaf8a81c2564b950749cd5a12ced9e85d6181",
+      "limit": "test_real_signer_subprocess failed when socket(AF_UNIX, SOCK_STREAM) returned EPERM. Rerun on a host with Unix sockets before merging. Run on the same SDK code before the final SERVICES.md link edit."
+    },
+    {
+      "id": "VRT-10-GO",
+      "repository": "https://github.com/worldwideagent/wwaa",
+      "commit": "5744bb426e2e663d4b8541bd400e00caf2d6e81d",
+      "programs": [
+        "wwap-go"
+      ],
+      "command": "cd implementations/go && go test ./... && go vet ./... && go test -race ./...",
+      "covers": [
+        "implementations/go/conformance/examples_test.go"
+      ],
+      "outcome": "pass",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "count_unit": "commands",
+      "failed_files": [],
+      "output_digests": [
+        "sha256:58fe36749641850c3f914ae4ce8d090e4c9eda83f37e60c5babe28b9829b0264",
+        "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256:befebbed8a140f5a60f760bc793687578a98a6b60997b70af01c580b5c3aa794"
+      ]
+    }
+  ],
+  "cross_language": {
+    "result": "results.json",
+    "digest": "sha256:d83c0bf59056ee7b1c3e9c81a484c4b34f4506ac3d9de17cd6364337c2cdfcf6",
+    "sdk_commit": "5744bb426e2e663d4b8541bd400e00caf2d6e81d",
+    "scope": "Single examination environment. Synthetic observations, not independently authored results or operator evidence.",
+    "original_suite": {
+      "cases": 887,
+      "checks_passed": 2402,
+      "directory_handovers_passed": 942,
+      "failures": 0,
+      "skipped": 0,
+      "unresolved": 0,
+      "log_digest": "sha256:97e3c8ded0626afd7527a82533dcd12806ed224873497c0086b1e7186f77bcbf"
+    }
+  }
+}

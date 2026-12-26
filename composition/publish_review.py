@@ -26,7 +26,7 @@ edition.TITLE = "WWAA / CORE-104 and CORE-105 review candidate over v5.6.3"
 edition.GROUP = "Review candidate / CORE-104 and CORE-105"
 edition.HEADER = "WWAA   /   Review candidate"
 edition.KEYWORDS = "WWAA, CORE-104, CORE-105, WWAP-SERVICE, review candidate"
-edition.BLOB = ("https://github.com/worldwideagent/wwaa-spec/blob/main/")
+edition.BLOB = ("https://github.com/worldwideagent/wwaa-spec/blob/review/core-104-inference-exchange/")
 
 
 class Review(edition.Edition):
@@ -46,9 +46,9 @@ class Review(edition.Edition):
                          for after, path in edition.INSERTS for b in [self.books[path]])
         return f"""# {edition.TITLE}
 
-**Review candidate of 24 December 2026. Not approved, not a release, no version of its own.**
+**Review candidate of 25 December 2026. Pending approval.**
 
-This document shows the proposed integration edition v5.6.3 with CORE-104, its profile WWAP-SERVICE/0.1 and CORE-105 at the places where they would apply. The {len(self.original)} pages of v5.6.3 are unchanged and keep their folio numbers. New pages have a header that says review candidate. This page and the bookmark at the top lead to them.
+Vertical 10 adds distributed inference and compute exchange to the nine original examinations. This document shows the proposed integration edition v5.6.3 with CORE-104, its profile WWAP-SERVICE/0.1 and CORE-105 at the places where they would apply. The {len(self.original)} pages of v5.6.3 are unchanged and keep their folio numbers. New pages have a header that says review candidate. This page and the bookmark at the top lead to them.
 
 The Markdown copy {edition.NEW}.md holds the same pages and the same proposals in the same order.
 
