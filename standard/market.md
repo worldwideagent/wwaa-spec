@@ -125,7 +125,9 @@ When `offers` is `sealed`, the decider MUST NOT show an offer or a price to anyo
 
 A worker that keeps no capacity free for an offer adds `subject-to-availability/1`.
 
-**MKT-037.** Only an offer with `subject-to-availability/1` can be withdrawn. The worker sends the decider a `wwap.notice` of kind `withdrawn` about it before the list is closed. The offer then does not count, and its `code` in the result is `NOT_AVAILABLE`. Its entry stays, and the worker cannot offer again. The decider refuses a later notice with `NOT_CURRENT`, one from anybody else with `NOT_AUTHORIZED`, and one about any other offer with `BINDING_MISMATCH`.
+**MKT-037.** A worker can withdraw only an offer with `subject-to-availability/1`. It sends the decider a `wwap.notice` of kind `withdrawn` about the offer before the list closes. Refuse a late notice with `NOT_CURRENT`, a notice from anyone else with `NOT_AUTHORIZED` and one about a firm or unknown offer with `BINDING_MISMATCH`.
+
+If the offer is still on the list, its entry stays there with code `NOT_AVAILABLE` and does not count. If a cheaper offer has displaced it, leave the list as it is. In both cases return the original entry (MKT-033). The worker cannot offer again. A repeat of the same notice gets the same entry even after closing (WIR-043).
 
 ## 3. Choosing
 
