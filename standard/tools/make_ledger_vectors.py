@@ -1789,6 +1789,39 @@ def rescues():
     standby("too-early-for-a-standby-member", [61], [propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, NOT_NOW, number=ROUND - 6, when=at(11, 0, 59, day=4)), propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, READY, number=ROUND - 6, when=at(11, 1, day=4))])
     standby("standby-member-knows-a-longer-covered-history", [60, 61], [propose("rescue-2", G_LINE[:2], NOT_NOW, noted=nothing)])
     standby("statement-of-an-old-member-is-missing", [61], [propose("rescue-3", G_LINE, MISSING, old=(A,)), first])
+    def pieces(expect, **k):
+        return propose("rescue-3", G_LINE, expect, **{"stops": [], "ready": [], "consents": [], **k})
+
+    left, right = first["stops"]
+    accepted, prepared = first["consents"], first["ready"]
+    standby("proposal-in-three-copies", [36, 61], [
+        pieces(MISSING, ready=prepared, stops=[left], person=False, noted=nothing),
+        pieces(MISSING, consents=accepted, stops=[left], noted=nothing),
+        pieces(READY, stops=[right], noted=note(ROUND, b3)), agreed],
+        "A repeated stop does not replace the missing member. All statements are present on the third copy.")
+    standby("consent-ended-before-the-last-stop", [9, 36, 61], [
+        pieces(MISSING, consents=accepted, ready=prepared),
+        pieces(MISSING, stops=[left, right], not_accepted=[digest(accepted[0])], noted=nothing)],
+        "The first consent no longer counts when both old members have stopped.")
+    standby("approval-withdrawn-before-the-last-copy", [36, 60, 61], [
+        pieces(MISSING, stops=[left, right], ready=prepared),
+        pieces(NOBODY, consents=accepted, person=False, noted=nothing),
+        pieces(READY, noted=note(ROUND, b3))],
+        "The member has every statement. It still needs the person's confirmation before its first vote.")
+    standby("two-proposals-come-in-parts", [36, 61], [
+        pieces(MISSING, ready=prepared),
+        propose(second, G_LINE, MISSING, ready=[]),
+        pieces(READY, stops=[left, right], consents=accepted)],
+        "Both records name the same history. The earlier ready statements count only for the first record.")
+    standby("a-bad-copy-does-not-replace-the-good-one", [36, 61], [
+        pieces(MISSING, consents=accepted, ready=prepared),
+        pieces(WRONG, stops=for_rescue("stop", b3, G_LINE, (A, D)), noted=nothing),
+        pieces(READY, stops=[left, right])])
+    standby("a-later-quorum-in-two-copies", [36, 61], [
+        first, agreed,
+        propose(second, G_LINE, refuses, number=ROUND + 2, when=later(20), seen=in_457()[:2], ready=[]),
+        propose(second, G_LINE, READY, number=ROUND + 2, when=later(20), seen=in_457()[2:], stops=[], consents=[])],
+        "The three statements for the second record are from one round higher than the lock.")
     standby("statement-of-another-old-member", [61], [propose("rescue-3", G_LINE, WRONG, old=(A, C, D))], "The record names a and c only.")
     standby("statement-of-a-stranger", [61], [propose("rescue-3", G_LINE, NOT_YOU, old=(A, C, STRANGER))])
     standby("statements-about-another-record", [60, 61], [propose(second, G_LINE, WRONG, stops=for_rescue("stop", b3, G_LINE, (A, C)))])
@@ -1798,6 +1831,10 @@ def rescues():
     standby("new-member-of-a-rescue-is-not-ready", [61], [propose("rescue-3", G_LINE, MISSING, ready=ready(b3, place(G_LINE), b3["members"][1:]))])
     standby("too-few-have-checked-everything", [61], [propose("rescue-3", G_LINE, NOT_YOU, ready=ready(b3, place(G_LINE), b3["members"][:2]) + ready(b3, place(G_LINE), b3["members"][2:], "0", "2"))])
     standby("entries-of-the-history-are-missing", [61], [propose(longer, G_LINE, MISSING), propose(longer, G_LINE, READY, entries=["g2"])], **only_two)
+    standby("the-history-arrives-last", [36, 61], [
+        propose(longer, G_LINE, MISSING),
+        propose(longer, G_LINE, READY, entries=["g2"], stops=[], consents=[], ready=[])],
+        "The missing entry completes the proposal. No statement is sent twice.", **only_two)
     standby("standby-member-completes-the-planned-change", [60, 61], [propose("planned", G_LINE + [end], READY, entries=["end"], next_book="planned", ready=wanted["ready"]), confirm("planned", G_LINE + [end], LOCKS)])
     begins_at = (ROUND - 6, at(11, 0, 59, day=4), at(11, 1, day=4))
     in_plan = dict(entries=["end"], next_book="planned", ready=wanted["ready"])
@@ -1806,9 +1843,30 @@ def rescues():
     first_ones = dict(entries=["g0", "g1", "g2", "end"], next_book="planned", ready=wanted["ready"])
     standby("planned-change-and-nothing-was-ever-covered", [60, 61], [propose("planned", G_LINE + [end], NOT_NOW, number=ROUND - 25, when=at(7, 59, 59, day=4), **first_ones), propose("planned", G_LINE + [end], READY, number=ROUND - 24, when=at(8, day=4), **first_ones)],
             "Then it runs from issued_at of the halted book record.", holds=[], covered=None)
+    def planned_part(entries, expect):
+        return propose("planned", G_LINE + [end], expect, entries=entries, stops=[], consents=[], ready=[])
+
+    standby("the-membership-entry-arrives-first", [36, 61], [
+        propose("planned", G_LINE + [end], MISSING, **in_plan),
+        planned_part(["g2", "g0"], MISSING), planned_part(["g2"], MISSING),
+        planned_part(["g1"], READY)],
+        "Keep the entry at each position under this root. A repeat cannot fill the gap at position one.",
+        holds=[], covered=None)
+    standby("ready-was-for-the-wrong-prefix", [20, 36, 61], [
+        propose("planned", G_LINE + [end], WRONG, entries=["end"], next_book="planned",
+                ready=ready(full("planned"), place(G_LINE + [end]), full("planned")["members"])),
+        propose("planned", G_LINE + [end], READY, **in_plan)],
+        "Ready is for the history before the change. A later copy gives the correct prefix.")
     of_seven_places = lambda expect, **k: {**propose("swap", s_done, expect, entries=["s3"], old=(A, C), **{**by_light, **k}), "proposer": RESERVE[ROUND % 7]}
-    standby("standby-member-completes-the-light-replacement", [59, 60, 61], [of_seven_places(MISSING, consents=agreed_swap[1:]), of_seven_places(MISSING, ready=by_light["ready"][:2]), of_seven_places(READY), confirm("swap", s_done, LOCKS, who=RESERVE[:4])],
-            "The promoted member is ready, and b, which stays, needs no new statement.", **in_roomy)
+    short = by_light["ready"][:2]
+    standby("standby-member-completes-the-light-replacement", [59, 60, 61], [
+        of_seven_places(MISSING, consents=agreed_swap[1:], ready=short),
+        of_seven_places(MISSING, ready=short), of_seven_places(READY),
+        confirm("swap", s_done, LOCKS, who=RESERVE[:4])],
+        "The promoted member is ready, and b, which stays, needs no new statement.", **in_roomy)
+    standby("replacement-complete-on-second-copy", [36, 59, 60, 61], [
+        of_seven_places(MISSING, consents=agreed_swap[1:]), of_seven_places(READY, ready=short)],
+        "The promoted member gave ready in the first copy. The remaining consent follows.", **in_roomy)
     standby("too-few-old-members-for-the-planned-change", [60, 61], [propose("planned", G_LINE + [end], NOT_YOU, entries=["end"], next_book="planned", ready=wanted["ready"], old=(A,))])
     standby("rescue-is-already-valid", [61], [returns("rescue-3", G_LINE, now(3)), propose("rescue-3", G_LINE, ENDED)])
     # The first entry of a term that began by rescue

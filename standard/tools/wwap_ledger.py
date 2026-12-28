@@ -918,13 +918,18 @@ def named_in(record):
     return {*record["writers"], *record["members"], *(record["standby"] or ()), *([record["carried"]["keeper"]] if record["carried"] else [])}
 
 
-def check_consents(record, consents, old=None, working=()):
-    """LDG-001: everyone whom a book names agreed to this record. old is the book record before, if there is one. working has the digests of records that only a working key signed.
-    LDG-059: a light replacement needs only the promoted member and a quorum of the present ones, and working keys are enough for it."""
+def _consent_statements(record, consents, old, working):
     _fit(*((item["book_record"], digest(record)) for item in consents))
     is_light = old is not None and light(old, record)
     if not is_light and set(working) & {digest(record), *map(digest, consents)}:
         raise Refused("NOT_AUTHORIZED", "this change needs identity keys")
+    return is_light
+
+
+def check_consents(record, consents, old=None, working=()):
+    """LDG-001: everyone whom a book names agreed to this record. old is the book record before, if there is one. working has the digests of records that only a working key signed.
+    LDG-059: a light replacement needs only the promoted member and a quorum of the present ones, and working keys are enough for it."""
+    is_light = _consent_statements(record, consents, old, working)
     needed, agreed = set(record["members"]) - set(old["members"]) if is_light else named_in(record), {record["issuer"], *(item["issuer"] for item in consents)}
     if not needed <= agreed or is_light and len(agreed & set(old["members"])) < old["quorum"]:
         raise Refused("NOT_AUTHORIZED", "a consent is missing")
@@ -1067,19 +1072,24 @@ def _lacking(error):
     return Refused("EVIDENCE_MISSING", "a consent is missing") if error.args[-1].endswith(("a consent is missing", "too few of the present members agree")) else error
 
 
-def check_stops(halted, new, start, stops, planned=False, not_accepted=(), working=(), code="EVIDENCE_MISSING"):
-    """LDG-060 and LDG-014: the statements `stop` of old members for this record and this history. Returns how many old members made one."""
+def _stop_statements(halted, new, start, stops, working):
     for item in stops:
         _fit((item["statement"], "stop"), (item["subject"], digest(new)), (item["book"], new["book"]), (item["term"], halted["term"]), (item["size"], start["size"]), (item["root"], start["root"]))
         if item["issuer"] not in halted["members"] or digest(item) in working:
             raise Refused("NOT_AUTHORIZED", "not an old member, or a working key")
+    if new["rescue"]:
+        _fit((start, new["rescue"]["from"]), ({s["issuer"] for s in stops} <= set(new["rescue"]["old_members"]), True))
+
+
+def check_stops(halted, new, start, stops, planned=False, not_accepted=(), working=(), code="EVIDENCE_MISSING"):
+    """LDG-060 and LDG-014: the statements `stop` of old members for this record and this history. Returns how many old members made one."""
+    _stop_statements(halted, new, start, stops, working)
     who = {item["issuer"] for item in counted(stops, not_accepted)}
     if planned:
         if len(who) < len(halted["members"]) - halted["quorum"] + 1:
             raise Refused("NOT_AUTHORIZED", "too few old members take part")
         return len(who)
     named = set(new["rescue"]["old_members"])
-    _fit((start, new["rescue"]["from"]), ({item["issuer"] for item in stops} <= named, True))
     if who != named:
         raise Refused(code, "a statement of an old member is missing")
     return len(who)
@@ -1253,11 +1263,17 @@ def check_change(old, new, entry, history, consents, ready, not_accepted=(), wor
     _check_ready(new, history, ready, set(old["members"]) if light(old, new) else ())
 
 
-def _check_ready(new, history, ready, stay=()):
-    """LDG-020, points 3 and 4: every new member holds this history, and enough of them have checked all of it. stay has those that need no new statement (LDG-059)."""
+def _ready_statements(new, history, ready):
     first = {"book": new["book"], "term": new["term"], "epoch": "0"}
     for item in ready:
-        _fit((item["statement"], "ready"), (item["subject"], digest(new)), (item["size"], history["size"]), (item["root"], history["root"]), *((item[m], first[m]) for m in first))
+        _fit((item["statement"], "ready"), (item["subject"], digest(new)), *((item[m], first[m]) for m in first))
+        if history is not None:
+            _fit((item["size"], history["size"]), (item["root"], history["root"]))
+
+
+def _check_ready(new, history, ready, stay=()):
+    """LDG-020, points 3 and 4: every new member holds this history, and enough of them have checked all of it. stay has those that need no new statement (LDG-059)."""
+    _ready_statements(new, history, ready)
     if not set(new["members"]) - set(stay) <= {item["issuer"] for item in ready}:
         raise Refused("EVIDENCE_MISSING", "a new member is not ready")
     if len({item["issuer"] for item in ready if item["issuer"] in new["members"] and item["ready_from"] == {"held": "0", "checked": "0"}}) < new["quorum"]:
@@ -1541,18 +1557,21 @@ class Member:
         # LDG-036. Even a copy with missing entries can carry a needed record.
         if papers:
             self._keep_papers(papers)
-        line, size = self.starts.get(history["root"], self.line), int(history["size"])
-        entries = self.came[history["root"]] = entries or self.came.get(history["root"], [])
-        if entries:
-            begin = int(entries[0]["position"])
-            if begin > len(line):
-                raise Refused("EVIDENCE_MISSING", "earlier entries")
-            line = line[:begin] + entries
-        if len(line) < size:
+        name, size = history["root"], int(history["size"])
+        received = self.came.setdefault((size, name), {})
+        for entry in entries:
+            check_form(entry, "wwap.entry")
+            position = int(entry["position"])
+            _fit((entry["book"], self.book), (position < size, True))
+            received[position] = deepcopy(entry)
+        combined = dict(enumerate(self.starts.get(name, self.line)[:size]))
+        combined.update(received)
+        if len(combined) != size:
             raise Refused("EVIDENCE_MISSING", "entries")
-        if root([digest(e) for e in line[:size]]) != history["root"]:
-            raise Refused("BINDING_MISMATCH" if entries else "EVIDENCE_MISSING", "the entries do not give this root")
-        return line[:size]
+        line = [combined[i] for i in range(size)]
+        if root([digest(e) for e in line]) != name:
+            raise Refused("BINDING_MISMATCH" if received else "EVIDENCE_MISSING", "the entries do not give this root")
+        return line
 
     def _same(self, line, size):
         return [digest(e) for e in line[:size]] == [digest(e) for e in self.line[:size]]
@@ -1828,7 +1847,7 @@ class Member:
             self.since, self.base = record["issued_at"], self.writer
 
 
-    def _from(self, start, entries, papers, proof=(), not_accepted=()):
+    def _from(self, start, entries, papers, proof=(), not_accepted=(), change=None):
         """LDG-060, points 2 and 3, and LDG-061, point 3: the entries of `from`, and the entry of kind members at its end, if there is one."""
         size, final = int(start["size"]), int(self.final["size"])
         if size < max(self.confirmed, final) or size == self.confirmed and root([digest(e) for e in self.line[:size]]) != start["root"]:
@@ -1840,6 +1859,12 @@ class Member:
             raise Behind(self.holds())
         if proof is not None and size > max(self.confirmed, self.begin) and start != self.final and not self._proven(start, proof, not_accepted):
             raise Refused("EVIDENCE_MISSING", "nothing shows that an honest member has checked this history")
+        if change is not None:
+            record, consents, ready, incoming, working = change
+            before = {"size": str(size - 1), "root": root([digest(e) for e in line[:-1]])}
+            _ready_statements(record, before, incoming)
+            matches = [s for s in ready if (s["size"], s["root"]) == (before["size"], before["root"])]
+            self._keep_papers({"consents": consents, "ready": matches, "working": working})
         try:
             book = self._replay(line, self.confirmed, not_accepted=not_accepted)
         except Refused as error:
@@ -1910,6 +1935,7 @@ class Standby(Member):
         self.begin = max((n + 1 for n, e in enumerate(line) if e["kind"] == "members"), default=0)
         self.round, self.seen_record, self.seen_start = None, None, None
         self.seen_votes = []
+        self.proposals = {}
         self.locked, self.lock_proof = None, None
 
     def note(self):
@@ -1926,6 +1952,29 @@ class Standby(Member):
         if self.round is not None and (number < self.round or number == self.round and digest(record) != self.seen_record):
             raise LaterRound(self.round)
 
+    def _collect(self, record, start, key, sent, not_accepted, working):
+        """LDG-036: collect evidence for one proposal, never a pending confirmation."""
+        _, name, _, _ = key
+        saved = self.proposals.get(key, ((), (), (), ()))
+        parts = [list({digest(c): c for c in counted([*old, *sent], not_accepted)}.values())
+                 for old, sent in zip(saved, sent)]
+        stops, consents, ready, seen = parts
+        # Check each part even if others are missing. A wrong statement must not block a later copy.
+        _stop_statements(self.term, record, start, stops, working)
+        _ready_statements(record, start if record["rescue"] else None, ready)
+        _consent_statements(record, consents, self.term, working)
+        if self.locked and self.locked["book_record"] != name:
+            later = [c for c in seen if int(c["epoch"]) > int(self.locked["round"])]
+            try:
+                votes = _standby_votes(self.term, record, start, "rescue-seen", later, not_accepted)
+            except Refused:
+                raise Behind(self.lock_proof)
+            if not any(len(group) >= self.term["standby_quorum"] for group in votes.values()):
+                self.proposals[key] = deepcopy(parts)
+                raise Behind(self.lock_proof)
+        self.proposals[key] = deepcopy(parts)
+        return stops, consents, ready
+
     def propose(self, record, number, proposer, start, at, person, stops=(), consents=(), ready=(), entries=(), papers=None, seen=(), not_accepted=(), working=()):
         """LDG-061: the proposer of a round asks for `rescue-seen`. seen has such statements for this record from an earlier round (point 2). person is as in ask_stop."""
         self._round(record, number, at)
@@ -1935,24 +1984,25 @@ class Standby(Member):
         if proposer != standby[number % len(standby)]:
             raise Refused("NOT_AUTHORIZED", "this round belongs to another standby member")
         self._in_time(record, at, record["rescue"] and record["rescue"]["last_covered"])
-        if self.locked and self.locked["book_record"] != name:
-            try:
-                check_confirmed(self.term, record, start, "rescue-seen", [c for c in seen if int(c["epoch"]) > int(self.locked["round"])], None, not_accepted)
-            except Refused:
-                raise Behind(self.lock_proof)
-        line, planned = self._from(start, entries, papers, None)
+        key = number, name, start["size"], start["root"]
+        sent = stops, consents, ready, seen
+        stops, consents, ready = self._collect(record, start, key, sent, not_accepted, working)
+        change = None if record["rescue"] else (record, consents, ready, sent[2], working)
+        line, planned = self._from(start, entries, papers, None, not_accepted, change)
         self._fits(record, start, planned)
-        check_stops(self.term, record, start, stops, bool(planned), not_accepted, working)
+        check_stops(self.term, record, start, stops, bool(planned), working=working)
         try:
-            check_consents(record, counted(consents, not_accepted), self.term, working)
+            check_consents(record, consents, self.term, working)
         except Refused as error:
             raise _lacking(error)
-        before = line[:-1] if planned else line  # LDG-020: the statements `ready` of a planned change are about the history before its entry
-        _check_ready(record, {"size": str(len(before)), "root": root([digest(e) for e in before])}, counted(ready, not_accepted), self.term["members"] if light(self.term, record) else ())
+        before = {"size": str(len(line) - 1), "root": root([digest(e) for e in line[:-1]])} if planned else start
+        _check_ready(record, before, self.papers["ready"] if planned else ready,
+                     self.term["members"] if light(self.term, record) else ())
         if not person and ("rescue-seen", name) not in self.said:
             raise Refused("BUSY", "no person has confirmed this record")
         if self.round != number:
             self.seen_votes = []
+            self.proposals = {k: v for k, v in self.proposals.items() if k[0] > number or k == key}
         self.round, self.seen_record, self.seen_start = number, name, deepcopy(start)
         self.starts[start["root"]] = line
         return self._say("rescue-seen", record)
