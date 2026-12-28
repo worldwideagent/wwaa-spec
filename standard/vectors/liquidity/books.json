@@ -2,7 +2,7 @@
  "document": "WWAP-LIQUIDITY",
  "document_version": 1,
  "group": "books",
- "about": "The entries of a book of WWAP Ledger, one asset with its exponent, one cut, and what an observer reads from them: supply, balances and the row of sources without its part. The entries come from a covered history and keep the rules of that book. covered_at is the issued_at of the newest covered checkpoint that extends the entries. after is the `to` of the previous cut. together has the groups of more than one identity, and is left out when there is none. balances is null when it is not available. payee is always null, because the entries alone do not tell it. The notes use short names. groups gives the label of each.",
+ "about": "For one asset and cut, return {supply, balances, source}. The entries form a covered history. source is the LQO-011 row without part. covered_at is the time of the latest covering checkpoint. after is the previous to. Keep the lots even if complete_to falls short of end. If the supply cannot fit, return empty supply and null balances. payee is null because the entries alone do not identify it. together lists groups of more than one identity. The notes use the short names in groups.",
  "records": {
   "groups": {"b1": "g2c8a6b966d4ad9d8e9b9005d2bc3007d", "p1": "g578ffabf7b0a92570f3a9cd5261ae2dc", "p2": "gbf16331dee93f7f695119c7e05060818", "b1 and p1 together": "g2c8a6b966d4ad9d8e9b9005d2bc3007d"}
  },
