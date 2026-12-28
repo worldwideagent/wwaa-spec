@@ -1478,6 +1478,8 @@ def restarts():
     def leaves(name, accepted, spot, want, answer, yes, afterwards, note=None, reached=True):
         cases.append(case(name, [11], {"leaves": yes, "place": afterwards}, note, accepted=accepted, place=spot, wanted=want, answer=answer, reached=reached))
     leaves("lost-answer-sees-own-note", own, wanted, wanted, "lost", True, wanted)
+    leaves("lost-answer-note-not-confirmed", own, wanted, wanted, "lost", False, wanted,
+           "The new note is visible, but the place cannot confirm that it is durable. Keep the signature back.", False)
     leaves("lost-answer-sees-foreign-note", own, foreign, wanted, "lost", False, foreign)
     leaves("lost-answer-sees-its-last-note", own, own, wanted, "lost", True, wanted, "The write did not happen. The place still has the last note, so the member writes the new one.")
     leaves("first-note-on-empty-place", None, None, opening, "known", True, opening)
@@ -1485,7 +1487,7 @@ def restarts():
     leaves("second-copy-of-a-writer", opening, own, own, "known", True, own, "The other copy already wrote this checkpoint. The statement is the same, so this copy signs it too.")
     leaves("place-cannot-be-reached", own, wanted, wanted, "known", False, wanted, "The wanted note is there, and the place cannot be reached, so the signature stays.", False)
     write("restarts", "What a member may sign after a start, and when a signature may leave during a replace. stored is what its storage says in the form of the note, and note_elsewhere is the note outside this storage. held has the roots of the histories of which it has all entries, "
-          "and covered is a covered checkpoint of which it has all entries, or null. accepted is the last note the member wrote or accepted, or null before its first. When accepted is absent, use note_elsewhere if it is older than stored under LDG-011, and stored otherwise. place and wanted are the note at the place and the note it wants to write. answer is lost or known. reached is false when the place cannot be reached. subject is the digest of the checkpoint or the turn.", cases)
+          "and covered is a covered checkpoint of which it has all entries, or null. accepted is the last note the member wrote or accepted, or null before its first. When accepted is absent, use note_elsewhere if it is older than stored under LDG-011, and stored otherwise. place and wanted are the note at the place and the note it wants to write. answer is lost or known. reached is false if the place is unreachable or cannot confirm a durable result. subject is the digest of the checkpoint or the turn.", cases)
 
 
 def ready(record, history, who, held="0", checked=None):

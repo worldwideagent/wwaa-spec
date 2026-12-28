@@ -320,7 +320,7 @@ A member refuses with these codes under LDG-010, LDG-040 and LDG-016.
 
 A new member or standby member writes its first note before it consents, with the new `term`, empty histories, both epochs `"0"` and `subject`, `stopped`, `rescue_round`, `rescue_seen` and `rescue_locked` null. In a book without `standby`, these four rescue members are always null.
 
-**Writing a note.** Keep the last note written or accepted. Compare and replace in one step or under a lock at the place that keeps the note. After a lost answer read the place again and apply the same rules.
+**Writing a note.** Keep the last note written or accepted. Compare and replace in one step or under a lock at the place that keeps the note. After a lost answer read the place again and apply the same rules. If the place cannot confirm that the note is durable, treat it as unreachable, even if the new text is visible.
 
 - If the place already holds the new note, the write succeeded, whoever wrote it.
 - If it holds the last note written or accepted, or is empty before the first note, replace it with the new one.
