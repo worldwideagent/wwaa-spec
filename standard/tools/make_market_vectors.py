@@ -113,8 +113,7 @@ def calls():
     room, files = 4096 - size_of(longest), lambda a, b: {"test": dict(file_of(TEST), size=str(a)), "details": dict(file_of(DETAILS), size=str(b))}
     able = lambda i, rule, call, expect, **reader: {**case(i, rule, call, expect), **reader}      # what this reader implements
     stated = lambda **value: change(OTHERWISE, extensions={NEXT: {**READS_NEXT[NEXT], **value}})
-    write("calls", "One call after its signatures. The expected value is its size without signatures and the money that a hold for it needs, or an error. This money is slots times max_price, also when held is false. "
-          "implements has the extensions under a URI that this reader implements, with the rules that each one replaces and the digest of its text. Without it the reader implements none.", [
+    write("calls", "Check a call after its signatures. Return {size, hold}. size is the byte count without signatures. hold is the decimal string for slots times max_price, even when held is false. implements has the extensions under a URI that this reader implements, with the rules that each one replaces and the digest of its text. Without it the reader implements none. On refusal return the code in error.", [
         able("extension-that-replaces-a-rule", "WIR-005 014", OTHERWISE, 500, implements=READS_NEXT), case("extension-that-this-reader-does-not-implement", "WIR-005", OTHERWISE, refused("UNSUPPORTED_CRITICAL")),
         able("extension-that-names-another-rule", "WIR-005", stated(replaces=["MKT-002"]), refused("MALFORMED"), implements=READS_NEXT), able("extension-with-another-text", "WIR-005", stated(definition=raw_digest(NEXT_TEXT + b"\n")), refused("MALFORMED"), implements=READS_NEXT),
         case("strangers-with-an-order", "001", CALL, 500), case("known-workers-without-an-order", "001 002", FRIENDS, 500), case("licensed-workers-without-an-order", "001 002", LICENSED, 500), case("lowest-price", "001", PRICE, 500), case("draw", "002 018", DRAW, 500), case("evidence", "002 011", PROOF, 500),
@@ -140,7 +139,7 @@ def calls():
         bad("evidence-without-a-policy", "011", PROOF, rule__policy_digest=GONE), bad("policy-for-another-rule", "011", DRAW, rule__policy_digest=name("policy")), bad("issuer-draws", "018", DRAW, rule__draw__issuer=ISSUER), bad("decider-draws", "018", DRAW, rule__draw__issuer=DECIDER),
         bad("rule-that-is-not-implemented", "011", code="UNSUPPORTED_CRITICAL", rule__choose="urn:example:own-rule/1"),
     ])
-    write("optional-profiles", "One call at an issuer, worker or decider. profiles names which of wwap:call-draw/1 and wwap:evidence-choice/1 it has. The expected value is as in the group calls.", [
+    write("optional-profiles", "Check a call at an issuer, worker or decider. profiles lists the optional profiles it implements. As in calls, return {size, hold}, with a byte count and a decimal string. On refusal return the code in error.", [
         able("draw-at-a-reader-without-it", "036", DRAW, refused("UNSUPPORTED_CRITICAL"), profiles=[]), able("lowest-price-with-a-draw-at-a-reader-without-it", "036", change(PRICE, rule__draw=drawn_by("vector-call-3")), refused("UNSUPPORTED_CRITICAL"), profiles=[]),
         able("evidence-at-a-reader-that-only-draws", "036", PROOF, refused("UNSUPPORTED_CRITICAL"), profiles=["wwap:call-draw/1"]), able("first-at-a-reader-without-a-draw", "036", CALL, 500, profiles=[]),
         able("draw-at-a-reader-with-it", "036", DRAW, 500, profiles=["wwap:call-draw/1"]), able("evidence-at-a-reader-with-both", "036", PROOF, 500, profiles=["wwap:call-draw/1", "wwap:evidence-choice/1"])])
@@ -149,7 +148,7 @@ def calls():
 def files():
     known = {"test-only": CALL, "test-and-details": change(CALL, details=file_of(DETAILS)), "size-is-wrong": change(CALL, test=dict(file_of(TEST), size="70"))}
     case = lambda i, call, expect, *objects: {"id": i, "requirements": rules("004"), "call": call, "objects": [b64(o) for o in objects], "expect": expect}
-    write("files", "The files that came with a call, in base64url.", [
+    write("files", "The files that came with a call, in base64url. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("test", "test-only", FINE, TEST), case("test-and-details", "test-and-details", FINE, DETAILS, TEST), case("nothing-came", "test-only", LINK), case("details-missing", "test-and-details", LINK, TEST),
         case("another-text", "test-only", LINK, TEST + b"And more.\n"), case("a-file-that-the-call-does-not-name", "test-only", LINK, TEST, DETAILS), case("size-is-wrong", "size-is-wrong", LINK, TEST)], known)
 
@@ -157,7 +156,7 @@ def files():
 def parties():
     known = {"strangers": CALL, "issuer-judges": JUDGED, "with-an-arbiter": ARBITED, "own-books": FRIENDS, "draw": DRAW, "one-party-does-it-all": change(FRIENDS, decider=ISSUER)}
     case = lambda i, *who: {"id": i, "requirements": rules("007 033"), "call": i, "expect": {"parties": sorted(who)}}
-    write("parties", "Everyone with another part in a call, sorted. Nobody of them can offer, and the manifest of each one travels with the call.", [
+    write("parties", "Everyone with another part in a call, sorted. Nobody of them can offer, and the manifest of each one travels with the call. Return {parties}.", [
         case("strangers", ISSUER, DECIDER, JUDGE, KEEPER), case("issuer-judges", ISSUER, DECIDER, ARBITER, KEEPER), case("with-an-arbiter", ISSUER, DECIDER, JUDGE, ARBITER, KEEPER), case("own-books", ISSUER, DECIDER),
         case("draw", ISSUER, DECIDER, DRAWER), case("one-party-does-it-all", ISSUER)], known)
 
@@ -180,8 +179,7 @@ def offers():
         return case(i, rule, call, offer(known[call], **changes), refused(code))
     paid = lambda amount, asset="test:credit", exponent=2: {"price": money(amount, asset, exponent), "terms__payees": [{"identity": ANN, "role": "provider", "amount": str(amount)}]}
     only = {"replaces": None, "setup_since": None}
-    write("offers", "One offer after its signatures. at is the instant at which it arrives, shown holds the entries of must_show that the worker proved, and withdrawn is true after a withdrawal of the call. Entries that exist already are in the group lists. "
-          "implements has the extensions under a URI that this reader implements. Without it the reader implements none, and refuses an offer for a call that needs one.", [
+    write("offers", "One offer after its signatures. at is the instant at which it arrives, shown holds the entries of must_show that the worker proved, and withdrawn is true after a withdrawal of the call. Entries that exist already are in the group lists. implements has the extensions under a URI that this reader implements. Without it the reader implements none, and refuses an offer for a call that needs one. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("known-worker", "006 007", "friends", offer(FRIENDS), FINE), case("stranger-with-an-order", "006 007", "strangers", offer(CALL, DEE), FINE), case("cheaper", "007", "prices", offer(PRICE, amount=320), FINE), case("highest-price", "007", "prices", offer(PRICE), FINE),
         case("in-the-last-second", "007", "friends", offer(FRIENDS), FINE, "2027-03-02T11:59:59Z"), case("too-late", "007", "friends", offer(FRIENDS), refused("NOT_CURRENT"), CLOSE), case("call-was-withdrawn", "007", "friends", offer(FRIENDS), refused("NOT_AVAILABLE"), withdrawn=True),
         case("shows-the-licence", "007", "licensed", offer(LICENSED), FINE, shown=LICENSED["must_show"]), case("shows-nothing", "007", "licensed", offer(LICENSED), refused("NOT_AUTHORIZED")),
@@ -216,7 +214,7 @@ def permissions():
         shown = {"type": "wwap.presentation", "version": 1, "issuer": ANN, "audience": DECIDER, "nonce": LICENSED["call_id"], "records": sorted(digest(p) for p in sent), "issued_at": EARLY, "expires_at": "2027-03-01T13:10:00Z", "signatures": SIGNED}
         return {"id": i, "requirements": rules("007 TRD-039"), "call": call, "worker": ANN, "presentation": change(shown, **changes), "permissions": list(sent), "ended": list(ended), "at": EARLY, "expect": {"shown": expect}}
     good, aid, asked = permission(), permission(rule=name("first aid")), LICENSED["must_show"]
-    write("permissions", "What a worker shows with its offer. ended holds the digests of the permissions that their issuer has withdrawn. The expected value has the entries of must_show that are proved.", [
+    write("permissions", "What a worker shows with its offer. ended holds the digests of the permissions that their issuer has withdrawn. The expected value has the entries of must_show that are proved. Return {shown}.", [
         case("one-permission", asked, good), case("two-permissions", both["must_show"], good, aid, call="two-rules"), case("one-of-two", asked, good, call="two-rules"), case("one-more-than-asked", asked, good, aid), case("nothing-sent", []),
         case("in-the-last-second", asked, permission(period_end="2027-03-01T13:00:01Z", expires_at="2027-03-01T13:00:01Z")), case("permission-has-ended", [], permission(period_end=EARLY, expires_at=EARLY)), case("permission-begins-tomorrow", [], permission(period_start="2027-03-02T13:00:00Z")),
         case("permission-was-withdrawn", [], good, ended=[digest(good)]), case("another-rule", [], aid), case("by-another-issuer", [], permission(issuer=ANN)), case("a-count-of-jobs-is-no-permission", [], permission(claim={"unit": "job", "count": "0", "out_of": "50"})),
@@ -240,7 +238,7 @@ def orders():
     mine = lambda *silent: {"call": "issuer-judges", "object_within_seconds": 172800, "if_undecided": "payee", "slices": [dict(s, event_by=ISSUER, if_silent=x) for s, x in zip(SHARED, silent)]}
     share = lambda i, expect=LINK, payee=BOB, **more: case(i, expect, slices=[part("share", payee, 25, "source", **{"event": "used", "needs": ["work"], **more}), part("work", ANN, 475)])
     work = lambda i, expect=LINK, payee=ANN, deliver=86400, **more: case(i, expect, deliver, slices=[part("work", payee, 500, **more)])
-    write("orders", "The order behind an offer of this worker that delivers within the stated time. The rules of WWAP Trade for every order come on top and have their own vectors. The call is decided by 2027-03-02T13:00:00Z and leaves one day for the test, so one day of delivery gives the deadline 2027-03-04T13:00:00Z.", [
+    write("orders", "The order behind an offer of this worker that delivers within the stated time. The rules of WWAP Trade for every order come on top and have their own vectors. The call is decided by 2027-03-02T13:00:00Z and leaves one day for the test, so one day of delivery gives the deadline 2027-03-04T13:00:00Z. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("work-and-a-share", FINE), work("one-slice", FINE), case("two-workers", FINE, slices=[part("a", ANN, 300), part("b", CID, 200)]), work("faster-delivery", FINE, deliver=3600, deadline="2027-03-03T14:00:00Z"),
         work("deadline-one-second-later", deadline="2027-03-04T13:00:01Z"), work("deadline-one-second-earlier", deadline="2027-03-04T12:59:59Z"), work("deadline-of-a-slower-offer", deliver=3600), case("another-test", goods=file_of(DETAILS)),
         case("issued-by-another-party", issuer=BOB), case("another-caller", caller=BOB), case("another-rail-than-the-call", rail="prepaid"), case("another-record-keeper-than-the-call", record_keeper=CID),
@@ -255,7 +253,7 @@ def orders():
 
 def deliveries():
     case = lambda i, result, arrives, passes=True, until="2027-03-04T13:00:00Z": {"id": i, "requirements": rules("008"), "call": "call", "until": until, "arrives": arrives, "passes": passes, "expect": {"result": result}}
-    write("deliveries", "Work that arrives at the judge, and what the judge states. until is the deadline of the slice that applies then, and passes says whether the result passes the test. The call leaves one day for the test.", [
+    write("deliveries", "Work that arrives at the judge, and what the judge states. until is the deadline of the slice that applies then, and passes says whether the result passes the test. The call leaves one day for the test. Return {result}.", [
         case("in-time", "met", "2027-03-03T12:59:59Z"), case("too-late", "not-met", "2027-03-03T13:00:00Z"), case("in-time-and-wrong", "not-met", "2027-03-03T12:59:59Z", False), case("in-time-after-the-deadline-moved", "met", "2027-03-03T13:00:00Z", until="2027-03-04T14:00:00Z")], {"call": CALL})
 
 
@@ -278,7 +276,7 @@ def consents():
     nobody = refused("NOT_AUTHORIZED")
     to_order = {"slice_ids": [], "events": [], "statement": ties(ISSUER, ANN, BOB, JUDGE, KEEPER)}
     stated = lambda i, expect, said: {**case(i, expect, notice(JUDGE), notice(ARBITER, said=said)), "requirements": rules("005 TRD-052")}
-    write("consents", "The consents for an order under a call. consents holds, for each person, the two lists of its signed wwap.order-consent and for the arbiter also its extension arbiter-statement/1 in statement, and notices the notices that came with the call.", [
+    write("consents", "The consents for an order under a call. consents holds, for each person, the two lists of its signed wwap.order-consent and for the arbiter also its extension arbiter-statement/1 in statement, and notices the notices that came with the call. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("two-notices", FINE, notice(JUDGE), notice(ARBITER)), case("judge-did-not-agree", nobody, notice(ARBITER)), case("arbiter-did-not-agree", nobody, notice(JUDGE)),
         case("consents-in-place-of-notices", FINE, signed={**source, JUDGE: {"slice_ids": [], "events": ["share", "work"]}, ARBITER: to_order}),
         case("a-notice-and-a-consent", FINE, notice(JUDGE), signed={**source, ARBITER: to_order}), case("notice-about-another-call", nobody, notice(JUDGE, CALL), notice(ARBITER)),
@@ -298,7 +296,7 @@ def entries():
     made = offer(FRIENDS)
     entry = {"type": "wwap.offer-entry", "version": 1, "call_digest": digest(FRIENDS), "issuer": DECIDER, "offer_digest": digest(made), "number": "1", "signatures": SIGNED}
     case = lambda i, expect=LINK, **changes: {"id": i, "requirements": rules("009"), "call": "call", "offer": "offer", "entry": change(entry, **changes), "expect": expect}
-    write("entries", "The entry that a worker gets for its offer.", [case("entry", FINE), case("by-the-issuer", issuer=ISSUER), case("for-another-call", call_digest=digest(CALL)), case("for-another-offer", offer_digest=name("offer")), case("number-zero", FORM, number="0")], {"call": FRIENDS, "offer": made})
+    write("entries", "The entry that a worker gets for its offer. On success return an object with accepted set to true. On refusal return the code in error.", [case("entry", FINE), case("by-the-issuer", issuer=ISSUER), case("for-another-call", call_digest=digest(CALL)), case("for-another-offer", offer_digest=name("offer")), case("number-zero", FORM, number="0")], {"call": FRIENDS, "offer": made})
 
 
 def lists():
@@ -319,7 +317,7 @@ def lists():
     A, B, C, D = (1, "offer-a"), (2, "offer-b"), (3, "offer-c"), (2, "offer-d")
     loose, late = add("a", "ann", 500, firm=False), refused("NOT_CURRENT")
     full, taken_back = refused("NOT_AVAILABLE"), (1, "offer-a", "NOT_AVAILABLE")
-    write("lists", "Offers arrive at the decider one after the other. The names stand for digests. The expected value of each step is the list with the numbers of the entries, the codes that they already have, and whether it is full, or an error.", [
+    write("lists", "Replay the arrivals at the decider. Names stand for digests. Return {entries, full} at each step. Each entry has number as a decimal string, offer as a name and code as a refusal code or null. The result step records that a result was signed. Its validity is checked separately. On refusal return the code in error.", [
         case("cheaper-offers-replace-the-dearest", "009", (a, [A]), (b, [A, B]), (c, [B, C]), (add("e", "eve", 350), [C, (4, "offer-e")])), case("among-equal-prices-the-last-one-leaves", "009", (a, [A]), (d, [A, D]), (b, [A, (3, "offer-b")])),
         case("equal-price-does-not-replace", "009", (a, [A]), (b, [A, B]), (d, full)), case("sent-again", "009", (a, [A]), (dict(a, at=CLOSE), [A])), case("sent-again-after-it-was-replaced", "009", (a, [A]), (b, [A, B]), (c, [B, C]), (a, [B, C])),
         case("a-second-offer-of-one-worker", "007", (a, [A]), (add("a2", "ann", 200), late)), case("replaced-worker-does-not-offer-again", "007", (a, [A]), (b, [A, B]), (c, [B, C]), (add("a2", "ann", 100), late)), case("too-late", "007", (dict(a, at=CLOSE), late)),
@@ -355,7 +353,7 @@ def rankings():
     scores = [row("ann", 1, score=900000), row("bob", 2, score=850000), row("cid", 3, score=790000), row("dee", 4, known=False, score=500000)]
     new = [row("ann", 1, score=900000), row("bob", 2, known=False, score=500000), row("cid", 3, known=False, score=500000), row("dee", 4, score=300000)]
     first_new, second_new = (w for o in by_lot(SECRET, "bob", "cid") for w in ("bob", "cid") if name("offer of " + w) == o)
-    write("rankings", "The offers that count, and the ranking by the rule. secret is in hexadecimal, or null without a draw. known and score_ppm matter for evidence only.", [
+    write("rankings", "The offers that count, and the ranking by the rule. secret is in hexadecimal, or null without a draw. known and score_ppm matter for evidence only. Return {ranking}.", [
         case("first", "011", "first", four[::-1], "ann", "bob", "cid", "dee", secret=None), case("lowest-price-ties-by-number", "011", "lowest-price", prices[::-1], "bob", "ann", "cid", "dee", secret=None), case("lowest-price-ties-by-ticket", "011", "lowest-price", prices, "bob", "ann cid", "dee"),
         case("prices-are-numbers", "011", "lowest-price", [row("ann", 1, 1000), row("bob", 2, 999)], "bob", "ann", secret=None), case("numbers-are-numbers", "011", "first", [row("ann", 10), row("bob", 9)], "bob", "ann", secret=None),
         case("draw", "011 019", "draw", four, "ann bob cid dee"), case("draw-with-another-secret", "019", "draw", four, "ann bob cid dee", secret=bytes(32)),
@@ -393,7 +391,7 @@ def results():
     even = {"near_ppm": 0, "newcomer_ppm": 0}
     judged = lambda i, expect, rows, **more: case(i, "013", "evidence", expect, "ann bob", "bob ann", SECRET, even, truth=scored, draw_digest=name("draw"), entries=rows, **more)
     as_seen = lambda *rows: result_for(PRICE, rows, "")["entries"]
-    write("results", "A result that a worker or the issuer repeats. offers gives the price of each offer that the reader got, with the code, score and evidence that this reader works out. secret comes from the draw, withdrawn is true after a withdrawal of the call, and entry is one that this reader holds.", [
+    write("results", "A result that a worker or the issuer repeats. offers gives the price of each offer that the reader got, with the code, score and evidence that this reader works out. secret comes from the draw, withdrawn is true after a withdrawal of the call, and entry is one that this reader holds. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("lowest-price", "013", "prices", FINE, "ann bob cid", three), case("another-order", "016", "prices", LINK, "ann bob cid", "ann bob cid"), case("offer-left-out-of-the-ranking", "016", "prices", LINK, "ann bob cid", "bob ann"),
         case("offer-that-does-not-count", "012 013", "prices", FINE, ["ann", ("bob", "BINDING_MISMATCH"), "cid"], "ann cid"), case("offer-that-was-withdrawn", "012 037", "prices", FINE, ["ann", ("bob", "NOT_AVAILABLE"), "cid"], "ann cid"),
         case("false-code-for-a-good-offer", "012 016", "prices", LINK, ["ann", ("bob", "BINDING_MISMATCH"), "cid"], "ann cid", truth=as_seen(("ann", None), ("bob", None), ("cid", None))),
@@ -433,7 +431,7 @@ def tickets():
     def case(i, rule, secret, call_id, *workers):
         offers = [name("offer of " + w) for w in workers]
         return {"id": i, "requirements": rules(rule), "secret": secret.hex(), "call_id": call_id, "offers": offers, "expect": {"secret_digest": raw_digest(secret + call_id.encode()), "tickets": [lot(secret, o) for o in offers + ["newcomer"]], "order": by_lot(secret, *workers)}}
-    write("tickets", "The digest that a drawer gives out, the ticket of each offer, the ticket for the word newcomer as the last one, and the order of the draw. secret is in hexadecimal.", [
+    write("tickets", "secret is in hexadecimal. Return {secret_digest, tickets, order}. List the tickets in input order followed by the ticket for newcomer. List the offer digests alone in draw order.", [
         case("usual", "018 019 024", SECRET, "vector-call-4", "ann", "bob", "cid", "dee"), case("another-secret", "019", bytes(32), "vector-call-4", "ann", "bob", "cid", "dee"), case("another-call", "018", SECRET, "vector-call-5", "ann")])
 
 
@@ -447,7 +445,7 @@ def drawers():
     done, conflict = {"list_digest": digest(records["list"])}, refused("OPERATION_KEY_CONFLICT")
     step = lambda expect, offer_list="list", call="call", at=CLOSE: {"do": "draw", "call": call, "offer_list": offer_list, "at": at, "expect": expect}
     case = lambda i, *steps: {"id": i, "requirements": rules("018"), "drawer": DRAWER, "asked_by": ISSUER, "call_id": "vector-call-4", "secret": SECRET.hex(), "steps": list(steps)}
-    write("drawers", "The party that draws holds one secret, which it made for the caller asked_by and this call_id. The expected value of a step is the digest of the list for which it has signed a draw, or an error.", [
+    write("drawers", "The drawer made one secret for asked_by and call_id. At each step return {list_digest} naming the list for which it signed the draw. On refusal return the code in error.", [
         case("one-draw", step(done)), case("same-list-again", step(done), step(done, at=DECIDE)), case("second-list", step(done), step(conflict, "second-list")), case("second-call-with-the-same-call-id", step(done), step(conflict, "list-of-same-call-id", "same-call-id")),
         case("one-second-too-early", step(refused("NOT_CURRENT"), at="2027-03-02T11:59:59Z"), step(done)), case("another-drawer-is-named", step(LINK, "list-of-other-drawer", "other-drawer")), case("another-secret-is-named", step(LINK, "list-of-other-secret", "other-secret")),
         case("secret-was-made-for-another-issuer", step(LINK, "list-of-call-of-another-issuer", "call-of-another-issuer"), step(done)), case("secret-was-made-for-another-call-id", step(LINK, "list-of-secret-of-another-call-id", "secret-of-another-call-id")),
@@ -469,7 +467,7 @@ def draws():
     bad, plain = [(w, None) for w in workers] + [("dee", "BINDING_MISMATCH")], draw_list(DRAW, *workers)
     proof = [{"offer_digest": name("offer of " + w), "evidence_digest": name("evidence of " + w)} for w in in_order]
     scored = [{"number": str(n + 1), "offer_digest": name("offer of " + w), "code": None, "score_ppm": 500000, "evidence_digest": name("evidence of " + w)} for n, w in enumerate(workers)]
-    write("draws", "An offer list, a draw and a result of one call, after their signatures.", [
+    write("draws", "An offer list, a draw and a result of one call, after their signatures. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("belong-together", FINE), case("offer-that-does-not-count", FINE, rows=bad), case("offer-that-does-not-count-is-ranked", rows=bad, result={"ranking": ranking + [name("offer of dee")]}),
         case("another-secret", draw={"secret": b64(bytes(32))}), case("another-drawer", draw={"issuer": ISSUER}), case("list-by-another-party", listed={"issuer": ISSUER}), case("result-by-another-party", result={"issuer": ISSUER}),
         case("list-changed-after-the-draw", draw={"list_digest": digest(change(plain, recorded_at=CLOSE))}), case("list-of-another-call", listed={"call_digest": digest(CALL)}), case("draw-of-another-call", draw={"call_digest": digest(CALL)}), case("result-of-another-call", result={"call_digest": digest(CALL)}),
@@ -504,7 +502,7 @@ def acceptances():
     loose = change(theirs[ANN], extensions={"call/1": {"replaces": None, "setup_since": None}, "subject-to-availability/1": True}, critical_extensions=["call/1", "subject-to-availability/1"])
     noted = change(theirs[ANN], extensions={"call/1": {"replaces": None, "setup_since": None}, "https://example.org/note/1": "Ask for Ann."})
     write("acceptances", "The check in the step that sets the money aside. results holds every result of the call that this party has, ended the offers whose purchase ended without a charge, and accepted the offers of which another acceptance is recorded, directly or by a final quote. offer matters for the group final-quotes only. charged_less holds the offers whose purchase ended with a charge below the price. "
-          "implements has the extensions under a URI that this reader implements. The text of the one here says: " + NEXT_TEXT.decode().strip(), [
+          "implements has the extensions under a URI that this reader implements. The text of the one here says: " + NEXT_TEXT.decode().strip() + " On success return an object with accepted set to true. On refusal return the code in error.", [
         less("next-after-a-purchase-that-charged-less", "friends", list(everyone.values()), gone), less("the-same-when-the-call-says-otherwise", "with-an-extension", under, FINE, implements=READS_NEXT),
         less("the-same-at-a-reader-without-this-extension", "with-an-extension", under, refused("UNSUPPORTED_CRITICAL")),
         case("first-in-the-ranking", "014 015", everyone[ANN], FINE), case("second-in-the-ranking", "014", everyone[BOB], gone), case("second-after-the-first-ended", "014", everyone[BOB], FINE, ended=order[:1]),
@@ -521,7 +519,7 @@ def acceptances():
     ], known)
     mine, foreign = theirs[ANN], change(theirs[ANN], request_digest=digest(CALL))
     replacing = lambda o, **more: {"call/1": {"replaces": digest(o), "setup_since": None}, **more}
-    write("final-quotes", "The same check when the issuer accepts a final quote. offer is the offer that the issuer sends with it, or null when it is missing.", [
+    write("final-quotes", "The same check when the issuer accepts a final quote. offer is the offer that the issuer sends with it, or null when it is missing. On success return an object with accepted set to true. On refusal return the code in error.", [
         after("final-quote", final(), FINE, mine), after("offer-missing", final(), LINK, None), after("another-offer", final(), LINK, change(mine, quote_id="vector-offer-3")), after("offer-was-accepted", final(), twice, mine, accepted=places[:1]),
         after("offer-for-another-call", final(extensions=replacing(foreign)), LINK, foreign, [digest(foreign)]), after("another-price", final(price=money(400)), LINK, mine), after("by-another-party", final(issuer=BOB), LINK, mine),
         after("ends-with-the-call", final(expires_at=DECIDE), FINE, mine), after("ends-early", final(expires_at="2027-03-02T12:59:59Z"), LINK, mine), after("at-the-end", final(), gone, mine, at=DECIDE),
@@ -550,7 +548,7 @@ def purchase_ends():
     own = {"offer": "offer-of-a-worker-with-its-own-books", "acceptance": "acceptance-there"}
     there = {"acceptance_digest": digest(accepted["acceptance-there"])}
     case = lambda i, record, ended, **which: {"id": i, "requirements": rules("014 WIR-041"), "offer": "offer", "acceptance": "acceptance", **which, "record": record, "expect": {"ended": ended}}
-    write("purchase-ends", "Whether a record proves that the purchase of an entitled offer ended without a charge. In the first offer the record keeper is another party than the worker.", [
+    write("purchase-ends", "Whether a record proves that the purchase of an entitled offer ended without a charge. In the first offer the record keeper is another party than the worker. Return {ended}.", [
         case("refused-by-the-record-keeper", operation("refused"), True), case("refused-by-the-worker-alone", operation("refused", ANN), False), case("failed-says-the-worker", operation("failed", ANN), False), case("still-accepted", operation("accepted"), False),
         case("refused-by-a-worker-with-its-own-books", operation("refused", ANN, **there), True, **own), case("refused-by-the-issuer-of-the-call", operation("refused", ISSUER, **there), False, **own), case("refusal-for-another-acceptance", operation("refused", **there), False),
         case("acceptance-of-another-offer", operation("refused", **there), False, acceptance="acceptance-there"),
@@ -566,7 +564,7 @@ def held_calls():
             "slices": [{"slice_id": "all", "state": "waiting", "result": None, "until": DECIDE, "held": "1000", "released": "0", "returned": "0"}], "recorded_at": OPEN, "signatures": SIGNED}
     row = lambda **changes: {"slices": [{**hold["slices"][0], **changes}]}
     case = lambda i, shown, expect: {"id": i, "requirements": rules("017"), "call": "held", "hold": shown, "expect": {"held": expect}}
-    write("held-calls", "Whether a worker has the hold that a call with held true needs. The call has two slots of at most 500. hold is null when no hold came with the call.", [
+    write("held-calls", "Whether a worker has the hold that a call with held true needs. The call has two slots of at most 500. hold is null when no hold came with the call. Return {held}.", [
         case("hold-of-this-call", hold, True), case("no-hold", None, False), case("hold-signed-by-the-issuer", change(hold, issuer=ISSUER), False), case("money-of-another-caller", change(hold, caller=BOB), False), case("hold-of-another-call", change(hold, subject=digest(CALL)), False),
         case("one-slot-only", change(hold, **row(held="500")), False), case("ends-before-the-decision", change(hold, **row(until=CLOSE)), False),
         case("returned-already", change(hold, state="finished", revision="2", previous=digest(hold), **row(state="final", result="not-met", until=None, held="0", returned="1000")), False)], {"held": held})
@@ -586,7 +584,7 @@ def call_holds():
     case = lambda i, rule, *steps: {"id": i, "requirements": rules(rule), "call": held, "steps": list(steps)}
     a, b, c = ({"purchase": "purchase-" + x} for x in "abc")
     empty, late, full = refused("FUNDS_NOT_AVAILABLE"), refused("QUOTE_EXPIRED"), (0, 0, 1000, "final")
-    write("call-holds", "The hold of a call with two slots of at most 500, step by step. The expected value has the state of the hold and its slice: name, state, result, until, held, released and returned.", [
+    write("call-holds", "Follow the hold of a call with two slots of at most 500. At each step return the hold as {state, slices}. slices is a list with one array [slice_id, state, result, until, held, released, returned]. The last three are decimal strings. On refusal return the code in error.", [
         case("everything-taken", "017", step("tick", (1000, 0, 0)), step("take", (500, 500, 0), price="500", **a), step("take", (0, 1000, 0), price="500", **b), step("take", empty, price="1", **c)),
         case("two-purchases", "017", step("take", (550, 450, 0), price="450", **a), step("take", (150, 850, 0), price="400", **b), step("take", empty, price="151", **c), step("tick", (0, 850, 150, "final"), DECIDE)),
         case("the-next-one-steps-in", "014 017", step("take", (500, 500, 0), price="500", **a), step("purchase_ended", (1000, 0, 0), **a), step("take", (510, 490, 0), price="490", **b)),
@@ -618,7 +616,7 @@ POLICY = {"type": "wwap.evidence-policy", "version": 1, "policy_id": "vector-evi
 def policies():
     two = sorted([name("test"), name("other test")])
     case = lambda i, expect=FINE, **changes: {"id": i, "requirements": rules("021"), "policy": change(POLICY, **changes), "expect": expect}
-    write("policies", "One evidence policy after its signatures.", [
+    write("policies", "One evidence policy after its signatures. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("usual"), case("two-tests", criteria=two), case("tests-out-of-order", FORM, criteria=two[::-1]), case("observers-out-of-order", FORM, observers=POLICY["observers"][::-1]),
         case("one-identity-with-two-owners", FORM, observers=[POLICY["observers"][0], dict(POLICY["observers"][0], owner="somebody")]), case("no-observer", FORM, observers=[]), case("issuer-is-the-only-observer", observers=[{"identity": ISSUER, "owner": "me"}]),
         case("window-too-short", FORM, window_seconds=86399), case("prior-of-two-from-three", prior_passes=2, prior_owners=3), case("prior-that-is-perfect", LINK, prior_passes=2, prior_owners=2)])
@@ -633,7 +631,7 @@ def observation_answers():
     jobs = {digest(deal): {"caller": who, "workers": [ANN], "issued_at": ago(10)}, digest(order): {"caller": who, "workers": sorted([ANN, BOB]), "issued_at": ago(20)}}
     body = lambda *records: {"records": list(records), "objects": [], "evidence": {"identity_records": [], "delegations": [], "revocations": []}}
     case = lambda i, content, expect: {"id": i, "requirements": rules("022"), "content": canonical(content).decode(), "expect": expect}
-    write("observation-answers", "The content of an answer of the service observations, as text. The expected value has the digests of the observations in their order, and for each job its caller, those who were to be paid and its instant.", [
+    write("observation-answers", "Read the text of an observations answer. Return {observations, jobs}. List the observation digests in their original order. Index the jobs by digest with caller, workers and issued_at for each. Other records, including scores, contribute neither an observation nor a job. On refusal return the code in error.", [
         case("two-jobs", body(one, two, deal, order), {"observations": [digest(one), digest(two)], "jobs": jobs}), case("nothing-to-say", body(), {"observations": [], "jobs": {}}),
         dict(case("scores-in-place-of-observations", body(result_for(PROOF, [("ann", None)], "ann", draw_digest=name("draw"), entries=[{"number": "1", "offer_digest": name("offer of ann"), "code": None, "score_ppm": 900000, "evidence_digest": name("evidence of ann")}])), {"observations": [], "jobs": {}}), requirements=rules("022 025")),
         case("a-list-without-a-body", [one, deal], FORM), case("body-without-evidence", {k: v for k, v in body(one, deal).items() if k != "evidence"}, FORM)])
@@ -665,7 +663,7 @@ def scores():
         return {"id": i, "requirements": rules(rule), "policy": p, "worker": ANN, "as_of": AS_OF, "setup_since": setup, "observations": observations, "given_by": [(by or {}).get(n, o["issuer"]) for n, o in enumerate(observations)], "jobs": found, "expect": expect}
     two, third, job = [seen(1), seen(2, 2)], seen(3, 3, "fail"), lambda n: name("job %s" % n)
     of = lambda n, buyer=BUYERS[2], workers=(ANN,), at=None: {job(n): {"caller": buyer, "workers": list(workers), "issued_at": at or ago(10)}}
-    write("scores", "Observations about one worker with the jobs that they name. given_by names for each observation the party that gave it to the decider. workers holds the audience of the acceptance or the payees of the order. The expected value has the number of owners with an observation that is used.", [
+    write("scores", "Observations about one worker with the jobs that they name. given_by names for each observation the party that gave it to the decider. workers holds the audience of the acceptance or the payees of the order. Return {known, owners, score_ppm, evidence_digest}. owners is the number of distinct owners with a used observation, including when the worker is unknown.", [
         # with weights in days: (0+90)/(0+180), (160+90)/(160+180), (160+90)/(240+180), (80+90)/(80+180), (160+810)/(160+900)
         case("nothing-known", "023", "", ppm=500000), case("two-passes", "022 023", "0 1", *two, ppm=735294), case("a-failure", "023", "0 1 2", *two, third, ppm=595238), case("one-owner-is-not-enough", "023", "0", seen(1), ppm=500000),
         case("one-owner-is-enough-here", "023", "0", seen(1), p="one-is-enough", ppm=653846), case("another-prior", "023", "0 1", *two, p="strong-prior", ppm=915094),
@@ -699,7 +697,7 @@ def in_one_second(case, seen, two):
 def shown_scores():
     whole = {"score_ppm": 735294, "policy_digest": digest(POLICY), "as_of": AS_OF}
     case = lambda i, counts, **changes: {"id": i, "requirements": rules("025"), "shown": change(whole, **changes), "expect": {"counts": counts}}
-    write("shown-scores", "A score as somebody shows it. There is no record for this. counts is false when a reader gives the score no weight.", [
+    write("shown-scores", "A score as somebody shows it. There is no record for this. counts is false when a reader gives the score no weight. Return {counts}.", [
         case("with-both", True), case("without-the-policy", False, policy_digest=GONE), case("without-the-instant", False, as_of=GONE), case("policy-unknown", False, policy_digest=None), case("a-bare-number", False, policy_digest=GONE, as_of=GONE)])
 
 
@@ -711,7 +709,7 @@ def duties():
         {"slice_id": "work", "state": "waiting", "result": None, "until": "2027-03-04T13:00:00Z", "held": "500", "released": "0", "returned": "0"}]}
     aside = lambda subject, amount, until: {**hold("confirmed"), "revision": "1", "previous": None, "subject": digest(subject), "acceptance_digest": None, "slices": [{"slice_id": "all", "state": "waiting", "result": None, "until": until, "held": amount, "released": "0", "returned": "0"}]}
     case = lambda i, obliges, record: {"id": i, "requirements": rules("035"), "record": record, "expect": {"obliges": obliges}}
-    write("duties", "One record after its signatures, as it reaches a worker. obliges tells whether it alone obliges somebody to work.", [
+    write("duties", "One record after its signatures, as it reaches a worker. obliges tells whether it alone obliges somebody to work. Return {obliges}.", [
         case("call-that-gives-orders", False, loud), case("result-that-puts-the-worker-first", False, result_for(CALL, [("ann", None)], "ann")), case("accepted-operation", True, operation("accepted")), case("refused-operation", False, operation("refused")),
         case("reserved-hold", False, hold("reserved")), case("confirmed-hold", True, hold("confirmed")),
         case("hold-of-a-call", False, aside(change(CALL, held=True), "500", DECIDE)), case("hold-of-a-budget", False, aside(BUDGET, "300", "2027-01-05T00:00:00Z"))])
@@ -722,14 +720,14 @@ def claims():
     files = index(name("file"))
     good = {"profile": "wwap:worker/1", "document": "WWAP-MARKET", "document_version": 1, "vectors": raw_digest(files.encode())}
     case = lambda i, valid, given=files, **changes: {"id": i, "requirements": rules("036 WIR-049"), "claim": change(good, **changes), "index": given, "expect": {"valid": valid}}
-    write("claims", "A claim, and the text of the file vectors/index.json that the reader has. This one is shortened. valid tells whether the claim is about this version and these vectors. Whether the implementation passed them is another question. A claim has no form of its own in this document.", [
+    write("claims", "A claim, and the text of the file vectors/index.json that the reader has. This one is shortened. valid tells whether the claim is about this version and these vectors. Whether the implementation passed them is another question. A claim has no form of its own in this document. Return {valid}.", [
         case("these-vectors", True), case("one-vector-file-was-changed", False, index(name("changed file"))), case("digest-of-one-file-in-place-of-the-index", False, vectors=name("file")), case("another-version", False, document_version=2), case("another-document", False, document="WWAP-TRADE")])
 
 
 def places():
     def case(i, slots, ppm, digits, kept):
         return {"id": i, "requirements": rules("024"), "slots": slots, "newcomer_ppm": ppm, "ticket": "shake256-512:" + digits + "0" * 112, "expect": {"kept": kept}}
-    write("places", "How many slots are kept for unknown workers. Only the first 16 digits of the ticket matter. 1fffffffffffffff gives 124999 and 2000000000000000 gives 125000.", [
+    write("places", "Return {kept}, the number of slots reserved for unknown workers. Only the first 16 hexadecimal digits of the ticket matter. 1fffffffffffffff gives 124999 and 2000000000000000 gives 125000.", [
         case("below-the-remainder", 1, 125000, "1fffffffffffffff", 1), case("at-the-remainder", 1, 125000, "2000000000000000", 0), case("whole-places", 4, 500000, "0" * 16, 2), case("whole-places-and-one-more", 3, 500000, "7fffffffffffffff", 2),
         case("whole-places-and-none-more", 3, 500000, "8000000000000000", 1), case("none", 64, 0, "0" * 16, 0), case("all", 64, 1000000, "f" * 16, 64)])
 
@@ -742,7 +740,7 @@ BUDGET = {"type": "wwap.budget", "version": 1, "budget_id": "vector-budget", "is
 def budget_records():
     two = sorted([JUDGE, KEEPER])
     case = lambda i, expect=FINE, **changes: {"id": i, "requirements": rules("026"), "budget": change(BUDGET, **changes), "expect": expect}
-    write("budget-records", "One budget after its signatures.", [
+    write("budget-records", "One budget after its signatures. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("usual"), case("with-tests-and-judges", tests=two, judges=two), case("members-out-of-order", FORM, members=BUDGET["members"][::-1]), case("member-named-twice", FORM, members=BUDGET["members"][:1] * 2),
         case("weight-zero", FORM, members=[dict(BUDGET["members"][0], weight="0")]), case("nothing-to-hand-out", FORM, per_period=money(0)), case("one-unit", per_period=money(1)),
         case("three-periods-with-38-digits-together", per_period=money("3" * 38)), case("three-periods-with-39-digits-together", FORM, per_period=money("3" * 37 + "4")), case("tests-out-of-order", FORM, tests=two[::-1]), case("judges-out-of-order", FORM, judges=two[::-1])])
@@ -780,7 +778,7 @@ def budgets():
     test, no, bare, ten = name("test"), refused("NOT_AUTHORIZED"), refused("FUNDS_NOT_AVAILABLE"), has(1, 10, 0, 24, 33, 33)
     first, second, third = has(1, 0, 0, 34, 33, 33), has(2, 0, 0, 67, 67, 66), has(3, 0, 100, 66, 67, 67)
     over = has(3, 0, 300, 0, 0, 0, until=end)
-    write("budgets", "A budget at its record keeper, step by step. The budget shows only the members that a rule uses, and names stand for identities. The expected value has the account for the whole budget, what each member has left, and the hold with its slice: name, state, result, until, held, released and returned.", [
+    write("budgets", "Replay one budget at its record keeper. Names stand for identities. At each step return {periods_started, allotted, used, lapsed, left, hold}. The count is a number. The next three amounts are decimal strings for the whole budget. left maps each member to its remaining amount as a decimal string. hold has state and slices. slices is a list with one array [slice_id, state, result, until, held, released, returned]. The last three are decimal strings. On refusal return the code in error.", [
         case("left-over-units-go-round", "026 027", tick(d(1), first), tick(d(2), second), tick(d(3), third), tick(d(4), has(3, 0, 200, 33, 33, 34)), tick(d(5), over)),
         case("two-units-left-over", "027", tick(d(1), has(1, 0, 0, 34, 34, 33)), tick(d(2), has(2, 0, 0, 68, 67, 67)), tick(d(3), has(3, 0, 0, 101, 101, 101)), per_period=money(101), carry_periods=2),
         case("weights", "027", tick(d(1), has(1, 0, 0, 56, 33, 11)), tick(d(2), has(2, 0, 0, 112, 66, 22)), members=one(5, 3, 1)), case("weights-with-one-unit-left-over", "027", tick(d(1), has(1, 0, 0, 25, 25, 51)), tick(d(2), has(2, 0, 0, 50, 50, 102)), members=one(1, 1, 2), per_period=money(101)),
@@ -823,7 +821,7 @@ def account_of(member=ANN, **changes):
 
 def budget_accounts():
     case = lambda i, expect, *given, **changes: {"id": i, "requirements": rules("029"), "account": account_of(*given, **changes), "expect": expect}
-    write("budget-accounts", "One account after its signatures. A member with 50 has used 38, and the last purchase took 20 of them.", [
+    write("budget-accounts", "One account after its signatures. A member with 50 has used 38, and the last purchase took 20 of them. On success return an object with accepted set to true. On refusal return the code in error.", [
         case("purchase-of-a-member", FINE), case("whole-budget", FINE, None, allotted="100", left="62"), case("end-of-a-period", FINE, purchase=None), case("before-the-first-period", FINE, None, revision="1", periods_started=0, allotted="0", used="0", left="0"),
         case("part-came-back", FINE, purchase__returned="8", used="30", left="20"), case("everything-came-back", FINE, purchase__returned="20", used="0", left="50"), case("something-lapsed", FINE, lapsed="12", left="0"),
         case("sum-of-the-three-is-too-small", LINK, left="11"), case("sum-of-the-three-is-too-large", LINK, lapsed="1"), case("more-returned-than-paid", LINK, purchase__returned="21"), case("purchase-above-what-was-used", LINK, used="19", left="31"), case("only-this-purchase", FINE, used="20", left="30"),
@@ -837,7 +835,7 @@ def working_keys():
     records = {"call": change(CALL, slots=2, held=True), "call-without-a-hold": CALL, "budget": BUDGET}
     case = lambda i, record, delegation, on_hold: {"id": i, "requirements": rules("034 WIR-022"), "record": record, "delegation": delegation, "expect": on_hold if isinstance(on_hold, dict) else {"on_hold": str(on_hold)}}
     no = refused("NOT_AUTHORIZED")
-    write("working-keys", "A working key signs a call with two slots of 500, or a budget with three periods of 100. The expected value is the amount that counts against its limits, before the total of the key is checked.", [
+    write("working-keys", "A working key signs a call with two slots of 500 or a budget with three periods of 100. Return {on_hold}, the decimal string for the amount that counts before checking the total for that key. On refusal return the code in error.", [
         case("held-call-at-the-limit", "call", key(1000), 1000), case("held-call-above-the-limit", "call", key(999), no), case("budget-at-the-limit", "budget", key(300), 300), case("budget-above-the-limit", "budget", key(299), no),
         case("call-without-a-hold", "call-without-a-hold", key(None), 0), case("held-call-without-a-limit", "call", key(None), no), case("another-purpose", "call-without-a-hold", key(1000, ["decide"]), no), case("limit-at-another-record-keeper", "call", key(1000, keeper=BOB), no),
         case("limit-at-this-record-keeper", "call", key(1000, keeper=KEEPER), 1000), case("limit-for-another-asset", "budget", key(1000, asset="test:other"), no)], records)
@@ -865,7 +863,7 @@ def pages():
     n = {int(c["position"]): c for c in listed}
     def case(i, expect, topic=None, after=None, most=32, at=EARLY, received="usual"):
         return {"id": i, "requirements": rules("031"), "received": received, "at": at, "topic": topic, "after": after, "max": most, "expect": expect}
-    write("pages", "One page of a board. received names a list in the records, with the calls in the order in which the board got them. ended is true after a withdrawal, a full list or a result. This board uses the position of the last call as after.", [
+    write("pages", "One page of a board. received names a list in the records, with the calls in the order in which the board got them. ended is true after a withdrawal, a full list or a result. This board uses the position of the last call as after. Return the page itself, including after and more.", [
         case("everything", reply([n[1], n[3], n[5], n[12]], "12", False)), case("first-page", reply([n[1], n[3]], "3", True), most=2), case("next-page", reply([n[5], n[12]], "12", False), after="3", most=2), case("one-topic", reply([n[1], n[5]], "5", False), "data"),
         case("nothing-new", reply([], "5", False), "data", "5"), case("nothing-listed", reply([], None, False, CLOSE), at=CLOSE), case("exactly-as-many-as-wanted", reply([n[3]], "3", False), "maps", most=1),
         case("page-with-16384-bytes", reply(long, long[-1]["position"], False), received="exact"), case("one-byte-more", reply(longer[:-1], long[-2]["position"], True), received="one-more"),
@@ -882,10 +880,10 @@ def bodies():
     for kind, body in good.items():
         cases += [case(kind, kind, body, FINE), case(kind + "-with-unknown-member", kind, {**body, "note": "hello"}, FORM)] + [case(kind + "-without-" + m.replace("_", "-"), kind, {k: v for k, v in body.items() if k != m}, FORM) for m in body]
     of = lambda kind: [c for c in cases if c["form"].startswith("body." + kind)]
-    write("list-bodies", "The bodies of the operation List. form is the entry of the schema.", of("call-list") + [
+    write("list-bodies", "The bodies of the operation List. form is the entry of the schema. On success return an object with accepted set to true. On refusal return the code in error.", of("call-list") + [
         case("empty-page", "call-list-reply", {**page, "calls": [], "after": None}, FINE), case("no-calls-wanted", "call-list", {**good["call-list"], "max": 0}, FORM), case("too-many-calls-wanted", "call-list", {**good["call-list"], "max": 33}, FORM),
         case("page-with-a-count-of-offers", "call-list-reply", {**page, "calls": [{**call, "offers": 7}]}, FORM, "032"), case("page-with-a-recommendation", "call-list-reply", {**page, "calls": [{**call, "recommended": True}]}, FORM, "032")])
-    write("get-bodies", "The bodies of the operation Get. form is the entry of the schema.", of("call-get") + [
+    write("get-bodies", "The bodies of the operation Get. form is the entry of the schema. On success return an object with accepted set to true. On refusal return the code in error.", of("call-get") + [
         case("a-file", "call-get-reply", {**good["call-get-reply"], "record": None, "objects": [b64(TEST)]}, FINE)])
 
 
@@ -901,7 +899,7 @@ def forms():
         case = lambda i, expect, **changes: {"id": kind + i, "requirements": rules(rule), "expected_type": record["type"], "record": change(record, **changes), "expect": expect}
         cases += [case("", FINE), case("-with-unknown-member", FORM, note="hello"), case("-without-" + gone.replace("_", "-"), FORM, **{gone: GONE}), case("-without-signatures", FORM, signatures=GONE)]
     assert {r["type"] for _, _, r in records} == {k for k in SCHEMAS["market"]["$defs"] if k.startswith("wwap.")}
-    write("forms", "The structure of one record of each type. The signatures are placeholders in an unknown suite.", cases)
+    write("forms", "The structure of one record of each type. The signatures are placeholders in an unknown suite. On success return an object with accepted set to true. On refusal return the code in error.", cases)
 
 
 if __name__ == "__main__":

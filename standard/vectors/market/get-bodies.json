@@ -2,7 +2,7 @@
  "document": "WWAP-MARKET",
  "document_version": 1,
  "group": "get-bodies",
- "about": "The bodies of the operation Get. form is the entry of the schema.",
+ "about": "The bodies of the operation Get. form is the entry of the schema. On success return an object with accepted set to true. On refusal return the code in error.",
  "cases": [
   {"id": "call-get", "requirements": ["MKT-031"], "form": "body.call-get", "body": {"digest": "shake256-512:5eb0b3e7869318c94c5c0b9ea5f8246d0724749740a6aca102e454d60ad92f92b508c38657fc713d11417993030b03bd9549c81f2ab1599ec57f9fb01f7e87d4"}, "expect": {"accepted": true}},
   {"id": "call-get-with-unknown-member", "requirements": ["MKT-031"], "form": "body.call-get", "body": {"digest": "shake256-512:5eb0b3e7869318c94c5c0b9ea5f8246d0724749740a6aca102e454d60ad92f92b508c38657fc713d11417993030b03bd9549c81f2ab1599ec57f9fb01f7e87d4", "note": "hello"}, "expect": {"error": "MALFORMED"}},

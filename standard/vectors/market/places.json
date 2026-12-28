@@ -2,7 +2,7 @@
  "document": "WWAP-MARKET",
  "document_version": 1,
  "group": "places",
- "about": "How many slots are kept for unknown workers. Only the first 16 digits of the ticket matter. 1fffffffffffffff gives 124999 and 2000000000000000 gives 125000.",
+ "about": "Return {kept}, the number of slots reserved for unknown workers. Only the first 16 hexadecimal digits of the ticket matter. 1fffffffffffffff gives 124999 and 2000000000000000 gives 125000.",
  "cases": [
   {"id": "below-the-remainder", "requirements": ["MKT-024"], "slots": 1, "newcomer_ppm": 125000, "ticket": "shake256-512:1fffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "expect": {"kept": 1}},
   {"id": "at-the-remainder", "requirements": ["MKT-024"], "slots": 1, "newcomer_ppm": 125000, "ticket": "shake256-512:20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "expect": {"kept": 0}},
