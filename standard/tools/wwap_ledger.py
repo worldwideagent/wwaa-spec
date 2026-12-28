@@ -1525,6 +1525,7 @@ class Member:
         self.made, self.kept, self.not_accepted = {}, {digest(r): r for r in made}, set(not_accepted)
         self.keys, self.signed = 0, {}  # how often it changed its keys, and with which of them it signed each statement last
         self.given = {}  # LDG-016, point 6: for each new writer when this member gave it a turn, and with which start and last_covered
+        self.turn_proofs = {}  # LDG-036: statements may come with different copies of one turn
         self.begun = None if not halted else halted["issued_at"] if record["rescue"] else line[-1]["recorded_at"]  # LDG-019: what c is in a term that began by rescue, before anything of the book was covered
         self.stopped, self.rescue = None, None  # LDG-060: the history and the epoch for which it signed `stop`. LDG-021: the book record and the history of the valid rescue that ended this term
         self.since, self.base = record["issued_at"], record["writers"][0]  # when and after whom the times of LDG-016 began. A planned turn does not change them
@@ -1773,6 +1774,9 @@ class Member:
             raise Refused("NOT_CURRENT", "a number ahead of the clock of this member")
         if (record["last_covered"] or "") < (self.covered or "") or size < self.confirmed:
             raise Behind(self.holds())
+        saved = self.turn_proofs.setdefault(digest(record), {})
+        saved.update((digest(item), item) for item in counted(proof, not_accepted))
+        proof = saved.values()  # eligibility is checked again for this attempt
         line = None if size == self.confirmed and root([digest(e) for e in self.line[:size]]) != record["start"]["root"] else self._line(record["start"], list(entries), papers)
         if line is None or not self._same(line, self.confirmed):
             raise Behind(self.holds())
@@ -1795,6 +1799,7 @@ class Member:
             raise Refused("BUSY", "this new writer asks too often")
         given.append((at, (record["start"], record["last_covered"])))
         self.promised, self.starts[record["start"]["root"]] = epoch, line
+        del self.turn_proofs[digest(record)]
         return self._say("turn", record)
 
     def turned(self, record, cosigns, entries=(), not_accepted=(), papers=None):
