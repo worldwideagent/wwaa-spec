@@ -127,6 +127,8 @@ A row of `capacity` has `provider`, `class`, `offered` and `used`: the units tha
 
 **LQO-015.** A row of `history` is an earlier cut under the same policy: `input_digest`, `result_digest`, `start`, `end`, `stock_area`, `work_low`, `buyers` and `delivered`. `result_digest` is the raw-bytes digest of `C(result)`, `stock_area` the sum of the three areas, and `buyers` the sorted labels of all buyers with a qualified sale in that cut. `delivered` adds up the units of these sales as `{"provider", "class", "units"}`, with each pair of provider and class once and only classes of the basket. Its work is the `work.high` of that cut, and `work_low` is not above it. Without such a sale, both arrays are empty. `last` is null or `{"input_digest", "result_digest", "end", "state", "streak"}` of the cut before this one.
 
+Every cut in `history` has positive length. Neither a cut in `history` nor `last` may end after the current `start`. Refuse such an input with `MALFORMED`. A gap before `start` is allowed and the rules for an incomplete history or a broken streak still apply.
+
 ## 5. Stocks
 
 **LQO-016.** When `balances` is available, a program checks the sum in every second `t` of the cut. A lot is active when `from <= t` and `to` is null or `t < to`. Let `n` be the number of active lots, `sum` their total and `supply` the last amount whose `at` is not after `t`. Rounding down loses less than one unit in each lot, so the books balance in that second when

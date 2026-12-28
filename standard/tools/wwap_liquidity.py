@@ -78,7 +78,8 @@ def check_input(policy, data):
     form(len(set(places)) == len(places), "capacity repeated")
     form(all(int(r["used"]) <= int(r["offered"]) for r in data["capacity"] or ()), "capacity used")
     spans = [(seconds(r["start"]), seconds(r["end"])) for r in data["history"]]
-    form(all(s < e for s, e in spans) and all(a[0] < c[0] for a, c in zip(spans, spans[1:])), "history order")
+    form(all(s < e <= start for s, e in spans) and all(a[0] < c[0] for a, c in zip(spans, spans[1:])), "history order")
+    form(data["last"] is None or seconds(data["last"]["end"]) <= start, "last cut")
     weights = {r["class"]: r["weight_ppm"] for r in policy["basket"]}
     form(all(d["class"] in weights for r in data["history"] for d in r["delivered"]), "delivered class")
     form(all(int(r["work_low"]) <= work_of(r["delivered"], weights) and bool(r["buyers"]) == bool(r["delivered"]) and ascending(r["buyers"]) and ascending([canonical(d) for d in r["delivered"]]) for r in data["history"]), "history rows")
