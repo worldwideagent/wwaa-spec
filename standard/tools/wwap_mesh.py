@@ -642,8 +642,10 @@ class Store:
             self.met = {}
             return
         refused = {n: x for n, x in self.listed.items() if self.refusal(lambda about: concerns(about, x["record"]), at)}
-        self.met = {n: x for n, x in {**self.met, **refused}.items() if now < seconds(x["record"].get("expires_at", FOR_GOOD)) and self.refusal(lambda about: concerns(about, x["record"]), at)}
-        self.listed = {n: x for n, x in self.listed.items() if n not in refused}
+        self.met = {n: x for n, x in self.met.items() if now < seconds(x["until"]) and self.refusal(lambda about: concerns(about, x, n), at)}
+        for name, x in refused.items():
+            del self.listed[name]
+            self._remember(name, x["record"], x["slot"], x["keys"])
 
     def _meet(self, name, record, place, revision, until, book):
         """MSH-066. What the node keeps of a refused record. Of the record itself it needs only type, issuer, slot and end."""
@@ -655,8 +657,14 @@ class Store:
             self.marks[place] = mark = {"revision": revision, "names": [], "until": until}
         if mark and name not in mark["names"]:
             mark["names"] = (mark["names"] + [name])[:2]
-        if not record.get("withdrawn") and (not mark or name in mark["names"]) and all(sum(k in x["keys"] for x in self.met.values()) < 1024 for k in names):
-            self.met[name] = {"record": record, "slot": place, "by": None, "position": 0, "keys": names}
+        if not mark or name in mark["names"]:
+            self._remember(name, record, place, names)
+
+    def _remember(self, name, record, place, keys):
+        """MSH-066. Keep just the mark for a withdrawal. Never keep the body of a refused record."""
+        if not record.get("withdrawn") and all(sum(k in x["keys"] for x in self.met.values()) < 1024 for k in keys):
+            self.met[name] = {"type": record["type"], "issuer": record.get("issuer"), "slot": place,
+                              "until": record.get("expires_at", FOR_GOOD), "keys": keys}
 
     def refusal(self, covered, at):
         """MSH-066 and MSH-070. covered tells whether a refusal about this object, listing or issuer is meant. Nothing, or the class and the lists of the refusal that counts."""
@@ -722,17 +730,21 @@ class Store:
         if name in self.listed or name in self.objects:
             return
         x = self.met.get(name)
-        reason = self.refusal(lambda about: concerns(about, x["record"]) if x else self._part(about, name), at)
+        reason = self.refusal(lambda about: concerns(about, x, name) if x else self._part(about, name), at)
         raise Refused("NOT_WANTED" if reason and reason["class"] != "child-abuse" else "NOT_HELD", "object")
 
     def report_finds(self, about, at):
         """What a report about this finds: whether the node holds it, the refusal that counts, and the issuers whose records it keeps out."""
         self.clear(at)
         within = lambda other: other == about or "issuer" in about and other == {"issuer": about["issuer"], "listing_id": None}
-        some = lambda held: [x["record"] for n, x in held.items() if about.get("object") == n or "issuer" in about and concerns(about, x["record"])]
-        holds = bool(some(self.listed)) or about.get("object") in self.objects | {f for f in self.files if set(self.files[f]) & self.objects}
-        reason = self.refusal(within, at) or (None if holds else next((self.refusal(lambda other: concerns(other, r), at) for r in some(self.met)), None))
-        return holds, reason, {about.get("issuer"), *(r["issuer"] for r in some(self.met))} - {None}
+        holds = any(about.get("object") == n or "issuer" in about and concerns(about, x["record"]) for n, x in self.listed.items())
+        holds |= about.get("object") in self.objects | {f for f in self.files if set(self.files[f]) & self.objects}
+        met = [(n, x) for n, x in self.met.items() if about.get("object") == n or "issuer" in about and concerns(about, x, n)]
+        reason = self.refusal(within, at)
+        if not reason and not holds and met:
+            name, x = met[0]
+            reason = self.refusal(lambda other: concerns(other, x, name), at)
+        return holds, reason, {about.get("issuer"), *(x["issuer"] for _, x in met)} - {None}
 
     def state_of(self, about, at, signer=None):
         """MSH-066 and MSH-067. The state for a new report about this: kept, refused or not-held. signer is an issuer that has shown who it is."""
@@ -786,8 +798,12 @@ class Store:
             sent.append(name)
         more = len(found) > len(shown)
         whole = "/0" if self.directory and question["types"] == ["wwap.listing"] else self.own  # MSH-041
-        gone = [x for x in self.met.values() if wanted is not None and any(inside(k, wanted) for k in x["keys"]) and x["record"]["type"] in (question["types"] or [x["record"]["type"]])]
-        reasons = [reason for reason in (self.refusal(lambda about: concerns(about, x["record"]), at) for x in gone) if reason["class"] != "child-abuse"]
+        reasons = []
+        for name, x in self.met.items():
+            if wanted is not None and any(inside(k, wanted) for k in x["keys"]) and (not question["types"] or x["type"] in question["types"]):
+                reason = self.refusal(lambda about: concerns(about, x, name), at)
+                if reason and reason["class"] != "child-abuse":
+                    reasons.append(reason)
         lists = [{"issuer": a, "listing_id": b} for a, b in sorted({pair for reason in reasons for pair in reason["lists"]})[:8]]
         said = {"extensions": {"left-out/1": {"count": str(len(reasons)), "lists": lists}}} if reasons else {}
         return {**said, "items": [{"name": name, "type": x["record"]["type"], "size": str(len(canonical(x["record"])))} for name, x in shown], "with": sent,
@@ -798,15 +814,16 @@ FOR_GOOD = "9999-12-31T23:59:59Z"
 PUBLIC = OF_IDENTITY + OF_ISSUER + ("wwap.held", "wwap.witness") + BOOKS
 
 
-def concerns(about, record):
-    """MSH-066. Whether a refusal about this covers the record."""
+def concerns(about, record, name=None):
+    """MSH-066. When given a name, use only the information kept about a refused record."""
+    place = slot(record) if name is None else record["slot"]
     if "object" in about:
-        return about["object"] == digest(record) or record["type"] == "wwap.held" and about["object"] in (record["of"]["name"], record["root"])
+        return about["object"] == (name or digest(record)) or record["type"] == "wwap.held" and about["object"] == place[3]
     if record.get("issuer") != about["issuer"]:
         return False
     if about["listing_id"] is None:
         return record["type"] in ("wwap.listing", "wwap.feed", "wwap.notice", "wwap.held")
-    return record["type"] == "wwap.listing" and record["listing_id"] == about["listing_id"]
+    return record["type"] == "wwap.listing" and place[2] == about["listing_id"]
 
 
 def covers(own, held_back, wanted):
