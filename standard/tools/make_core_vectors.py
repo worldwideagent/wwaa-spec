@@ -811,6 +811,7 @@ def exchange():
         "bank-open-by-provider": listing("2026-12-22T10:02:00Z", "provider-root", audience=bank, caller=them), "bank-open-by-source": listing("2026-12-22T10:02:00Z", "source-root", audience=bank, caller=author),
         "receipt": paid, "receipt-2": returned,
         "receipt-by-keeper-after-a-pause": bank_receipt(2, 0, 0, 2000000, set_apart, extensions={"charge-until/1": "2026-12-22T11:25:20Z"}, recorded_at="2026-12-22T10:21:01Z"),
+        "receipt-same-reservation": bank_receipt(1, 0, 0, 2000000, receipt_id=ident("other receipt")),
         "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": bank_receipt(2, 1700000, 0, 0, set_apart, answer_digest=core.digest(lower), payees=[dict(p, amount=x) for p, x in zip(offer["terms"]["payees"], ("1700000", "0"))]),
         "acceptance-root": accept("caller-root"), "acceptance-asker": accept("caller-asker"), "acceptance-timed": accept("caller-timed"), "acceptance-self-made": accept("caller-self"),
         "acceptance-thief": accept("caller-thief"), "acceptance-stranger": accept("source-root"), "acceptance-two-keys": accept(["caller-agent", "caller-root"]),
@@ -855,6 +856,7 @@ def exchange():
         "lookup-90-days-less": look("2027-03-22T10:01:59Z"), "lookup-90-days": look("2027-03-22T10:02:00Z"), "lookup-90-days-more": look("2027-03-22T10:02:01Z"),
         "close": shut("2026-12-22T10:01:30Z"), "close-other-digest": shut("2026-12-22T10:01:30Z", acceptance_digest=core.digest(quote)),
         "answer-by-source": answer_to(signer="source-root", issuer=author), "answer-to-source": answer_to(audience=author), "answer-to-another-acceptance": answer_to(generous),
+        "operation-same-state": operation("ready", 2, operation_id=ident("other operation"), **done),
         "operation-first": operation("accepted", 1, recorded_at="2026-12-22T10:00:30Z"), "operation-accepted": operation("accepted", 1), "operation-ready": operation("ready", 2, **done), "operation-failed": operation("failed", 2, receipt_digest=core.digest(nothing), code="NOT_DELIVERED_IN_TIME"),
         "operation-refused": operation("refused", 1, code="CLOSED_BY_CALLER"), "operation-refused-by-source": operation("refused", 1, signer="source-root", issuer=author),
         "operation-refused-other": operation("refused", 1, taken=generous), "operation-ready-no-answer": operation("ready", 2, receipt_digest=core.digest(paid)),
@@ -1084,6 +1086,7 @@ def exchange():
           "Each step starts from the state that the steps before it left. The signatures were checked before this step, and delegation is null for a signature with an identity key. "
           "state is the one that a signed record of the provider would give at this instant. store and finish are steps of the provider itself, and an error there means that it must not take this step. "
           "operations after a pause, a loss or a rebuild is the number of operations that the provider holds. "
+          "On finish, stored lists the exact records that the provider issued. To sign an operation, answer or receipt again, compare its digest with the stored one of that type for this acceptance. Return that digest on a match and BINDING_MISMATCH otherwise. "
           "other has the rows for everything else that the provider holds for the caller, and payments the payments of the caller that it booked. Their digests stand for records that are not shown. "
           "algorithms names the digest algorithms that the provider implements, and is left out when it is shake256-512 alone.", [
         run("accept-then-lookup", ["WIR-033", "WIR-038"], done, finish("ready"), find("lookup-10:01", is_("ready"))),
@@ -1138,7 +1141,9 @@ def exchange():
         run("list-since-shows-a-booked-payment", ["WIR-055"], done, asked("open-10:02", shown(one_row, balance=8000000)), asked("open-since-ten", shown(one_row, balance=8000000, other=[{"type": "wwap.payment", "digest": booked[0]["digest"], "open": money(0)}])), payments=booked),
         run("sign-an-expired-quote-again", ["WIR-029"], step("sign_again", {"digest": core.digest(quote)}, "2026-12-22T10:10:04Z", record="quote"), step("sign_again", refused("QUOTE_EXPIRED"), "2026-12-22T10:10:05Z", record="quote")),
         run("sign-a-quote-again", ["WIR-029"], step("sign_again", {"digest": core.digest(quote)}, noon, record="quote")), run("sign-an-unknown-quote-again", ["WIR-029"], step("sign_again", bad, noon, record="quote-2")),
-        run("sign-stored-records-again", ["WIR-038"], done, finish("ready"), *(step("sign_again", {"digest": core.digest(records[name])}, "2027-03-22T10:02:00Z", record=name) for name in ("operation-ready", "answer", "receipt")),
+        run("sign-stored-records-again", ["WIR-038"], done, finish("ready", at=day("10:01:02"), stored=["operation-ready", "answer", "receipt"]),
+            step("sign_again", bad, "2027-03-22T10:02:00Z", record="operation-same-state"),
+            *(step("sign_again", {"digest": core.digest(records[name])}, "2027-03-22T10:02:00Z", record=name) for name in ("operation-ready", "answer", "receipt")),
             step("sign_again", bad, "2027-03-22T10:02:00Z", record="operation-accepted")),
         run("sign-a-record-of-another-operation-again", ["WIR-038"], done, step("sign_again", bad, noon, record="operation-refused-other")),
         run("undecided-acceptance-with-another-signature", ["WIR-038"], find("lookup-10:01", missing), take("acceptance-root", is_("accepted"), noon, None), take("acceptance", is_("accepted"), noon)),
@@ -1217,6 +1222,7 @@ def exchange():
     on = lambda name, item: {**item, "copy": name}
     write("record-keepers", "What a record keeper that is not the provider decides. In a close, acceptance only names the operation. The delivery time is counted from the end of the acceptance. "
           "charged, still_chargeable and payees are those of the current receipt. When no amount was ever set aside there is no receipt, so they are null and empty. "
+          "On reserve, stored lists the exact receipt that the record keeper issued. To sign a receipt again, compare its digest with the stored one for this acceptance. Return that digest on a match and BINDING_MISMATCH otherwise. "
           "charge_until is the value of charge-until/1 in this receipt after a pause. balance is what the caller of the first quote has there. "
           "operations after a pause is the number of operations that it holds. For the quote of an order these cases show only how the price is set aside, because WWAP Trade decides the rest.", [
         apart("quote-names-another-record-keeper", ["WIR-041"], for_("reserve", bad), by=them), apart("reserve-then-charge", ["WIR-033", "WIR-034"], reserve, charge),
@@ -1279,7 +1285,9 @@ def exchange():
         apart("lookup-by-a-payee-of-an-order", ["WIR-038"], table, looks("bank-lookup-of-table-by-source", set_aside, day("10:03:00"), "acceptance-table"), **tables),
         apart("lookup-by-the-arbiter-of-an-order", ["WIR-038"], table, looks("bank-lookup-of-table-by-arbiter", set_aside, day("10:03:00"), "acceptance-table"), **tables),
         apart("lookup-by-the-person-who-states-an-event", ["WIR-038"], for_("reserve", set_aside, to="acceptance-table-seen", order="table-seen"), looks("bank-lookup-of-table-by-witness", set_aside, day("10:03:00"), "acceptance-table-seen"), quotes=["quote-table-seen"]),
-        apart("sign-a-receipt-again", ["WIR-038"], reserve, step("sign_again", {"digest": core.digest(records["receipt-by-keeper"])}, "2027-03-22T10:02:00Z", record="receipt-by-keeper"),
+        apart("sign-a-receipt-again", ["WIR-038"], for_("reserve", set_aside, day("10:01:01"), stored=["receipt-by-keeper"]),
+              step("sign_again", bad, "2027-03-22T10:02:00Z", record="receipt-same-reservation"),
+              step("sign_again", {"digest": core.digest(records["receipt-by-keeper"])}, "2027-03-22T10:02:00Z", record="receipt-by-keeper"),
               step("sign_again", bad, "2027-03-22T10:02:00Z", record="answer-kept-apart")),
         apart("lookup-with-other-digest", ["WIR-038"], reserve, looks("bank-lookup-other-digest", missing)),
         apart("list-for-the-caller", ["WIR-055"], by_agent, asked("bank-open", shown(ours, balance=3000000)), **account), apart("list-for-the-provider", ["WIR-055"], by_agent, asked("bank-open-by-provider", shown(ours)), **account),

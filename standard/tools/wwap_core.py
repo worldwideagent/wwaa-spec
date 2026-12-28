@@ -831,13 +831,32 @@ class Books:
         if self.balance is not None:
             self.balance += found["still"] - charged
         found.update(charged=charged, still=0, last=instant(at))
+        found.pop("issued", None)  # a previous receipt no longer describes this decision
+
+    def _issued(self, quote, acceptance, stored, state):
+        """The exercises name the records actually issued at a decision when a later step needs their digests."""
+        issued = {}
+        for record in stored:
+            kind = record["type"]
+            if kind not in ("wwap.operation", "wwap.answer", "wwap.receipt") or kind in issued or record["issuer"] != self.identity:
+                raise Refused("BINDING_MISMATCH", "unexpected stored record")
+            check_reply(quote, acceptance, check_record(record, kind))
+            if record.get("state", state) != state:
+                raise Refused("BINDING_MISMATCH", "stored operation state")
+            issued[kind] = digest(record)
+        for record in stored:
+            for name in ("answer", "receipt"):
+                if name + "_digest" in record and record[name + "_digest"] != issued.get("wwap." + name):
+                    raise Refused("BINDING_MISMATCH", "stored records disagree")
+        return issued
 
     def sign_again(self, record, at):
         """WIR-038: a stored operation, answer or receipt of this party gets a new signature after a change of keys, however old it is. Its digest stays."""
-        found = next((o for o in self.operations.values() if o["acceptance_digest"] == record["acceptance_digest"]), None)
-        if found is None or record["issuer"] != self.identity or record.get("state", found["state"]) != found["state"]:
+        found = next((o for o in self.operations.values() if o["acceptance_digest"] == record.get("acceptance_digest")), None)
+        original = found and found.get("issued", {}).get(record["type"])
+        if not original or digest(record) != original:
             raise Refused("BINDING_MISMATCH", "not a stored record of this party")
-        return digest(record)
+        return original
 
     def open_operations(self, record, at, room=1024, evidence=()):
         """WIR-055: the lists for the identity that asks, with at most room rows in both together."""
@@ -1059,15 +1078,18 @@ class Provider(Books):
     def _signs(self, found, receipt):
         """The provider keeps the payment record itself and signs this revision of the receipt."""
         if receipt is not None:
+            found.pop("issued", None)
             found.update(receipt=digest(receipt), revision=int(receipt["revision"]))
 
-    def finish(self, operation_key, state, at, answer=None, receipt=None, newest=None):
+    def finish(self, operation_key, state, at, answer=None, receipt=None, newest=None, stored=()):
         found = self._by_key(operation_key, at)
         if state not in {"accepted": ("ready", "failed", "unknown"), "unknown": ("ready", "failed")}.get(found["state"], ()):
             raise Refused("BINDING_MISMATCH", "state change")
         self._new(found, at, newest)
+        issued = self._issued(self.quotes[found["quote"]], found["acceptance"], stored, state) if stored else {}
         self._end(found, state, at, answer)
         self._signs(found, receipt)
+        found["issued"] = issued
         return state
 
     def refund(self, operation_key, amount, at, receipt=None, newest=None):
@@ -1194,7 +1216,7 @@ class RecordKeeper(Books):
         moved = {"charge_until": found["due"].strftime("%Y-%m-%dT%H:%M:%SZ")} if found["still"] and found.get("moved") else {}
         return {"state": found["state"], "charged": money(found["charged"]), "still_chargeable": money(found["still"]), "payees": [str(x) for x in found.get("payees", ())], **moved}
 
-    def reserve(self, acceptance, at, delegation=None, order=None):
+    def reserve(self, acceptance, at, delegation=None, order=None, stored=()):
         """Set the price aside for the provider. The provider can begin when it holds this receipt."""
         self._works()
         found = self.operations.get(self._scope(acceptance))
@@ -1216,7 +1238,10 @@ class RecordKeeper(Books):
         if any(o["quote"] == kept and o["state"] != "refused" for o in self.operations.values()):
             raise Refused("OPERATION_KEY_CONFLICT", "the quote was already accepted")
         check_acceptance(quote, acceptance, at, delegation)
-        self._enter(scope, acceptance, at, delegation, order=order, payees=[0] * len(quote["terms"]["payees"]),
+        issued = self._issued(quote, acceptance, stored, "accepted")
+        if stored and (set(issued) != {"wwap.receipt"} or stored[0]["still_chargeable"] != quote["price"]):
+            raise Refused("BINDING_MISMATCH", "not the receipt for this reservation")
+        self._enter(scope, acceptance, at, delegation, order=order, issued=issued, payees=[0] * len(quote["terms"]["payees"]),
                     due=instant(acceptance["expires_at"]) + datetime.timedelta(seconds=quote["terms"]["deliver_within_seconds"]))
 
     def charge(self, acceptance, at, answer=None):
