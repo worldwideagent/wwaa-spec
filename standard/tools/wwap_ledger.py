@@ -2070,11 +2070,25 @@ def amount_to_move(price, free, opens_with):
 # LDG-031 to LDG-037: with the other documents
 def check_book_quote(quote, record, understood=()):
     """LDG-031: what a caller checks in a quote that is paid from a book. record is the present book record that it accepts. understood has the other critical extensions that the caller knows, such as order/1."""
-    core.check_record(quote, "wwap.quote", (*ALWAYS_CRITICAL, *understood))
+    core.check_record(quote, "wwap.quote", (*core.EXTENSIONS, "book/1", *understood))
+    if quote["rail"] not in core.NAMES["rails"]:
+        raise Refused("UNSUPPORTED_CRITICAL", "unknown rail")
+    _fit((quote["rail"], "clearing"), (quote["record_keeper"] in (quote["caller"], quote["issuer"]), False))
     paid_from = quote.get("extensions", {}).get("book/1")
     if paid_from is None or "book/1" not in quote.get("critical_extensions", ()) or not core.fits(paid_from, "book/1"):
         raise Refused("MALFORMED", "book/1")
     _fit((paid_from, {"book": record["book"] or digest(record), "term_record": digest(record), "fee": "0"}), (quote["record_keeper"] in record["writers"], True))
+
+
+def check_purchase(request, quote, acceptance, record, at, assets):
+    """LDG-031 and LDG-064, after verifying signatures and the current book head. No funds move here."""
+    core.check_record(request, "wwap.request")
+    check_book_quote(quote, record)
+    core.check_quote(request, quote, at, assets)
+    core.check_record(acceptance, "wwap.acceptance", (*core.EXTENSIONS, "book/1"))
+    if "book/1" in acceptance.get("extensions", {}):
+        raise Refused("MALFORMED", "the acceptance refers to the book through the quote")
+    core.check_acceptance(quote, acceptance, at)
 
 
 def proven_result(quote, record, certificate, proven):

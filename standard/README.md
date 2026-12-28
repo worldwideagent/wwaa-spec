@@ -11,12 +11,12 @@ These documents define how agents of different owners find each other, make agre
 | [WWAP Ledger](ledger.md) | Records of money with one history: several members, checkpoints, rebuilding, a change of writer and transfers between ledgers | Core. Transfers also need Mesh, and payments out also Trade |
 | [WWAP Mesh](mesh.md) | Finding nodes without a central directory, repair after losses, copies of public records and carried bundles | Core |
 
-**Unfinished draft of 24 December 2026, on a branch of its own.** It is public so that others can read it, criticize it and check programs against it. Bytes and rules will still change, so nobody should store records of value in these formats.
+**Unfinished draft of 28 December 2026, on a branch of its own.** It is public so that others can read it, criticize it and check programs against it. Bytes and rules will still change, so nobody should store records of value in these formats.
 
-- The corrections that were collected until 24 December 2026 are in here. More are known: Core does not have the way to pay with a ledger yet that LDG-063 and LDG-064 use, and the numbers for new searches in Mesh are still being measured.
+- A purchase from a book uses `clearing` with `book/1`. See [Ledger section 12](ledger.md#12-a-record-keeper-that-uses-a-book) and the [linked examples](vectors/ledger/quotes.json). The numbers for new searches in Mesh are still being measured.
 - A seventh document, WWAP Seal, for private content, is not ready. Links to `seal.md` lead nowhere until then.
 - Ledger now has a rule for a ledger that lost too many members at once (LDG-059 to LDG-061). Its numbers come from simulations, not from operation. A second simulation found that the rule for replacing silent members needs one more limit against dishonest members, which is not in here yet.
-- The reference in `tools/` agrees on 5,085 cases and skips two optional ML-DSA cases. The same project made both the vectors and the reference. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
+- Run `python3 standard/check.py` from the repository root for the current counts. The reference in `tools/` reports unsupported cases separately. The same project made both the vectors and the reference. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
 - No version is final, and nobody has certified an implementation.
 
 ## Start here

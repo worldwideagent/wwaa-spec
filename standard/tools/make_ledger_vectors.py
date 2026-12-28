@@ -11,7 +11,7 @@ import json
 import os
 
 from slh_dsa import SLHDSA
-from wwap_core import HERE, SCHEMA, SCHEMAS, b64, canonical, digest, instant, key_id, raw_digest, signed_bytes, unb64
+from wwap_core import HERE, SCHEMAS, b64, canonical, digest, instant, key_id, raw_digest, signed_bytes, unb64
 
 OUT = os.path.join(HERE, "vectors", "ledger")
 SIGNED = {"signatures": [{"suite": "urn:example:form-only/1", "key_id": "k" + "0" * 32, "value": "AAAA"}]}
@@ -2782,33 +2782,49 @@ def key_limits():
 
 
 def quotes():
-    fill = {"version": 1, "issuer": MAKER, "caller": BUYER, "record_keeper": A, "issued_at": at(9), "expires_at": at(12), "price": {**EUR, "amount": "1200"}, "payees": [{"identity": MAKER, "role": "provider", "amount": "1200"}],
-            "selected_profiles": ["wwap:record-keeper/1"]}
-    made = {"digest": name("example"), "identifier": "example-1", "counter": "5", "instant": at(10), "name": "example", "names": ["example"], "asset_id": "fiat:EUR"}
-
-    def make(schema, member):
-        """The smallest value that a schema rule allows. It shows the form only."""
-        if member in fill:
-            return fill[member]
-        if "$ref" in schema:
-            kind = schema["$ref"].split("/")[-1]
-            return made[kind] if kind in made else make(SCHEMA[kind], member)
-        if "const" in schema or "enum" in schema:
-            return schema["const"] if "const" in schema else schema["enum"][0]
-        if "anyOf" in schema:
-            return make(schema["anyOf"][0], member)
-        if schema["type"] == "object":
-            return {k: make(v, k) for k, v in schema["properties"].items() if k in schema["required"]}
-        if schema["type"] == "array":
-            return [make(schema["items"], member) for _ in range(max(1, schema["minItems"]))]
-        return 86400 if member == "retain_seconds" else {"boolean": True, "integer": schema.get("minimum", 1)}.get(schema["type"], "text")
-    quote = {**make(SCHEMA["wwap.quote"], "quote"), "extensions": {"book/1": {"book": BOOK, "term_record": BOOK, "fee": "0"}}, "critical_extensions": ["book/1"], **SIGNED}
+    payment = [{"rail": "clearing", "record_keeper": writer} for writer in (A, B)]
+    request = {"type": "wwap.request", "version": 1, "request_id": "question-1", "caller": BUYER, "audience": MAKER, "service_id": "echo",
+               "input": {"media_type": "text/plain", "size": "5", "digest": raw_digest(b"ready")}, "usage": ["read"], "payment": payment,
+               "required_profiles": ["wwap:provider/1"], "optional_profiles": [], "issued_at": at(9), "expires_at": at(9, 10), **SIGNED}
+    terms = {"rights": ["read"], "deliver_within_seconds": 30, "retain_seconds": 86400, "refund": "charge-on-ready", "documents": [],
+             "payees": [{"identity": MAKER, "role": "provider", "amount": "1200"}]}
+    quote = {"type": "wwap.quote", "version": 1, "quote_id": "quote-1", "issuer": MAKER, "caller": BUYER, "request_digest": digest(request),
+             "service_id": "echo", "terms": terms, "price": {**EUR, "amount": "1200"}, **payment[0], "selected_profiles": ["wwap:provider/1"],
+             "issued_at": at(9), "expires_at": at(13), "extensions": {"book/1": {"book": BOOK, "term_record": BOOK, "fee": "0"}}, "critical_extensions": ["book/1"], **SIGNED}
     named = lambda **k: {**quote, **k}
     cases = [case(what, [31], expect, quote=named(**change), book_record="first") for what, change, expect in (
         ("paid-from-a-book", {}, OK), ("kept-by-another-writer", {"record_keeper": B}, OK), ("keeper-is-no-writer", {"record_keeper": C}, WRONG),
         ("another-term", {"extensions": {"book/1": {"book": BOOK, "term_record": name("x"), "fee": "0"}}}, WRONG), ("with-a-fee", {"extensions": {"book/1": {"book": BOOK, "term_record": BOOK, "fee": "1"}}}, WRONG), ("not-critical", {"critical_extensions": []}, FORM), ("extension-without-a-term", {"extensions": {"book/1": {"book": BOOK}}}, FORM))]
     second = next_term(DAY[:3])[0]
-    cases.append(case("paid-from-a-book-in-its-second-term", [31], OK, quote=named(extensions={"book/1": {"book": BOOK, "term_record": digest(second), "fee": "0"}}), book_record="second"))
+    # The change of term is entered at noon. A fresh request and quote follow it.
+    again = dict(request, request_id="question-2", issued_at=at(12, 2), expires_at=at(12, 12))
+    renewed = named(quote_id="quote-2", issued_at=at(12, 3), request_digest=digest(again),
+                    extensions={"book/1": {"book": BOOK, "term_record": digest(second), "fee": "0"}})
+    cases.append(case("paid-from-a-book-in-its-second-term", [31], OK, quote=renewed, book_record="second"))
+
+    def purchase(what, expect, offer=quote, *, asks=request, current="first", when=at(10), **changes):
+        acceptance = {"type": "wwap.acceptance", "version": 1, "operation_key": "purchase-1", "caller": BUYER, "audience": MAKER,
+                      "quote_digest": digest(offer), "max_total": offer["price"], "issued_at": when, "expires_at": at(13), **SIGNED, **changes}
+        cases.append(case(what, [31, 64], expect, request=asks, quote=offer, acceptance=acceptance, assets=[EUR], book_record=current, at=when))
+
+    purchase("a-core-purchase-from-a-book", OK)
+    purchase("the-book-does-not-define-a-new-rail", refused("UNSUPPORTED_CRITICAL"), named(rail="example"))
+    purchase("another-offered-writer", OK, named(record_keeper=B))
+    purchase("the-provider-cannot-keep-a-book-payment", WRONG, named(rail="prepaid", record_keeper=MAKER))
+    purchase("a-book-payment-cannot-use-test-credit", WRONG, named(rail="test-credit"))
+    only_b = dict(request, payment=payment[1:])
+    purchase("a-writer-not-in-the-request", WRONG, named(request_digest=digest(only_b)), asks=only_b)
+    purchase("a-changed-request-for-the-same-book", WRONG, asks=dict(request, request_id="different"))
+    purchase("the-term-changed-before-acceptance", WRONG, current="second", when=at(12, 5))
+    purchase("a-fresh-quote-in-the-next-term", OK, renewed, asks=again, current="second", when=at(12, 5))
+    purchase("the-acceptance-binds-the-term-through-the-quote", WRONG, renewed, asks=again,
+             current="second", when=at(12, 5), quote_digest=digest(quote))
+    purchase("do-not-repeat-the-book-on-the-acceptance", FORM, extensions=quote["extensions"], critical_extensions=["book/1"])
+    purchase("the-acceptance-ended-first", refused("NOT_CURRENT"), issued_at=at(9, 30), expires_at=at(10))
+    purchase("one-second-before-the-quote-expires", OK, when=at(12, 59, 59))
+    purchase("the-money-arrived-as-the-quote-expired", refused("QUOTE_EXPIRED"), when=at(13), issued_at=at(12, 59, 59))
+    purchase("the-acceptance-offers-one-less", refused("LIMIT_TOO_LOW"), max_total={**EUR, "amount": "1199"})
+
     with_order = named(extensions={**quote["extensions"], "order/1": {"order_digest": name("order")}}, critical_extensions=["book/1", "order/1"])
     cases += [case("order-paid-from-a-book", [31], OK, quote=with_order, book_record="first", understood=["order/1"]), case("order-that-the-caller-does-not-understand", [31], refused("UNSUPPORTED_CRITICAL"), quote=with_order, book_record="first")]
     proof, elsewhere = certificate(DAY[:2], R1, (1,), at(10, 1)), {"extensions": {"book/1": {"book": name("x"), "term_record": name("x"), "fee": "0"}}}
@@ -2824,7 +2840,7 @@ def quotes():
     for what, change, expect in (("whole-reply-with-its-proof", {}, {"positions": ["1"]}), ("whole-reply-without-its-proof", {"with": []}, MISSING), ("whole-reply-with-another-receipt", {"receipt": {**RECEIPT, "receipt_id": "r2"}}, WRONG)):
         cases.append(case(what, [32], expect, quote=quote, body={**body, **change}))
     write("quotes", "A quote that is paid from a book, other orders for a book, and the statements of the book about it. book_record is the present book record that the caller accepts. In the cases with a certificate or a whole reply body, expect has the position of the entry that proves each record without signatures. "
-          "The other members of the quote and of the receipt show the form only. understood has the critical extensions of other documents that the caller knows.", cases, {"first": FIRST, "second": second})
+          "With a request, check the quote and the acceptance under Core and LDG-031 at the given time, after signature and head verification. assets is the list from the manifest. The input is the five bytes of ready. Without a request, check just the named Ledger rule. Signatures are placeholders. understood lists other critical extensions the caller knows.", cases, {"first": FIRST, "second": second})
 
 
 def ways():
