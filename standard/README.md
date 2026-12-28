@@ -15,7 +15,7 @@ These documents define how agents of different owners find each other, make agre
 
 - A purchase from a book uses `clearing` with `book/1`. See [Ledger section 12](ledger.md#12-a-record-keeper-that-uses-a-book) and the [linked examples](vectors/ledger/quotes.json). The numbers for new searches in Mesh are still being measured.
 - A seventh document, WWAP Seal, for private content, is not ready. Links to `seal.md` lead nowhere until then.
-- Ledger now has a rule for a ledger that lost too many members at once (LDG-059 to LDG-061). Its numbers come from simulations, not from operation. A second simulation found that the rule for replacing silent members needs one more limit against dishonest members, which is not in here yet.
+- Ledger covers the loss of several members (LDG-059 to LDG-061). Its recommended waits come from simulations. LDG-059 measures each member’s silence against the term’s fixed wait. In a simulation of a different rule, shortening the wait as more members fell silent let brief absences force early replacements. That proposal remains open.
 - Run `python3 standard/check.py` from the repository root for the current counts. The reference in `tools/` reports unsupported cases separately. The same project made both the vectors and the reference. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
 - No version is final, and nobody has certified an implementation.
 

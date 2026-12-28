@@ -1460,6 +1460,10 @@ def member_changes():
                           **({"working": [digest(record), *map(digest, agreed)]} if keys == "working" else {})))
     everyone = lambda record_standby, *members: sorted({*members, *record_standby} - {A})
     swap("silent-member-replaced-with-working-keys", OK, "d gives its place to the first standby member. The other standby members need not agree again.")
+    already = {**spare, "writers": [A, D, B, RESERVE[0]]}
+    overlap = dict(old=already, book=digest(already), previous=digest(already))
+    swap("standby-already-a-writer", OK, "After taking d's place the promoted writer occurs twice. Keep the first place.", writers=[A, RESERVE[0], B], **overlap)
+    swap("keep-the-later-place-of-the-promoted-writer", NOT_YOU, "Moving b ahead of the promoted writer needs identity keys.", writers=[A, B, RESERVE[0]], **overlap)
     swap("light-replacement-without-the-promoted-member", NOT_YOU, who=[B, C])
     swap("light-replacement-by-two-of-four", NOT_YOU, "A light change still needs the quorum of the present members.", who=[B, RESERVE[0]])
     five = book_record(standby=RESERVE, standby_quorum=4, replace_seconds=604800, rescue_seconds=259200, members=sorted([A, B, C, D, NEW]), writers=[A, B, C], nonce="five")
@@ -1726,6 +1730,7 @@ def replacements():
     due("two-others-are-due", [C, D], [C, D])
     add("silent-for-less-than-replace-seconds", None, True, [day(1), day(2)], day(9, 7, 59, 59))
     add("silent-for-replace-seconds", RESERVE[0], True, [day(1), day(2)], day(9))
+    add("a-newer-turn-arrived-first", None, True, [day(3), day(1), day(2)], day(9), "Count from the latest qualifying instant even when evidence arrived out of order. Six days are too few.")
     add("first-standby-member-is-not-ready", RESERVE[1], True, [day(1), day(2)], day(9), "The order of the answers does not count, only the order in the list.", ready=[RESERVE[2], RESERVE[1]])
     add("no-standby-member-is-ready", None, True, [day(1), day(2)], day(9), ready=[])
     add("never-made-a-statement", RESERVE[0], True, [day(1)], day(8), "The time runs from the book record that brought it into members.")
@@ -1734,6 +1739,7 @@ def replacements():
     after = "spare-2"
     add("the-one-promoted-last-has-said-nothing", None, True, [day(1), day(2)], day(9, 9), "One member was replaced an hour ago. The next one has to wait.", record=after, promoted=False, ready=RESERVE[1:])
     add("the-one-promoted-last-has-confirmed", RESERVE[1], True, [day(1), day(2)], day(9, 9), "The silence of the second member did not begin again with the new term.", record=after, promoted=True, ready=RESERVE[1:])
+    add("a-second-member-silent-one-second-before-the-wait-ends", None, True, [day(1), day(2)], day(16, 7, 59, 59), "Another member has been silent for longer than a week. The member promoted last still has one second to confirm.", record=after, promoted=False, ready=RESERVE[1:])
     add("the-one-promoted-last-is-silent-too", RESERVE[1], True, [day(9)], day(16), "Its own silence counts from the book record that brought it in, and the wait ends at the same instant.", record=after, promoted=False, ready=RESERVE[1:])
 
     def agree(what, expect, note=None, change=None, heard=(day(1), day(2)), when=day(9), asked=day(9, 7, 50), answered=False, **k):
@@ -1741,6 +1747,7 @@ def replacements():
     YES_, second = {"agrees": True}, sorted([A, B, *RESERVE[:2]])
     agree("present-member-agrees", YES_)
     agree("present-member-heard-it-yesterday", NOT_YOU, "The writer left the statements of this member out. It sent them to the others itself.", heard=[day(1), day(8)])
+    agree("a-turn-before-consent", NOT_YOU, "A new turn counts even after the full wait for a reply.", heard=[day(1), day(2), day(9, 7, 59)])
     agree("member-answers", NOT_YOU, answered=True)
     agree("member-was-not-asked", NOT_YOU, asked=None)
     agree("member-can-still-answer", NOT_YOU, "silent_seconds is 600.", asked=day(9, 7, 50, 1))
