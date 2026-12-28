@@ -809,6 +809,35 @@ def members():
     both = begin + [look("c2", at(10, 1), ["e1"], SEEN), show("c2", (A, C, D), YES)]
     add("two-steps", [10, 12, 40], both + [cover("c2", 2), look("c3", at(11, 1), ["e2"], SEEN)])
     add("what-did-not-fit-comes-in-another-copy", [10, 36], [{**look("c2", at(10, 1), ["e0", "e1"], MISSING), "papers": ["from-bank"]}, {**look("c2", at(10, 1), [], SEEN), "papers": ["order"]}], "The first message had no room for the order. The member keeps what came with it.")
+    add("order-arrives-before-checkpoint-entries", [10, 36], [
+        {**look("c2", at(10, 1), [], MISSING), "papers": ["order"]},
+        {**look("c2", at(10, 1), ["e0", "e1"], SEEN), "papers": ["from-bank"]}],
+        "The copy with the order arrived first. Together the two copies suffice.")
+    add("order-arrives-before-turn-entries", [16, 36], [{**begin[0], "papers": ["from-bank"]}, *begin[1:],
+        ask("t1", at(10, 20), MISSING, proof=shown("c2"), papers=["order"]),
+        ask("t1", at(10, 20), TURN, ["e1"], proof=shown("c2"), papers=[])],
+        "The member keeps the order even when it still lacks the entry of the start.")
+    elsewhere = {**FROM_BANK, "book": digest(book_record(nonce="other-book"))}
+    add("conflicting-witness-record-before-the-entry", [10, 12, 36, 53], [
+        {**look("c1", at(9, 1), [], MISSING), "papers": [elsewhere]},
+        {**look("c1", at(9, 1), ["e0"], NOT_YOU), "papers": ["from-bank"]},
+        cover("c1", 0),
+        {**look("c1", at(9, 1), ["e0"], SEEN), "papers": []}],
+        "The same witness named two books for one payment. A member refuses a new entry on that evidence. Once covered, it must check and keep the entry.")
+    waiting = {**E0, "postings": postings((BUYER, "held", 5000), ("reversible", "held", -5000))}
+    held = head([waiting], [balance(BUYER, "held", 5000), balance("reversible", "held", -5000), name_row(BANK, 0)], at(9, 1))
+    add("covered-payment-waits-without-a-local-return", [10, 12, 54], [
+        look(held, at(9, 1), [waiting], NOT_YOU), cover(held, 0), look(held, at(9, 1), [waiting], SEEN)],
+        "The member has not heard of a return. Once the entry is covered, this cannot rule out that another member knew of one.")
+    add("covered-payment-needs-its-record", [10, 12, 54], [
+        cover("c1", 0), {**look("c1", at(9, 1), ["e0"], MISSING), "papers": []},
+        {**look("c1", at(9, 1), [], SEEN), "papers": ["from-bank"]}],
+        "Even a covered entry needs its payment record before a member can check the amount.")
+    extra = {**E0, "postings": postings((BUYER, "free", 5001), ("own", "free", -5001))}
+    too_much = head([extra], [balance(BUYER, "free", 5001), balance("own", "free", -5001), name_row(BANK, 0)], at(9, 1))
+    add("covered-payment-keeps-its-amount", [10, 12, 54], [
+        cover(too_much, 0), look(too_much, at(9, 1), [extra], NOT_YOU)],
+        "The checkpoint agrees with the entry but the witness stated 5,000. Coverage cannot justify the extra unit.")
     add("same-message-again", [10, 36, 40], both + [look("c2", at(10, 1), ["e1"], SEEN), show("c2", (A, C, D), YES)])
     add("too-few-have-seen-it", [40], begin + [look("c2", at(10, 1), ["e1"], SEEN), show("c2", (A, C), MISSING), show("c2", (A, C, STRANGER), MISSING), show("c2", (A, B, C), YES)])
     add("shown-without-checking", [40], begin + [show("c2", (A, B, D), MISSING)])
