@@ -46,6 +46,17 @@ def _fit(*pairs):
         raise Refused("BINDING_MISMATCH", "members do not fit each other")
 
 
+def _result_type(result):
+    """WIR-003 also applies to a book's unsigned statements."""
+    kind, version = result.get("type"), result.get("version")
+    if not isinstance(kind, str) or not kind or type(version) is not int or not 1 <= version <= 65535:
+        raise Refused("MALFORMED", "result type or version")
+    rule = core.RECORDS.get((kind, version))
+    if not rule or rule["signer"] is None:
+        raise Refused("UNSUPPORTED_RECORD", "result type or version")
+    return rule
+
+
 def check_form(record, expected):
     """What one record shows alone. The two types without signatures have their own path."""
     kind = (record.get("type"), record.get("version"))
@@ -55,7 +66,8 @@ def check_form(record, expected):
         if not core.fits(record, expected):
             raise Refused("MALFORMED", "schema")
     else:
-        core.check_record(record, expected, ALWAYS_CRITICAL)
+        known = (*ALWAYS_CRITICAL, "outside/1") if expected == "wwap.checkpoint" else ALWAYS_CRITICAL
+        core.check_record(record, expected, known)
     if expected == "wwap.book":
         if record["ledger_version"] != VERSION:
             raise Refused("UNSUPPORTED_RECORD", "the book follows another version of ledger.md")
@@ -83,8 +95,10 @@ def check_form(record, expected):
             _sorted(record[member], key)
         for link in (record["from"], record["to"]):
             _sorted(link and link["open"] or (), int)
-        if any("signatures" in result for result in record["results"]):
-            raise Refused("MALFORMED", "a result has no signatures")
+        for result in record["results"]:
+            _result_type(result)
+            if "signatures" in result:
+                raise Refused("MALFORMED", "a result has no signatures")
     if expected == "wwap.cosign":
         _fit((record["ready_from"] is None, record["statement"] != "ready"))
     if expected == "wwap.turn" and int(record["epoch"]) > (instant(record["issued_at"]) - START_OF_TIME).total_seconds():
@@ -93,7 +107,7 @@ def check_form(record, expected):
         raise Refused("MALFORMED", "no amount")
     if expected == "wwap.checkpoint" and "outside/1" in record.get("extensions", {}):
         shown = record["extensions"]["outside/1"]
-        if not core.fits(shown, "outside/1"):
+        if "outside/1" in record.get("critical_extensions", ()) or not core.fits(shown, "outside/1"):
             raise Refused("MALFORMED", "outside/1")
         _sorted(shown, lambda x: (x["asset_id"], x["exponent"]))
     if expected == "wwap.transfer":
@@ -2095,25 +2109,56 @@ def check_purchase(request, quote, acceptance, record, at, assets):
     core.check_acceptance(quote, acceptance, at)
 
 
-def proven_result(quote, record, certificate, proven):
-    """LDG-032: the entry that contains this receipt, hold, operation or payment result. proven is the return value of check_certificate."""
-    _fit((certificate["book"], quote["extensions"]["book/1"]["book"]), (record["issuer"], quote["record_keeper"]))
+def _covered_results(certificate, proven):
+    positions = set(proven["entries"])
     for item in certificate["entries"]:
-        if item["entry"]["position"] in proven["entries"] and digest(record) in map(digest, item["entry"]["results"]):
-            return item["entry"]["position"]
-    raise Refused("BINDING_MISMATCH", "no covered entry contains this record")
+        entry = item["entry"]
+        if entry["position"] in positions:
+            for result in entry["results"]:
+                _result_type(result)
+                yield digest(result), int(entry["position"])
+
+
+def _position(quote, record, results):
+    _fit((record.get("issuer"), quote["record_keeper"]))
+    name = digest(record)
+    if name not in results:
+        raise Refused("BINDING_MISMATCH", "no covered entry contains this record")
+    return str(results[name])
+
+
+def proven_result(quote, record, certificate, proven):
+    """LDG-032: proven is the return value of check_certificate for this certificate."""
+    _fit((certificate["book"], quote["extensions"]["book/1"]["book"]))
+    return _position(quote, record, _index_results([(certificate, proven)]))
 
 
 def prove_reply(body, quote, accepted):
-    """LDG-032: a reply whose records come from a book. Returns the position of the entry behind each record without signatures."""
-    proofs = [r for r in body.get("with", body.get("records", [])) if r.get("type") == "wwap.certificate"]
-    without = [r for r in [body.get("operation"), body.get("receipt"), *body.get("with", ()), *body.get("records", ())] if r and "signatures" not in r and r.get("type") != "wwap.certificate"]
-    found = []
-    for record in without:
-        if not proofs:
-            raise Refused("EVIDENCE_MISSING", "a record of the book without its proof")
-        found.append(proven_result(quote, record, proofs[0], check_certificate(check_form(proofs[0], "wwap.certificate"), accepted)))
-    return found
+    """LDG-032: match each result to an entry, independently of the order of the certificates."""
+    _fit((accepted, quote["extensions"]["book/1"]["book"]))
+    papers = body.get("with", body.get("records", []))
+    proofs = [r for r in papers if r.get("type") == "wwap.certificate" and r.get("book") == accepted]
+
+    def of_book(r):
+        if r is None or r.get("type") == "wwap.certificate":
+            return False
+        rule = _result_type(r)
+        keeper_result = r["type"] == "wwap.operation" or rule["purpose"] == "record-payment"
+        return "signatures" not in r or (keeper_result and r.get("issuer") == quote["record_keeper"])
+
+    records = [r for r in [body.get("operation"), body.get("receipt"), *papers] if of_book(r)]
+    if records and not proofs:
+        raise Refused("EVIDENCE_MISSING", "a record of the book without its proof")
+    results = _index_results((proof, check_certificate(check_form(proof, "wwap.certificate"), accepted)) for proof in proofs)
+    return [_position(quote, record, results) for record in records]
+
+
+def _index_results(checked):
+    results = {}
+    for proof, proven in checked:
+        for name, position in _covered_results(proof, proven):
+            results[name] = min(results.get(name, position), position)
+    return results
 
 
 def book_limit(limits, writers, asset_id, exponent):
