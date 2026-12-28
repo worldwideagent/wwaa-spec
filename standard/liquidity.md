@@ -73,7 +73,7 @@ A group is a set of identities that one party controls, as far as the grouping d
 
 **LQO-011.** The evidence has four parts: `balances`, `sales`, `unserved` and `capacity`. A row of `sources` has `part`, `issuer`, `after`, `to`, `records`, `complete_to` and `digest`. The issuer numbers its records without a gap. The row covers the numbers above `after` up to and including `to`, and `after` is the `to` of the same source in the previous cut. `records` is how many of them the observer holds, at most `to` less `after`. `complete_to` is the instant up to which the issuer says that nothing is missing. `digest` names its signed statement. Each pair of `part` and `issuer` appears once. For a book of WWAP Ledger, `issuer` is the name of the book, `to` is the number of its entries whose `recorded_at` is before `end`, and `digest` is the `root` of this history. `complete_to` is the `issued_at` of the newest covered checkpoint that the observer holds and that extends this history, and at most `end`.
 
-A part is available when its array is not null and, for every entry of `required_sources` with that part, a row of `sources` exists whose `complete_to` is not before `end` and whose `records` equals `to` less `after`. A program MUST NOT use the rows of a part that is not available.
+A part is available for the result when its array is not null and every required source for it has a row with `complete_to` at least `end` and `records` equal to `to` less `after`. An incomplete source does not erase the rows in the input. The observer MUST NOT use them in the result. For example, a book covered only up to one second before `end` can supply lots, but the result has `BALANCES_MISSING` and null `stocks`.
 
 ### 4.2 Balances
 

@@ -567,8 +567,11 @@ def make_books():
     for c in cases:
         for e in c["entries"]:
             check_form(e, "wwap.entry")
-    write("books", "The entries of a book of WWAP Ledger, one asset with its exponent, one cut, and what an observer reads from them: supply, balances and the row of sources without its part. The entries come from a covered history and keep the rules of that book. covered_at is the issued_at of the newest covered checkpoint that extends the entries. "
-          "after is the `to` of the previous cut. together has the groups of more than one identity, and is left out when there is none. balances is null when it is not available. payee is always null, because the entries alone do not tell it. The notes use short names. groups gives the label of each.", cases, {"groups": labels})
+    write("books", "For one asset and cut, return {supply, balances, source}. The entries form a covered history. "
+          "source is the LQO-011 row without part. covered_at is the time of the latest covering checkpoint. "
+          "after is the previous to. Keep the lots even if complete_to falls short of end. If the supply cannot fit, "
+          "return empty supply and null balances. payee is null because the entries alone do not identify it. "
+          "together lists groups of more than one identity. The notes use the short names in groups.", cases, {"groups": labels})
 
 
 def main():
@@ -580,8 +583,8 @@ def main():
     for cid, need in NEED.items():
         assert expected(cid)["result"]["ratios"]["need"] == dict(zip(("low_ppm", "high_ppm"), need)), (cid, expected(cid)["result"]["ratios"])
     label = lambda i, *names: {"id": i, "requirements": ["LQO-010"], "identities": [name(n) for n in names], "expect": {"label": group_label([name(n) for n in names])}}
-    write("labels", "The identities of one group and its label.", [label("one-identity", "group b1"), label("two-identities", "group b1", "group b2"), label("the-same-two-in-another-order", "group b2", "group b1")])
-    write("results", "A policy by name and an input. The expected value is the digest of the input and the result, or an error. The notes use short names. groups gives the label of each.",
+    write("labels", "For the identities of one group return {label} (LQO-010).", [label("one-identity", "group b1"), label("two-identities", "group b1", "group b2"), label("the-same-two-in-another-order", "group b2", "group b1")])
+    write("results", "Given a policy by name and an input, return {input_digest, result} or {error}. The notes use the short names in groups.",
           [dict(c, expect=expected(c["id"])) for c in CASES], {**POLICIES, "groups": LABELS})
 
     short = lambda cid, **changes: {k: v for k, v in seen_day(cid, **changes).items() if k in ("policy_digest", "input_digest", "start", "end", "result")}
@@ -590,7 +593,7 @@ def main():
     pairs = [("agree", "Same policy, input and result.", short("calm-day"), short("calm-day"), "agree"), ("conflict", "Same input, and the results differ by one unit.", short("calm-day"), short("calm-day", result=wrong), "conflict"),
              ("different-evidence", "One observer knew of the reversal.", short("calm-day"), short("late-reversal"), "different-evidence"), ("another-policy", "Two policies.", short("calm-day"), short("policy-after-the-start"), "not-comparable"),
              ("another-day", "Two days.", short("calm-day"), short("calm-day", start=day(11), end=day(12)), "not-comparable")]
-    write("comparisons", "Two observations of LQO-029, with the members that the comparison reads.",
+    write("comparisons", "Compare the supplied members of two observations (LQO-029). Return {outcome}.",
           [{"id": i, "requirements": ["LQO-029"], "note": n, "observations": [a, b], "expect": {"outcome": e}} for i, n, a, b, e in pairs])
 
     day_input = lambda cid: next(c for c in CASES if c["id"] == cid)["input"]
@@ -599,7 +602,7 @@ def main():
     other = copy.deepcopy(day_input("calm-day"))
     other["sources"][0]["digest"] = name("another statement")
     row = lambda i, note, record, expect, **extra: {"id": i, "requirements": ["LQO-027"], "note": note, "policy": "daily", "observation": record, **extra, "expect": expect}
-    write("observations", "One received observation, after its signatures. Where a case has an input, the reader repeats the calculation.", [
+    write("observations", "Check an observation after its signatures. Repeat the calculation if input is present. On success return an object with accepted set to true. On refusal return the error code in error.", [
         row("without-the-input", "A reader that may not see the evidence checks the form and the policy.", good, fine), row("with-the-input", "The same result comes out.", good, fine, input=day_input("calm-day")),
         row("second-revision", "It names the one before it.", more(revision="2", previous=digest(good)), fine), row("second-revision-without-the-first", "It names nothing.", more(revision="2"), link),
         row("first-revision-names-another", "Nothing came before the first.", more(previous=digest(good)), link), row("another-mode", "An observation never acts.", more(mode="enforce"), form),
@@ -616,7 +619,7 @@ def main():
     cases = []
     for kind, rule, record in (("policy", "LQO-007", POLICIES["daily"]), ("observation", "LQO-027", good)):
         cases += [case(kind, rule, fine, record), case(kind + "-with-unknown-member", rule, form, {**record, "note": "hello"}), case(kind + "-without-issued-at", rule, form, {k: v for k, v in record.items() if k != "issued_at"})]
-    write("forms", "The structure of one record of each type.", cases)
+    write("forms", "Check record against expected_type. On success return an object with accepted set to true. On refusal return the error code in error.", cases)
 
 
 if __name__ == "__main__":
