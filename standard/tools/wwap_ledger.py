@@ -748,8 +748,11 @@ def _check_post(book, entry, paper, rules, papers, writers, binding=False):
             _fit((record["book"], book.name), (entry["postings"], []), (entry["recorded_at"] >= record["expires_at"], True))
         if record["type"] == "wwap.close":
             name = name_of(["wwap.acceptance", record["audience"], record["caller"], record["operation_key"]])
-            ends = [instant(n["until"]) if n["until"] else None for n in entry["names"] if n["name"] == name and n["last"] is None]
-            _fit((ends or [instant(entry["recorded_at"]) + CLOSED_FOR], [instant(entry["recorded_at"]) + CLOSED_FOR]))
+            item = next((n for n in entry["names"] if n["name"] == name), None)
+            if item is None:
+                raise Refused("BINDING_MISMATCH", "the close must name its operation")
+            if item["last"] is None:
+                _fit((instant(item["until"]) if item["until"] else None, instant(entry["recorded_at"]) + CLOSED_FOR))
 
 
 def counted(records, not_accepted=()):

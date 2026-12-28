@@ -3169,6 +3169,18 @@ def rules():
     add("close-that-also-states-a-pause", [3, 19, 41], begin + [go(paused, begin[0]["expect"]["rows"], closing)], None, "rules")
     ended = entry(2, "post", at(11), records=[digest(closing)], names=[called(SCOPE, "1", at(12))], by=BUYER, postings=postings((BUYER, "held", -50), (BUYER, "free", 50)))
     add("close-after-an-acceptance", [41], begin + [more[0], go(ended, begin[0]["expect"]["rows"], closing)], "The name ends with the quote.", "rules")
+    # A different matter cannot stand in for the operation being closed.
+    first_close = closes("2027-05-30T10:10:00Z")
+    other = N(["wwap.acceptance", MAKER, BUYER, "order-8"])
+    for label, incomplete in (
+            ("close-without-its-operation-name", {**first_close, "names": []}),
+            ("close-names-another-operation", {**first_close, "names": [called(other, None, "2027-05-30T10:10:00Z")]}),
+            ("close-with-only-the-pause", {**paused, "names": [called("pause")]})):
+        add(label, [41], begin + [go(incomplete, WRONG, closing), go(first_close, begin[0]["expect"]["rows"], closing)],
+            "Refuse the entry. The correct close at this position can still take effect.", "rules")
+    add("close-releases-without-its-name", [41], begin + [more[0], go({**ended, "names": []}, WRONG, closing),
+                                                          go(ended, begin[0]["expect"]["rows"], closing)],
+        "Releasing the hold must also update its name.", "rules")
     write("rules", "What the rules of a book allow. " + ENTER_AT, cases, records)
 
 
