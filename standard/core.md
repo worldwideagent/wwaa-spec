@@ -295,8 +295,9 @@ The codes of step 4 are `BINDING_MISMATCH` for an unknown quote, a wrong caller 
 A `record_keeper` keeps the same records for every amount it set aside. If it loses them, it has no second source. It MUST keep a note of the number and digest of its last change outside both the storage and the backup of these records.
 
 - Before the first change, write the first note while the place for it is empty.
-- After each change the keeper MUST replace the note **before replying**. It may do so only if the note still matches the last one this copy wrote. Check and replace in one step or under a lock at the place that holds the note.
-- If the check fails, undo the change. Stop as for a newer note in the table below.
+- After each change the keeper MUST durably replace the note **before replying**. It may do so only if the note still matches the last one this copy wrote. Check and replace in one step or under a lock at the place that holds the note.
+- If the outcome is uncertain, keep the change pending. Confirmation that the new note is durable counts as success. If the place still holds the previous note, retry the same replacement.
+- If the check shows a different note, undo the change. Stop as for a newer note in the table below.
 
 At every start, compare the stored note with this copy’s own notes.
 
