@@ -1320,7 +1320,7 @@ def exchange():
     hold = lambda name, expect, *found, **more: case(name, ["WIR-036", "WIR-041"], expect, quote=more.get("quote", "quote"), acceptance=more.get("to", "acceptance"), evidence=list(found))
     amounts = lambda spent, held, free, *errors: {"spent": str(spent), "held": str(held), "free": str(free), **({"errors": list(errors)} if errors else {})}
     mismatch, separate = "BINDING_MISMATCH", {"quote": "quote-kept-apart", "to": "acceptance-kept-apart"}
-    write("set-aside", "What a caller has spent, still holds back and can use again after it checked these records in this order. errors has the code of each record that was refused.", [
+    write("set-aside", "The quote and acceptance are given. The signatures have been checked. Receive evidence in the order given, then use all of it (WIR-041). Return spent, held and free as decimal strings in the smallest unit. Only if records were refused, include errors, their codes in input order.", [
         dict(hold("no-evidence", amounts(0, 2000000, 0)), requirements=["WIR-032", "WIR-037", "WIR-041"]), dict(hold("limit-above-the-price", amounts(0, 2100000, 0), to="acceptance-generous"), requirements=["WIR-032", "WIR-037", "WIR-041"]), hold("limit-above-the-price-paid", amounts(2000000, 0, 100000), "receipt-generous", to="acceptance-generous"),
         hold("still-running", amounts(0, 2000000, 0), "operation-accepted"), hold("ready-but-no-receipt", amounts(0, 2000000, 0), "operation-ready"), hold("failed-but-no-receipt", amounts(0, 2000000, 0), "operation-failed"),
         hold("failed-with-receipt", amounts(0, 0, 2000000), "operation-failed", "receipt-nothing"), hold("refused", amounts(0, 0, 2000000), "operation-refused"),
@@ -1333,11 +1333,20 @@ def exchange():
         hold("correction-that-still-frees-less", amounts(1500000, 0, 500000), "receipt-nothing", "receipt", "receipt-2"), hold("correction-lowers-the-charge", amounts(2000000, 0, 0, mismatch), "receipt", "receipt-2-falls"),
         hold("correction-raises-the-charge", amounts(0, 0, 2000000, mismatch), "receipt-nothing", "receipt-2-rises"), hold("correction-of-another-receipt", amounts(2000000, 0, 0), "receipt", "receipt-2-of-another"), hold("correction-of-a-missing-receipt-frees-less", amounts(1500000, 0, 500000), "receipt-nothing", "receipt-2-of-another"),
         hold("correction-of-a-missing-receipt-came-first", amounts(1500000, 0, 500000), "receipt-2-of-another", "receipt-nothing"),
+        hold("equal-free-hold-first", amounts(2000000, 0, 0), "receipt-open", "receipt"),
+        hold("equal-free-charge-first", amounts(2000000, 0, 0), "receipt", "receipt-open"),
+        hold("charge-cannot-fall-even-if-correction-came-first", amounts(2000000, 0, 0, mismatch), "receipt-2-falls", "receipt"),
+        hold("closed-charge-cannot-rise-even-if-correction-came-first", amounts(0, 0, 2000000, mismatch), "receipt-2-rises", "receipt-nothing"),
+        hold("previous-names-the-same-revision", amounts(1500000, 0, 500000, mismatch), "receipt", "receipt-2", "receipt-2-of-another"),
+        hold("previous-names-the-same-revision-seen-later", amounts(1500000, 0, 500000, mismatch), "receipt-2-of-another", "receipt-2", "receipt"),
+        hold("refusal-with-a-hold-and-a-charge", amounts(0, 2000000, 0), "receipt-open", "receipt-half", "operation-refused"),
+        hold("refusal-cannot-clear-a-competing-hold", amounts(0, 2000000, 0), "operation-refused", "receipt", "receipt-open", "receipt-2"),
         hold("provider-refuses-but-does-not-keep-the-record", amounts(0, 2100000, 0), "refused-by-provider", **separate), hold("record-keeper-refuses", amounts(0, 0, 2100000), "refused-by-keeper", **separate),
         hold("record-keeper-refuses-after-it-set-the-price-aside", amounts(0, 0, 2100000), "receipt-by-keeper", "refused-by-keeper", **separate), hold("record-keeper-set-the-price-aside", amounts(0, 2000000, 100000), "receipt-by-keeper", **separate),
         hold("record-keeper-states-a-new-delivery-time", amounts(0, 2000000, 100000), "receipt-by-keeper", "receipt-by-keeper-after-a-pause", **separate),
         hold("provider-failed-after-the-record-keeper-refused", amounts(0, 0, 2100000), "refused-by-keeper", "operation-failed-kept-apart", **separate),
         hold("receipt-charges-more-than-the-answer-states", amounts(0, 2000000, 100000, mismatch), "answer-kept-apart-lower", "receipt-by-keeper", "receipt-by-keeper-above-the-answer", **separate),
+        hold("lower-charge-in-an-answer-that-came-last", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-by-keeper-above-the-answer", "answer-kept-apart-lower", **separate),
         hold("answer-to-another-acceptance-beside-the-receipt", amounts(2000000, 0, 0, mismatch), "answer-generous-nothing", "receipt"),
         hold("record-keeper-charged-less", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-by-keeper-lower", **separate), hold("free-service", amounts(0, 0, 0), "operation-free-ready", quote="quote-free", to="acceptance-free"),
     ], records)
