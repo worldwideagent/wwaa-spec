@@ -398,13 +398,15 @@ It signs the next revision, except of a withdrawal, at a random time between a q
 **MSH-036.** All background work runs from one timer, one action at a time. After each action the node waits a random time between 30 and 90 seconds. With fewer than 4 live contacts it waits between 5 and 15 seconds. The tasks that have work take turns:
 
 1. Publish one key that waits for it, or read one back that is due (MSH-035).
-2. In the list for the node's own region, take the next contact that has a region and whose wait is over. Copy what is new in the smaller of the two regions, using `after`. New records restart the waits. No reply or `BUSY` leaves the page or named record pending. Retry when MSH-028 permits, with the same `after` for a page. This adds no copy wait.
+2. In the list for the node's own region, take the next contact that has a region and whose wait is over. Copy what is new in the smaller of the two regions, using `after`. A completed copy that brought a new record starts again at 1 hour. No reply or `BUSY` leaves the page or named record pending. Retry when MSH-028 permits, with the same `after` for a page. This adds no copy wait.
 3. Check one neighbour region whose wait is over (MSH-038). Its waits begin again when a contact there was gone or the count was below 12. When the count was below 4, or a contact there lost its place, it is due as soon as MSH-038 allows.
 4. Hand over one waiting parcel.
 5. Fetch one object that it agreed to keep.
 6. Ask one contact and try one new candidate. The contact is one that failed and whose wait under MSH-028 is over. Without one, and only when no contact has answered for 240 seconds or fewer than 5 are live, it is the one not heard from for longest. The question is that of task 2 or 3 for the list in which the contact stands, or asks only for `near` when the contact or the node has no region. Once an hour the node tries a former contact of MSH-029 instead of a candidate, chosen at random, however often that failed before.
 
-The waits in tasks 2 and 3 are 1, 2 and 4 hours, and then always 8 hours. There is none for a contact that is new or had more, nor for a region that was not checked yet. All waits of task 2 end when MSH-037 begins to hold back a part of the own region.
+When task 6 asks the question of task 2, the node MAY copy then. If `next` differs from the saved position it sent in `after`, it MAY instead bring that copy forward. The order alone may have changed (MSH-019). Asking without copying neither advances `after` nor postpones the copy.
+
+The waits in tasks 2 and 3 are 1, 2 and 4 hours, and then always 8 hours. In task 2 each contact has a wait for notices and a separate one for other records. There is none for a contact that is new or had more, nor for a region that was not checked yet. All waits of task 2 end when MSH-037 begins to hold back a part of the own region.
 
 With fewer than 4 live contacts, every second action, beginning with the first, tries a candidate, or a former contact when there is none. Without a live contact each other action asks one of its contacts with the question of task 6: of those whose wait under MSH-028 is over, the one with the fewest questions since its last answer, and of several the one heard from last. When one of these two kinds has nobody, the action is one of the other kind.
 
