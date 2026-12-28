@@ -321,7 +321,7 @@ A member refuses with these codes under LDG-010, LDG-040 and LDG-016.
 The member also keeps the note that it wrote or accepted last. After each start it reads the note at the place, and the first of these that is true applies.
 
 1. It is older than the one that the member wrote or accepted last. This is so when its `term` is lower. In the same term it is so when one of its numbers or states is lower and none is higher. These are its two epochs, `stopped` (null below any history, and shorter below longer in the same epoch), `rescue_round` (null below any round, and lower round below higher), `rescue_locked` (null below any lock, and lower round below higher), and, only when `epoch` is the same, the lengths of `confirmed` and `seen`. The place has lost notes, and this counts as no note.
-2. It is the one that the member wrote or accepted last, or the note in storage. Nothing was forgotten, and the member writes the one in storage again.
+2. It is the one that the member wrote or accepted last, or the note in storage. Nothing was forgotten, and the member writes the one in storage again. Once this succeeds, the term, stop and rescue round in storage apply.
 3. Every other note is newer. A statement could be forgotten.
 
 When the note is newer, the member MUST sign nothing until it holds one of these with all entries, from any peer.
