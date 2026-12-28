@@ -158,6 +158,8 @@ When an instant for `until` lies before `recorded_at`, the writer writes `record
 
 **LDG-006.** The root over a list of digests: cut the list into groups of 16 in order, where the last can be shorter. Join the digests of a group into a tile. The raw-bytes digests of the tiles are the next list. Repeat until one tile is left, also for a list of one. Its digest is the root. For an empty list it is the raw-bytes digest of no bytes. The leaves of a history are the record digests of its entries. A path is the tiles from bottom to top that lead from one entry to the root. A reader MUST take the number and the length of the tiles from the signed `size`, never from the data.
 
+Compare histories of the same size by their roots. No path is needed for this comparison. A reader that receives a path MUST still check it. For an empty prefix, the path MUST be empty.
+
 To check that a longer history extends one of size *m*, take the path of entry *m* - 1 in the longer one and check it. In its first tile drop the digests after that entry, and hash the rest. One level up, drop the digests after the tile just used, replace the last one by the new hash, and hash again. After the first level at which this tile is the first of its level, the hash MUST equal the root of the shorter history.
 
 **LDG-007.** The state of a book is the set of these rows. Each is a JSON object with the name in the first column in its member `row`.
@@ -511,7 +513,9 @@ Old members and standby members refuse rescue requests with these codes under LD
 
 ## 8. Older entries and conflicts
 
-**LDG-023.** A service that knows a newer term or epoch and meets an older certified entry for the first time MUST NOT drop or refuse it. It MUST obtain a covered checkpoint of the present term and epoch and check under LDG-006 that it extends the older history. Then it acts on the entry. If nobody answers, it keeps the entry and reports it as waiting.
+**LDG-023.** A service that knows a newer term or epoch and meets an older certified entry for the first time MUST NOT drop or refuse it. Before acting it MUST obtain a covered checkpoint of the present term and epoch of the same book. It refuses a checkpoint of another book with `BINDING_MISMATCH`.
+
+An earlier term, or an earlier epoch of the same term, cannot serve as current. Until the current checkpoint is available and at least as long as the certified history, the service keeps the entry and reports it as waiting. It MUST check that the current history extends the certified one (LDG-006). If so it acts on the entry. LDG-024 applies to contradictions. A bad path alone proves no contradiction.
 
 **LDG-024.** Two covered checkpoints that contradict each other, two valid turns for one term and epoch, two covered entries for one position, two valid rescued `wwap.book` records for one term, or a valid rescue of a term from `from` (the history in its `stop` statements) together with a covered checkpoint of that term whose history contradicts `from` or is longer than `from` (or a covered `members` entry naming another `wwap.book` record) are proof of a fault. Whoever holds such a pair MUST keep and show both, MUST refuse new statements of that book with `BOOK_CONFLICT`, and MUST tell its user. People decide what happens next. When a reader had already confirmed the end of a term through a covered entry of kind `members`, what comes from that term is kept and shown too, but stops no later term. When a term ended through a rescue, a conflict from that halted term stops the rescued term and every later term too.
 
