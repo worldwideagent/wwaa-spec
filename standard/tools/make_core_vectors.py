@@ -1337,7 +1337,7 @@ def balances():
     wrong, poor, end_day = refused("BINDING_MISMATCH"), refused("FUNDS_NOT_AVAILABLE"), "03-01"
     run = lambda name, *steps, free="0", rules=("WIR-059",): {"id": name, "requirements": [*rules], "free": free, "steps": list(steps)}
     both = ("WIR-055", "WIR-059")
-    write("balances", "One owner and one asset at a party without a book (WIR-059). free is the starting amount available to spend. at is also issued_at of the record that arrives. "
+    write("balances", "One owner and one asset at a party without a book (WIR-059). free is the starting amount available to spend. at is when the step happens. For a new record it is also issued_at. A repeated digest is the same record with its original issued_at. "
           'Return one object per step. For a refusal return only {"error": "CODE"}. Otherwise return free (available), waits (held back), owes (debt of the owner), lost (loss of the party) and listed. '
           'Write amounts as decimal strings. listed is an array sorted by digest, empty when nothing is open. Each row has only digest and open, for example {"digest": "payment-2", "open": "0"}. '
           "For each payment that can still be taken back, open is the part that waits, even when zero. For each return on which the owner still owes money, open is the debt. "
@@ -1357,7 +1357,8 @@ def balances():
         run("taken-back-one-second-before-the-end", comes(view(2000)), {**back("02-28", view(0, listed=[])), "at": "2027-02-28T23:59:59Z"}),
         run("taken-back-in-two-parts", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", view(0, listed=[]), 1200, 2)),
         run("same-return-twice", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", view(1200), 800)),
-        run("same-name-for-another-return", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", refused("OPERATION_KEY_CONFLICT"), 700)),
+        run("same-name-for-another-return", comes(view(2000)), back("01-09", view(1200), 800), back("01-10", refused("OPERATION_KEY_CONFLICT"), 700, digest="return-2"),
+            back("01-11", refused("OPERATION_KEY_CONFLICT"), 800, digest="return-3"), back("01-12", view(1200), 800)),
         run("more-than-the-payment", comes(view(5000)), back("01-09", view(3000, listed=[], lost=1), 2001), free="3000"),
         run("sent-back-and-then-taken-back", comes(view(700, 2000), True), back("01-09", view(700, listed=[])), back("01-20", view(700, listed=[], lost=2000), number=2), free="700"),
         run("return-of-an-unknown-payment", comes(view(2000)), back("01-09", wrong, what="payment-2")),

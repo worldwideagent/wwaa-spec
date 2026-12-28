@@ -245,7 +245,7 @@ STEPS = {
     "paid_in": "Money comes from outside. waits is false when the party lets the owner use it at once",
     "let_use": "The party lets the owner use money that can still be taken back",
     "spend": "The owner spends this amount: it pays, or an acceptance sets it aside",
-    "taken_back": "The party signs that the bank has taken back a payment or a part of it. at is the issued_at of this record, for names the payment, and name is that of the return",
+    "taken_back": "The party signs that the bank has taken back a payment or a part of it. for names the payment and name is that of the return. A new record is issued at this step. A copy keeps the original digest and issued_at",
     "collect": "The party takes what the owner owes it from the free money",
     "tick": "Nothing arrives. The time is at",
 }
