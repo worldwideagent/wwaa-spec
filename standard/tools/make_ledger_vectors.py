@@ -1482,8 +1482,14 @@ def restarts():
            "The new note is visible, but the place cannot confirm that it is durable. Keep the signature back.", False)
     leaves("lost-answer-sees-foreign-note", own, foreign, wanted, "lost", False, foreign)
     leaves("lost-answer-sees-its-last-note", own, own, wanted, "lost", True, wanted, "The write did not happen. The place still has the last note, so the member writes the new one.")
-    leaves("first-note-on-empty-place", None, None, opening, "known", True, opening)
-    leaves("first-note-place-already-taken", None, own, opening, "known", False, own)
+    initial = {**blank, "subject": None}
+    leaves("first-note-on-empty-place", None, None, initial, "known", True, initial)
+    leaves("first-note-place-already-taken", None, own, initial, "known", False, own)
+    leaves("first-seen-after-consent", initial, initial, opening, "known", True, opening)
+    locked = by_round(456, 456)
+    locked["subject"] = locked["rescue_seen"]
+    leaves("consent-cannot-replace-an-active-lock", None, locked, {**initial, "term": "1"}, "known", False, locked,
+           "A standby member still voting in term 0 needs a separate place for its first note in term 1.")
     leaves("second-copy-of-a-writer", opening, own, own, "known", True, own, "The other copy already wrote this checkpoint. The statement is the same, so this copy signs it too.")
     leaves("place-cannot-be-reached", own, wanted, wanted, "known", False, wanted, "The wanted note is there, and the place cannot be reached, so the signature stays.", False)
     write("restarts", "What a member may sign after a start, and when a signature may leave during a replace. stored is what its storage says in the form of the note, and note_elsewhere is the note outside this storage. held has the roots of the histories of which it has all entries, "
