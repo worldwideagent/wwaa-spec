@@ -1369,6 +1369,12 @@ def restarts():
             ("round-was-forgotten", blank, by_round(457, 456), [], None, round_only, "It goes on with the round and the lock of the note."), ("place-lost-the-stop", stopped, now, [2, 3], None, [], "The note at the place is an older one of this member.", stopped),
             ("place-lost-the-round", by_round(457, 456), by_round(456, 456), [], None, [], None, by_round(457, 456)), ("place-lost-the-lock", by_round(457, 456), by_round(457), [], None, [], None, by_round(457, 456))):
         cases.append(case(what, [11, 60 if "stop" in what else 61], {"may_sign": expect}, more, stored=stored, note_elsewhere=elsewhere, held=[history(n)["root"] for n in held], covered=covered, **({"accepted": accepted[0]} if accepted else {})))
+    for what, local, previous, permissions, rule, detail in (
+            ("stop-stored-before-note", stopped, now, ["stop"], 60, "The member writes the stored stop again. It cannot sign an ordinary checkpoint in this term."),
+            ("first-round-stored-before-note", by_round(457), blank, round_only, 61, "The standby member goes on with the stored round."),
+            ("later-term-stored-before-note", note(1, 0, 0, 0, 0), stopped, everything, 60, "The stop belongs to the old term. Storage is already in the new one.")):
+        cases.append(case(what, [11, rule], {"may_sign": permissions}, detail,
+                          stored=local, note_elsewhere=previous, accepted=previous, held=[], covered=None))
     cases.append(case("covered-checkpoint-of-the-same-later-term-is-too-short", [11, 21], {"may_sign": []}, "The member was in term 1 and saw size 4, so a covered checkpoint of size 3 in term 1 does not suffice.",
                       stored=now, note_elsewhere=note(1, 0, 0, 3, 4), held=[history(2)["root"]], covered=place(1, 0, 3)))
     cases.append(case("covered-checkpoint-of-the-same-later-term-reaches-seen", [11, 21], {"may_sign": everything},
@@ -1415,7 +1421,7 @@ def restarts():
     leaves("second-copy-of-a-writer", opening, own, own, "known", True, own, "The other copy already wrote this checkpoint. The statement is the same, so this copy signs it too.")
     leaves("place-cannot-be-reached", own, wanted, wanted, "known", False, wanted, "The wanted note is there, and the place cannot be reached, so the signature stays.", False)
     write("restarts", "What a member may sign after a start, and when a signature may leave during a replace. stored is what its storage says in the form of the note, and note_elsewhere is the note outside this storage. held has the roots of the histories of which it has all entries, "
-          "and covered is a covered checkpoint of which it has all entries, or null. accepted is the last note the member wrote or accepted, or null before its first. place and wanted are the note at the place and the note it wants to write. answer is lost or known. reached is false when the place cannot be reached. subject is the digest of the checkpoint or the turn.", cases)
+          "and covered is a covered checkpoint of which it has all entries, or null. accepted is the last note the member wrote or accepted, or null before its first. When accepted is absent, use note_elsewhere if it is older than stored under LDG-011, and stored otherwise. place and wanted are the note at the place and the note it wants to write. answer is lost or known. reached is false when the place cannot be reached. subject is the digest of the checkpoint or the turn.", cases)
 
 
 def ready(record, history, who, held="0", checked=None):

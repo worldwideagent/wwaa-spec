@@ -1941,16 +1941,8 @@ def replace_note(accepted, place, wanted, answer="known", reached=True):
     """LDG-011: one replace, or the read after a lost answer. The signature may leave only when this says so. accepted is the last note written or accepted, or null before the first. answer is "lost" or "known". reached is false when the place cannot be reached."""
     if not reached:
         return {"leaves": False, "place": place}
-    same, owns = place == wanted, place == accepted or (accepted is None and place is None)
-    if answer == "lost":
-        if same:
-            return {"leaves": True, "place": place}
-        if owns:
-            return {"leaves": True, "place": wanted}
-        return {"leaves": False, "place": place}
-    if same:
-        return {"leaves": True, "place": place}
-    if owns:
+    # After a lost answer, place is what a fresh read returned. The same test applies.
+    if place in (accepted, wanted):
         return {"leaves": True, "place": wanted}
     return {"leaves": False, "place": place}
 
@@ -1969,22 +1961,30 @@ def _older_note(a, b):
     return any(x < y for x, y in pairs) and not any(x > y for x, y in pairs)
 
 
+def _statements(note):
+    if note["stopped"] is not None:
+        return ["stop"]
+    if note["rescue_round"] is not None or note["rescue_locked"] is not None:
+        return ["rescue", "rescue-seen"]
+    return ["checkpoint", "seen", "turn"]
+
+
 def after_start(stored, note, held=(), covered=None, accepted=None):
     """LDG-011: what a member may sign after a start. held has the roots of the histories that it holds with all entries, and covered is a covered checkpoint with all its entries.
-    accepted is the note that it wrote or accepted last. A case that does not name it means the note at the place, unless this one is newer than the note in storage."""
-    ordinary = ["checkpoint", "seen", "turn"]
+    accepted is the note that it wrote or accepted last. When omitted in a case, take the note at the place if it is older than stored, and stored otherwise."""
     if note is None:
         return []
-    of_standby = any(note[m] is not None for m in ("rescue_round", "rescue_locked"))
-    everything = ["stop"] if note["stopped"] else ["rescue", "rescue-seen"] if of_standby else ordinary
-    if accepted is not None and _older_note(note, accepted):
+    if accepted is None:
+        accepted = note if _older_note(note, stored) else stored
+    if _older_note(note, accepted):
         return []  # the place lost notes, so this one counts as none
-    if note == stored or note == accepted or accepted is None and _older_note(note, stored):
-        return everything  # nothing was forgotten
+    if note == stored or note == accepted:
+        return _statements(stored)  # after writing the stored note again
     number = lambda x, *names: [int(x[n]) for n in names]
     if covered and int(covered["term"]) > int(note["term"]):
-        return ordinary
-    if of_standby:
+        return ["checkpoint", "seen", "turn"]
+    everything = _statements(note)
+    if note["rescue_round"] is not None or note["rescue_locked"] is not None:
         return everything  # with the rounds of the note
     if note["stopped"]:
         return everything if note["stopped"]["root"] in held else []
