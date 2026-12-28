@@ -1307,6 +1307,9 @@ def hold_histories():
     h = lambda label, rev, prev, state, slices, subject=order_sub, caller="buyer", acc=name("acceptance"): {
         "digest": name(label), "issuer": "keeper", "caller": caller, "subject": subject, "acceptance_digest": acc, "revision": str(rev), "previous": prev and name(prev), "state": state, "slices": slices}
     h1 = h("h1", 1, None, "reserved", [w_c, w_m])
+    pause = h("pause", 2, "h1", "reserved", [dict(w_c, until=on("02-11T01")), dict(w_m, until=on("02-02T01"))])
+    reversed_order = h("turn", 3, "pause", "confirmed", list(reversed(pause["slices"])))
+    shortened = h("short", 3, "pause", "reserved", [w_c, w_m])
     h2 = h("h2", 2, "h1", "confirmed", [w_c, w_m])
     h3 = h("h3", 3, "h2", "confirmed", [w_c, paid_m])
     h4 = h("h4", 4, "h3", "finished", [paid_c, paid_m])
@@ -1329,6 +1332,9 @@ def hold_histories():
 
     res = lambda ok, owed, held, rel, ret: {"consistent": ok, "owed": str(owed), "held": str(held), "released": str(rel), "returned": str(ret)}
     write("hold-histories", "Revisions of a hold for one subject collected in any order. consistent is false when two holds contradict each other. owed is what the issuer owes who by the better history (returned for the caller or giver, released for a payee), and held, released and returned are the amounts of who's slices in that history.", [
+        case("pause-before-confirmation", "buyer", res(True, 0, 131000, 0, 0), h1, pause),
+        case("confirmation-lists-slices-in-another-order", "buyer", res(True, 0, 131000, 0, 0), reversed_order, h1, pause),
+        case("reserved-deadlines-cannot-move-back", "buyer", res(False, 0, 131000, 0, 0), h1, pause, shortened),
         case("complete-history", "buyer", res(True, 16000, 0, 115000, 16000), h1, h2, h3_mixed),
         case("complete-history-seen-by-payee", "maker", res(True, 115000, 0, 115000, 0), h1, h2, h3_mixed),
         case("missed-revision-and-then-a-good-link", "buyer", res(True, 0, 0, 131000, 0), h1, h3, h4),
