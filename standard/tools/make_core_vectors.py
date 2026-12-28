@@ -492,10 +492,13 @@ def memories():
     fresh, late = {"report": "current"}, lambda time: {"report": "as-of", "time": day(time)}
     begin = receive("2027-01-01", kept("2027-01-01"), sequence="0", delegations=[key("phone", "2027-06-01"), key("tablet", "2027-02-01"), key("desk", "2027-03-01")])
     two = receive("2027-01-02", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "tablet", "desk")])
-    write("memories", "What a verifier keeps about one identity, and whether it takes a delegation as current. It has room for this number of revocations. Every record was verified before. A delegation that was never received here does not come with the statement either. "
-          "use asks for the report of WIR-023 about a delegation for a statement at this instant. With spend the statement is an acceptance with a price. "
-          "After lose the verifier shows what it still holds, and it knows that newer records can be missing. "
-          "time is the instant from which the age of its information counts.", [
+    write("memories", "One verifier tracks one identity, with room for this many revocations. All incoming records have been verified. A statement never supplies a missing delegation. "
+          "Return one object per step. After receive, tidy or lose return only sequence (highest retained sequence as a decimal string), revocations (array of retained digests sorted by digest) "
+          "and time (the instant from which the age of the information counts). When the identity is forgotten, sequence and time are null and revocations is empty. "
+          "After lose, report what remains and remember that newer records may be missing. "
+          'For use, report on the delegation at this instant under WIR-023. With spend the statement is an acceptance with a price. '
+          'Return {"report": "current"}, {"report": "as-of", "time": T} with T as above, or {"error": "CODE"} for a refusal. '
+          "The exercise omits internal state such as the highest sequence for which a revocation found no room. WIR-021 still requires the verifier to keep it.", [
         case("current-until-the-policy-asks-for-something-newer", ["WIR-023"], begin, use("2027-01-02", fresh), use("2027-01-02T00:00:01", late("2027-01-01"))),
         case("an-old-revocation-of-another-key-makes-nothing-current", ["WIR-023"], begin, receive("2027-01-05", kept("2027-01-01", "stop-1"), revocations=[stop("stop-1", "tablet")]), use("2027-01-05", late("2027-01-01"))),
         case("a-newer-identity-record-that-nobody-asked-for-makes-nothing-current", ["WIR-023"], begin, receive("2027-01-05", kept("2027-01-01", sequence="1"), sequence="1", keeps=["phone"]), use("2027-01-05", late("2027-01-01"))),
