@@ -1759,7 +1759,32 @@ def rescues():
             "The answer has the locked record with the statements that locked it, so the next one can propose it again.")
     standby("later-round-opens-the-lock", [61], [first, agreed, propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457(ROUND)), propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457()[:2]), propose(second, G_LINE, READY, number=ROUND + 2, when=later(20), seen=in_457())],
             "Enough others gave rescue-seen for the second record in the round after the lock.")
-    standby("statements-of-another-round-or-too-few", [61], [first, confirm("rescue-3", G_LINE, MISSING, who=(RESERVE[0], RESERVE[3])), confirm("rescue-3", G_LINE, MISSING, who=RESERVE[:3]), {**confirm("rescue-3", G_LINE, MISSING), "seen": for_rescue("rescue-seen", b3, G_LINE, (RESERVE[0], RESERVE[1], RESERVE[3]), ROUND - 4)}, agreed])
+    def part(seen, expect=MISSING, **k):
+        return confirm("rescue-3", G_LINE, expect, seen=seen, **k)
+
+    standby("statements-of-another-round-or-too-few", [61], [
+        first, part(others[:2]), part(others),
+        part(for_rescue("rescue-seen", b3, G_LINE, (RESERVE[0], RESERVE[1], asked), ROUND - 4)), agreed])
+    partial = part([others[0], own], noted=note(ROUND, b3))
+    locked = note(ROUND, b3, (ROUND, b3))
+    standby("own-vote-in-the-first-copy", [36, 61], [
+        first, partial, part(others, LOCKS, noted=locked)],
+        "One member occurs twice. This member's own vote was in the first copy.")
+    standby("own-vote-in-the-last-copy", [36, 61], [
+        first, part(others), part([own], LOCKS, noted=locked)],
+        "Three other members have voted. This member still needs its own statement.")
+    standby("a-repeat-is-still-one-vote", [36, 61], [
+        first, partial, first, partial, part([others[1]], LOCKS, noted=locked)],
+        "A repeated proposal for the same round keeps the votes, each counted once.")
+    standby("saved-vote-no-longer-counts", [9, 36, 61], [
+        first, partial, part(others[1:], not_accepted=[digest(own)], noted=note(ROUND, b3))],
+        "When the others arrive, this member's earlier vote no longer counts.")
+    standby("new-round-needs-its-own-votes", [36, 61], [
+        first, part(others),
+        propose("rescue-3", G_LINE, READY, number=ROUND + 1, when=later(10), person=False),
+        part(for_rescue("rescue-seen", b3, G_LINE, [asked], ROUND + 1, later(10)),
+             number=ROUND + 1, when=later(10), noted=note(ROUND + 1, b3))],
+        "The record has not changed. The votes from the earlier round do not carry over.")
     standby("confirms-only-what-it-has-seen", [61], [confirm("rescue-3", G_LINE, MISSING, noted=nothing)])
     standby("too-early-for-a-standby-member", [61], [propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, NOT_NOW, number=ROUND - 6, when=at(11, 0, 59, day=4)), propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, READY, number=ROUND - 6, when=at(11, 1, day=4))])
     standby("standby-member-knows-a-longer-covered-history", [60, 61], [propose("rescue-2", G_LINE[:2], NOT_NOW, noted=nothing)])

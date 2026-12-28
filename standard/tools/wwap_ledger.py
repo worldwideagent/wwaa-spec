@@ -3,6 +3,7 @@
 Signatures are checked first under WWAP Core. Here a record counts as signed by the identity that it names."""
 
 import datetime
+from copy import deepcopy
 
 import wwap_core as core
 from wwap_core import SKEW, Refused, canonical, digest, instant, raw_digest
@@ -1084,16 +1085,21 @@ def check_stops(halted, new, start, stops, planned=False, not_accepted=(), worki
     return len(who)
 
 
-def check_confirmed(halted, new, start, statement, cosigns, round=None, not_accepted=(), working=(), code="NOT_AUTHORIZED"):
-    """LDG-061: enough standby members made this statement for this record in one round. Without round, the one with the most statements counts."""
+def _standby_votes(halted, new, start, statement, cosigns, not_accepted, working=()):
+    """One accepted statement per person and round, all for the same record and history."""
     rounds = {}
     for item in cosigns:
         _fit((item["statement"], statement), (item["subject"], digest(new)), (item["book"], new["book"]), (item["term"], halted["term"]), (item["size"], start["size"]), (item["root"], start["root"]))
         if item["issuer"] not in halted["standby"] or statement == "rescue" and digest(item) in working:
             raise Refused("NOT_AUTHORIZED", "not a standby member, or a working key")
-        rounds.setdefault(int(item["epoch"]), set())
     for item in counted(cosigns, not_accepted):
-        rounds[int(item["epoch"])].add(item["issuer"])
+        rounds.setdefault(int(item["epoch"]), {})[item["issuer"]] = item
+    return rounds
+
+
+def check_confirmed(halted, new, start, statement, cosigns, round=None, not_accepted=(), working=(), code="NOT_AUTHORIZED"):
+    """LDG-061: enough standby members made this statement for this record in one round. Without round, the one with the most statements counts."""
+    rounds = _standby_votes(halted, new, start, statement, cosigns, not_accepted, working)
     if max((len(who) for number, who in rounds.items() if round in (None, number)), default=0) < halted["standby_quorum"]:
         raise Refused(code, "too few standby members in one round")
 
@@ -1903,6 +1909,7 @@ class Standby(Member):
         super().__init__(identity, record, line, covered, **k)
         self.begin = max((n + 1 for n, e in enumerate(line) if e["kind"] == "members"), default=0)
         self.round, self.seen_record, self.seen_start = None, None, None
+        self.seen_votes = []
         self.locked, self.lock_proof = None, None
 
     def note(self):
@@ -1944,19 +1951,25 @@ class Standby(Member):
         _check_ready(record, {"size": str(len(before)), "root": root([digest(e) for e in before])}, counted(ready, not_accepted), self.term["members"] if light(self.term, record) else ())
         if not person and ("rescue-seen", name) not in self.said:
             raise Refused("BUSY", "no person has confirmed this record")
-        self.round, self.seen_record, self.seen_start = number, name, start
+        if self.round != number:
+            self.seen_votes = []
+        self.round, self.seen_record, self.seen_start = number, name, deepcopy(start)
         self.starts[start["root"]] = line
         return self._say("rescue-seen", record)
 
     def confirm(self, record, number, start, at, seen, not_accepted=()):
         """LDG-061: the proposer shows the statements `rescue-seen` of this round and asks for `rescue`."""
         self._round(record, number, at)
-        current = [c for c in counted(seen, not_accepted) if int(c["epoch"]) == number]
-        if number != self.round or self.me not in {c["issuer"] for c in current}:
+        if number != self.round:
             raise Refused("EVIDENCE_MISSING", "this standby member has not checked it")
         _fit((start, self.seen_start))
-        check_confirmed(self.term, record, start, "rescue-seen", seen, number, not_accepted, code="EVIDENCE_MISSING")
-        self.locked, self.lock_proof = {"round": str(number), "book_record": digest(record)}, {"record": record, "cosigns": current}
+        votes = _standby_votes(self.term, record, start, "rescue-seen", [*self.seen_votes, *seen], not_accepted)
+        current = votes.get(number, {})
+        self.seen_votes = deepcopy(list(current.values()))
+        if self.me not in current or len(current) < self.term["standby_quorum"]:
+            raise Refused("EVIDENCE_MISSING", "not enough current votes including this member")
+        self.locked = {"round": str(number), "book_record": digest(record)}
+        self.lock_proof = {"record": deepcopy(record), "cosigns": self.seen_votes}
         return self._say("rescue", record)
 
 
