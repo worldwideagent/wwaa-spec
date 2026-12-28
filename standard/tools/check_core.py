@@ -115,7 +115,10 @@ def lists(case, records):
 def _given(step, records):
     """The parameters of a step, with the records in place of their names."""
     given = {k: records.get(v) if k in ("record", "acceptance", "delegation", "order", "answer", "lookup", "receipt", "newest", "refusal") else v for k, v in step.items() if k not in ("do", "expect")}
-    return {**given, "evidence": [records[n] for n in step["evidence"]]} if "evidence" in step else given
+    for field in ("evidence", "stored"):
+        if field in step:
+            given[field] = [records[n] for n in step[field]]
+    return given
 
 
 def operations(case, records):
@@ -234,7 +237,7 @@ STEPS = {
     "rebuild": "The provider has found the missing decisions again",
     "announce": "The provider publishes this manifest, which says since when its records are incomplete",
     "give_back": "A party sends back the last operation record that it has, with the quote, the acceptance, its own lookup and the receipt when one is named",
-    "sign_again": "A quote, or a stored operation, answer or receipt, comes back to its issuer after a change of keys. The result is the digest of the record that it signs again",
+    "sign_again": "A quote, or a stored operation, answer or receipt, comes back to its issuer after a change of keys. For an operation, answer or receipt, compare with the records named in stored at the time of issue. Return the original digest on a match and BINDING_MISMATCH otherwise",
     "receive": "Records of one identity arrive and are verified. asked_at is the instant when the verifier put the question that they answer, and is left out when it asked for nothing. issued_at is the instant inside the newest of them. keeps lists the delegations that a newer identity record keeps",
     "lose": "The verifier restores a backup that can lack its newest records",
     "tidy": "The verifier forgets everything that it may forget",
