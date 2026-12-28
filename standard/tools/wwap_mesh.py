@@ -1130,6 +1130,12 @@ def places(own, i):
 def add_contact(own, contacts, new):
     """MSH-032. The contacts after this one was proven. since is the instant from which a contact is known, in any unit."""
     mine = list_of(own, new["region"])
+    old = next((item for item in contacts if item["id"] == new["id"]), None)
+    if old is not None:
+        new = dict(new, since=min(old["since"], new["since"]))
+        if list_of(own, old["region"]) == mine and old["group"] == new["group"]:
+            return [new if item is old else item for item in contacts]
+        contacts = [item for item in contacts if item is not old]
     same = [c for c in contacts if list_of(own, c["region"]) == mine]
     if not few_groups(contacts) and sum(c["group"] == new["group"] for c in same) >= 2:
         return contacts
@@ -1142,6 +1148,13 @@ def add_contact(own, contacts, new):
         last = max(above or nowhere or younger, key=lambda c: c["since"])
         contacts = [c for c in contacts if c is not last]
     return contacts + [new]
+
+
+def forgotten(durations):
+    """MSH-029. Durations from first proof to last answer, in order of departure."""
+    earlier = range(max(0, len(durations) - 512))
+    keep = sorted(earlier, key=lambda n: (durations[n], n), reverse=True)[:512]
+    return sorted(set(earlier) - set(keep))
 
 
 def loses_place(questions, others):

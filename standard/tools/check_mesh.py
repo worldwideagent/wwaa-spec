@@ -269,6 +269,8 @@ def addresses(case, _):
 
 
 def contacts(case, _):
+    if "former_seconds" in case:
+        return {"forgotten": mesh.forgotten(case["former_seconds"])}
     if "questions" in case:
         return {"loses_place": mesh.loses_place(case["questions"], case["another_answers"])}
     if "at" in case:
@@ -276,7 +278,10 @@ def contacts(case, _):
         return mesh.prove(pins, case["tls_key"], True, address, case["signed_fresh_nonce"], True)
     if "new" in case:
         after = mesh.add_contact(case["own"], case["contacts"], case["new"])
-        return {"kept": case["new"] in after, "dropped": [c["id"] for c in case["contacts"] if c not in after]}
+        retained = {item["id"] for item in after}
+        name = case["new"]["id"]
+        return {"kept": name in retained,
+                "dropped": [c["id"] for c in case["contacts"] if c["id"] != name and c["id"] not in retained]}
     return mesh.prove(case["pins"], case["tls_key"], case["records_verified"], case["address_in_record"], case["signed_fresh_nonce"], case["answered"])
 
 

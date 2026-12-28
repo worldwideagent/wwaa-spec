@@ -1049,7 +1049,16 @@ def contacts():
     new("contact-without-a-region-in-a-full-list", False, [], own48, c(50, None, "g50", 300))
     new("node-without-a-region", True, [], [c(i, "8/1", f"g{i}", i) for i in range(31)], c(40, None, "g40", 200), None)
     new("node-without-a-region-has-32-places", False, [], [c(i, "8/1", f"g{i}", i) for i in range(32)], c(40, "0/1", "g40", 200), None)
-    write("contacts", "Whether a node is a proven contact, and whether private records may go over this connection. at has the locators of its node record, address the one that was used, and local tells whether the local link gave it. questions has the second of each question and what came: an answer, an error code, or null for nothing that is well-formed. another_answers has the seconds in which another contact answered. own is the region of the node, and since the time from which a contact is known.", cases)
+    lost("another-answers-at-the-penultimate-failure", False, [(0, None), (300, None), (600, None)], (300,))
+    lost("another-answers-at-the-final-failure", False, [(0, None), (300, None), (600, None)], (600,))
+    retained = [c(i, "70/5", "g1", 10 + i) for i in range(3)]
+    new("group-limit-before-displacement", False, [], full_[:15] + [c(15, "70/5", "g0", 115)], c(16, "70/5", "g0", 1))
+    new("same-place-after-the-group-limit-begins", True, [], spread + retained, c(2, "78/5", "g1", 200))
+    new("refresh-in-another-list-needs-a-place", False, [], spread + retained + [c(10, "0/2", "g1", 6)], c(10, "70/5", "g1", 300))
+    new("refresh-in-another-group-needs-a-place", False, [], spread + retained + [c(10, "70/5", "g2", 6)], c(10, "70/5", "g1", 300))
+    cases.append(case("keep-short-recent-contacts", [29], {"forgotten": [1]}, former_seconds=[60, 1] + [50] * 511 + [0] * 512))
+    cases.append(case("keep-the-later-departure-on-a-tie", [29], {"forgotten": [0]}, former_seconds=[50] * 513 + [0] * 512))
+    write("contacts", "Whether a node is a proven contact, and whether private records may go over this connection. at has the locators of its node record, address the one that was used, and local tells whether the local link gave it. questions has the second of each question and what came: an answer, an error code, or null for nothing that is well-formed. another_answers has the seconds in which another contact answered. own is the region of the node, and since the time from which a contact is known. new may update an existing id. dropped lists other contacts displaced by it. former_seconds gives the time from first proof to last answer for each former contact in order of departure. None has returned or expired. forgotten lists their zero-based positions in ascending order.", cases)
 
 
 def sources():
