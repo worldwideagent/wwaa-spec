@@ -147,7 +147,10 @@ def slots(case, records):
             number = int(listing["revision"])
             assert number > revisions.get(key, -1), (case["id"], key, number)
             revisions[key] = number
-    return _steps(_Store(signers=case.get("signers")), case["steps"], records)
+    store = _Store(signers=case.get("signers"))
+    out = _steps(store, case["steps"], records)
+    assert all(set(row) <= {"type", "issuer", "slot", "until", "keys"} for row in store.met.values())
+    return out
 
 
 def refusal_lists(case, _):

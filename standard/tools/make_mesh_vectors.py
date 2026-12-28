@@ -552,6 +552,12 @@ def refusals():
               .do("get-object", ABSENT, name=parts[0], at=day(0)).do("offered-object", {"status": "refused", "code": "NOT_WANTED", "known": None}, name=parts[0], at=day(0)).unwanted(copy_of, day(0)).ask(day(0), [], key_=("object", file)).steps, "The node does not hold it, and says no more"),
         story("notices-by-strangers-remove-nothing", [63], Tale().offer(pumps, day(0)).offer(notice(issuer=B, subject=digest(pumps)), day(0)).offer(notice(issuer=C, subject=digest(pumps)), day(0)).offer(notice(issuer=D, subject=digest(pumps)), day(0)).ask(day(0), [pumps])
               .ask(day(0), [notice(issuer=x, subject=digest(pumps)) for x in (B, C, D)], key_=("object", digest(pumps))).steps)]
+    cases.append(story("withdrawal-before-refusal", [66, 7],
+                       Tale().offer(pumps, day(0)).offer(last, day(2))
+                       .do("refuse", about=about(pumps, True), at=day(2)).ask(day(2), [])
+                       .do("refusal-ends", about=about(pumps, True), at=day(3))
+                       .offer(later, day(3), "refused", "NOT_CURRENT", last).steps,
+                       "A withdrawal already held also leaves just the mark when the operator refuses the listing"))
     write("refusals", "What a node with the region /0 answers after its operator refused something. about names an object, a listing with all its revisions, or with listing_id null all that an issuer publishes. left-out/1 is the extension of the answer, and is missing when the answer has none. The signatures count as checked.", cases)
 
 
