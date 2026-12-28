@@ -310,6 +310,12 @@ def forms():
             ("part-unknown", {"postings": postings((BUYER, "gone", 1), ("own", "free", -1))}, [4]), ("open-numbers-not-sorted", {"from": link(name("book n"), 1, entry=name("sent"), open=["2", "0"], refused="0")}, [3, 29]), ("name-with-other-letters", {"names": [called("outside:bank/Z\u00fcrich 1")]}, [41])):
         add("entry-" + what, "wwap.entry", {**E1, **change}, FORM, rules)
     one = {"size": "1", "root": root([digest(E0)])}
+    for what, result, expect in (
+            ("no-type", without(RECEIPT, "type"), FORM),
+            ("no-version", without(RECEIPT, "version"), FORM),
+            ("boolean-version", {**RECEIPT, "version": True}, FORM),
+            ("new-version", {**RECEIPT, "version": 2}, refused("UNSUPPORTED_RECORD"))):
+        add("entry-result-" + what, "wwap.entry", {**E1, "results": [result]}, expect, [3, 32])
     add("cosign-ready", "wwap.cosign", say(NEW, "ready", later, one, ready_from={"held": "0", "checked": "0"}), OK)
     add("cosign-ready-from-nowhere", "wwap.cosign", say(NEW, "ready", later, one), WRONG)
     add("cosign-seen-with-ready-from", "wwap.cosign", say(B, "seen", checkpoint, ready_from={"held": "0", "checked": "0"}), WRONG)
@@ -325,7 +331,8 @@ def forms():
     both_numbers = {**EUR, "reversible": "5", "missing": "0"}
     shows = lambda *rows, **k: {**checkpoint, "extensions": {"outside/1": list(rows)}, **k}
     for what, record, expect in (("shows-the-risk", shows(both_numbers), OK), ("shows-the-risk-in-no-asset", shows(), FORM), ("shows-one-number", shows(without(both_numbers, "missing")), FORM), ("shows-one-asset-twice", shows(both_numbers, both_numbers), FORM),
-                                 ("shows-the-risk-as-critical", shows(both_numbers, critical_extensions=["outside/1"]), refused("UNSUPPORTED_CRITICAL"))):
+                                 ("shows-the-risk-as-critical", shows(both_numbers, critical_extensions=["outside/1"]), FORM),
+                                 ("unknown-critical-risk", {**checkpoint, "extensions": {"outside/2": [both_numbers]}, "critical_extensions": ["outside/2"]}, refused("UNSUPPORTED_CRITICAL"))):
         add("checkpoint-" + what, "wwap.checkpoint", record, expect, [56])
     for what, change, expect in (("passes-a-book-twice", {"via": [name("book n")]}, WRONG), ("amount-zero", {"amount": {**EUR, "amount": "0"}}, FORM), ("period-empty", {"expires_at": at(9)}, FORM),
                                  ("three-books-between", {"via": [name("clearing %d" % i) for i in range(3)]}, OK), ("four-books-between", {"via": [name("clearing %d" % i) for i in range(4)]}, FORM),
@@ -2841,7 +2848,31 @@ def quotes():
     body = {"operation": None, "answer": None, "content": None, "receipt": RECEIPT, "with": [proof], "objects": [], "evidence": {"identity_records": [], "delegations": [], "revocations": []}}
     for what, change, expect in (("whole-reply-with-its-proof", {}, {"positions": ["1"]}), ("whole-reply-without-its-proof", {"with": []}, MISSING), ("whole-reply-with-another-receipt", {"receipt": {**RECEIPT, "receipt_id": "r2"}}, WRONG)):
         cases.append(case(what, [32], expect, quote=quote, body={**body, **change}))
+    # Short records here isolate the book proof. The parent protocol checks each result's fields.
+    result = {"type": "wwap.payment-result", "version": 1, "issuer": A, "payment_digest": digest(EVENT)}
+    entries = [E0, E1, {**E2, "results": [result]}]
+    older = certificate(entries, R2, (1,))
+    later = certificate(entries, R2, (2,))
+    together = certificate(entries, R2, (1, 2))
+    for what, papers, expect in (
+            ("one-proof-two-results", [RECEIPT, result, together], {"positions": ["1", "2"]}),
+            ("each-result-has-its-proof", [RECEIPT, result, older, later], {"positions": ["1", "2"]}),
+            ("the-same-proofs-in-reverse-order", [RECEIPT, result, later, older], {"positions": ["1", "2"]}),
+            ("one-result-two-checkpoints", [older, RECEIPT, proof], {"positions": ["1"]}),
+            ("a-signed-copy-in-submit-still-needs-its-entry", [{**result, **SIGNED}, older], WRONG),
+            ("a-different-result-has-no-proof", [RECEIPT, result, older], WRONG)):
+        submit = {"records": papers, "objects": [], "evidence": body["evidence"]}
+        cases.append(case(what, [32], expect, quote=quote, body=submit))
+    for what, change, expect in (
+            ("the-second-certificate-proves-the-receipt", {"with": [later, older]}, {"positions": ["1"]}),
+            ("a-provider-operation-is-not-a-statement-of-the-book",
+             {"operation": {"type": "wwap.operation", "version": 1, "issuer": MAKER, **SIGNED}}, {"positions": ["1"]}),
+            ("a-certificate-for-another-book-alone", {"with": [{**proof, "book": OTHER}]}, MISSING),
+            ("a-writer-signature-with-the-proof", {"receipt": {**RECEIPT, **SIGNED}}, {"positions": ["1"]}),
+            ("a-writer-signature-without-a-proof", {"receipt": {**RECEIPT, **SIGNED}, "with": []}, MISSING)):
+        cases.append(case(what, [32], expect, quote=quote, body={**body, **change}))
     write("quotes", "A quote that is paid from a book, other orders for a book, and the statements of the book about it. book_record is the present book record that the caller accepts. In the cases with a certificate or a whole reply body, expect has the position of the entry that proves each record without signatures. "
+          "A reply gives positions in result order (operation, receipt, then the records in the message), ignoring the order of proofs. Short results test the proof link only. "
           "With a request, check the quote and the acceptance under Core and LDG-031 at the given time, after signature and head verification. assets is the list from the manifest. The input is the five bytes of ready. Without a request, check just the named Ledger rule. Signatures are placeholders. understood lists other critical extensions the caller knows.", cases, {"first": FIRST, "second": second})
 
 

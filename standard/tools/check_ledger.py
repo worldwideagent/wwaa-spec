@@ -265,7 +265,7 @@ def quotes(case, records):
     if "order" in case:
         return {"fee": ledger.check_order(case["order"], case["book"], case["writers"])}
     if "body" in case:
-        assert core.fits(case["body"], "body.accept-reply")
+        assert core.fits(case["body"], "body.submit-reply" if "records" in case["body"] else "body.accept-reply")
         return {"positions": ledger.prove_reply(case["body"], case["quote"], case["quote"]["extensions"]["book/1"]["book"])}
     if "certificate" in case:
         proven = ledger.check_certificate(case["certificate"], case["certificate"]["book"])
