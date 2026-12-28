@@ -599,12 +599,13 @@ def check_order(order, book, writers):
     return named["fee"]
 
 
-def next_book(transfer, book):
-    """LDG-050: the book that follows this one on the way of the money, or None at its end."""
-    way = [transfer["book"], *transfer["via"], transfer["to_book"], None]
+def _neighbours(transfer, book):
+    """LDG-027, LDG-050: the books on either side, with None for a missing neighbour."""
+    way = [None, transfer["book"], *transfer["via"], transfer["to_book"], None]
     if book not in way:
         raise Refused("BINDING_MISMATCH", "this book is not on the way")
-    return way[way.index(book) + 1]
+    place = way.index(book)
+    return way[place - 1], way[place + 1]
 
 
 def begins(record):
@@ -670,7 +671,8 @@ def check_papers(book, entry, papers, rules, doubt=False, unproven=(), writers=(
         transfer = next((r for r in named if r["type"] == "wwap.transfer"), None)
         if transfer is None:
             raise Refused("BINDING_MISMATCH", "records does not name the order of the owner")
-        me, follows, money = book.name, next_book(transfer, book.name), transfer["amount"]
+        me, money = book.name, transfer["amount"]
+        before, follows = _neighbours(transfer, me)
     if kind in ("out", "pass"):
         opened = [r for r in named if r["type"] == "wwap.entry" and r["kind"] == "limit" and r["book"] == follows and any((x["book"], x["asset_id"], x["exponent"]) == (me, money["asset_id"], money["exponent"]) for x in r["limits"])]
         _fit((goes["book"], follows), (goes["account"], transfer["issuer"]))
@@ -683,8 +685,10 @@ def check_papers(book, entry, papers, rules, doubt=False, unproven=(), writers=(
             raise Refused("NOT_CURRENT", "the transfer has expired")
     if kind in ("in", "refused", "pass"):
         sent = paper(came["entry"])
-        _fit((sent["kind"] in ("out", "pass"), True), (sent["book"], came["book"]), (sent["to"] and (sent["to"]["book"], sent["to"]["sequence"]), (me, came["sequence"])),
-             (digest(transfer) in sent["records"], True), (moved(sent, "book:" + me), int(money["amount"])))
+        payment = [(p["part"], p["asset_id"], p["exponent"], p["delta"]) for p in sent["postings"] if p["account"] == "book:" + me]
+        _fit((came["book"], before), (sent["book"], before), (sent["kind"], "out" if before == transfer["book"] else "pass"),
+             (sent["to"] and (sent["to"]["book"], sent["to"]["sequence"], sent["to"]["account"]), (me, came["sequence"], transfer["issuer"])),
+             (digest(transfer) in sent["records"], True), (payment, [("held", money["asset_id"], money["exponent"], money["amount"])]))
         if int(came["sequence"]) > int(book.get("book", came["book"]).get("open", ["0"])[-1]) and instant(entry["recorded_at"]) - instant(sent["recorded_at"]) <= MISSING_FOR:
             raise Refused("BINDING_MISMATCH", "an earlier payment is missing")
         if kind == "refused" and not doubt and not _may_refuse(book, entry, transfer, follows, papers, rules):
