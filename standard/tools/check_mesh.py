@@ -137,16 +137,6 @@ class _Store(mesh.Store):
 
 
 def slots(case, records):
-    # The steps supply already verified revisions. A second file under the
-    # same revision would instead be a contradiction under MSH-006.
-    revisions = {}
-    for step in case["steps"]:
-        if step["do"] == "new-revision":
-            listing = step["listing"]
-            key = listing["issuer"], listing["listing_id"]
-            number = int(listing["revision"])
-            assert number > revisions.get(key, -1), (case["id"], key, number)
-            revisions[key] = number
     store = _Store(signers=case.get("signers"))
     out = _steps(store, case["steps"], records)
     assert all(set(row) <= {"type", "issuer", "slot", "until", "keys"} for row in store.met.values())
@@ -580,7 +570,7 @@ STEPS = {
     "agrees-to-keep": "The operator agrees to keep this file, or the node needs these objects for a book, feed or parcel. pieces has the names of the objects",
     "offered-object": "An object with this name that is no record is offered with put",
     "offered-many": "So many listings are offered that differ from this one only in listing_id (offer-0, offer-1 and so on), and all are kept",
-    "new-revision": "A verified revision of a refusal list has arrived with its file. agreed is true when the operator approved it after seeing the impact. classes gives the limit chosen by the operator. When absent, any earlier limit on this list still applies",
+    "new-revision": "A signed revision of a refusal list arrives. Its signature and file have been checked. A withdrawal needs no file and has empty entries. Check its revision against the last applied one. agreed is true when the operator approved it after seeing the impact. classes gives the limit chosen by the operator. When absent, any earlier limit on this list still applies",
     "leave-list": "The operator leaves this list",
     "follow": "The operator follows the advisories that this issuer puts into this feed",
     "leave": "The operator no longer follows this issuer",

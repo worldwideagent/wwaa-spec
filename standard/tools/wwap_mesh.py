@@ -692,10 +692,12 @@ class Store:
         self.clear(at)
         pair, held = (listing["issuer"], listing["listing_id"]), len(self.listed)
         before = self.lists.get(pair)
+        revision = int(listing["revision"])
+        need(not before or revision > before["revision"], "NOT_CURRENT", "the list has not advanced")
         if classes is None and before:
             classes = before["classes"]
         self.lists[pair] = {
-            "until": listing["expires_at"], "classes": classes,
+            "revision": revision, "until": listing["expires_at"], "classes": classes,
             "entries": [e for e in entries if not listing["withdrawn"] and (classes is None or e["class"] in classes)],
         }
         hit = sum(1 for x in self.listed.values() if self.refusal(lambda about: concerns(about, x["record"]), at))
