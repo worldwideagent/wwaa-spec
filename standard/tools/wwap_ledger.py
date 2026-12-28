@@ -1281,12 +1281,16 @@ def is_conflict(first, second, tiles, term=None, not_accepted=(), start=None):
     if first["type"] in ("wwap.paid-in", "wwap.paid-out"):
         same = lambda *members: all(first[m] == second[m] for m in members)
         return same("type", "issuer", "name") and not same("book", "account", "amount", "reversible_until" if first["type"] == "wwap.paid-in" else "for")
+    if first["book"] != second["book"]:
+        raise Refused("BINDING_MISMATCH", "statements of different books")
+    if second["type"] == "wwap.book":
+        first, second = second, first
     if first["type"] == "wwap.entry":
         return first["position"] == second["position"] and digest(first) != digest(second)
     if first["type"] == "wwap.turn":
         return (first["term"], first["epoch"]) == (second["term"], second["epoch"]) and digest(first) != digest(second)
-    if "wwap.book" in (first["type"], second["type"]):  # a valid rescue
-        record, other = (first, second) if first["type"] == "wwap.book" else (second, first)
+    if first["type"] == "wwap.book":  # a valid rescue
+        record, other = first, second
         if other["type"] == "wwap.book":
             return record["term"] == other["term"] and digest(record) != digest(other)
         if other["type"] == "wwap.entry":
@@ -1299,12 +1303,18 @@ def is_conflict(first, second, tiles, term=None, not_accepted=(), start=None):
     return beginning(int(long["size"]), long["root"], tiles, int(short["size"])) != short["root"]
 
 
-def stops(first, second, tiles, term, book_term=None, not_accepted=(), rescued=(), start=None):
+def stops(first, second, tiles, term, book_term=None, not_accepted=(), rescued=(), start=None, covered_in=None):
     """LDG-024: whether the reader refuses new statements of the book because of these two. term is the newest one that it had confirmed before, and rescued has the terms that ended through a rescue."""
     if not is_conflict(first, second, tiles, book_term, not_accepted, start):
         return False
     records = (first["record"], second["record"]) if book_term is not None else (first, second)
     of = [str(int(x["term"]) - (x["type"] == "wwap.book")) for x in records if "term" in x]  # a rescue belongs to the term that it ended
+    if all(record["type"] == "wwap.entry" for record in records):
+        if covered_in is None and term == "0":
+            return True
+        if not covered_in or len(covered_in) != 2:
+            raise Refused("EVIDENCE_MISSING", "the two covering checkpoints")
+        of = covered_in
     return all(int(x) >= int(term) or x in rescued for x in of)
 
 
@@ -1313,7 +1323,7 @@ def compare_heads(relied, shown, waits=False):
     for item in shown:
         if is_conflict(relied, item["checkpoint"], [core.unb64(t) for t in item["tiles"]]):
             raise Refused("BOOK_CONFLICT")
-    if waits and len(shown) < 2:
+    if waits and len({item["holder"] for item in shown}) < 2:
         return "wait"
     return "go on" if any(int(item["checkpoint"]["size"]) >= int(relied["size"]) for item in shown) else "tell the user"
 

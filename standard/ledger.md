@@ -517,7 +517,11 @@ Old members and standby members refuse rescue requests with these codes under LD
 
 An earlier term, or an earlier epoch of the same term, cannot serve as current. Until the current checkpoint is available and at least as long as the certified history, the service keeps the entry and reports it as waiting. It MUST check that the current history extends the certified one (LDG-006). If so it acts on the entry. LDG-024 applies to contradictions. A bad path alone proves no contradiction.
 
-**LDG-024.** Two covered checkpoints that contradict each other, two valid turns for one term and epoch, two covered entries for one position, two valid rescued `wwap.book` records for one term, or a valid rescue of a term from `from` (the history in its `stop` statements) together with a covered checkpoint of that term whose history contradicts `from` or is longer than `from` (or a covered `members` entry naming another `wwap.book` record) are proof of a fault. Whoever holds such a pair MUST keep and show both, MUST refuse new statements of that book with `BOOK_CONFLICT`, and MUST tell its user. People decide what happens next. When a reader had already confirmed the end of a term through a covered entry of kind `members`, what comes from that term is kept and shown too, but stops no later term. When a term ended through a rescue, a conflict from that halted term stops the rescued term and every later term too.
+**LDG-024.** Two covered checkpoints that contradict each other, two valid turns for one term and epoch, two covered entries for one position, two valid rescued `wwap.book` records for one term, or a valid rescue of a term from `from` (the history in its `stop` statements) together with a covered checkpoint of that term whose history contradicts `from` or is longer than `from` (or a covered `members` entry naming another `wwap.book` record) are proof of a fault.
+
+Whoever holds such a pair MUST keep and show both, MUST refuse new statements of that book with `BOOK_CONFLICT`, and MUST tell its user. People decide what happens next.
+
+For two entries, take the term of each from the covered checkpoint that proves it. For a rescue, use the term it ended. A fault from a term whose end the reader already confirmed through a covered `members` entry is kept and shown too, but stops no later term. A fault from a term that ended through a rescue stops the rescued term and every later term too.
 
 ## 9. Copies, starts and older ledgers
 
@@ -604,7 +608,7 @@ Before a book gives a limit, software MUST show the sum of all its limits and th
 
 At least once in 24 hours a book MUST report the newest covered checkpoint on which it relied, for each book with a limit above zero, to at least two holders of the name of that book under MSH-065 of [WWAP Mesh](mesh.md), and compare it with those that they show. It SHOULD choose at least four, so that two can answer when others are gone. They stay the same, and that book MUST NOT choose them. A contradiction is a case of LDG-024. When nobody has answered for 24 hours, or the holders show only a shorter history, software tells the user and proposes the limit `"0"`.
 
-This delays no payment, except that for a credit above the amount in `compare_above` every member makes this comparison itself before it gives `seen`. When fewer than two holders answer or one shows a contradiction, the payment waits or is refused.
+This delays no payment, except that for a credit above the amount in `compare_above` every member makes this comparison itself before it gives `seen`. Count each holder once and check every answer, also a later one from the same holder. A checkpoint of another book is refused with `BINDING_MISMATCH`. When fewer than two distinct holders answer or one shows a contradiction, the payment waits or is refused.
 
 Units of two issuers are two assets. Software MUST NOT add them or treat them as equal. It shows with each balance the books on whose debts it rests, up to the one that issues the asset, and shows it as not redeemable while the issuing book stands still or has a proven fault (LDG-024).
 

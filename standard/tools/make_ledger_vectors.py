@@ -2056,9 +2056,19 @@ def conflicts():
         after.append(case(what, [24, 60], {"fault": fault, "stops": fault}, note, first=of_planned, second=a, tiles=tiles, confirmed_term="0", rescued_terms=["0"], **{"from": place(with_end)}))
     witnesses = after + [case(what, [53], {"fault": fault}, first=a, second=b, tiles=[]) for what, a, b, fault in witness]
     witnesses.append(case("one-payment-stated-by-two-witnesses", [53], {"fault": False}, "One of them is wrong. The pair does not say which one, so it proves nothing against either.", first=FROM_BANK, second={**FROM_BANK, "issuer": STRANGER, "book": name("book n")}, tiles=[]))
+    evidence = dict(first=E1, second=other, confirmed_term="1", tiles=[])
+    both = {"fault": True, "stops": True}
+    more = [
+        case("entries-covered-before-a-confirmed-change", [24], {"fault": True, "stops": False},
+             covered_in=["0", "0"], **evidence),
+        case("entries-covered-before-a-rescue", [24], both, covered_in=["0", "0"], rescued_terms=["0"], **evidence),
+        case("missing-terms-of-covering-checkpoints", [24], MISSING, **evidence),
+        case("covered-change-then-a-rescue", [24], both, first=end_g, second=rescue, confirmed_term="0",
+             tiles=[], rescued_terms=["0"]),
+    ]
     write("conflicts", "Whether two proven statements of one book, or two statements of a witness, prove a fault, and for a book whether the reader then refuses new statements of this book. confirmed_term is the newest term that it had confirmed before. For checkpoints, tiles is the path of the last entry of the shorter history in the longer one. All are covered or valid. "
-          "carried has two first book records with their consents. The reader checks the consents, and keeper_at_fault says whether the keeper of the older ledger agreed to two books. A wwap.book record as first is that of a valid rescue, and rescued_terms has the terms that ended through one. from is the history in the statements stop of a rescue that completed a planned change.",
-          taken_over + [case(what, [24], {"fault": fault, "stops": fault and not (what.startswith(("former", "two")) and "ended" in what or what == "former-members-contradict-their-end")}, first=a, second=b, tiles=t, confirmed_term=(term or ["0"])[0]) for what, a, b, t, fault, *term in rows] + ended_turn + witnesses)
+          "carried has two first book records with their consents. The reader checks the consents, and keeper_at_fault says whether the keeper of the older ledger agreed to two books. For a pair of entries, covered_in gives the terms of the two covering checkpoints. A wwap.book record is that of a valid rescue, and rescued_terms has the terms that ended through one. from is the history in the statements stop of a rescue that completed a planned change.",
+          taken_over + [case(what, [24], {"fault": fault, "stops": fault and not (what.startswith(("former", "two")) and "ended" in what or what == "former-members-contradict-their-end")}, first=a, second=b, tiles=t, confirmed_term=(term or ["0"])[0]) for what, a, b, t, fault, *term in rows] + ended_turn + witnesses + more)
 
 
 # Payments between books
@@ -3135,8 +3145,15 @@ def comparisons():
             ("large-credit-and-one-holder", [same], True, {"do": "wait"}, None), ("large-credit-and-two-holders", [same, longer], True, {"do": "go on"}, None),
             ("large-credit-and-a-contradiction", [same, {"checkpoint": other, "tiles": path(names, 1)}], True, CONFLICT, None)):
         cases.append(case(what, [46], expect, note, relied=c2, shown=shown, waits=waits))
+    for what, shown, expect in (
+            ("one-holder-answers-twice", [dict(same, holder=A), dict(longer, holder=A)], {"do": "wait"}),
+            ("two-holders-agree-on-the-same-head", [dict(same, holder=A), dict(same, holder=B)], {"do": "go on"}),
+            ("a-holder-contradicts-its-first-answer", [dict(same, holder=A), dict(same, holder=B),
+                                                       dict(checkpoint=other, tiles=path(names, 1), holder=A)], CONFLICT),
+            ("holder-shows-another-book", [same, dict(same, checkpoint={**c2, "book": GB})], WRONG)):
+        cases.append(case(what, [46], expect, relied=c2, shown=shown, waits=True))
     write("comparisons", "What a book does with the covered checkpoints of another book that holders show in 24 hours. relied is the one on which it relied, tiles is the path of the last entry of the shorter history in the longer one, "
-          "and waits says that a credit above compare_above depends on the answer.", cases)
+          "and waits says that a credit above compare_above depends on the answer. holder names the source of an answer. When it is omitted, each answer comes from a different holder.", cases)
 
 
 if __name__ == "__main__":
