@@ -571,8 +571,14 @@ def memories():
 
     several = lambda acceptance, with_it: short("open-operations-list", with_it, issuer="bank", caller="buyer", operations=[{"acceptance_digest": core.digest(acceptance)}])
     another = lambda acceptance, with_it: short("receipt", with_it, issuer="bank", acceptance_digest=core.raw_digest(b"another acceptance"))
-    known = "The records are shortened to the members that this rule reads, and their signatures were checked before this step. "
-    write("reaches", "A quote, its acceptance and one more record. The result says whether the rules of the extension apply to this record because of the purchase (purchase), because of the record itself (record), or not at all (nothing). " + known.strip(), [
+    known = (
+        "These shortened records have already passed structural and signature checks. "
+        "For this exercise a name in critical_extensions means the record carries that extension. "
+        "Compute references over the shortened records as given (WIR-011 and WIR-012)."
+    )
+    write("reaches", 'Given a quote, its acceptance and another record, return the JSON string "purchase" '
+          'if the extension applies to that record through the purchase, "record" if it applies only '
+          'through the record itself, or "nothing" if neither applies. ' + known, [
         case("quote-and-acceptance", "purchase", True, True, False), case("only-the-quote", "purchase", True, False, False), case("only-the-acceptance", "purchase", False, True, False),
         case("only-the-other-record", "record", False, False, True), case("no-record", "nothing", False, False, False),
         case("a-list-of-open-operations-is-no-record-of-the-purchase", "nothing", True, True, False, several), case("the-list-itself-carries-it", "record", True, True, True, several),
@@ -586,7 +592,13 @@ def memories():
     consent = lambda what, with_it=False: short("order-consent", with_it, issuer="author", order_digest=core.digest(what))
     earlier = short("order", issuer="seller", caller="buyer", order_id="earlier")
     late = accepted(sold(), True)
-    write("agreements", "Whether an extension can replace rules in one purchase. loses names everybody from whom this takes money, a right or a protection, or to whom it gives a duty. signed holds further records that the people of this purchase signed. " + known.strip(), [
+    write("agreements", 'Decide whether the extension can replace rules in this purchase. '
+          'loses lists everyone who loses money, a right or a protection, or takes on a duty. '
+          'signed supplies other signed records to check for consent. Check that they concern this purchase. '
+          'The caller signs the acceptance. The issuer signs the other records. '
+          'The quote names its order through extensions["order/1"].order_digest. '
+          'Return {"allowed":true} for consent or {"allowed":false,"error":"NOT_AUTHORIZED"} otherwise. '
+          + known, [
         case("a-payee-gets-less-and-has-signed-nothing", False, ["author"]), case("a-payee-gets-more", True, []),
         case("the-payee-consents-with-the-extension", True, ["author"], [consent(order(), True)]), case("the-payee-consents-to-an-order-with-the-extension", True, ["author"], [order(True), consent(order(True))], sold(True, order(True))),
         case("the-payee-consents-to-an-order-without-it", False, ["author"], [order(), consent(order())]), case("the-payee-agreed-in-an-earlier-purchase", False, ["author"], [consent(earlier, True)]),
