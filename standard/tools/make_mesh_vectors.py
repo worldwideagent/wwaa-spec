@@ -1498,6 +1498,9 @@ def books():
     next_ = {**second, "book": digest(guarded), "previous": digest(guarded)}
     lighter = {**next_, **guard, "standby": spare[1:], "members": sorted([A, B, C, s]), "nonce": "n7"}  # the first standby member takes the place of D
     slower = {**lighter, "silent_seconds": 1200}
+    overlap = {**guarded, "writers": [A, D, B, s]}
+    promoted = {**lighter, "book": digest(overlap), "previous": digest(overlap), "writers": [A, s, B]}
+    later = {**promoted, "writers": [A, B, s]}
     start = {"size": "40", "root": name("root of the ended term")}
     rescue = {**next_, "members": sorted([A, B, s, t]), "writers": [A, s], "rescue": {"from": start, "last_covered": day(0), "old_members": sorted([A, B])}, "enter_by": None, "nonce": "n8"}  # C and D are lost
     lonely = {**rescue, "book": me, "previous": me}
@@ -1518,6 +1521,8 @@ def books():
         f("cosign-in-its-own-term", OK, {**covers, "issuer": new, "term": "1"}, ("book", "second")),
         f("standby-members-agree-too", OK, watched, consents=[yes(who, watched) for who in (B, C, new, *spare)]), f("a-new-standby-member-is-silent", MISSING, watched, consents=[yes(who, watched) for who in (B, C, new, s, t, u, v)]), f("consent-of-a-standby-member", OK, yes(w, guarded), ("guarded",)),
         r("a-standby-member-replaces-a-silent-member", OK, lighter, said=[], consents=[yes(who, lighter) for who in (B, C, s)], note="Nobody who stays has to agree again, except a quorum of the members (LDG-059)"), r("the-promoted-standby-member-does-not-agree", MISSING, lighter, said=[], consents=[yes(who, lighter) for who in (B, C, D)]),
+        r("standby-already-a-writer", OK, promoted, listed=("overlap",), said=[], consents=[yes(who, promoted) for who in (B, C, s)], note="The promoted writer takes D's place, ahead of B."),
+        r("keep-the-later-place-of-the-promoted-writer", MISSING, later, listed=("overlap",), said=[], consents=[yes(who, later) for who in (B, C, s)], note="The narrower consent rule does not cover moving B ahead."),
         r("a-replacement-that-changes-more", MISSING, slower, said=[], consents=[yes(who, slower) for who in (B, C, s)], note="silent_seconds is new, so the standby members have to agree too"),
         r("rescue", OK, note="Two of four old members and three of five standby members take part. A quorum of the old members would be 3"), r("rescue-without-a-statement-of-one-old-member", MISSING, said=statements()[1:]), r("rescue-with-too-few-standby-members", MISSING, said=statements()[:-1]),
         r("rescue-statements-of-two-rounds", MISSING, said=statements()[:-1] + [says(w, "rescue", round="9")]), r("rescue-statement-of-a-stranger", MISSING, said=statements()[:-1] + [says(OTHER, "rescue", round="4")]), r("rescue-without-one-consent", MISSING, consents=agree()[1:]),
@@ -1525,7 +1530,7 @@ def books():
         *(r(what, expect, record, said=[], consents=[], **k) for what, expect, record, k in (("stop-of-a-member", OK, says(A, "stop"), {}), ("stop-of-a-standby-member", NOT_YOU, says(s, "stop"), {}), ("rescue-seen-of-a-standby-member", OK, says(v, "rescue-seen"), {}), ("rescue-of-a-standby-member", OK, says(v, "rescue"), {}), ("rescue-of-a-member", NOT_YOU, says(A, "rescue"), {}),
           ("rescue-of-a-stranger", NOT_YOU, says(OTHER, "rescue"), {}), ("rescue-statement-in-a-term-without-standby-members", NOT_YOU, says(s, "rescue", lonely), {"listed": ("book",)}),
           ("checkpoint-of-a-rescued-term-beside-a-change-that-was-never-entered", OK, {**head, "book": digest(guarded), "term": "1", "writer": s}, {"listed": ("guarded", "rescue", "lighter"), "note": "Two book records of term 1 are listed, and the writer of the rescued one signed"})))],
-        {"book": book, "second": second, "third": third, "smaller": smaller, "taken-over": taken, "guarded": guarded, "lighter": lighter, "rescue": rescue})
+        {"book": book, "second": second, "third": third, "smaller": smaller, "taken-over": taken, "guarded": guarded, "overlap": overlap, "lighter": lighter, "rescue": rescue})
 
 
 def heads():
