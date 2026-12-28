@@ -496,6 +496,12 @@ def holds():
     own = table(slices=[dict(s, event_by="maker") if s["slice_id"] == "making" else s for s in table()["slices"]])
     last_second, stop, stop_2 = ("stopped", "met", "02-02T23:59:59"), ("stopped", None, "01-27"), ("stopped", None, "02-02")
     wait_4, wait_30 = ("stopped", None, "02-04"), ("stopped", None, "01-30")
+    # The same event, on either side of the deadline depending on how the stop ends.
+    late_order = dict(linked, slices=[dict(s, deadline=on("03-01")) if s["slice_id"] == "making" else s
+                                     for s in linked["slices"]])
+    late_start = confirm("01-04T11:59:59", late_making())
+    pending = (dispute("01-28", stopped("02-04"), "making"),
+               event("design", "maker", "not-met", "02-02", stopped("02-04", design=("stopped", "not-met", "02-04"))))
     making_stopped_to = lambda date: now(making=("stopped", None, date))
     making_stopped = now(making=("stopped", None, "01-27"))
     one_maker = table(slices=[dict(s, payee="maker") if s["slice_id"] == "design" else s for s in table()["slices"]])
@@ -581,8 +587,11 @@ def holds():
             answer("01-24T11:59:59", now(making=("stopped", "met", "01-28")), "buyer"), award("01-24T12", now(making=BACK), ("making", "0", "115000", False)), order=own),
         run("an-event-after-the-deadline-in-a-dispute-without-one", "015 016", dispute("01-28", making_stopped_to("02-04"), "making"), event("making", "carrier", "met", "02-02", now(design=PAID, making=("stopped", None, "02-04"))), tick("02-04", now(design=PAID, making=BACK)), order=unsure()),
         run("an-event-before-the-deadline-in-a-dispute", "015 016", dispute("01-28", making_stopped_to("02-04"), "making"), event("making", "carrier", "met", "01-31T23:59:59", now(making=("stopped", "met", "02-07T23:59:59"))), tick("02-07T23:59:59", now(design=PAID, making=PAID)), order=unsure()),
-        run("a-late-event-below-a-dispute-without-an-event", "014 016", dispute("01-28", late_making(design=wait_4, making=wait_4, carriage=wait_4), "making"), event("design", "maker", "not-met", "02-02", late_making(design=("stopped", "not-met", "02-04"), making=wait_4, carriage=wait_4)),
-            tick("02-04", late_making(design=stated("met", "02-01"))), start=confirm("01-04T11:59:59", late_making()), order=dict(linked, slices=[dict(s, deadline=on("03-01")) if s["slice_id"] == "making" else s for s in linked["slices"]])),
+        run("a-late-event-below-a-dispute-without-an-event", "014 015 016", *pending,
+            tick("02-04", late_making(design=stated("met", "02-01"))), start=late_start, order=late_order),
+        run("a-decision-makes-the-stored-event-timely", "014 015 016", *pending,
+            award("02-03", now(design=BACK, making=PAID, carriage=wait("02-16")), whole),
+            start=late_start, order=late_order),
         run("two-disputes-at-the-same-time-count-once", "015 016", event("design", "maker", "met", "01-19", now(design=stated("met", "01-21"))), dispute("01-20", now(design=("stopped", "met", "01-27"), carriage=late), "design"),
             event("making", "carrier", "met", "01-22", now(design=("stopped", "met", "01-27"), carriage=late, making=stated("met", "01-24"))), dispute("01-23", now(design=("stopped", "met", "01-27"), carriage=wait_30, making=("stopped", "met", "01-30")), "making", case="case-2"),
             tick("01-27", now(design=PAID, carriage=wait_30, making=("stopped", "met", "01-30"))), tick("01-30", now(design=PAID, making=PAID, carriage=wait("02-20"))), order=unsure(joined, object_within_seconds=172800)),
