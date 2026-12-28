@@ -16,7 +16,7 @@ These documents define how agents of different owners find each other, make agre
 - The corrections that were collected until 24 December 2026 are in here. More are known: Core does not have the way to pay with a ledger yet that LDG-063 and LDG-064 use, and the numbers for new searches in Mesh are still being measured.
 - A seventh document, WWAP Seal, for private content, is not ready. Links to `seal.md` lead nowhere until then.
 - Ledger now has a rule for a ledger that lost too many members at once (LDG-059 to LDG-061). Its numbers come from simulations, not from operation. A second simulation found that the rule for replacing silent members needs one more limit against dishonest members, which is not in here yet.
-- All test cases agree with the readable reference in `tools/`. The same project made both, so this is no independent proof. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
+- The reference in `tools/` agrees on 5,085 cases and skips two optional ML-DSA cases. The same project made both the vectors and the reference. For Core and Trade the project also wrote programs from the text alone. An earlier state was compared with them, and most differences led to corrections in here. Mesh, Ledger, Market and Liquidity had no such check.
 - No version is final, and nobody has certified an implementation.
 
 ## Start here
@@ -35,9 +35,25 @@ The files that a program can read are here.
 | [`vectors/`](vectors/) | Test cases with exact bytes and expected results, including messages that must be refused |
 | [`tools/`](tools/) | A readable reference in Python without dependencies. It made the vectors. It is an aid, and the text decides |
 
-Run every vector with `python3 standard/check.py`. It needs Python 3.9 or later and nothing else.
+Run the reference with `python3 standard/check.py`. It reports unsupported cases separately and exits with an error for a mismatch. All commands here run from the repository root with Python 3.9 or later and its standard library.
 
-To test another implementation, read the JSON files directly. Each file has `about`, optional `records` that the cases name, and `cases` with an `expect` member. A case that expects `{"error": "..."}` must be refused.
+## Test your own implementation
+
+Start with the nine exact amount conversions in [WIR-042](core.md). The [example adapter](examples/conversions.py) reads JSON on standard input and writes JSON on standard output. It needs no SDK or reference code. Replace the middle command with a program in any language.
+
+```sh
+python3 standard/conformance.py export core/conversions > inputs.json
+python3 standard/examples/conversions.py < inputs.json > answers.json
+python3 standard/conformance.py score core/conversions < answers.json
+```
+
+The example gives 9 passes, 0 failures and 0 unsupported cases. Run `python3 standard/conformance.py list` to choose more groups. Use the same selection for export and score, such as `core/encoding trade/shares`, `core trade` or no arguments for all six documents.
+
+- **Input.** Each key is a group such as `core/conversions`. Its value is the [vector file](vectors/core/conversions.json) with every case and step's `expect` removed. Read `about` and use the group's optional `records` when a case names one. Start each case with fresh state. Within a case, apply the [steps](vectors/index.json) in order.
+- **Answer.** Return one object keyed by group, then by case ID. For example, `{"core/conversions":{"more-places":"2500000","a-part-of-a-cent":{"error":"ASSET_MISMATCH"}}}` answers two cases. For a case with steps, return an array of results in step order. Omit a case or group to report it as unsupported.
+- **Score.** The report gives `pass`, `fail` and `unsupported` totals and lists the affected IDs per group. One wrong step fails its case. Values must match exactly, including JSON types and array order. Object key order is immaterial. Exit 0 means every selected case agrees, 1 means a mismatch or omission, and 2 means invalid input or selection.
+
+For a comparison from the text alone, give the implementer the documents, schemas, registries and exported inputs. Keep the original vectors and reference separate until answers are recorded. Passing selected groups says nothing about untested rules or exchange with a second program.
 
 ## How the documents change
 

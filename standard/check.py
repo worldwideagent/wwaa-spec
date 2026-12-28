@@ -41,7 +41,8 @@ def run(document, name):
         if result != wanted:
             failed += 1
             print(f"FAIL {document}/{name}/{case['id']}: expected {json.dumps(wanted)[:300]}, got {json.dumps(result)[:300]}")
-    print(f"{document}/{name}: {len(data['cases']) - failed} of {len(data['cases'])} cases agree" + (f", {skipped} of them not checked here" if skipped else ""))
+    passed = len(data["cases"]) - failed - skipped
+    print(f"{document}/{name}: {passed} of {len(data['cases'])} cases agree" + (f", {skipped} unsupported" if skipped else ""))
     return failed
 
 
