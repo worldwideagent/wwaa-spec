@@ -1326,8 +1326,11 @@ def balances():
     wrong, poor, end_day = refused("BINDING_MISMATCH"), refused("FUNDS_NOT_AVAILABLE"), "03-01"
     run = lambda name, *steps, free="0", rules=("WIR-059",): {"id": name, "requirements": [*rules], "free": free, "steps": list(steps)}
     both = ("WIR-055", "WIR-059")
-    write("balances", "What one owner has at a party without a book when a bank takes back what came in. free is the free part at the start. at is also issued_at of the record that arrives. "
-          "In a result, free can be spent, waits cannot, owes is the debt of the owner to the party, lost is what the party carries alone, and listed shows, as in the list of WIR-055, the payments that can still be taken back, each with its part that waits, and the returns for which the owner owes something.", [
+    write("balances", "One owner and one asset at a party without a book (WIR-059). free is the starting amount available to spend. at is also issued_at of the record that arrives. "
+          'Return one object per step. For a refusal return only {"error": "CODE"}. Otherwise return free (available), waits (held back), owes (debt of the owner), lost (loss of the party) and listed. '
+          'Write amounts as decimal strings. listed is an array sorted by digest, empty when nothing is open. Each row has only digest and open, for example {"digest": "payment-2", "open": "0"}. '
+          "For each payment that can still be taken back, open is the part that waits, even when zero. For each return on which the owner still owes money, open is the debt. "
+          "These abbreviated rows omit the type and asset details of a WIR-055 list.", [
         run("waits-until-it-is-final", comes(view(300, 2000), True), spend("02-01", 301, poor), step("tick", end_day, view(2300, listed=[])), spend("03-02", 2300, view(0, listed=[])), free="300", rules=both),
         run("used-before-it-is-final", comes(view(2000)), spend("01-03", 1500, view(500)), step("tick", end_day, view(500, listed=[])), rules=both),
         run("let-use-later", comes(view(0, 2000), True), step("let_use", "01-05", view(2000), payment="payment-1")),
