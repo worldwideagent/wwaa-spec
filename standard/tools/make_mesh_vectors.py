@@ -658,11 +658,11 @@ LONGEST = "2028-01-26T12:00:00Z"  # 400 days after 22 December 2026
 
 def followed_lists():
     pumps, other, third = listing(0), listing(0, issuer=B), listing(0, issuer=C)
-    ends = lambda *entries: {"listing": stop_list(refusal_file(*entries)), "entries": list(entries)}
+    revision = lambda n, *entries: {"listing": stop_list(refusal_file(*entries), n), "entries": list(entries)}
     result = lambda count, asks=False: {"would_refuse": count, "asks_the_operator": asks}
     second = {"issuer": sorted([D, OTHER])[0], "listing_id": "stop"}, {"issuer": sorted([D, OTHER])[1], "listing_id": "stop"}
     begin = lambda: Tale().offer(pumps, day(0)).offer(other, day(0)).offer(third, day(0))
-    chosen = lambda tale, count, at, *entries, **k: tale.do("new-revision", result(count), **ends(*entries), at=at, agreed=True, **k)
+    chosen = lambda tale, count, at, *entries, **k: tale.do("new-revision", result(count), **revision(0, *entries), at=at, agreed=True, **k)
     a, b = entry(about(pumps)), entry({"issuer": B, "listing_id": None}, class_="spam")
     leave = lambda tale, at, issuer=D: tale.do("leave-list", issuer=issuer, listing_id="stop", at=at)
     cases = [
@@ -671,16 +671,16 @@ def followed_lists():
         story("entry-has-ended", [70], chosen(begin(), 1, day(0), entry(about(pumps), day(5))).unwanted(pumps, day(4)).offer(pumps, day(5)).steps),
         story("listing-of-the-list-has-ended", [70], begin().do("new-revision", result(1), listing=stop_list(refusal_file(a), expires_at=day(10)), entries=[a], at=day(0), agreed=True).unwanted(pumps, day(9)).offer(pumps, day(10)).steps, "A list that nobody renews loses its effect by itself"),
         story("list-is-withdrawn", [70], chosen(begin(), 1, day(0), a).do("new-revision", result(0), listing=stop_list("", 2, withdrawn=True), entries=[], at=day(2)).offer(pumps, day(2)).steps),
-        story("entry-is-taken-off-the-list", [70], chosen(begin(), 2, day(0), a, b).do("new-revision", result(0), **ends(b), at=day(1)).offer(pumps, day(1)).unwanted(other, day(1)).steps),
+        story("entry-is-taken-off-the-list", [70], chosen(begin(), 2, day(0), a, b).do("new-revision", result(0), **revision(1, b), at=day(1)).offer(pumps, day(1)).unwanted(other, day(1)).steps),
         story("operator-keeps-what-a-list-refuses", [70], chosen(begin().do("keep-by-choice", about=about(pumps), at=day(0)), 1, day(0), a, b).ask(day(0), [pumps, third], 1, [STOPS]).steps),
         story("wide-decision-of-the-operator-comes-before-a-narrow-entry", [70], chosen(begin().do("keep-by-choice", about={"issuer": A, "listing_id": None}, at=day(0)), 0, day(0), a).ask(day(0), [pumps, other, third]).steps),
         story("only-some-classes", [70], chosen(begin(), 1, day(0), a, b, classes=["malware"]).ask(day(0), [other, third], 1, [STOPS]).steps),
         story("two-lists", [70, 66], leave(chosen(begin(), 1, day(0), a).do("new-revision", result(1), listing=stop_list(refusal_file(b), issuer=OTHER), entries=[b], at=day(0), agreed=True).ask(day(0), [third], 2, second), day(1)).offer(pumps, day(1)).unwanted(other, day(1)).steps),
-        story("list-that-would-empty-the-node", [70], chosen(Tale().do("offered-many", record=third, count=30, at=day(0)).offer(other, day(0)), 1, day(0), b).do("new-revision", result(30, True), **ends(b, entry({"issuer": C, "listing_id": None})), at=day(1))
+        story("list-that-would-empty-the-node", [70], chosen(Tale().do("offered-many", record=third, count=30, at=day(0)).offer(other, day(0)), 1, day(0), b).do("new-revision", result(30, True), **revision(1, b, entry({"issuer": C, "listing_id": None})), at=day(1))
               .do("get-object", name=digest({**third, "listing_id": "offer-0"}), at=day(1)).unwanted(other, day(1)).steps, "The node goes on with the entries of the revision before and asks its operator"),
-        story("sixteen-records", [70], chosen(Tale().do("offered-many", record=third, count=16, at=day(0)), 0, day(0), b).do("new-revision", result(16), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps),
-        story("one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=323, at=day(0)), 0, day(0), b).do("new-revision", result(17), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 340"),
-        story("more-than-one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=322, at=day(0)), 0, day(0), b).do("new-revision", result(17, True), **ends(entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 339")]
+        story("sixteen-records", [70], chosen(Tale().do("offered-many", record=third, count=16, at=day(0)), 0, day(0), b).do("new-revision", result(16), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps),
+        story("one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=323, at=day(0)), 0, day(0), b).do("new-revision", result(17), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 340"),
+        story("more-than-one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=322, at=day(0)), 0, day(0), b).do("new-revision", result(17, True), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 339")]
     write("followed-lists", "What a node with the region /0 does with revisions of refusal lists. A list that the operator has just chosen has agreed true. would_refuse is the number of records held that the entries refuse. left-out/1 names the lists.", cases)
 
 

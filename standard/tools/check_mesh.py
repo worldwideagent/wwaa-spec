@@ -137,6 +137,16 @@ class _Store(mesh.Store):
 
 
 def slots(case, records):
+    # The steps supply already verified revisions. A second file under the
+    # same revision would instead be a contradiction under MSH-006.
+    revisions = {}
+    for step in case["steps"]:
+        if step["do"] == "new-revision":
+            listing = step["listing"]
+            key = listing["issuer"], listing["listing_id"]
+            number = int(listing["revision"])
+            assert number > revisions.get(key, -1), (case["id"], key, number)
+            revisions[key] = number
     return _steps(_Store(signers=case.get("signers")), case["steps"], records)
 
 
@@ -561,7 +571,7 @@ STEPS = {
     "get-object": "Somebody asks for the object with this name with get. At a mailbox it is a tile or piece of a file",
     "agrees-to-keep": "The operator agrees to keep this file, or the node needs these objects for a book, feed or parcel. pieces has the names of the objects",
     "offered-object": "An object with this name that is no record is offered with put",
-    "offered-many": "So many listings are offered that differ from this one only in listing_id, and all are kept",
+    "offered-many": "So many listings are offered that differ from this one only in listing_id (offer-0, offer-1 and so on), and all are kept",
     "new-revision": "A verified revision of a refusal list that the operator follows has arrived with its file. agreed is true when the operator has seen how many records it would refuse, as when it chose the list. classes has those to which the operator limited it",
     "leave-list": "The operator leaves this list",
     "follow": "The operator follows the advisories that this issuer puts into this feed",
@@ -574,7 +584,7 @@ STEPS = {
     "state": "What the operator can see: the effects that have begun and since when, the suites that the software accepts, the advisories shown so far, those that count, and what it was told. no-effect: enough issuers ask for this and it does nothing. limit: so many advisories of this issuer had to leave",
     "kept-of": "How many advisories of this issuer count, which of these names are among them, the effects, and what the operator was told",
     "reported": "A report arrives from this address group",
-    "reported-many": "So many reports arrive from one address group that differ from this one only in report_id. The answer counts states and error codes",
+    "reported-many": "So many reports arrive from one address group that differ from this one only in report_id, each new across all steps. The answer counts states and error codes",
     "operator-decides": "The operator decides about what was reported on this subject. text goes to those who reported it",
     "offered": "A record is offered with put. by names the delegation that signed it, and is missing for identity keys. book is the name of the book to which a consent belongs",
     "evidence-arrives": "The node now also has the evidence of these signers",
