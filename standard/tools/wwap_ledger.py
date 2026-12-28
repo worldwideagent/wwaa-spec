@@ -1857,6 +1857,8 @@ class Member:
     def ask_stop(self, record, start, at, person, entries=(), papers=None, proof=(), not_accepted=()):
         """LDG-060: somebody proposes a rescued book record that continues from start. person says whether a person at this member confirmed exactly this record."""
         if ("stop", digest(record)) in self.said:
+            expected = record["rescue"]["from"] if record["rescue"] else self.stopped
+            _fit((start, {m: expected[m] for m in ("size", "root")}))
             return self._say("stop", record)
         if self.term["standby"] is None:
             raise Refused("NOT_AUTHORIZED", "this term has no standby members")
@@ -1900,7 +1902,8 @@ class Standby(Member):
     def __init__(self, identity, record, line=(), covered=None, **k):
         super().__init__(identity, record, line, covered, **k)
         self.begin = max((n + 1 for n, e in enumerate(line) if e["kind"] == "members"), default=0)
-        self.round, self.seen_record, self.locked, self.lock_proof = None, None, None, None
+        self.round, self.seen_record, self.seen_start = None, None, None
+        self.locked, self.lock_proof = None, None
 
     def note(self):
         """LDG-011: what this standby member writes elsewhere before a statement leaves."""
@@ -1920,6 +1923,8 @@ class Standby(Member):
         """LDG-061: the proposer of a round asks for `rescue-seen`. seen has such statements for this record from an earlier round (point 2). person is as in ask_stop."""
         self._round(record, number, at)
         name, standby = digest(record), self.term["standby"]
+        if number == self.round:
+            _fit((start, self.seen_start))
         if proposer != standby[number % len(standby)]:
             raise Refused("NOT_AUTHORIZED", "this round belongs to another standby member")
         self._in_time(record, at, record["rescue"] and record["rescue"]["last_covered"])
@@ -1937,18 +1942,21 @@ class Standby(Member):
             raise _lacking(error)
         before = line[:-1] if planned else line  # LDG-020: the statements `ready` of a planned change are about the history before its entry
         _check_ready(record, {"size": str(len(before)), "root": root([digest(e) for e in before])}, counted(ready, not_accepted), self.term["members"] if light(self.term, record) else ())
-        if not person:
+        if not person and ("rescue-seen", name) not in self.said:
             raise Refused("BUSY", "no person has confirmed this record")
-        self.round, self.seen_record, self.starts[start["root"]] = number, name, line
+        self.round, self.seen_record, self.seen_start = number, name, start
+        self.starts[start["root"]] = line
         return self._say("rescue-seen", record)
 
     def confirm(self, record, number, start, at, seen, not_accepted=()):
         """LDG-061: the proposer shows the statements `rescue-seen` of this round and asks for `rescue`."""
         self._round(record, number, at)
-        if number != self.round or self.me not in {c["issuer"] for c in seen}:
+        current = [c for c in counted(seen, not_accepted) if int(c["epoch"]) == number]
+        if number != self.round or self.me not in {c["issuer"] for c in current}:
             raise Refused("EVIDENCE_MISSING", "this standby member has not checked it")
+        _fit((start, self.seen_start))
         check_confirmed(self.term, record, start, "rescue-seen", seen, number, not_accepted, code="EVIDENCE_MISSING")
-        self.locked, self.lock_proof = {"round": str(number), "book_record": digest(record)}, {"record": record, "cosigns": list(seen)}
+        self.locked, self.lock_proof = {"round": str(number), "book_record": digest(record)}, {"record": record, "cosigns": current}
         return self._say("rescue", record)
 
 

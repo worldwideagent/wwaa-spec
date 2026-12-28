@@ -1635,6 +1635,9 @@ def rescues():
     # An old member
     agrees = stop("rescue-3", G_LINE, STOP)
     old("old-member-agrees", [9, 60, 61], [agrees])
+    old("repeated-stop-with-another-history", [9, 60], [
+        agrees, stop("rescue-3", G_LINE[:2], WRONG, person=False), agrees],
+        "A repeated stop still names the same history as the book record.")
     old("nobody-has-confirmed", [60], [stop("rescue-3", G_LINE, NOBODY, person=False), stop("rescue-3", G_LINE, NOBODY, when=at(12, day=6), person=False), stop("rescue-3", G_LINE, STOP, when=at(12, day=6)), stop("rescue-3", G_LINE, STOP, when=at(13, day=6), person=False)],
         "However long the quorum is missing, the program signs nothing by itself. Once the statement was sent, it stands.")
     second = rescued(G_LINE, at(11, 1), nonce="rescue-x")
@@ -1723,6 +1726,12 @@ def rescues():
     standby("nobody-has-confirmed-at-the-standby-member", [60, 61], [propose("rescue-3", G_LINE, NOBODY, noted=nothing, person=False), first])
     standby("round-that-has-not-begun", [61], [propose("rescue-3", G_LINE, NOT_NOW, when=at(11, 59, 59, day=4), noted=nothing), propose("rescue-3", G_LINE, NOT_NOW, number=ROUND + 4000000, noted=nothing), first], "The refusal changes nothing in the note, so the same message counts when the round has begun.")
     later = lambda minutes, seconds=0: at(12, minutes, seconds, day=4)
+    standby("confirmation-follows-just-one-record", [60, 61], [
+        first, propose(second, G_LINE, NOBODY, number=ROUND + 1, when=later(10), person=False),
+        propose("rescue-3", G_LINE, READY, number=ROUND + 1, when=later(10), person=False),
+        confirm("rescue-3", G_LINE, LOCKS, number=ROUND + 1, when=later(10),
+                seen=for_rescue("rescue-seen", b3, G_LINE, (RESERVE[0], RESERVE[1], asked), ROUND + 1, later(10)))],
+        "A person already confirmed this record before the first statement left. Another record still needs its own confirmation.")
     standby("round-before-the-present-one", [61], [propose("rescue-3", G_LINE, READY, when=later(20, 30)), confirm("rescue-3", G_LINE, LOCKS, when=later(31))], "Two rounds have begun since. No higher one was heard of, so this one counts.")
     standby("rounds-that-were-skipped-and-come-late", [61], [propose("rescue-3", G_LINE, READY, number=ROUND + 2, when=later(20)), propose("rescue-3", G_LINE, {**ENDED, "round": str(ROUND + 2)}, number=ROUND + 1, when=later(21), noted=note(ROUND + 2, b3)),
                                                               propose(second, G_LINE, {**ENDED, "round": str(ROUND + 2)}, number=ROUND + 2, when=later(21)), confirm("rescue-3", G_LINE, {**ENDED, "round": str(ROUND + 2)}, number=ROUND, when=later(22))],
@@ -1731,6 +1740,21 @@ def rescues():
     standby("no-standby-member-of-this-term", [61], [propose("rescue-3", G_LINE, NOT_YOU)], standby_member=RESERVE[5])
     refuses = {**NOT_NOW, "sends": {"record": b3, "cosigns": for_rescue("rescue-seen", b3, G_LINE, (RESERVE[0], RESERVE[1], RESERVE[3]), ROUND)}}
     in_457 = lambda number=ROUND + 1: for_rescue("rescue-seen", second, G_LINE, RESERVE[:3], number)
+    standby("quorum-in-the-proposed-round-opens-the-lock", [61], [
+        first, agreed, propose(second, G_LINE, READY, number=ROUND + 1, when=later(10),
+                               seen=for_rescue("rescue-seen", second, G_LINE, RESERVE[:3], ROUND + 1, later(10)))],
+        "The other three gave rescue-seen in a round higher than the lock. They need not wait another round.")
+    others = for_rescue("rescue-seen", b3, G_LINE, RESERVE[:3], ROUND)
+    own = for_rescue("rescue-seen", b3, G_LINE, [asked], ROUND)[0]
+    standby("own-statement-from-an-earlier-round", [9, 61], [
+        first, confirm("rescue-3", G_LINE, MISSING, seen=others + [{**own, "epoch": str(ROUND - 1)}], noted=note(ROUND, b3)), agreed],
+        "Three others in this round do not replace this member's own statement for it.")
+    standby("own-statement-no-longer-counts", [9, 61], [
+        first, confirm("rescue-3", G_LINE, MISSING, seen=others + [own], not_accepted=[digest(own)], noted=note(ROUND, b3))],
+        "The member itself must be among those that count for the round.")
+    standby("rescue-for-another-history", [9, 61], [
+        first, confirm("rescue-3", G_LINE[:2], WRONG, noted=note(ROUND, b3)), agreed],
+        "The statements are all for two entries. This member checked three.")
     standby("locked-record-comes-first", [61], [first, agreed, propose(second, G_LINE, refuses, number=ROUND + 1, when=later(10), noted=note(ROUND, b3, (ROUND, b3))), propose("rescue-3", G_LINE, READY, number=ROUND + 2, when=later(20)), confirm("rescue-3", G_LINE, LOCKS, number=ROUND + 2, when=later(20))],
             "The answer has the locked record with the statements that locked it, so the next one can propose it again.")
     standby("later-round-opens-the-lock", [61], [first, agreed, propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457(ROUND)), propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457()[:2]), propose(second, G_LINE, READY, number=ROUND + 2, when=later(20), seen=in_457())],
