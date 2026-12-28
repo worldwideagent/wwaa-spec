@@ -1529,8 +1529,11 @@ class Member:
         self.stopped, self.rescue = None, None  # LDG-060: the history and the epoch for which it signed `stop`. LDG-021: the book record and the history of the valid rescue that ended this term
         self.since, self.base = record["issued_at"], record["writers"][0]  # when and after whom the times of LDG-016 began. A planned turn does not change them
 
-    def _line(self, history, entries):
+    def _line(self, history, entries, papers=None):
         """The entries of this history: those that the member holds, continued by those that were sent, now or with an earlier copy."""
+        # LDG-036. Even a copy with missing entries can carry a needed record.
+        if papers:
+            self._keep_papers(papers)
         line, size = self.starts.get(history["root"], self.line), int(history["size"])
         entries = self.came[history["root"]] = entries or self.came.get(history["root"], [])
         if entries:
@@ -1563,11 +1566,11 @@ class Member:
         known = (self.covered or self.begun, self.before or self.begun or self.before)
         return [max(self.line[self.begin - 1]["recorded_at"] if c in self.ended else c, paused) for c in known if c is not None]
 
-    def _replay(self, line, known, papers, checkpoint=None, not_accepted=()):
+    def _replay(self, line, known, checkpoint=None, not_accepted=()):
         """LDG-010, points 3 to 5. Entries behind the known ones are new. Those that are final keep their instants."""
         issued_at = checkpoint and checkpoint["issued_at"]
         book, start, paused = Book(self.book, self.carried), self.turn and int(self.turn["start"]["size"]), ""
-        papers = self._keep_papers(papers)
+        papers = self.papers
         for number, entry in enumerate(line):
             if number >= known:
                 if book.ended:
@@ -1609,7 +1612,6 @@ class Member:
         """What came with entries stays, also the certificates of other books that came before."""
         certificates = {**self.papers.get("certificates", {}), **papers.get("certificates", {})}
         self.papers.update(papers, **({"certificates": certificates} if certificates else {}))
-        return self.papers
 
     def _open(self):
         """LDG-021 and LDG-060: after `stop`, or when a rescue ended its term, a member makes no ordinary statement for this term."""
@@ -1641,10 +1643,10 @@ class Member:
             raise Refused("BOOK_CONFLICT")
         if size < max(kept, int(self.final["size"])):
             raise Refused("NOT_CURRENT", "shorter than what this member has seen or knows to be covered")
-        line = self._line(record, list(entries))
+        line = self._line(record, list(entries), papers)
         if not self._same(line, kept) or root([digest(e) for e in line[:int(self.final["size"])]]) != self.final["root"]:
             raise Refused("BOOK_CONFLICT")
-        book = self._replay(line, kept, papers or {}, record)
+        book = self._replay(line, kept, record)
         age = instant(at) - instant(record["issued_at"])
         alive = self.term["standby"] is not None and self.head is not None and digest(record) == digest(self.head["checkpoint"]) and age <= _seconds(self.term["replace_seconds"])  # LDG-059: a sign of life
         if age < -SKEW or age > SKEW and not alive:
@@ -1771,14 +1773,14 @@ class Member:
             raise Refused("NOT_CURRENT", "a number ahead of the clock of this member")
         if (record["last_covered"] or "") < (self.covered or "") or size < self.confirmed:
             raise Behind(self.holds())
-        line = None if size == self.confirmed and root([digest(e) for e in self.line[:size]]) != record["start"]["root"] else self._line(record["start"], list(entries))
+        line = None if size == self.confirmed and root([digest(e) for e in self.line[:size]]) != record["start"]["root"] else self._line(record["start"], list(entries), papers)
         if line is None or not self._same(line, self.confirmed):
             raise Behind(self.holds())
-        if record["last_covered"] != self.covered and not self._proven_covered(record["last_covered"], line, proof, {**self.papers, **(papers or {})}, not_accepted):
+        if record["last_covered"] != self.covered and not self._proven_covered(record["last_covered"], line, proof, self.papers, not_accepted):
             raise Refused("EVIDENCE_MISSING", "the covered checkpoint of this instant")
         if size > self.confirmed and record["start"] != self.final and not self._proven(record["start"], proof, not_accepted):
             raise Refused("EVIDENCE_MISSING", "nothing shows that an honest member has checked this start")
-        self._replay(line, self.confirmed, papers or {}, not_accepted=not_accepted)
+        self._replay(line, self.confirmed, not_accepted=not_accepted)
         writers = self.term["writers"]
         rank = (writers.index(record["writer"]) - writers.index(self.base) - 1) % len(writers)
         silent = self._silent_since(at, passed)
@@ -1805,8 +1807,7 @@ class Member:
             if digest(record) != digest(self.turn):
                 raise Refused("BOOK_CONFLICT", "two turns for one epoch")
             return
-        self.line, self.given = self._line(record["start"], list(entries)), {}
-        self._keep_papers(papers or {})
+        self.line, self.given = self._line(record["start"], list(entries), papers), {}
         self.proof, self.valid = None, {"record": record, "cosigns": counted(cosigns, not_accepted)}
         self.turn, self.epoch, self.writer = record, int(record["epoch"]), record["writer"]
         self.promised, self.confirmed = max(self.promised, self.epoch), int(record["start"]["size"])
@@ -1821,7 +1822,7 @@ class Member:
         size, final = int(start["size"]), int(self.final["size"])
         if size < max(self.confirmed, final) or size == self.confirmed and root([digest(e) for e in self.line[:size]]) != start["root"]:
             raise Behind(self.holds())
-        line = self._line(start, list(entries))
+        line = self._line(start, list(entries), papers)
         if not self._same(line, self.confirmed) or root([digest(e) for e in line[:final]]) != self.final["root"]:
             raise Behind(self.holds())
         if self.stopped and self.epoch <= self.stopped["epoch"] and (size < int(self.stopped["size"]) or root([digest(e) for e in line[:int(self.stopped["size"])]]) != self.stopped["root"]):
@@ -1829,7 +1830,7 @@ class Member:
         if proof is not None and size > max(self.confirmed, self.begin) and start != self.final and not self._proven(start, proof, not_accepted):
             raise Refused("EVIDENCE_MISSING", "nothing shows that an honest member has checked this history")
         try:
-            book = self._replay(line, self.confirmed, papers or {}, not_accepted=not_accepted)
+            book = self._replay(line, self.confirmed, not_accepted=not_accepted)
         except Refused as error:
             raise _lacking(error)
         for head in (papers or {}).values():  # a covered checkpoint of exactly this history states what the entries give
