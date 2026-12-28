@@ -1106,6 +1106,13 @@ def exchange():
         run("close-before-delivery", ["WIR-040"], close(is_("refused")), take("acceptance", is_("refused"), "2026-12-22T10:01:40Z")), run("close-then-other-bytes", ["WIR-040"], close(is_("refused")), take("acceptance-changed", conflict, "2026-12-22T10:01:40Z")),
         run("close-twice", ["WIR-040"], close(is_("refused")), close(is_("refused"), "2026-12-22T10:03:00Z")), run("close-after-decision", ["WIR-040"], done, close(is_("accepted")), finish("ready", at="2026-12-22T10:01:40Z"), find("lookup-10:02", is_("ready"))),
         run("close-with-other-digest", ["WIR-038"], done, close(conflict, record="close-other-digest")), run("old-close", ["WIR-040"], done, finish("ready"), close(is_("ready"), "2026-12-24T10:00:00Z")),
+        # The last quote to this caller ends at 10:10:05. A live acceptance can still reach a slower clock.
+        run("close-at-quote-expiry", ["WIR-038", "WIR-040"],
+            close(is_("refused"), "2026-12-22T10:10:05Z"), find("lookup-10:10:29", is_("refused"))),
+        run("close-after-quote-expiry", ["WIR-033", "WIR-040"],
+            close(is_("refused"), "2026-12-22T10:20:04Z"), take("acceptance", is_("refused"), "2026-12-22T10:20:05Z")),
+        run("close-at-the-clock-limit", ["WIR-033", "WIR-040"],
+            close(is_("refused"), "2026-12-22T10:20:05Z"), take("acceptance", is_("refused"), "2026-12-22T10:20:05Z")),
         run("close-from-the-future", ["WIR-009"], close(stale, "2026-12-22T09:56:29Z")),
         run("lookup-with-other-digest", ["WIR-038"], done, find("lookup-other-digest", conflict, "2026-12-22T10:02:00Z")), run("lookup-sent-twice", ["WIR-038"], done, find("lookup-10:01", is_("accepted")), find("lookup-10:01", stale)),
         run("lookup-300-seconds-old", ["WIR-038"], done, find("lookup-10:01", is_("accepted"), "2026-12-22T10:06:00Z")), run("lookup-301-seconds-old", ["WIR-038"], done, find("lookup-10:01", stale, "2026-12-22T10:06:01Z")),
