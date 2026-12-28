@@ -153,6 +153,8 @@ Another record can also need money on hold, for example a pledge or the cover of
 | `closed` | The caller closed before the seller confirmed. Everything is returned | Final |
 | `finished` | Every slice is final | Final |
 
+A new revision can keep the same state. For example, when a pause moves the deadlines before confirmation (WIR-057), the hold stays `reserved`. Compare slices by `slice_id` even when they come in another order. A slice of an order that is `waiting` in both revisions cannot have an earlier deadline in the later one. A final slice never changes.
+
 In a `lapsed` or `closed` hold every slice is `final`, is returned and counts as `not-met`.
 
 With each revision of the hold of an order the record keeper signs a `wwap.receipt` for the same acceptance. `charged` is the sum of `released`, `still_chargeable` is the sum of `held`, and `returned` is the sum of the payments that were booked for this receipt under TRD-042. Money that comes back from a hold was never charged and does not count as `returned`. The caller frees money by this receipt under WIR-041.

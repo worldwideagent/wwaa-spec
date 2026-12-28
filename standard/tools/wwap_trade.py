@@ -718,9 +718,14 @@ def _hold_follows(a, b):
     else:
         states = {"reserved": ("reserved", "confirmed", "lapsed", "closed") + (("finished",) if step > 1 else ()),
                   "confirmed": ("confirmed", "finished")}.get(a["state"], ())
-    if b["state"] not in states or [s["slice_id"] for s in a["slices"]] != [s["slice_id"] for s in b["slices"]]:
+    later = {s["slice_id"]: s for s in b["slices"]}
+    if b["state"] not in states or {s["slice_id"] for s in a["slices"]} != later.keys():
         return False
-    for s1, s2 in zip(a["slices"], b["slices"]):
+    for s1 in a["slices"]:
+        s2 = later[s1["slice_id"]]
+        if (a["acceptance_digest"] is not None and s1["state"] == s2["state"] == "waiting"
+                and instant(s2["until"]) < instant(s1["until"])):
+            return False
         if sum(_n(s1[m]) for m in ("held", "released", "returned")) != sum(_n(s2[m]) for m in ("held", "released", "returned")):
             return False
         if s1["state"] == "final" and s2 != s1:
