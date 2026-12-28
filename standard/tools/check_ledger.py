@@ -301,7 +301,8 @@ def reads(case, records):
     if "asker" in case:
         term = ledger.check_form(_record(case.get("term", "first"), records), "wwap.book")
         next_term = ledger.check_form(_record(case["next_term"], records), "wwap.book") if case.get("next_term") else None
-        return {"given": ledger.may_see(case.get("entry"), case["asker"], term, case.get("signers", ()), case.get("books", ()), case.get("admitted", ()), next_term, case.get("consents", ()), case.get("what", "entry"), case.get("not_accepted", ()))}
+        return {"given": ledger.may_see(case.get("entry"), case["asker"], term, case.get("signers", ()), case.get("books", ()),
+                                        next_term, case.get("consents", ()), case.get("what", "entry"), case.get("not_accepted", ()), case.get("working", ()))}
     return {"found": ledger.check_read_reply(case["names"], case["objects"])}
 
 

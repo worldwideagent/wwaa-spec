@@ -304,6 +304,7 @@ def forms():
     add("book-carried-in-a-later-term", "wwap.book", {**later, "carried": older}, WRONG, [1, 48])
     add("book-that-takes-over-an-older-ledger", "wwap.book", {**FIRST, "carried": older}, OK, [1, 48])
     add("book-carried-without-a-keeper", "wwap.book", {**FIRST, "carried": without(older, "keeper")}, FORM, [1, 48])
+    add("entry-out-without-open-numbers", "wwap.entry", payment_to_q(), OK, [3, 29])
     for what, change, rules in (
             ("signed", SIGNED, [3]), ("postings-not-sorted", {"postings": E1["postings"][::-1]}, [3]), ("posting-of-zero", {"postings": [{**E0["postings"][0], "delta": "0"}]}, [3, 4]), ("name-twice", {"names": [E1["names"][0]] * 2}, [3, 41]),
             ("result-with-signatures", {"results": [{**RECEIPT, **SIGNED}]}, [3, 32]), ("account-of-nobody", {"postings": postings(("bank", "free", 1), ("own", "free", -1))}, [4]),
@@ -2933,6 +2934,11 @@ def ways():
           "and clearing the books whose writer names the profile wwap:book-clearing/1. In the cases with price, amount is what the caller brings to the book of the quote. free is null when it has no account there, and 0 means that no transfer is needed.", cases)
 
 
+def payment_to_q():
+    _, _, limit = opening(Q, FRIEND, 100, [(BOOK, 1000)])
+    return out(2, at(10), transfer(book=BOOK), 0, limit, book=BOOK)
+
+
 def reads():
     tile, row, signed = path(DAY_NAMES, 1)[0], canonical(R1[0]), head(DAY[:2], R1, at(10, 1))
     names = sorted([DAY_NAMES[1], raw_digest(unb64(tile)), raw_digest(row), digest(signed)])
@@ -2948,17 +2954,19 @@ def reads():
     ask, reply = {"record": question, "evidence": nothing}, {"certificate": certificate(), "objects": objects, "evidence": nothing}
     for what, body, is_reply, expect in (("question", ask, False, {"body": "success"}), ("question-with-another-member", {**ask, "with": []}, False, FORM), ("reply", reply, True, {"body": "success"}), ("reply-without-certificate", without(reply, "certificate"), True, FORM)):
         cases.append(case(what, [37], expect, body=body, reply=is_reply))
-    sent = out(2, at(10), transfer(), 0, E3)
+    readers = book_record(book=BOOK, previous=BOOK, term="1", enter_by=at(13), rules={**RULES, "readers": [STRANGER]})
+    sent = payment_to_q()
     closing = {**E0, "kind": "limit", "postings": [], "names": [], "limits": [{"book": Q, **EUR, "amount": "5"}]}
     for what, item, asker, given, more in (
             ("member-reads-an-entry", E1, D, True, {}), ("owner-reads-an-entry", E1, BUYER, True, {}), ("stranger-reads-an-entry", E1, STRANGER, False, {}), ("signer-reads-an-entry", E1, MAKER, True, {"signers": [MAKER]}),
-            ("admitted-by-the-rules", E1, STRANGER, True, {"admitted": [STRANGER]}), ("everyone-reads-a-limit", closing, STRANGER, True, {}), ("next-book-reads-a-payment", sent, STRANGER, True, {"books": [Q]}),
+            ("admitted-by-the-rules", E1, STRANGER, True, {"term": "readers"}), ("everyone-reads-a-limit", closing, STRANGER, True, {}), ("next-book-reads-a-payment", sent, STRANGER, True, {"books": [Q]}),
             ("another-book-reads-a-payment", sent, STRANGER, False, {"books": [OTHER]})):
-        cases.append(case(what, [38], {"given": given}, entry=item, asker=asker, **{**dict(signers=[], books=[], admitted=[]), **more}))
+        cases.append(case(what, [38], {"given": given}, entry=item, asker=asker, **{**dict(signers=[], books=[]), **more}))
+    cases.append(case("positions-out-of-order", [37], {"positions": ["2"]}, entries=DAY[::-1], newest=[SCOPE]))
     cases += _reads_dead_writer()
-    write("reads", "Questions and replies of wwap.book-read. found lists the names that the objects of a reply answer: an entry, a signed record, a tile and a row. given says whether the asker gets this entry. signers signed the records that the entry names, "
-          "books are those in which the asker is a writer or member, and admitted are those whom the rules of the book admit. The book record is first. positions are those of the entries that the certificate shows for the names in newest. "
-          "In the last two, a question of Core, such as a lookup, reaches the writer asked, and writer is the present one.", cases, {"first": FIRST})
+    write("reads", "Questions and replies of wwap.book-read. found lists the requested names that the objects answer. positions gives the newest position for each name in newest, once per position. For a Core question, asked receives it and writer is the present writer. "
+          "given says whether the asker may receive the item under the current term (first if omitted). signers signed records named by this entry, books have the asker as a writer or member. "
+          "For a proposed term, not_accepted lists record digests that do not count and working those signed only by working keys.", cases, {"first": FIRST, "readers": readers})
 
 
 def _reads_dead_writer():
@@ -2974,7 +2982,9 @@ def _reads_dead_writer():
     out = []
 
     def add(what_id, asker, given, kind="entry", note=None, **more):
-        base = {"entry": E1 if kind == "entry" else None, "signers": [], "books": [], "admitted": []}
+        term = more.get("term", FIRST)
+        item = {**E1, "book": term["book"] or digest(term)} if kind == "entry" else None
+        base = {"entry": item, "signers": [], "books": []}
         out.append(case(what_id, [38], {"given": given}, note, asker=asker, what=kind, **{**base, **more}))
     for kind in ("entry", "row", "node"):
         add("nonmember-writer-reads-" + kind, writer_only, True, kind, term=with_writer)
@@ -2993,10 +3003,18 @@ def _reads_dead_writer():
     add("next-standby-member-after-quorum", RESERVE[6], True, term=GUARDED, next_term=more_standby, consents=consents(more_standby, [B, C, NEW, RESERVE[6]]))
     add("owner-cannot-read-row", BUYER, False, "row", entry=E1)
     add("owner-cannot-read-node", BUYER, False, "node", entry=E1)
-    add("admitted-reader-reads-row", STRANGER, True, "row", admitted=[STRANGER])
-    add("admitted-reader-reads-node", STRANGER, True, "node", admitted=[STRANGER])
+    add("admitted-reader-reads-row", STRANGER, True, "row", term="readers")
+    add("admitted-reader-reads-node", STRANGER, True, "node", term="readers")
     add("next-term-consent-not-accepted", NEW, False, "entry", "With c's consent not accepted, fewer than quorum present members agree.", next_term=next_book, consents=enough, not_accepted=[digest(consents(next_book, [C])[0])])
     add("next-term-wrong-term-number", NEW, False, "entry", next_term=skipped, consents=consents(skipped, [B, C, NEW, next_writer]))
+    add("entry-belongs-to-another-book", A, False, entry={**E1, "book": OTHER})
+    add("public-entry-belongs-to-another-book", STRANGER, False, entry=entry(0, "limit", at(10), OTHER, limits=[{"book": Q, **EUR, "amount": "5"}]))
+    add("only-a-working-key-consented", NEW, False, "row", next_term=next_book, consents=enough, working=[digest(enough[1])])
+    add("issuer-used-only-a-working-key", NEW, False, "node", next_term=next_book, consents=enough, working=[digest(next_book)])
+    add("two-consents-of-one-member", NEW, False, "entry", next_term=next_book, consents=few + consents(next_book, [B], at(8, 6)))
+    add("consent-for-a-different-proposal", NEW, False, "row", next_term=next_book, consents=few + consents(skipped, [C]))
+    add("one-working-key-and-three-identity-keys", NEW, True, "node", next_term=next_book, consents=enough + consents(next_book, [D]), working=[digest(enough[1])])
+    add("a-signer-can-see-no-node", MAKER, False, "node", entry=E1, signers=[MAKER])
     return out
 
 

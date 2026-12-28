@@ -700,11 +700,21 @@ This applies only to records that decide about an entry, such as the order of an
 
 Over HTTPS it is `POST /wwap/v1/books/read` with `{"record", "evidence"}`, and over the frame operation 42 with at most 4,194,304 bytes. The reply is `{"certificate", "objects", "evidence"}`: the certificate of the newest head with the entries asked for, and the bytes of each name that the answering party has, as in WIR-043. What it does not have or may not give is left out. If the terms do not fit into the message, the certificate ends with the last covered checkpoint of an earlier term. The reader confirms it and asks again with the newest `known_term`, until a reply brings no further term. The reader finds a record by its record digest, and everything else by its raw-bytes digest. An object that nobody asked for is refused with `BINDING_MISMATCH`.
 
-For a name of LDG-041 the certificate has the newest entry with it, also when the name has ended, so any member can show a party its result while the writer is silent. A reply without this entry proves nothing.
+For a name of LDG-041 the certificate has the entry at the greatest position with it, also when the name has ended, so any member can show a party its result while the writer is silent. A reply without this entry proves nothing.
 
 Only the present writer answers questions of Core, such as a lookup or the one of WIR-055, whose list it signs itself. Another writer refuses them with `EPOCH_ENDED`.
 
-**LDG-038.** Writers and members MUST answer this question. Heads, tiles and entries of kind `limit`, `turn` and `members` say nothing about accounts of persons and are open to everyone. Another entry MUST be given only to the writers, members and standby members of the present term, to those that a `wwap.book` record of the next term names once at least `quorum` present members have consented to it with identity keys, to identities whose account or record it contains, to the book that it names in `from` or `to`, and to the `readers` in `rules`. Rows and nodes MUST be given only to all these writers, members and standby members and to `readers`, because whoever has the digest of a row can guess its account and balance.
+**LDG-038.** Writers and members MUST answer this question. A responder MUST give the items below only for the requested book and only to those shown. Use the present term of that book, also for earlier entries.
+
+| Item | Who may receive it |
+| --- | --- |
+| Heads, tiles and entries of kind `limit`, `turn` or `members` | Everyone |
+| Rows and nodes | The writers, members and standby members, those of the next term once agreed as below, and the `readers` in `rules` |
+| Any other entry | Everyone entitled to rows, each identity whose account or record the entry contains, and the writers and members of a book it names in `from` or `to` |
+
+Keep rows and nodes private because a digest of a row can let someone guess its account and balance.
+
+For this decision, the writers, members and standby members named in the next `wwap.book` record qualify once at least `quorum` distinct present members have consented to that record with identity keys. Count the issuer's signature too if it meets this rule. A working key does not count here, even for LDG-059.
 
 An entry is at most 262,144 bytes and a message at most 4,194,304. The codes that this document adds:
 
