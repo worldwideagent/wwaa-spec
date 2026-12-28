@@ -1441,14 +1441,9 @@ def newest_covered(replies, term, book):
     return max(found, default=None)
 
 
-def _complete_reply(shown, start, entries, papers, base):
+def _complete_reply(shown, start, by_pos, papers, from_size):
     """Whether pooled entries and papers supply everything needed after the covered checkpoint for start."""
-    if "entries" not in shown:
-        return True
-    covered = shown.get("covered")
-    from_size = int(covered["checkpoint"]["size"]) if covered else 0
     size = int(start["size"])
-    by_pos = {int(e["position"]): e for e in (*base, *entries, *(shown.get("entries") or ()))}
     if any(p not in by_pos for p in range(from_size, size)):
         return False
     need = [by_pos[p] for p in range(from_size, size)]
@@ -1456,7 +1451,7 @@ def _complete_reply(shown, start, entries, papers, base):
     for item in need:
         if any(name not in papers and name != turn_digest for name in item["records"]):
             return False
-        if item["kind"] == "members" and not (papers.get("consents") and papers.get("ready")):
+        if item["kind"] == "members" and not {"consents", "ready"} <= papers:
             return False
     if all(p in by_pos for p in range(size)) and root([digest(by_pos[p]) for p in range(size)]) != start["root"]:
         return False
@@ -1467,20 +1462,34 @@ def next_start(replies, tried, term, book, not_accepted=(), base=()):
     """REPAIR of LDG-016: from several replies and what the writer has tried, return the next start to try or None.
     Statements in not_accepted still count here (LDG-016: also with keys that have ended since)."""
     del not_accepted
-    all_entries, all_papers = [], {}
+    pooled, all_papers = {}, set()
+    local = {int(e["position"]): e for e in base if e["book"] == book}
     for shown in replies:
-        all_entries.extend(shown.get("entries") or ())
-        papers = shown.get("papers") or {}
-        certificates = {**all_papers.get("certificates", {}), **papers.get("certificates", {})}
-        all_papers.update(papers, **({"certificates": certificates} if certificates else {}))
+        for entry in shown.get("entries") or ():
+            if entry["book"] == book:
+                at = int(entry["position"])
+                if pooled.setdefault(at, entry) != entry:
+                    pooled[at] = None
+        for name, paper in (shown.get("papers") or {}).items():
+            if name in ("consents", "ready") and paper:
+                all_papers.add(name)
+            elif isinstance(paper, dict) and "type" in paper and "version" in paper and digest(paper) == name:
+                all_papers.add(name)
+    shared = {p: e for p, e in pooled.items() if e is not None}
     covered_by_size, candidates = [], []
     for shown in replies:
-        for part in ({"turn": shown.get("turn")}, {"confirmed": shown.get("confirmed")}, {"covered": shown.get("covered")}):
-            proven = proven_start(part, term, book)
-            if proven and _complete_reply(shown, proven[2], all_entries, all_papers, base):
+        # Fill gaps only from unambiguous copies. Keep the writer's own prefix.
+        own = {int(e["position"]): e for e in shown.get("entries") or () if e["book"] == book}
+        entries = shared | own | local
+        # Only a proven checkpoint can stand in for its prefix of entries.
+        covered = proven_start({"covered": shown.get("covered")}, term, book)
+        from_size = covered[1] if covered else 0
+        for kind in ("turn", "confirmed", "covered"):
+            proven = covered if kind == "covered" else proven_start({kind: shown.get(kind)}, term, book)
+            if proven and _complete_reply(shown, proven[2], entries, all_papers, from_size):
                 candidates.append(proven)
-                if "covered" in part and part["covered"]:
-                    cp = part["covered"]["checkpoint"]
+                if kind == "covered":
+                    cp = shown["covered"]["checkpoint"]
                     covered_by_size.append((int(cp["size"]), cp["issued_at"]))
     candidates.sort(key=lambda x: (-x[0], -x[1]))
     if any("start" in item for item in tried):
