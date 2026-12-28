@@ -2198,29 +2198,37 @@ def authority_counts(record_type, by_core, position=None, ended=None):
     return ended is None or position < ended
 
 
-def may_see(entry, asker, term, signers=(), books=(), admitted=(), next_term=None, consents=(), what="entry", not_accepted=()):
-    """LDG-038: whether this identity gets an entry, a row or a node. signers signed the records of the entry, books are the books in which the asker is a writer or member, and admitted are those whom rules admits.
-    next_term is a wwap.book record of the next term with consents from present members (identity keys)."""
-    group = {*term["writers"], *term["members"], *(term["standby"] or ())}
+def may_see(entry, asker, term, signers=(), books=(), next_term=None, consents=(), what="entry", not_accepted=(), working=()):
+    """LDG-038. signers signed records of the entry. The asker is a writer or member in books.
+    working and not_accepted name statements that cannot count as consent here."""
+    book_name = term["book"] or digest(term)
+    if what == "entry" and entry is not None and entry["book"] != book_name:
+        return False
+    group = {*term["writers"], *term["members"], *(term["standby"] or ()), *term["rules"]["readers"]}
     if next_term is not None:
-        book_name = term["book"] or digest(term)
         if (next_term.get("type") == "wwap.book" and next_term.get("book") == book_name and next_term.get("previous") == digest(term)
                 and next_term.get("term") == str(int(term["term"]) + 1)):
-            blocked = set(not_accepted or ())
-            agreed = ({next_term["issuer"]} if digest(next_term) not in blocked else set()) | {c["issuer"] for c in counted(consents, not_accepted) if c.get("book_record") == digest(next_term)}
+            name = digest(next_term)
+            blocked = set(not_accepted) | set(working)
+            agreed = {c["issuer"] for c in counted(consents, blocked) if c.get("book_record") == name}
+            if name not in blocked:
+                agreed.add(next_term["issuer"])
             if len(set(term["members"]) & agreed) >= term["quorum"]:
                 group |= {*next_term["writers"], *next_term["members"], *(next_term["standby"] or ())}
-    readers = {*admitted, *term.get("rules", {}).get("readers", ())}
     if what in ("row", "node") or entry is None:
-        return asker in group | readers
+        return asker in group
     inside = {p["account"] for p in entry["postings"]} | {link["account"] for link in (entry["to"],) if link}
-    return (entry["kind"] in ("limit", "turn", "members") or asker in group | readers | {*signers, *inside}
+    return (entry["kind"] in ("limit", "turn", "members") or asker in group | {*signers, *inside}
             or any(link and link["book"] in books for link in (entry["from"], entry["to"])))
 
 
 def newest_entries(entries, names):
     """LDG-037: the positions of the entries that a certificate shows for names of LDG-041: for each name the newest entry with it."""
-    newest = {n["name"]: int(e["position"]) for e in entries for n in e["names"]}
+    newest = {}
+    for entry in entries:
+        for item in entry["names"]:
+            name = item["name"]
+            newest[name] = max(int(entry["position"]), newest.get(name, -1))
     return sorted({newest[name] for name in names if name in newest})
 
 
