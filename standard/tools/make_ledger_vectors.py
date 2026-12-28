@@ -2771,6 +2771,8 @@ def key_limits():
     cases = []
     for what, limits, expect in (
             ("names-the-present-writer", [limit(None, 5, 5), limit(A, 100, 900)], (100, 900)), ("names-a-later-writer", [limit(B, 100, 900)], (100, 900)), ("names-two-writers", [limit(A, 100, 700), limit(B, 80, 900)], (80, 700)),
+            ("two-writers-before-the-fallback", [limit(None, 1, 2), limit(A, 25, 80), limit(B, 15, 100)], (15, 80)),
+            ("another-keeper-leaves-the-fallback", [limit(None, 5, 20), limit(STRANGER, 1, 2)], (5, 20)),
             ("names-nobody", [limit(None, 50, 60)], (50, 60)), ("names-another-record-keeper", [limit(STRANGER, 50, 60)], None), ("another-exponent", [limit(A, 50, 60, {**EUR, "exponent": 2})], None)):
         cases.append(case(what, [34], NOT_YOU if expect is None else dict(zip(("max_per_operation", "max_total"), map(str, expect))), limits=limits, writers=[A, B], **EUR))
     for what, kind, by_core, position, ended, expect in (
@@ -2863,10 +2865,12 @@ def ways():
         cases.append(case(what, [27, 63], {"ways": [[book[c] for c in via] for via in expect]}, note, stated={book[k]: v for k, v in stated.items()}, clearing=sorted(book[k] for k in "CDEF" if k not in ordinary), first=book["A"], last=book["B"], **EUR))
     good = [{"book": book["C"], **says("AB", "AB")}]
     for what, value, critical, expect in (
-            ("as-written", good, [], OK), ("listed-as-critical", good, ["book-ways/1"], FORM), ("from-not-sorted", [{**good[0], "from": good[0]["from"][::-1]}], [], FORM), ("one-way-twice", [{**good[0], "to": good[0]["to"][:1] * 2}], [], FORM), ("a-way-to-itself", [{**good[0], "to": [row("C")]}], [], WRONG),
+            ("empty-list-of-books", [], [], FORM), ("as-written", good, [], OK), ("listed-as-critical", good, ["book-ways/1"], FORM), ("from-not-sorted", [{**good[0], "from": good[0]["from"][::-1]}], [], FORM), ("one-way-twice", [{**good[0], "to": good[0]["to"][:1] * 2}], [], FORM), ("a-way-to-itself", [{**good[0], "to": [row("C")]}], [], WRONG),
             ("without-a-position", [{**good[0], "to": [without(row("A"), "position")]}], [], FORM), ("the-same-book-twice", good * 2, [], FORM), ("a-book-without-ways", [{**good[0], "from": [], "to": []}], [], OK)):
         cases.append(case(what, [63], expect, value=value, critical_extensions=critical))
-    for what, price, free, opens, expect in (("new-account", 180, None, 100, 180), ("new-account-and-a-small-price", 50, None, 100, 100), ("something-is-there", 180, 30, 100, 150), ("enough-is-there", 180, 180, 100, 0), ("more-than-enough", 180, 500, 100, 0)):
+    for what, price, free, opens, expect in (
+            ("nothing-to-pay-and-no-account", 0, None, 100, 0), ("existing-account-with-nothing-free", 50, 0, 100, 50),
+            ("new-account", 180, None, 100, 180), ("new-account-and-a-small-price", 50, None, 100, 100), ("something-is-there", 180, 30, 100, 150), ("enough-is-there", 180, 180, 100, 0), ("more-than-enough", 180, 500, 100, 0)):
         cases.append(case(what, [64], {"amount": str(expect)}, price=str(price), free=None if free is None else str(free), opens_with=str(opens)))
     write("ways", "How money gets from one book to another. value is what stands in book-ways/1 of a manifest. In the cases with stated, ways has every list via that leads from the book first to the book last, the shortest first and then in the order of the names. stated has for each book whose manifest was read what stands there, "
           "and clearing the books whose writer names the profile wwap:book-clearing/1. In the cases with price, amount is what the caller brings to the book of the quote. free is null when it has no account there, and 0 means that no transfer is needed.", cases)
