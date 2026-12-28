@@ -49,6 +49,16 @@ python3 standard/conformance.py score core/conversions < answers.json
 
 The example gives 9 passes, 0 failures and 0 unsupported cases. Run `python3 standard/conformance.py list` to choose more groups. Use the same selection for export and score, such as `core/encoding trade/shares`, `core trade` or no arguments for all six documents.
 
+To check signatures with another implementation, use the [OpenSSL example](examples/signatures.py). It needs an installed `openssl` with the SLH-DSA and ML-DSA suites in the inputs. This example also checks the two ML-DSA-65 cases that the Python reference leaves unsupported.
+
+```sh
+python3 standard/conformance.py export core/signatures > inputs.json
+python3 standard/examples/signatures.py < inputs.json > answers.json
+python3 standard/conformance.py score core/signatures < answers.json
+```
+
+Expect 9 passes, including the cases where a verifier must say the signature is invalid. The example stops if OpenSSL cannot run the check. It uses the nonempty messages in this group. For an empty message, the OpenSSL 3.6.5 command can fail before verification. A signature result alone says nothing about the signer's authority.
+
 - **Input.** Each key is a group such as `core/conversions`. Its value is the [vector file](vectors/core/conversions.json) with every case and step's `expect` removed. Read `about` and use the group's optional `records` when a case names one. Start each case with fresh state. Within a case, apply the [steps](vectors/index.json) in order.
 - **Answer.** Return one object keyed by group, then by case ID. For example, `{"core/conversions":{"more-places":"2500000","a-part-of-a-cent":{"error":"ASSET_MISMATCH"}}}` answers two cases. For a case with steps, return an array of results in step order. Omit a case or group to report it as unsupported.
 - **Score.** The report gives `pass`, `fail` and `unsupported` totals and lists the affected IDs per group. One wrong step fails its case. Values must match exactly, including JSON types and array order. Object key order is immaterial. Exit 0 means every selected case agrees, 1 means a mismatch or omission, and 2 means invalid input or selection.
