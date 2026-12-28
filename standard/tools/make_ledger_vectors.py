@@ -690,6 +690,13 @@ def _rescue_certificates():
         more = {m: k.pop(m) for m in ("working", "not_accepted") if m in k}
         cases.append(case(what, [14, 61, *rules], expect, note, certificate=after_rescue(record, proof, **k), accepted=GB, known=None, **more))
     add("term-that-began-by-rescue", [2], proven, "Quorum was 3 of 4. One cheating old member would be enough for a second history, so software shows this and asks its user once.")
+    first, second = proof["old_cosigns"]
+    add("old-members-know-different-epochs", [9, 60], proven,
+        "Each old member states the highest valid epoch it knows. The rescue record and history agree.",
+        proof={**proof, "old_cosigns": [first, {**second, "epoch": "2"}]})
+    add("one-old-member-is-still-one-in-two-epochs", [9, 60], NOT_YOU,
+        "Two statements of the same member do not supply the other member.",
+        proof={**proof, "old_cosigns": [first, {**first, "epoch": "2"}]})
     third = rescued(G_LINE, at(11, 1), (A, C, D))
     add("rescue-with-three-old-members", [2], {**whole, "term_record": digest(third), **shown(3, 2, False)}, "Two would have to cheat, as many as in an ordinary term.", record=third, proof=rescue_proof(third, G_LINE, (A, C, D)))
     other = rescued(G_LINE, at(11, 1), nonce="rescue-x")
@@ -817,6 +824,21 @@ def members():
         ask("t1", at(10, 20), MISSING, proof=shown("c2"), papers=["order"]),
         ask("t1", at(10, 20), TURN, ["e1"], proof=shown("c2"), papers=[])],
         "The member keeps the order even when it still lacks the entry of the start.")
+    a, b, d = shown("c2")
+    add("turn-statements-before-entries", [16, 36], begin + [
+        ask("t1", at(10, 20), MISSING, proof=[a, b]),
+        ask("t1", at(10, 20), TURN, ["e1"])],
+        "The first copy proved the start. The second supplies the entry.")
+    add("turn-statements-in-several-copies", [16, 36], begin + [
+        ask("t1", at(10, 20), MISSING, ["e1"], proof=[a]),
+        ask("t1", at(10, 20), MISSING, proof=[a]),
+        ask("t1", at(10, 20), TURN, proof=[b])],
+        "Two distinct members gave seen for the same history. A repeated statement counts once.")
+    add("turn-statements-are-checked-again", [9, 16, 36], begin + [
+        ask("t1", at(10, 20), MISSING, ["e1"], proof=[a]),
+        ask("t1", at(10, 20), MISSING, proof=[b], not_accepted=[digest(a)]),
+        ask("t1", at(10, 20), TURN, proof=[d], not_accepted=[digest(a)])],
+        "A no longer counts when B arrives. B and D suffice.")
     elsewhere = {**FROM_BANK, "book": digest(book_record(nonce="other-book"))}
     add("conflicting-witness-record-before-the-entry", [10, 12, 36, 53], [
         {**look("c1", at(9, 1), [], MISSING), "papers": [elsewhere]},
@@ -964,7 +986,7 @@ def members():
     longer_other = turn([E0, other, E2], at(11, 20), covered=at(9, 1))
     add("longer-start-contradicts-what-is-confirmed", [16], both + [ask(longer_other, at(11, 20), NOT_NOW, ["other", "e2"], proof=all_say((A, B, D), "turn", longer_other))])
     longer = turn(DAY[:3], at(11, 20), covered=at(9, 1))
-    add("start-with-entries-of-others", [16], both + [ask(longer, at(11, 20), MISSING, proof=shown("c3")), ask(longer, at(11, 20), MISSING, ["e2"]), ask(longer, at(11, 20), MISSING, ["e2"], proof=shown("c2")), ask(longer, at(11, 20), TURN, ["e2"], proof=shown("c3"))],
+    add("start-with-entries-of-others", [16], both + [ask(longer, at(11, 20), MISSING, proof=shown("c3", (A,))), ask(longer, at(11, 20), MISSING, ["e2"]), ask(longer, at(11, 20), MISSING, ["e2"], proof=shown("c2")), ask(longer, at(11, 20), TURN, ["e2"], proof=shown("c3"))],
         "The entries are not enough. Statements of members have to show that exactly this history was checked.")
     asks = lambda expect, *proof: ask(longer, at(11, 20), expect, ["e2"], proof=[c for part in proof for c in part])
     add("start-shown-by-two-members", [2, 16], both + [asks(MISSING, shown("c3", (D,))), asks(MISSING, shown("c3", (D,)), shown("c3", (D,), "checkpoint")), asks(MISSING, shown("c3", (D, STRANGER))), asks(MISSING, shown({**c3, "term": "1"}, (B, D))),
