@@ -6,7 +6,7 @@
 
 | Examination | Result |
 | --- | --- |
-| Python SDK, all tests | 747 passed, none failed, none skipped, with the test of a real signer in its own process, at commit `763f9ca`. At `4c53680`, with the corrections after the merge, 685 passed and none failed. The other 70 need the post-quantum library or another package and have not run at that commit yet |
+| Python SDK, all tests | On 27 December 2026, all 755 tests at `4c53680` passed on macOS with liboqs 0.16.0, including the real signer in a separate process. None skipped. |
 | Go program | `go vet`, `go test` and `go test -race` without a finding |
 | Both programs, all four directions | 926 cases give 2558 right answers, none wrong, none unsupported, none open. Handovers of state between the programs: 1074 of 1074 right. Every case with an answer is handed over, also those with changed keys |
 | Generated inputs | 60,000 in 12 runs with new seeds, no difference. The first run had 86 in 1,500 |

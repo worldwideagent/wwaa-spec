@@ -20,27 +20,28 @@
    "id": "SDK-SUITE",
    "title": "Complete tests of the Python SDK, with the test of a real signer in its own process",
    "repository": "https://github.com/worldwideagent/wwaa",
-   "commit": "763f9cad61c68ddf4be802816b8e90039a9adf54",
-   "command": "python -m pytest -q",
+   "commit": "4c53680da198605ed551058a50bc0040b1f25da3",
+   "command": "python -m pytest -q --junitxml=.validation/sdk-4c53680.xml",
    "environment": {
-    "system": "Linux container",
-    "python": "3.12",
-    "liboqs": "built from the pinned source of the SDK",
-    "network": "not used"
+    "system": "macOS 15.8.1 x86_64",
+    "python": "3.12.16",
+    "liboqs": "0.16.0",
+    "websockets": "16.1.1",
+    "pytest": "9.2.0"
    },
    "outcome": "pass",
    "counts": {
-    "passed": 747,
+    "passed": 755,
     "failed": 0,
     "skipped": 0
    },
-   "output_digest": "sha256:014bba6985d97592235297dfc72c61f252f20514b4368332d608cece10191a19",
+   "output_digest": "sha256:5f0ec4a6b8feb338fb1a0eb7ade2b769faee16f4f1ae7c9f686662b414af27e4",
    "output_end": [
-    "........................................................................ [ 96%]",
-    "...........................                                              [100%]",
-    "747 passed in 78.70s (0:01:18)"
+    "........................................................................ [ 95%]",
+    "...................................                                      [100%]",
+    "755 passed in 317.65s (0:05:17)"
    ],
-   "note": "No test was skipped. test_real_signer_subprocess ran with the real post-quantum library",
+   "note": "Rerun on 27 December 2026. All tests ran, including test_real_signer_subprocess with the native library.",
    "programs": [
     "wwaa-sdk"
    ],
@@ -101,7 +102,7 @@
     "89 passed in 22.90s",
     "Sum of the three parts: 685 passed, 0 failed, 52 deselected"
    ],
-   "note": "The complete suite, with test_real_signer_subprocess, ran at the commit of SDK-SUITE. At this commit it is still to be run on Linux"
+   "note": "Earlier partial run on the same revision. SDK-SUITE now includes the 70 cases omitted here."
   },
   {
    "id": "GO-VET",
@@ -985,7 +986,6 @@
   "No real payment, bank, chain, facilitator or registry",
   "No hosted origin of another party",
   "No experiment with a second operator",
-  "No official release check with production evidence",
-  "70 tests of the Python SDK at its present commit, see SDK-SUITE-PART"
+  "No official release check with production evidence"
  ]
 }
