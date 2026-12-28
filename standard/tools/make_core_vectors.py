@@ -689,6 +689,8 @@ def exchange():
     acceptance = accept()
     generous = accept(max_total=money(2100000))
     apart = accept(quote_digest=core.digest(kept_apart), max_total=money(2100000))
+    apart_second = other_quote("second kept apart", **by_bank)
+    accept_second = accept(operation_key=ident("second kept apart operation"), quote_digest=core.digest(apart_second))
     accept_free = accept("caller-free", quote_digest=core.digest(free), max_total=money(0))
     second_key = ident("operation 2")
     acceptance_2 = accept(operation_key=second_key, quote_digest=core.digest(second))
@@ -793,6 +795,7 @@ def exchange():
         "quote-free-by-bank": other_quote("free by bank", price=money(0), rail="none", terms=terms(payees=[]), request_digest=core.digest(pays_by_bank)),
         "quote-mixes-two-ways": other_quote("mixed ways", **by_bank, request_digest=core.digest(three_ways)),
         "quote": quote, "quote-free": free, "quote-2": second, "quote-for-source": for_author, "quote-kept-apart": kept_apart,
+        "quote-other-reservation": apart_second, "acceptance-other-reservation": accept_second,
         "acceptance": acceptance, "acceptance-generous": generous, "acceptance-kept-apart": apart, "acceptance-kept-apart-changed": accept(quote_digest=core.digest(kept_apart), max_total=money(2000001)),
         "quote-kept-apart-too": kept_too, "acceptance-kept-apart-too": accept(quote_digest=core.digest(kept_too), max_total=money(2100000), operation_key=second_key),
         "acceptance-kept-apart-2": accept(quote_digest=core.digest(kept_apart), max_total=money(2100000), operation_key=second_key), "answer": answer,
@@ -1260,8 +1263,11 @@ def exchange():
         apart("two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), charged_at("11:27:19")), apart("too-late-after-two-pauses", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), pause("10:09:00", "10:15:00"), too_late("11:27:20")),
         apart("the-hour-comes-again-after-a-day", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:08:00"), for_("charge", paid_all, "2026-12-23T12:20:19Z")), apart("too-late-although-the-hour-came-again", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:08:00"), for_("charge", no, "2026-12-23T12:20:20Z")),
         apart("no-second-hour-within-a-day", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:07:59"), for_("charge", paid_all, "2026-12-23T11:20:18Z")), apart("too-late-without-a-second-hour", ["WIR-057"], reserve, pause("10:02:00", "10:08:00"), next_day("10:07:59"), for_("charge", no, "2026-12-23T11:20:19Z")),
-        apart("one-operation-comes-back-before-the-others", ["WIR-053", "WIR-057"], reserve, table, came_back, pause("10:10:00", "10:50:00", 2), for_("close", moved_to("11:25:20"), day("11:25:19")), too_late("11:25:20"),
-              for_("close", moved_to("11:55:20"), day("11:55:19"), "acceptance-table"), for_("close", view("refused"), day("11:55:20"), "acceptance-table"), **tables),
+        # TRD-008 gives orders their own hold deadlines. Use two ordinary reservations for WIR-057.
+        apart("one-operation-comes-back-before-the-others", ["WIR-053", "WIR-057"], reserve, for_("reserve", set_aside, to="acceptance-other-reservation"),
+              came_back, pause("10:10:00", "10:50:00", 2), for_("close", moved_to("11:25:20"), day("11:25:19")), too_late("11:25:20"),
+              for_("close", moved_to("11:55:20"), day("11:55:19"), "acceptance-other-reservation"), for_("close", view("refused"), day("11:55:20"), "acceptance-other-reservation"),
+              quotes=["quote-kept-apart", "quote-other-reservation"]),
         apart("two-copies-one-note", ["WIR-053"], twin("second"), on("first", reserve), *(on("second", for_("reserve", busy, day(time), "acceptance-table", order="table")) for time in ("10:01:00", "10:01:05")),
               on("first", for_("charge", view("accepted", 2000000), day("10:01:10"))), balance="2000000", **tables),
         apart("backup-with-an-older-note", ["WIR-053"], twin("backup"), reserve, on("backup", step("start", busy, day("10:01:05"))), on("backup", for_("reserve", busy, day("10:01:10"))), for_("charge", paid_all, day("10:01:15"))),
