@@ -622,7 +622,7 @@ A node keeps room for at least 256 undecided reports. One address group fills at
 
 The file has at most 16,777,216 bytes. Each line is `C(entry)` and a line feed (U+000A). The lines are sorted by their bytes, and none stands twice. An entry is `{"about", "class", "until"}`. `about` and `class` are those of a report, and `until` is the instant at which the entry ends, at most 400 days after `issued_at` of the listing. The classes `child-abuse`, `intimate-image`, `objection` and `private-data` MUST NOT stand in the file. A file with any fault is refused whole with `MALFORMED`.
 
-- A node follows no list until its operator has chosen it by issuer and `listing_id` and has seen its summary, its number of entries and how many records held it would refuse. Software MUST NOT come with a chosen list. The operator can limit a list to some classes.
+- A node follows no list until its operator has chosen it by issuer and `listing_id` and has seen its summary, its number of entries and how many records held it would refuse. Software MUST NOT come with a chosen list. The operator can limit a list to some classes. The same limit applies to every revision until the operator changes it or leaves the list.
 - An entry refuses as MSH-066 says while it stands in the newest revision, its `until` has not come, and the listing is neither withdrawn nor past its end. It does nothing else.
 - A decision of the operator, also one to keep something, comes before every list.
 - Leaving a list is one action. It ends every refusal that rests on this list alone, and the node takes the records again when it meets them.
