@@ -375,11 +375,13 @@ class Advisories:
 
     def __init__(self, suites):
         self.suites, self.followed, self.number, self.kept = list(suites), {}, None, set()
-        self.held, self.words, self.ended, self.dates, self.shown, self.dropped, self.now = {}, {}, {}, set(), [], Counter(), ""
+        self.held, self.words, self.ended, self.shown, self.dropped, self.now = {}, {}, {}, [], Counter(), ""
         self.asked, self.effects = {}, {}  # who asks for what, when enough issuers do, and since when it has an effect
 
     def follow(self, issuer, feed, at):
         self._until(at)
+        if self.followed.get(issuer) != feed:
+            self.held = {k: v for k, v in self.held.items() if k[0] != issuer}
         self.followed[issuer] = feed
         self._settle()
 
@@ -404,7 +406,8 @@ class Advisories:
     def delegation_ends(self, issuer, delegation, effective_at, at):
         """WIR-023. At at the software first holds a revocation or a newer identity record that ends this delegation."""
         self._until(at)
-        self.ended[issuer, delegation] = max(effective_at, at)
+        end = max(effective_at, at)
+        self.ended[issuer, delegation] = min(end, self.ended.get((issuer, delegation), end))
         self._settle()
 
     def arrives(self, notice, at, by=None, feed=None):
@@ -418,32 +421,28 @@ class Advisories:
         self.shown.append({"issuer": issuer, **value, "reason": notice["reason"], "issued_at": notice["issued_at"]})
         if feed == self.followed[issuer]:
             key = issuer, value["target"], value["name"]
-            self.held.setdefault(key, []).append({"notice": notice, "digest": digest(notice), "effect": value["effect"], "by": by})
-            self.dates |= {notice["applies_from"]} - {None}
-            self._settle([key])
+            old, issued = self.held.get(key), notice["issued_at"]
+            if not old or issued > old["issued_at"]:
+                self.held[key] = {"issued_at": issued, "from": notice["applies_from"], "digest": digest(notice), "effect": value["effect"], "by": by}
+            elif issued == old["issued_at"] and old["digest"] != digest(notice):
+                old["digest"] = None  # The tie survives a repeat or a change of authority.
+            self._settle()
             self._drop(issuer)
 
     def _until(self, at):
         """Delegations that ended and dates that came since the last step."""
-        for when in sorted({end for end in {*self.ended.values(), *self.dates} if self.now < end <= at}):
+        dates = {v["from"] for v in self.held.values() if v["from"]}
+        for when in sorted(end for end in dates.union(self.ended.values()) if self.now < end <= at):
             self.now = when
             self._settle()
         self.now = at
 
-    def _word(self, issuer, items):
-        """The advisory of this issuer about one name that counts, if any."""
-        valid = [x for x in items if self.ended.get((issuer, x["by"]), FOR_GOOD) > self.now]
-        latest = max((x["notice"]["issued_at"] for x in valid), default=None)
-        words = {x["digest"]: x for x in valid if x["notice"]["issued_at"] == latest}
-        return next(iter(words.values())) if len(words) == 1 else None
-
-    def _settle(self, changed=None):
-        """Who asks for what now, and which effects end and begin at this instant. changed are the names under which something is new, if not all."""
-        words = {key: self._word(key[0], self.held[key]) for key in (self.held if changed is None else changed)}
-        self.words = {key: word for key, word in {**({} if changed is None else self.words), **words}.items() if word and key in self.held}
+    def _settle(self):
+        """Keep the newest instant even when its notice no longer counts."""
+        self.words = {k: v for k, v in self.held.items() if v["digest"] and self.ended.get((k[0], v["by"]), FOR_GOOD) > self.now}
         asks, enough = {}, self.number or (1 if len(self.followed) == 1 else 2)
         for (issuer, target, name), word in self.words.items():
-            if (word["notice"]["applies_from"] or "") <= self.now:
+            if (word["from"] or "") <= self.now:
                 asks.setdefault((target, name, word["effect"]), []).append(issuer)
         self.asked = {what: sorted(issuers) for what, issuers in asks.items() if len(issuers) >= enough and what[:2] not in self.kept}
         self.effects = {what: since for what, since in self.effects.items() if what in self.asked and since < self.now}
@@ -456,10 +455,10 @@ class Advisories:
         """At most 1,024 of one issuer. Those with an effect stay, then the newest."""
         own = {key: word for key, word in self.words.items() if key[0] == issuer}
         if len(own) > MOST_ADVISORIES:
-            key = min(own, key=lambda key: ((*key[1:], own[key]["effect"]) in self.effects, own[key]["notice"]["issued_at"], key[2]))
+            key = min(own, key=lambda key: ((*key[1:], own[key]["effect"]) in self.effects, own[key]["issued_at"], key[2]))
             del self.held[key]
             self.dropped[issuer] += 1
-            self._settle([])
+            self._settle()
 
     def accepted(self):
         """The suites that the software accepts now."""
