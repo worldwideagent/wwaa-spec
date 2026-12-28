@@ -376,6 +376,14 @@ def make_cases():
     bad("refuse-second-supply-at-the-start", [12], "Later changes of the supply lie after the start.", lambda x: x["supply"].append({"at": S, "amount": "1000000"}))
     bad("refuse-supply-at-the-end", [12], "A change of the supply belongs to the next cut.", lambda x: x["supply"].append({"at": E, "amount": "1000000"}))
     bad("refuse-payees-out-of-order", [13], "The payees of a sale are not sorted.", one("sales", 0, payees=["r1", "s1"]), after=lambda x: [r["payees"].reverse() for r in x["sales"] if r["payees"]])
+    case("history-one-second-short", [15, 22, 24], "Two earlier cuts leave a gap of one second before this cut.",
+         ch(history=[past(8), dict(past(9), end=day(9, 23, 59, 59))]), "three-cuts", state="UNKNOWN")
+    bad("refuse-history-one-second-late", [15], "The second cut includes the first second of this cut.",
+        ch(history=[past(8), dict(past(9), end=day(10, 0, 0, 1))]), p="three-cuts")
+    bad("refuse-future-buyer", [15, 21], "Tomorrow's purchase cannot make b5 a known buyer today.",
+        ch(unserved=[want(1, "b5", "funds", 10, 12000)], history=[past(9), past(11, buyers=["b1", "b5"])]), p="three-cuts")
+    bad("refuse-last-one-second-late", [15, 26], "The observation in last extends into this cut.",
+        rep("CAPACITY_REVIEW", 2, day(10, 0, 0, 1)))
     bad("refuse-history-without-length", [15], "An earlier cut ends when it starts.", ch(history=[past(8), dict(past(9), end=day(9))]), p="three-cuts")
     bad("refuse-funds-without-price", [14], "A request refused for lack of money must say what it would have cost.", ch(unserved=[want(1, "b4", "funds", 10, None)]))
     bad("refuse-need-named-twice", [14], "One need appears with two causes.", ch(unserved=[want(1, "b4", "other"), want(1, "b4", "price")]))
