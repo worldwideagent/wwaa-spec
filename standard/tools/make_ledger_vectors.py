@@ -2468,6 +2468,16 @@ def transfers():
     add("transfer-not-named", [27, 29], [at_book(P, {**o1, "records": [digest(n1)]}, NOT_YOU, "t1", "n1")], "Nothing in records is signed by the owner.")
     cents = {**EUR, "exponent": 2}
     add("another-asset", [29], sent + [at_book(Q, {**i1, "postings": sorted([money(MAKER, "free", 700, cents), money(of_p, "free", -700, cents)], key=lambda p: p["account"])}, WRONG, "t1", "o1")])
+    scaled = {**o1, "postings": [{**p, **cents} for p in o1["postings"]]}
+    add("sent-with-another-exponent", [29], [at_book(Q, taken_in(2, at(10, 5), T1, scaled), WRONG, "t1", scaled)] + got,
+        "Both amounts read 700, one with exponent 6 and one with exponent 2. They are different amounts.")
+    wrong_owner = {**o1, "to": {**o1["to"], "account": FRIEND}}
+    add("sent-with-another-owner", [27, 29], [at_book(Q, refusal(2, at(10, 5), T1, wrong_owner), WRONG, "t1", wrong_owner, doubt=True)] + got,
+        "Even a refusal has to be about the transfer of this owner.")
+    detour = transfer(via=[OTHER])
+    direct = out(2, at(10), detour, 0, n1)
+    add("sent-past-a-clearing-book", [27, 29, 50], [at_book(Q, taken_in(2, at(10, 5), detour, direct), WRONG, detour, direct)] + got,
+        "The first book sent the payment directly to the last. The owner chose another way.")
     add("goes-to-another-book", [27, 29], [at_book(P, {**o1, "to": {**o1["to"], "book": OTHER}, "postings": postings((BUYER, "free", -700), ("book:" + OTHER, "held", 700))}, WRONG, "t1", "n1")])
     add("closed-with-the-decision-about-an-earlier-one", [49], sent_all + got + [at_book(P, {**settled(5, at(10, 11), o3, i1, 1400)}, WRONG, "i1")], "The other two payments are not decided yet.")
     foreign, elsewhere_sent = {**r2, "book": OTHER}, {**o2, "book": OTHER}
@@ -2638,6 +2648,9 @@ def clearing():
     add("passed-on-before-it-was-sent", [29, 50], [at_book(CLEAR, {**s1, "recorded_at": at(9, 59, 59)}, WRONG, "t1", "o1", "n1")] + one)
     add("passes-on-less", [50], [at_book(CLEAR, {**s1, "postings": postings((of_p, "free", -699), (to, "held", 699))}, WRONG, "t1", "o1", "n1")])
     add("names-another-owner", [30, 50], [at_book(CLEAR, {**s1, "to": {**s1["to"], "account": FRIEND}}, WRONG, "t1", "o1", "n1")], "A refused payment would return to somebody else.")
+    started = out(2, at(10, 2), T1, 0, n1, CLEAR)
+    add("sent-from-the-middle", [27, 29, 50], [at_book(Q, taken_in(2, at(10, 5), T1, started), WRONG, "t1", started), credit],
+        "This book was to pass the payment on. An order that starts there would need a different transfer.")
     skip = transfer(via=[CLEAR, name("second clearing book")])
     skip_out = out(2, at(10), skip, 0, c1, to=CLEAR)
     add("a-book-on-the-way-left-out", [50], [at_book(CLEAR, through(2, at(10, 2), skip, skip_out, 0), WRONG, skip, skip_out, "n1")])
