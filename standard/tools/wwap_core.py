@@ -1314,10 +1314,10 @@ def set_aside(quote, acceptance, records):
     """WIR-041: what the caller has spent, still holds back and can use again. A bad record changes nothing."""
     total, price = int(acceptance["max_total"]["amount"]), int(quote["price"]["amount"])
     receipts, refused, errors = {}, False, []
-    answer = next((record for record in records if record["type"] == "wwap.answer" and _good(quote, acceptance, record)), None)
+    answers = {digest(r): r for r in records if r["type"] == "wwap.answer" and _good(quote, acceptance, r)}
     for record in records:
         try:
-            check_reply(quote, acceptance, record, answer=answer)
+            check_reply(quote, acceptance, record, answer=answers.get(record.get("answer_digest")))
         except Refused as error:
             errors.append(error.code)
             continue
@@ -1348,7 +1348,8 @@ def _good(quote, acceptance, record):
 
 def _not_free(amounts):
     charged, returned, still = amounts
-    return charged - returned + still
+    spent = charged - returned
+    return spent + still, spent
 
 
 def receipt_lines(receipts):
@@ -1359,6 +1360,10 @@ def receipt_lines(receipts):
         newest = [name for name in good if name not in followed]
         for name, record in receipts.items():
             if int(record["revision"]) != revision:
+                continue
+            previous = receipts.get(record["previous"])
+            if previous and (int(previous["revision"]) + 1 != revision or previous["receipt_id"] != record["receipt_id"]):
+                wrong += 1
                 continue
             charged, returned, still = now = [int(record[n]["amount"]) for n in ("charged", "returned", "still_chargeable")]
             linked = record["previous"] in before
