@@ -221,7 +221,11 @@ def check_path(size, top, position, tiles):
 def beginning(size, top, tiles, shorter):
     """The root that this history had when it had shorter entries. tiles is the path of entry shorter - 1."""
     if shorter == 0:
+        if tiles:
+            raise Refused("BINDING_MISMATCH", "an empty prefix has no path")
         return raw_digest(b"")
+    if shorter == size and not tiles:
+        return top
     if shorter > size:
         raise Refused("BINDING_MISMATCH", "not a longer history")
     check_path(size, top, shorter - 1, tiles)
@@ -1251,7 +1255,13 @@ def older_entry(head, present, tiles, term=None, not_accepted=()):
     """LDG-023: what a service does with an entry that an older term or epoch certified. present is a covered checkpoint of the present one, or None."""
     if term is not None:
         head = check_head(head, term, head["checkpoint"]["book"], not_accepted)
-    if present is None or int(present["size"]) < int(head["size"]):
+    if present is None:
+        return "wait"
+    if present["book"] != head["book"]:
+        raise Refused("BINDING_MISMATCH", "checkpoint of another book")
+    if (int(present["term"]), int(present["epoch"])) < (int(head["term"]), int(head["epoch"])):
+        return "wait"
+    if int(present["size"]) < int(head["size"]):
         return "wait"
     if beginning(int(present["size"]), present["root"], tiles, int(head["size"])) != head["root"]:
         raise Refused("BOOK_CONFLICT")

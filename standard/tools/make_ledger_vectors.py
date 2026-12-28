@@ -470,6 +470,8 @@ def histories():
         cases.append(case("path-" + what, [6], WRONG, **{**dict(size="300", root=root(leaves(300)), position="20", tiles=good), **change}))
     longer = dict(size="300", root=root(leaves(300)))
     history = lambda names: {"size": str(len(names)), "root": root(names)}
+    cases.append(case("300-extends-0", [6], {"extends": True}, **longer, shorter=history([]), tiles=[]))
+    cases.append(case("empty-prefix-with-a-path", [6], WRONG, **longer, shorter=history([]), tiles=path(leaves(300), 0)))
     for short in (1, 15, 16, 17, 32, 256, 257, 299, 300):
         cases.append(case(f"300-extends-{short}", [6], {"extends": True}, **longer, shorter=history(leaves(short)), tiles=path(leaves(300), short - 1)))
     cases.append(case("300-does-not-extend-another-17", [6], {"extends": False}, **longer, shorter=history(leaves(16) + [name("other")]), tiles=path(leaves(300), 16)))
@@ -1985,8 +1987,15 @@ def older_entries():
     entries = DAY[:3] + [next_term(DAY[:3])[1]]
     old, present, names = head(DAY[:2], R1, at(10, 1)), head(entries, R2_AT_NOON, at(12, 1), term=1), [digest(e) for e in entries]
     stolen = head([E0, {**E1, "nonce": "stolen"}], R1, at(10, 1))
+    equal = head(DAY[:2], R1, at(10, 21), 1, B)
     cases = [case("payment-before-the-change", [23], {"do": "act"}, "The service heard of the new members first.", certified=old, present=present, tiles=path(names, 1)),
-             case("present-one-is-as-long", [23], {"do": "act"}, "The new epoch has begun and entered nothing yet.", certified=old, present=head(DAY[:2], R1, at(10, 21), 1, B), tiles=path(DAY_NAMES[:2], 1)),
+             case("present-one-is-as-long", [23], {"do": "act"}, "The new epoch has begun and entered nothing yet.", certified=old, present=equal, tiles=path(DAY_NAMES[:2], 1)),
+             case("equal-sizes-need-no-path", [6, 23], {"do": "act"}, certified=old, present=equal, tiles=[]),
+             case("equal-sizes-different-roots", [6, 23, 24], CONFLICT, certified=stolen, present=equal, tiles=[]),
+             case("equal-sizes-with-a-wrong-path", [6, 23], WRONG, certified=old, present=equal, tiles=path(DAY_NAMES, 1)),
+             case("checkpoint-of-a-previous-epoch", [23], {"do": "wait"}, certified=equal, present=old, tiles=path(DAY_NAMES[:2], 1)),
+             case("checkpoint-of-a-previous-term", [23], {"do": "wait"}, certified=present, present={**present, "term": "0", "epoch": "2"}, tiles=path(names, 3)),
+             case("another-book-with-the-same-root", [23], WRONG, certified=old, present={**equal, "book": GB}, tiles=path(DAY_NAMES[:2], 1)),
              case("nobody-answers", [23], {"do": "wait"}, certified=old, present=None, tiles=[]),
              case("present-one-is-shorter", [23], {"do": "wait"}, certified=old, present=head(DAY[:1], R0, at(9, 1)), tiles=[]),
              case("made-with-stolen-keys", [23, 24], CONFLICT, "Old keys certify an entry that the present history does not have.", certified=stolen, present=present, tiles=path(names, 1)),
@@ -1995,8 +2004,8 @@ def older_entries():
                   certified={"turn": None, "checkpoint": stolen, "cosigns": all_say((A, B, C), "checkpoint", stolen)},
                   present=head(DAY[:3], R2, at(11, 1), epoch=1, writer=B), tiles=path(DAY_NAMES[:3], 1), term=FIRST,
                   not_accepted=[digest(c) for c in all_say((A, B, C), "checkpoint", stolen)])]
-    write("older-entries", "What a service does with the certificate of an older term or epoch. certified is its covered checkpoint, present is a covered checkpoint of the present term and epoch or null, "
-          "and tiles is the path of the last entry of the older history in the present one.", cases)
+    write("older-entries", "What a service does with the certificate of an older term or epoch. certified is its covered checkpoint, present is the covered checkpoint offered as current or null. "
+          "tiles is the path of the last entry of the older history in the present one. It can be empty for equal sizes.", cases)
 
 
 def conflicts():
