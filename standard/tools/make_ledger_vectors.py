@@ -1287,6 +1287,19 @@ def _members_dead_writer(records, begin, both, other, other_rows, look, show, co
            "A second copy of the same Submit supplies the missing order.")
     choose("writer-rejects-wrong-entry-for-start", [16, 17], {"start": None}, [r_wrong_entry], [hist(DAY[:1])],
            "The supplied entry does not hash to the root of c2.")
+    wrong_order = {**r_copy2, "papers": {digest(ORDER): EVENT}}
+    choose("writer-checks-the-name-of-a-supplied-order", [16, 17, 36], {"start": None}, [r_no_paper, wrong_order], [hist(DAY[:1])],
+           "The name says order, but the record sent under that name is an event.")
+    choose("writer-keeps-the-matching-order", [16, 17, 36], {"start": hist(DAY[:2])}, [r_no_paper, r_copy2, wrong_order], [hist(DAY[:1])],
+           "One of the two replies has the missing order.")
+    partial_head = {**head_c2, "cosigns": head_c2["cosigns"][:2]}
+    choose("writer-checks-where-the-entries-begin", [12, 16, 17], {"start": None}, [{**r_no_entry, "covered": partial_head}], [hist(DAY[:1])],
+           "Two members cannot cover c2. Without it the writer still needs entry 1 and the order.")
+    choose("writer-tries-a-complete-copy-after-a-wrong-one", [16, 17], {"start": hist(DAY[:2])}, [r_wrong_entry, r_c2_seen], [hist(DAY[:1])],
+           "The later reply has the right entry for the start.")
+    elsewhere = {**r_copy2, "entries": [{**E0, "book": digest(ORDER)}], "papers": {}}
+    choose("writer-keeps-its-prefix", [16, 17], {"start": hist(DAY[:2])}, [r_c2_seen, elsewhere], [hist(DAY[:1])],
+           "Position 0 in another book does not replace entry 0 of this book.")
     return out
 
 
