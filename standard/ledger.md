@@ -305,7 +305,7 @@ A member refuses with these codes under LDG-010, LDG-040 and LDG-016.
 | The entries do not give `root` or `state` | `BINDING_MISMATCH` |
 | The new writer asks too often (point 6 of LDG-016) | `BUSY` with `retry_after_seconds`. Unlike in WIR-046, the new writer then asks with a new turn and does not repeat the same bytes |
 
-**LDG-011.** A member MUST store what it is about to sign durably. Then it MUST write a note to a place that is neither in the same storage nor in the same backup. It replaces the note there only when the place still holds the note that it wrote or accepted last, or nothing before its first note, in one step or while it holds a lock at that place. If the place already holds the new note, that note is about the same record, whoever wrote it, and the member goes on. If it holds another note, the member MUST sign nothing, as when the note is newer. When the answer is lost, it reads the place again and goes by what it finds. While it cannot reach the place, it MUST sign nothing. Only then may the signature leave the machine. A statement `ready` needs no note, because it contradicts no other statement. The note has these members.
+**LDG-011.** A member MUST durably store what it will sign. Before the signature leaves the machine it MUST also write a note outside both that storage and its backup. A statement `ready` needs no note because it contradicts no other statement.
 
 | Member | Meaning |
 | --- | --- |
@@ -318,19 +318,33 @@ A member refuses with these codes under LDG-010, LDG-040 and LDG-016.
 | `rescue_seen` | null, or the digest of the `wwap.book` record for which this standby member signed `rescue-seen` in `rescue_round` |
 | `rescue_locked` | null, or `{"round", "book_record"}`: the highest round in which this standby member signed `rescue` |
 
-The member also keeps the note that it wrote or accepted last. After each start it reads the note at the place, and the first of these that is true applies.
+A new member or standby member writes its first note before it consents, with the new `term`, empty histories, both epochs `"0"` and `subject`, `stopped`, `rescue_round`, `rescue_seen` and `rescue_locked` null. In a book without `standby`, these four rescue members are always null.
 
-1. It is older than the one that the member wrote or accepted last. This is so when its `term` is lower. In the same term it is so when one of its numbers or states is lower and none is higher. These are its two epochs, `stopped` (null below any history, and shorter below longer in the same epoch), `rescue_round` (null below any round, and lower round below higher), `rescue_locked` (null below any lock, and lower round below higher), and, only when `epoch` is the same, the lengths of `confirmed` and `seen`. The place has lost notes, and this counts as no note.
-2. It is the one that the member wrote or accepted last, or the note in storage. Nothing was forgotten, and the member writes the one in storage again. Once this succeeds, the term, stop and rescue round in storage apply.
-3. Every other note is newer. A statement could be forgotten.
+**Writing a note.** Keep the last note written or accepted. Compare and replace in one step or under a lock at the place that keeps the note. After a lost answer read the place again and apply the same rules.
 
-When the note is newer, the member MUST sign nothing until it holds one of these with all entries, from any peer.
+- If the place already holds the new note, the write succeeded, whoever wrote it.
+- If it holds the last note written or accepted, or is empty before the first note, replace it with the new one.
+- If it holds anything else or cannot be reached, the member MUST sign nothing. Only a successful write lets the signature leave.
 
-- The history `confirmed` of the note. If `stopped` is null, it goes on with the values of the note and can sign a `turn`, and as soon as it holds `seen` too, it can sign everything. If `stopped` is not null, it MUST NOT sign `seen`, `checkpoint` or `turn` for this term, and MAY only sign a later `stop` under LDG-060 once it holds `stopped` and a person confirms the new rescue record, or re-sign under LDG-021.
-- A covered checkpoint of a later term, or a valid rescue certificate of a later term, or, when `stopped` is null, a covered checkpoint of an epoch higher than `promised` or of the epoch `promised` that is at least as long as `seen`. It takes this history as confirmed and seen. Its `promised` is then the highest of this epoch and of what the note and its storage have for this term, and it can sign everything in that term.
-- For a standby member of a halted term whose note has `rescue_round` or `rescue_locked` newer than storage, it goes on with those values from the note and MUST NOT sign `rescue-seen` or `rescue` in breach of LDG-061.
+**After a start.** Read the note at the place. While the place is unreachable the member MUST sign nothing. Take the first case that applies.
 
-When the note was newer, the member also drops a statement that it had stored and whose note never reached the place. It may make this statement again only with all checks and a new note. Without a note it MUST NOT sign again in this term. A new member or standby member writes its first note before it consents, with the new `term`, empty histories, both epochs `"0"` and `subject`, `stopped`, `rescue_round`, `rescue_seen` and `rescue_locked` null. In a book without `standby`, these four rescue members are always null. A writer keeps its last checkpoint in the same way. When its note is newer, it writes nothing more in this epoch and asks for a turn.
+1. **Missing or older.** An older note counts as missing. Without a note the member MUST NOT sign again in this term.
+2. **Equal to the last note written or accepted, or to the note in storage.** Write the note in storage again. Once this succeeds, use the term, stop and rescue round **in storage**.
+3. **Any other note.** Treat it as newer. Drop any stored statement whose note never reached the place. Making it again requires all checks and a new note.
+
+Compare age with the last note written or accepted. A lower term is older. In the same term, older means at least one value is lower and none higher. Compare `epoch`, `promised`, `stopped`, `rescue_round` and the round of `rescue_locked`. Null is below any value. Compare the lengths of `confirmed`, `seen` and two non-null stops only in the same epoch.
+
+**Newer note.** Until one of the following applies the member MUST sign nothing. The histories may come from any peer and require all their entries.
+
+- A covered checkpoint or a valid rescue certificate of a later term lets the member continue in that term.
+- With `stopped` set, it MUST NOT sign `seen`, `checkpoint` or `turn` in this term, even with a later epoch. Once it holds `confirmed`, it MAY only re-sign under LDG-021 or sign a later `stop` under LDG-060. A later stop also requires all of `stopped` and a person’s confirmation of the new rescue record.
+- A standby member of a halted term whose `rescue_round` or `rescue_locked` is newer than storage takes both from the note. It MUST follow LDG-061 for `rescue-seen` and `rescue`.
+- Otherwise a covered checkpoint in this term suffices if its epoch is higher than `promised`, or equal with length at least that of `seen`.
+- Otherwise holding `confirmed` lets it sign only a `turn` with the values of the note. Holding `seen` as well lifts this restriction.
+
+On continuing from a checkpoint or rescue certificate, take its history as confirmed and seen. Set `promised` to the highest of its epoch and the values in the note and storage for that term. All other signing rules still apply.
+
+A writer keeps its last checkpoint in the same way. When its note is newer, it writes nothing more in this epoch and asks for a turn.
 
 **LDG-012.** A checkpoint is covered when the writer of its epoch signed it and at least `quorum` members of its term gave the statement `checkpoint` for it. A writer that is a member counts with its own `wwap.cosign`. An entry in it is covered and final. It binds every member and every service that acts on the book, in every later epoch and term, also those that have not heard of it, subject to the rescue limit below.
 
