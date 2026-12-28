@@ -2,7 +2,7 @@
  "document": "WWAP-MARKET",
  "document_version": 1,
  "group": "list-bodies",
- "about": "The bodies of the operation List. form is the entry of the schema.",
+ "about": "The bodies of the operation List. form is the entry of the schema. On success return an object with accepted set to true. On refusal return the code in error.",
  "cases": [
   {"id": "call-list", "requirements": ["MKT-031"], "form": "body.call-list", "body": {"topic": "data", "after": null, "max": 32}, "expect": {"accepted": true}},
   {"id": "call-list-with-unknown-member", "requirements": ["MKT-031"], "form": "body.call-list", "body": {"topic": "data", "after": null, "max": 32, "note": "hello"}, "expect": {"error": "MALFORMED"}},
