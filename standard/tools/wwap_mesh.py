@@ -684,9 +684,14 @@ class Store:
         self.clear(at)
         pair, held = (listing["issuer"], listing["listing_id"]), len(self.listed)
         before = self.lists.get(pair)
-        self.lists[pair] = {"until": listing["expires_at"], "entries": [e for e in entries if not listing["withdrawn"] and (classes is None or e["class"] in classes)]}
+        if classes is None and before:
+            classes = before["classes"]
+        self.lists[pair] = {
+            "until": listing["expires_at"], "classes": classes,
+            "entries": [e for e in entries if not listing["withdrawn"] and (classes is None or e["class"] in classes)],
+        }
         hit = sum(1 for x in self.listed.values() if self.refusal(lambda about: concerns(about, x["record"]), at))
-        waits = not agreed and hit > 16 and 20 * hit > held
+        waits = not agreed and (not before or hit > 16 and 20 * hit > held)
         if waits:
             self.lists.pop(pair)
             self.lists.update({pair: before} if before else {})

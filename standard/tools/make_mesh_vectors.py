@@ -681,6 +681,17 @@ def followed_lists():
         story("sixteen-records", [70], chosen(Tale().do("offered-many", record=third, count=16, at=day(0)), 0, day(0), b).do("new-revision", result(16), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps),
         story("one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=323, at=day(0)), 0, day(0), b).do("new-revision", result(17), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 340"),
         story("more-than-one-in-twenty", [70], chosen(Tale().do("offered-many", record=third, count=17, at=day(0)).do("offered-many", record=pumps, count=322, at=day(0)), 0, day(0), b).do("new-revision", result(17, True), **revision(1, entry({"issuer": C, "listing_id": None})), at=day(1)).steps, "17 of 339")]
+    cases.extend([
+        story("preview-before-choosing", [70],
+              begin().do("new-revision", result(1, True), **revision(0, a), at=day(0))
+              .ask(day(0), [pumps, other, third]).steps,
+              "Showing the impact of a list does not make the node follow it"),
+        story("classes-follow-the-list", [70],
+              chosen(begin(), 0, day(0), b, classes=["malware"])
+              .do("new-revision", result(1), **revision(1, a, b), at=day(1))
+              .ask(day(1), [other, third], 1, [STOPS]).steps,
+              "The next revision does not add spam to the classes that the operator chose"),
+    ])
     write("followed-lists", "What a node with the region /0 does with revisions of refusal lists. A list that the operator has just chosen has agreed true. would_refuse is the number of records held that the entries refuse. left-out/1 names the lists.", cases)
 
 

@@ -572,7 +572,7 @@ STEPS = {
     "agrees-to-keep": "The operator agrees to keep this file, or the node needs these objects for a book, feed or parcel. pieces has the names of the objects",
     "offered-object": "An object with this name that is no record is offered with put",
     "offered-many": "So many listings are offered that differ from this one only in listing_id (offer-0, offer-1 and so on), and all are kept",
-    "new-revision": "A verified revision of a refusal list that the operator follows has arrived with its file. agreed is true when the operator has seen how many records it would refuse, as when it chose the list. classes has those to which the operator limited it",
+    "new-revision": "A verified revision of a refusal list has arrived with its file. agreed is true when the operator approved it after seeing the impact. classes gives the limit chosen by the operator. When absent, any earlier limit on this list still applies",
     "leave-list": "The operator leaves this list",
     "follow": "The operator follows the advisories that this issuer puts into this feed",
     "leave": "The operator no longer follows this issuer",
