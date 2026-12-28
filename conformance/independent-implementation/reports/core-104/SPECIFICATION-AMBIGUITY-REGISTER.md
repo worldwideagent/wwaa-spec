@@ -121,6 +121,12 @@ Two more readers examined the text and the programs before a merge, and two othe
 | Which form does a request of the examination have? | Exactly the one that the interface shows | A program that guesses hides a fault of the other | I, Operations | XD-056 |
 | Does an adverse outcome count that nobody checked independently? | It counts as unknown | The interface said so. The rule belongs into the profile | P 4, Counting, rule 3 | none |
 
+One more decision came after the merge. The question arose while ways back for a locked-out issuer were being tested:
+
+| Question | Decision | Reason | Settled in | Number |
+| --- | --- | --- | --- | --- |
+| AMB-054. What does a reader know after it accepts a signing key for the first time, or again? | It has a gap that concerns all answers, until all sources were read again | It refused what this key signed before, and that can be a withdrawal. The text called the answer complete for a key that is accepted again and said nothing about a new one. Whoever changes the keys has to tell the reader, since it cannot see the change | P 2, Updates and withdrawal, Handing over; P 3, step 6; I, directory.run | XD-057 |
+
 What stays open stands in section 5 of the profile, in CORE-105 under “Open points” and in the [open points](../../OPEN-POINTS.md) of the examination.
 
 A reviewer who read the text word by word found one more place where two rules had to be read together: an authentic record above the size limit is refused and still replaces the older one (XD-028). The text says so now.

@@ -4,7 +4,7 @@
 
 The Python SDK and a Go program that was written from the text alone were compared for the first time in this examination. This table lists every confirmed difference between them, and every place where both were wrong. For each one the text was read first. No program was the reference. In 104 searches that both supported, they found exactly the same candidates from the beginning.
 
-XD-001 to XD-014 come from the published cases. XD-015 to XD-027, XD-030, XD-031 and XD-039 come from [generated inputs](differential.json) that no author of a case or a program had seen. They were found after all cases passed in both programs, which shows what a list of cases alone can miss. XD-028 and XD-029 come from the first reader of the [final review](FINAL-REVIEW.md), XD-032 to XD-038 from the second, XD-040 from the third, XD-041 to XD-049 from two more readers before a merge and from questions that followed from their reports, XD-050 and XD-051 from generated inputs of the new kinds, and XD-052 to XD-056 from an eighth reader, from random sequences that were compared with a small model of the text, and from the questions that followed. None of the readers had seen the earlier work. The fourth version of the Go program marked every answer after a handover as incomplete, until the text said when that applies. It has no number, since the runner hands over the state of every case in every direction and shows it by itself.
+XD-001 to XD-014 come from the published cases. XD-015 to XD-027, XD-030, XD-031 and XD-039 come from [generated inputs](differential.json) that no author of a case or a program had seen. They were found after all cases passed in both programs, which shows what a list of cases alone can miss. XD-028 and XD-029 come from the first reader of the [final review](FINAL-REVIEW.md), XD-032 to XD-038 from the second, XD-040 from the third, XD-041 to XD-049 from two more readers before a merge and from questions that followed from their reports, XD-050 and XD-051 from generated inputs of the new kinds, and XD-052 to XD-056 from an eighth reader, from random sequences that were compared with a small model of the text, and from the questions that followed. XD-057 came after the merge, while ways back for an issuer that lost its sequence were being tested, and XD-058 while its correction was examined. None of the readers had seen the earlier work. The fourth version of the Go program marked every answer after a handover as incomplete, until the text said when that applies. It has no number, since the runner hands over the state of every case in every direction and shows it by itself.
 
 Each number is the `regression` mark of at least one case in the [fixtures](../../fixtures/README.md). The case fails when the difference comes back.
 
@@ -66,6 +66,8 @@ Each number is the `regression` mark of at least one case in the [fixtures](../.
 | XD-054 | P1 | Go defect, and a sentence that said too much | `DIR-247`, `DIR-248`, `DIR-249`, `DIR-250`, `DIR-251`, `DIR-252`, `DIR-253`, `DIR-254`, `DIR-255`, `DIR-256`, `DIR-257` | yes |
 | XD-055 | P2 | Python defect, and text with two readings | `DIR-258`, `DIR-259`, `DIR-260`, `DIR-261`, `DIR-262`, `DIR-263`, `DIR-264`, `DIR-265`, `DIR-266`, `DIR-267`, `DIR-268`, `DIR-269`, `DIR-270` | yes |
 | XD-056 | P3 | Form of a request that the interface did not fix | `DIR-271`, `DIR-272`, `DIR-273`, `DIR-274`, `DIR-275`, `DIR-276`, `DIR-277`, `DIR-278`, `DIR-279`, `DIR-280`, `DIR-281`, `DIR-282`, `DIR-283`, `DIR-284`, `DIR-285` | yes |
+| XD-057 | P2 | Text that said the opposite, and both programs followed it | `DIR-292`, `DIR-293`, `DIR-294`, `DIR-295`, `DIR-296`, `DIR-297`, `DIR-298`, `DIR-299`, `DIR-300`, `DIR-301`, `DIR-302`, `DIR-303`, `DIR-304`, `DIR-305`, `DIR-306`, `DIR-307`, `DIR-308`, `DIR-309`, `DIR-310`, `DIR-311`, `DIR-312`, `DIR-313`, `DIR-314`, `DIR-315`, `DIR-316`, `DIR-317`, `DIR-318`, `DIR-319`, `DIR-320`, `DIR-321`, `DIR-322`, `DIR-323`, `DIR-324`, `DIR-325`, `DIR-326`, `DIR-327`, `DIR-328` | yes |
+| XD-058 | P3 | Form of a request that the interface did not fix | `DIR-329`, `DIR-330` | yes |
 
 ## XD-001 / A search with a known gap
 
@@ -627,6 +629,26 @@ Each number is the `regression` mark of at least one case in the [fixtures](../.
 | Rule | Everything has exactly the form that the interface gives, or it is malformed. `capabilities` does not look at its input |
 | Corrected in | Interface, Python, Go |
 
+## XD-057 / A signing key withdraws an offer before the reader accepts this key. Then the operator accepts it
+
+| | |
+| --- | --- |
+| Python at `301855b` | Showed the old offer and called the answer complete |
+| Go, seventh version | The same |
+| Why | The text called the answers complete when a key is accepted again and said nothing about a new one. A reader refuses what it cannot check and keeps no note of it |
+| Rule | A signing key that is accepted later is a gap for all answers, until all sources were read again. Whoever changes the keys tells the reader (AMB-054) |
+| Corrected in | Text, interface, Python, Go |
+
+## XD-058 / An entry of `trust` whose public key has capital hexadecimal digits
+
+| | |
+| --- | --- |
+| Python at `301855b` | Took the key |
+| Go, seventh version | Refused the request as malformed |
+| Why | The interface said “64 hex” and not which letters. No signed record was affected |
+| Rule | 64 lowercase hexadecimal digits, or it is malformed |
+| Corrected in | Interface, Python |
+
 ## Mistakes of the examination itself
 
 | Mistake | Effect | Correction |
@@ -637,8 +659,8 @@ Each number is the `regression` mark of at least one case in the [fixtures](../.
 | The runner handed over records alone and left out every case with changed keys, 44 handovers of 784 | No case could show XD-053 to XD-055, and two reports did not say how much was left out | The interface has the whole state now, and every case with an answer is handed over |
 | The runner read the answer of a program byte by byte. An answer of 1 MiB took two seconds | On a busy computer three of 60,000 generated inputs ran into the time limit and looked like a program without an answer | It reads in blocks. The self-test asks for an answer of 8 MiB |
 | Four of the newest cases expected a wrong answer at first | Both programs answered otherwise, and the text was on their side | The cases were corrected before they were published, and the sentence behind two of them is plainer |
-| 50 of the first 373 cases had several correct answers | They could not show a fault | The text was made exact. All 887 cases have one answer now |
+| 50 of the first 373 cases had several correct answers | They could not show a fault | The text was made exact. All 926 cases have one answer now |
 
 ## What no difference means
 
-Two programs can misunderstand a sentence in the same way. XD-004, XD-028, XD-033, XD-044 and XD-052 show it: both were wrong together. No comparison finds that. A question about an unknown version brought up the first one, readers who worked out answers by hand the others. XD-032 to XD-038 were found after 60,000 generated inputs without a difference, since the generator never made such inputs. It does now. XD-041 was known before it had a number: a sentence in the text allowed both answers, and the list called that settled. Two readers showed that it was not. XD-041 to XD-049 again came after 60,000 generated inputs without a difference. The generator makes such inputs now, and it found XD-050 and XD-051 at once. XD-052 to XD-055 are about what a successor does not know. They too came after 60,000 generated inputs without a difference, since no input carried such a state. So agreement in these cases is evidence about these cases. The [register of ambiguities](SPECIFICATION-AMBIGUITY-REGISTER.md) lists every sentence that a reader had to guess at.
+Two programs can misunderstand a sentence in the same way. XD-004, XD-028, XD-033, XD-044, XD-052 and XD-057 show it: both were wrong together. No comparison finds that. A question about an unknown version brought up the first one, readers who worked out answers by hand the others. XD-032 to XD-038 were found after 60,000 generated inputs without a difference, since the generator never made such inputs. It does now. XD-041 was known before it had a number: a sentence in the text allowed both answers, and the list called that settled. Two readers showed that it was not. XD-041 to XD-049 again came after 60,000 generated inputs without a difference. The generator makes such inputs now, and it found XD-050 and XD-051 at once. XD-052 to XD-055 are about what a successor does not know. They too came after 60,000 generated inputs without a difference, since no input carried such a state. XD-057 is the plainest example: both programs did what a sentence of the text said, and the sentence was wrong. So agreement in these cases is evidence about these cases. The [register of ambiguities](SPECIFICATION-AMBIGUITY-REGISTER.md) lists every sentence that a reader had to guess at.

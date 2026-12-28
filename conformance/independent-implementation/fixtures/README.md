@@ -34,7 +34,7 @@ Each entry in `cases` has:
 - `quote`: verbatim words from that cited file. `make.py` fails if any quote is not found verbatim.
 - `op`: operation name from [../INTERFACE.md](../INTERFACE.md).
 - `input`: JSON object sent as `input`. Raw JSON inputs are stored as text strings (`raw`) so duplicate keys, escapes, numbers and whitespace survive parsing.
-- `regression`: optional regression identifier (`XD-001` to `XD-056`) marking cases that cover confirmed differences between programs and the text.
+- `regression`: optional regression identifier (`XD-001` to `XD-058`) marking cases that cover confirmed differences between programs and the text.
 - `expect`: used on settled cases. Contains `status`, optional `class` (every class the text permits) and optional `value`. Structural matchers inside `expect.value` (`{"$type": "nonempty_str"}` and `{"$type": "list_of_nonempty_str", "min_items": N}`) check nonempty strings and lists of nonempty strings.
 - `open` and `allow`: used instead of `expect` when the text permits more than one outcome. No case does that today.
 
@@ -58,7 +58,7 @@ Each vector gives:
 
 A `directory.run` case can begin with `{"handover": {...}}`. The state has exactly `records`, `refused`, `dropped`, `floors` and `unreadable`. Records are JSON text. Dropped and floor entries name `issuer`, `role`, `capability`, `audience` and a positive `sequence`. Later steps can replace `trust`, restart the reader or use `{"all_sources": [...]}` for a complete reread of every source.
 
-The runner exports this state from every usable directory case. The successor receives it as the first step. For a case with a trust change, the predecessor baseline includes a restart before the same record replay.
+The runner exports this state from every usable directory case. The successor receives it as the first step. For a case with a trust change, the predecessor baseline includes a restart before the same record replay. When a later `trust` allows more than the one before, the answer stays incomplete until such a reread.
 
 ## Signing placeholders (`$sign`), pre-signed records and patches
 

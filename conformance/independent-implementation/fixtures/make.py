@@ -1585,7 +1585,7 @@ def build_directory():
     q_join = "A paid candidate joins one rail of the service or adapter with one rail of a settlement offer for the same audience. All five identifying members agree. The settlement issuer is in the `allowed_issuers` of the service rail. If the need names acceptable settlement operators, it is among them too. Its operations contain every operation that the service rail and the need name."
     q_free = "An offer with an empty rail list is a free candidate. It satisfies a need that asks for a free service or says nothing about payment. It never satisfies a need that names an asset, a rail, an operation or a settlement operator, or that asks for a paid service."
     q_spon = "A candidate that joins two offers is sponsored when one of them is."
-    q_comp = "`complete` is false when a known conflict, or an authentic newer record that the program cannot use, could hide a candidate for this query."
+    q_comp = "`complete` is false when a known conflict, an authentic newer record that the program cannot use, or a gap of section 2 of the profile could hide a candidate for this query."
     q_settle_q = "With `role` `settlement` the entry stands for the offer and one of its rails, and `settler` and `settler_sequence` are `null`."
     q_uncheck = "A requirement your program cannot check makes the answer `unsupported`. In the words of the profile the result is then unresolved, with the class `UNSUPPORTED`. Never ignore it."
 
@@ -2610,8 +2610,9 @@ def build_directory():
     q_kept = "for each key the latest record with every signature that the reader kept, also one that is no longer accepted, or the conflicting records."
     for index in (0, 7):
         one_back = TRUST + [{"issuer": "demo:witnessed", "public_key": nine[index][1], "roles": ["service"], "audiences": ["demo"]}]
-        answer("XD-050", q_kept, ninefold[:8] + [{"trust": TRUST}, {"restart": True}, {"trust": one_back}], own, True, held,
-               kind="positive", clause=cl_ho, trust=many)
+        # The key is accepted again, so the answer is incomplete until the sources were read again (AMB-054).
+        answer("XD-050", q_kept, ninefold[:8] + [{"trust": TRUST}, {"restart": True}, {"trust": one_back}], own, False, held,
+               clause=cl_ho, trust=many)
 
     # --- XD-052 to XD-056: complete successor state and source rereads ---
     def successor_state(records=(), refused=False, dropped=(), floors=(), unreadable=False):
@@ -2629,12 +2630,13 @@ def build_directory():
                          "roles": ["service"], "audiences": ["demo"]} for index in indices]
 
     q_third_row = "| An accepted signature over a record, when none was accepted at the restart or the handover | Those that need its key, while no kept signature is accepted | An authentic record of the key with this sequence or a higher one arrives, or reading the sources again |"
+    q_first_row = "| A refused key, or what a signing key signed before it was accepted | All | Reading the sources again |"
     q_floor_row = "| The record of a floor | Those that need its key | An authentic record with this sequence or a higher one arrives |"
     q_unreadable_row = "| A record that came with a handover and that nobody can read | All | Nothing that arrives. It takes a new handover |"
     q_reread = "Reading the sources again means that every source was read completely after the gap arose. A record that was refused counts as read. A gap that arises during this reading stays, and when one source cannot be read, no gap ends by it."
     q_retire_process = "The reader has accepted this record itself and sees that its keys are no longer accepted, so this alone makes no answer incomplete. That holds for a record of a later version too."
-    q_reaccept = "A key that is accepted again while nothing arrives makes the record usable, and the answers are complete for as long as it is accepted. That does not end the gap: it is there again when the key is retired."
-    q_restart_ends = "A restart or a handover at which a kept signature is accepted ends it too."
+    q_reaccept = "A signing key that is accepted again while nothing arrives makes the record usable. That does not end the gap of the third row, and it opens the gap of the first row, so the answers stay incomplete until the sources were read again."
+    q_restart_ends = "A restart or a handover at which a kept signature is accepted ends the gap of the third row, and not that of the first."
     q_drop_row = "| A dropped signature | Those that need its key, while no kept signature is accepted | A higher sequence, or reading the sources again |"
     q_accepted_first = "When it cannot keep every signature over one body, it keeps the accepted ones first, whatever the order was."
     q_floor_form = "An entry below the sequence of the held record of its key says nothing, and an entry of `floors` with the same sequence neither. An entry of `dropped` above that sequence, or for a key without a held record, is a floor."
@@ -2659,7 +2661,7 @@ def build_directory():
     answer("XD-052", q_drop_row, retired_after_replacement + [{"trust": witnessed_trust([0])}],
            own, False, clause=cl_ho, trust=many)
     answer("XD-052", q_end, retired_after_replacement + [{"trust": witnessed_trust([8])}, newer_step],
-           own, True, held | {"sequence": 2}, kind="positive", clause=cl_ho, trust=many)
+           own, False, held | {"sequence": 2}, clause=cl_ho, trust=many)
     answer("XD-052", q_reread, retired_after_replacement + [{"all_sources": []}],
            own, True, kind="positive", clause=cl_ho, trust=many)
     reading_nine = ninefold[:8] + [{"trust": witnessed_trust([8])}, {"all_sources": nine_records}]
@@ -2677,14 +2679,14 @@ def build_directory():
     answer("XD-053", q_third_row, newly_accepted, base_query(), True,
            kind="positive", clause=cl_ho, trust=trust_svc_only_a)
     answer("XD-053", q_reaccept, newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}],
-           base_query(), True, cand_free(), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+           base_query(), False, cand_free(), clause=cl_ho, trust=trust_svc_only_a)
     answer("XD-053", q_reaccept, newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}, {"trust": []}],
            base_query(), False, clause=cl_ho, trust=trust_svc_only_a)
     answer("XD-053", q_reaccept, handover_steps(inactive_state, {"trust": trust_two_keys}),
-           base_query(), True, cand_free(), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+           base_query(), False, cand_free(), clause=cl_ho, trust=trust_svc_only_a)
     answer("XD-053", q_restart_ends,
            newly_accepted + [{"restart": True}, {"trust": trust_svc_only_a}, {"restart": True}, {"trust": []}],
-           base_query(), True, kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+           base_query(), False, clause=cl_ho, trust=trust_svc_only_a)
     accepted_handover = handover_steps(successor_state([sign_ref(free1, "service_a")]), {"trust": []})
     answer("XD-053", q_retire_process, accepted_handover, base_query(), True,
            kind="positive", clause=cl_ho)
@@ -2742,9 +2744,9 @@ def build_directory():
             expect={"status": "ok", "value": {"records": {"$type": "list_of_nonempty_str", "min_items": 1},
                                                "refused": False, "unreadable": True}})
     refused_state = successor_state([sign_ref(free1, "service_a")], refused=True)
-    answer("XD-055", "| A refused key | All | Reading the sources again |", handover_steps(refused_state),
+    answer("XD-055", q_first_row, handover_steps(refused_state),
            base_query(), False, cand_free(), clause=cl_ho)
-    answer("XD-055", "| A refused key | All | Reading the sources again |", handover_steps(refused_state),
+    answer("XD-055", q_first_row, handover_steps(refused_state),
            base_query(issuers=["demo:service-b"]), False, clause=cl_ho)
     answer("XD-055", q_reread, handover_steps(refused_state, {"all_sources": []}),
            base_query(), True, cand_free(), kind="positive", clause=cl_ho)
@@ -2807,6 +2809,98 @@ def build_directory():
     answer(None, q_conf_ho, handover_steps(conflict_state), base_query(), False, clause=cl_ho, trust=[])
     answer(None, q_conf_ho, handover_steps(conflict_state, {"ingest": sign_ref(free2, "service_a"), "source": "m"}),
            base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+
+    # --- XD-057: a signing key that is accepted later (AMB-054) ---
+    q_later = "When the authentication profile accepts a signature that it did not accept before, for example by a new key, by a key that is accepted again, or by a key with a wider scope, this is a gap like a refused key: it concerns all answers until the sources were read again."
+    q_less = "A change that only takes something away opens no gap."
+    q_wider = "When the new list accepts a key for an issuer, a role, an audience or a capability for which the old list did not accept it, a signing key was accepted later in the words of the profile."
+    q_same_trust = "The order of the list, a repeated entry and an entry that is split in two change nothing."
+    q_refused_member = "| `refused` | `true` when a key had to be refused, or a signing key was accepted later, and the sources were not read again since |"
+    cl_if_state = "INTERFACE.md, The state for a successor"
+
+    def signer(key, issuer="demo:service", roles=("service",), audiences=("demo",), capabilities=None):
+        entry = {"issuer": issuer, "public_key": KEYS[key]["public_key"], "roles": list(roles), "audiences": list(audiences)}
+        return entry if capabilities is None else entry | {"capabilities": list(capabilities)}
+
+    only_a, only_other = [signer("service_a")], [signer("other_a")]
+    both = only_a + only_other
+    cap = "temporal-standing.examine"
+    offer_a, offer_b = sign_ref(free1, "service_a"), sign_ref(svc_b1, "service_b")
+    withdrawal = sign_ref(wd2, "other_a")
+    # The withdrawal was refused, since its key was not accepted yet. The old offer may be withdrawn.
+    missed = [first, wd2_k2, {"trust": both}]
+    answer("XD-057", q_later, missed, base_query(), False, cand_free(), clause=cl_upd, trust=only_a)
+    answer("XD-057", q_reread, missed + [{"all_sources": [offer_a, withdrawal]}], base_query(), True,
+           kind="positive", clause=cl_ho, trust=only_a)
+    answer("XD-057", q_reread, missed + [{"all_sources": [offer_a]}], base_query(), True, cand_free(),
+           kind="positive", clause=cl_ho, trust=only_a)
+    # One record that arrives is no reading of all sources.
+    answer("XD-057", q_first_row, missed + [wd2_k2], base_query(), False, clause=cl_ho, trust=only_a)
+    # The gap goes through a restart and a further change of the keys.
+    answer("XD-057", q_first_row, missed + [{"restart": True}], base_query(), False, cand_free(), clause=cl_ho, trust=only_a)
+    answer("XD-057", q_first_row, missed + [{"trust": only_a}], base_query(), False, cand_free(), clause=cl_ho, trust=only_a)
+    answer("XD-057", q_reread, missed + [{"restart": True}, {"all_sources": [offer_a, withdrawal]}], base_query(), True,
+           kind="positive", clause=cl_ho, trust=only_a)
+    # It arises again after a reading, and also when no record has arrived yet.
+    answer("XD-057", q_reread, [first, {"all_sources": [offer_a]}, {"trust": both}], base_query(), False, cand_free(),
+           clause=cl_ho, trust=only_a)
+    answer("XD-057", q_later, [{"trust": both}, first], base_query(), False, cand_free(), clause=cl_upd, trust=only_a)
+    # A key that was accepted, retired and accepted again. What it signed in between was refused.
+    pause = [first, {"trust": only_a}, wd2_k2, {"trust": both}]
+    answer("XD-057", q_later, pause, base_query(), False, cand_free(), clause=cl_upd, trust=both)
+    answer("XD-057", q_reread, pause + [{"all_sources": [offer_a, withdrawal]}], base_query(), True,
+           kind="positive", clause=cl_ho, trust=both)
+    # One key takes the place of another.
+    answer("XD-057", q_later, [first, {"trust": only_other}], base_query(), False, clause=cl_upd, trust=only_a)
+    # An issuer whose offer was refused before its key was accepted. The gap concerns every need.
+    with_b = only_a + [signer("service_b", issuer="demo:service-b")]
+    refused_b = [first, {"ingest": offer_b, "source": "mirror-b"}, {"trust": with_b}]
+    answer("XD-057", q_later, refused_b, base_query(issuers=["demo:service-b"]), False, clause=cl_upd, trust=only_a)
+    answer("XD-057", q_later, refused_b, base_query(issuers=["demo:service"]), False, cand_free(), clause=cl_upd, trust=only_a)
+    answer("XD-057", q_reread, refused_b + [{"all_sources": [offer_a, offer_b]}], base_query(issuers=["demo:service-b"]), True,
+           cand_free(issuer="demo:service-b", release="vb1"), kind="positive", clause=cl_ho, trust=only_a)
+    answer("XD-057", q_closed_list, refused_b, base_query(issuers=[]), True, kind="positive", clause=cl_s3_6, trust=only_a)
+    # A wider scope: another role, another audience, another capability, and all capabilities in place of some.
+    for narrow, wide in (
+        ([signer("service_a")], [signer("service_a", roles=("service", "adapter"))]),
+        ([signer("service_a")], [signer("service_a", audiences=("demo", "other"))]),
+        ([signer("service_a", capabilities=(cap,))], [signer("service_a", capabilities=(cap, "other.cap"))]),
+        ([signer("service_a", capabilities=(cap,))], [signer("service_a")]),
+        # The new entry also joins the first role with the second audience.
+        ([signer("service_a"), signer("service_a", roles=("adapter",), audiences=("other",))],
+         [signer("service_a", roles=("service", "adapter"), audiences=("demo", "other"))]),
+    ):
+        answer("XD-057", q_wider, [first, {"trust": wide}], base_query(), False, cand_free(), clause=cl_if, trust=narrow)
+        answer("XD-057", q_less, [first, {"trust": narrow}], base_query(), True, cand_free(),
+               kind="positive", clause=cl_upd, trust=wide)
+    # Nothing new is accepted: a retired key, another order, a repeated entry, a split entry.
+    answer("XD-057", q_less, [first, wd2_k2, {"trust": only_a}], base_query(), True, kind="positive", clause=cl_upd, trust=both)
+    two_roles = [signer("service_a", roles=("service", "adapter"))]
+    for before, after in (
+        (both, both), (both, only_other + only_a), (only_a, only_a + only_a),
+        (two_roles, [signer("service_a"), signer("service_a", roles=("adapter",))]),
+        (only_a, [signer("service_a"), signer("service_a", capabilities=(cap,))]),
+    ):
+        answer("XD-057", q_same_trust, [first, {"trust": after}], base_query(), True, cand_free(),
+               kind="positive", clause=cl_if, trust=before)
+    # A higher sequence still ends a dropped signature when its key was accepted all the time.
+    answer("XD-057", q_drop_row,
+           handover_steps(successor_state([sign_ref(free1, "other_a")], dropped=[state_key(free1, 1)]),
+                          {"ingest": sign_ref(free2, "service_a"), "source": "m"}),
+           base_query(), True, cand_free(seq=2, release="v2"), kind="positive", clause=cl_ho, trust=trust_svc_only_a)
+    # The successor learns of the gap.
+    for steps, refused in ((missed, True), (missed + [{"restart": True}], True), (missed + [{"all_sources": [offer_a]}], False),
+                           ([first, wd2_k2], False)):
+        add("unresolved" if refused else "positive", cl_if_state, q_refused_member, steps, None, op="directory.export", regression="XD-057",
+            trust=only_a, expect={"status": "ok", "value": {"refused": refused, "dropped": [], "floors": [], "unreadable": False}})
+
+    # --- XD-058: the form of a public key ---
+    q_key_form = "A public key has 64 lowercase hexadecimal digits. Anything else is `MALFORMED`."
+    capital = [TRUST[0] | {"public_key": TRUST[0]["public_key"].upper()}]
+    assert capital[0]["public_key"] != TRUST[0]["public_key"]
+    for trust, steps in ((capital, [first]), (only_a, [first, {"trust": capital}])):
+        add("negative", "INTERFACE.md, The authentication profile of the suite", q_key_form, steps, base_query(),
+            trust=trust, expect=malformed, regression="XD-058")
 
     return c
 # ---------------------------------------------------------------------------

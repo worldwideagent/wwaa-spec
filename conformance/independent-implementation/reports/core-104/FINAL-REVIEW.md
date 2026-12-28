@@ -158,6 +158,16 @@ This reader had the corrections of W-01 to W-04. The session that had asked it r
 
 After these corrections both programs, the states that go from one to the other in both directions, and the model gave the same answers in 20,000 random sequences. In 1,500 more, with eleven keys, the programs were compared with each other only, and gave the same answers too. That mode shows little: with the fault X-01 put back it finds nothing. The session of the eighth reader then wrote a denser one, which finds this fault. In 3,000 of its sequences, 1,891 of them with nine or more signatures, the corrected programs and the state between them kept every rule.
 
+## After the merge: a signing key that is accepted later
+
+| Finding | Severity | What | Correction |
+| --- | --- | --- | --- |
+| X-11 | P2 | A reader refuses the withdrawal of a signing key that it does not accept yet. When its operator accepts this key later, or accepts it again after a pause, the reader showed the old offer and called its answer complete until all sources had been read again. Both programs did it, and for a key that is accepted again the text said so | The profile names it as a gap (AMB-054). 37 new cases, and six older ones with another answer. `XD-057` |
+| X-12 | P2 | In the Python program a reading of all sources that was interrupted, for example since a key service did not answer, had already ended every gap. Another part of a program that asked during the reading could see that too | A gap ends only after the reading. The suite cannot see an interruption, so a test of the SDK holds it |
+| X-13 | P3 | One adapter took a public key with capital hexadecimal digits, the other refused it | The interface fixes the form. `XD-058` |
+
+No reader found X-11. It came up while ways back for the issuer of X-10 were being tested. A reviewer of the correction found X-12, and two faults in the new option of the Go command before that was published: a reading older than the gap could end it, and the accepted keys could be saved apart from the state. X-10 itself stays open.
+
 ## What no reader could check
 
 The readers are language models that the same person started on the same computer. They are no second organization. The product behind the first reader had also made the architecture review and two versions of the Go program in other sessions, the product behind the second one the examination cases and the handover of state in the Go program. The products behind the third and the fourth were those of the first and the second, and both had worked on the fifth Go version. The fifth and the eighth reader were the product of the second one, the sixth and the seventh that of the first. In other sessions before the seventh reader, the product of the first one had corrected the Python program, and that of the second one the Go program and the examination. After the eighth, the product of the second one corrected the Go program and that of the first one wrote the new cases. The session that leads this examination corrected the text and the Python program itself, and the session of the eighth reader read these corrections before the merge. A shared blind spot of a product stays possible. None could see a real provider, a registry, a payment or a separate operator.

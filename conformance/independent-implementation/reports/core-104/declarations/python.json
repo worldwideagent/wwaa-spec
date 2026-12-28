@@ -7,7 +7,7 @@
   "language": "Python",
   "runtime": "CPython 3.12",
   "source_available": true,
-  "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/wwaa_core"
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/4c53680da198605ed551058a50bc0040b1f25da3/wwaa_core"
  },
  "compared_against": [
   {
@@ -26,12 +26,12 @@
    "language": "Go",
    "runtime": "go1.27.1",
    "source_available": true,
-   "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/implementations/go"
+   "source_reference": "https://github.com/worldwideagent/wwaa/tree/4c53680da198605ed551058a50bc0040b1f25da3/implementations/go"
   }
  ],
  "specification": {
-  "revision": "05738921bcb390a8c645e0868fe74fc68c38522a",
-  "digest": "sha256:6b5ec0b2cc5191148cc3ba11b631aefc293a7e742803fc12bfca82f5ce08e2f3",
+  "revision": "f6d1910a432809473092597f7bf0f1ea5898c0dd",
+  "digest": "sha256:e30950fc4bbe108911e44a1eeb08b830082b52db1730bc94b1b33c430ab04343",
   "profile": "WWAP-SERVICE/0.1",
   "negotiated_profile": "EXAM-ED25519/0.1"
  },
@@ -88,7 +88,7 @@
   "consulted_other_implementation": false,
   "later_corrections": [
    "The corrections of this review follow the corrected text and the examination cases",
-   "The examined state is commit 763f9cad61c68ddf4be802816b8e90039a9adf54 of the SDK repository. The program existed before this examination, at commit bf867c81294f541ebd15d1507a0dda5fe8ea7c7c, for the text at commit 8ca5682532209a8e01df421c9897cc2ad97d373a of the specification repository"
+   "The examined state is commit 4c53680da198605ed551058a50bc0040b1f25da3 of the SDK repository. The program existed before this examination, at commit bf867c81294f541ebd15d1507a0dda5fe8ea7c7c, for the text at commit 8ca5682532209a8e01df421c9897cc2ad97d373a of the specification repository"
   ]
  },
  "declarant": {

@@ -7,7 +7,7 @@
   "language": "Go",
   "runtime": "go1.27.1",
   "source_available": true,
-  "source_reference": "https://github.com/worldwideagent/wwaa/tree/763f9cad61c68ddf4be802816b8e90039a9adf54/implementations/go"
+  "source_reference": "https://github.com/worldwideagent/wwaa/tree/4c53680da198605ed551058a50bc0040b1f25da3/implementations/go"
  },
  "compared_against": [
   {
@@ -21,8 +21,8 @@
   }
  ],
  "specification": {
-  "revision": "05738921bcb390a8c645e0868fe74fc68c38522a",
-  "digest": "sha256:6b5ec0b2cc5191148cc3ba11b631aefc293a7e742803fc12bfca82f5ce08e2f3",
+  "revision": "f6d1910a432809473092597f7bf0f1ea5898c0dd",
+  "digest": "sha256:e30950fc4bbe108911e44a1eeb08b830082b52db1730bc94b1b33c430ab04343",
   "profile": "WWAP-SERVICE/0.1",
   "negotiated_profile": "EXAM-ED25519/0.1"
  },
@@ -84,7 +84,9 @@
    "Third version (commit bba6a40). Another agent, with the text after the first generated inputs, without that file, without the 53 cases that followed and without any generated input. It had no access to the SDK",
    "Fourth version. Again an agent with the changed text, without the 81 newer cases and without any generated input. It saw the work of the earlier builders and had no access to the SDK. Another agent then corrected the handover of state from the text, under the same conditions",
    "Fifth version, after the second reader of the final review. An agent with the changed text, the list of faults in the Go program and the 521 cases of that time, without the 56 cases that followed. Another agent then corrected it in two steps from the text: what a contested record says, unsigned bodies, conflicts after a restart, and a handover that lost a key without saying so. It did not have the four cases that followed. Neither had access to the SDK",
-   "Sixth version, after two more readers. An agent with the changed text, the list of faults that the readers had found in the Go program and the 584 cases of that time, without the 235 cases that followed and without any generated input. Four more sessions then corrected it from sentences that had become exact since: how the values of a need are checked, which signatures go through a restart, which refusal comes first, and when the gap of a missing record ends. None had access to the SDK"
+   "Sixth version, after two more readers. An agent with the changed text, the list of faults that the readers had found in the Go program and the 584 cases of that time, without the 235 cases that followed and without any generated input. Four more sessions then corrected it from sentences that had become exact since: how the values of a need are checked, which signatures go through a restart, which refusal comes first, and when the gap of a missing record ends. None had access to the SDK",
+   "Seventh version, after the eighth reader. An agent with the changed sentences about what a successor can miss, what follows from them in words, and the 584 cases of that time, without any newer case and without any generated input. Two more sessions made the form of requests exact and added tests. None had access to the SDK",
+   "Eighth version, after the merge. An agent with the changed sentences about a signing key that is accepted later, what follows from them in words, and 879 older cases, without the 39 cases that followed and without any generated input. Eight older cases were taken out, since the rule could change their answers, and the agent was told so. Two more sessions let the command that keeps a state end the gap, and corrected that after a review, from a description in words. None had access to the SDK"
   ]
  },
  "declarant": {
