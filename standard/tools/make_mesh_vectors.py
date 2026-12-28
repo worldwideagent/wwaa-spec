@@ -759,6 +759,19 @@ def advisories():
     s("revoked-delegation", [*follow(A), comes(a, 0, by="d1"), sees(0, [(a, 0)], [a]), sees(2, [(a, 0)], [a]), end(3, 1), sees(3, [], [a], []), comes(stop(A, reason="Still the old key"), 4, NOT_YOU, by="d1"), sees(4, [], [a], []), comes(again, 5), sees(5, [(again, 5)], [a, again], [again])],
       "The revocation takes effect when the software holds it, which is later than effective_at. An old advisory under this delegation that arrives afterwards is refused (WIR-023). Signed again with an identity key it counts")
     s("delegation-ends-later", [*follow(A), comes(a, 1, by="d1"), end(2, 4), sees(3, [(a, 1)], [a]), sees(4, [], [a], [])], "effective_at is later than the instant when the software first held it")
+    newer, tie = stop(A, 1), stop(A, reason="Different reason")
+    s("a-replaced-advisory-stays-replaced",
+      [*follow(A), comes(a, 0), comes(newer, 1, by="d1"), end(2, 2), sees(2, [], [a, newer], []),
+       comes(a, 3), sees(3, [], [a, newer, a], []), comes(again, 5), sees(5, [(again, 5)], [a, newer, a, again], [again])],
+      "Ending the later notice's delegation does not bring back the earlier notice, even on replay")
+    s("a-tie-needs-a-later-notice",
+      [*follow(A), comes(a, 0), comes(tie, 1, by="d1"), end(2, 2), sees(2, [], [a, tie], []),
+       comes(a, 3), sees(3, [], [a, tie, a], []), comes(again, 5), sees(5, [(again, 5)], [a, tie, a, again], [again])],
+      "Two different notices at one instant. Ending one delegation does not break the tie")
+    s("change-the-chosen-feed",
+      [*follow(A), comes(a, 0), step("follow", issuer=A, feed="updates", at=day(1)), sees(1, [], [a], []),
+       comes(a, 2), sees(2, [], [a, a], []), comes(a, 3, feed="updates"), sees(3, [(a, 3)], [a, a, a], [a])],
+      "Only a copy proved in the feed now chosen by the operator counts")
     ahead = stop(A, 9)
     s("issued-too-far-ahead", [*follow(A), comes(a, 1), comes(ahead, 2, LATE), sees(2, [(a, 1)], [a])], "WIR-009 refuses it, so nobody can stand before every later word")
     future = stop(A, applies_from=day(5))

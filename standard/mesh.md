@@ -196,9 +196,9 @@ When the kind, the subject or the value does not fit this rule, the extension ha
 
 Software with the profile `wwap:advisories/1` lets its operator choose issuers to follow, each with the feed in which its advisories stand (MSH-013), and how many of them must ask for the same effect. Without another choice this is 1 when the operator follows one issuer, and otherwise 2. So at an operator who follows three, one stolen key can neither force an effect nor prevent one for which the two others ask. Software MUST NOT come with a chosen issuer, and this document names none. What anybody else signs stays an ordinary dispute.
 
-- An advisory counts only when it stands in the feed that the operator chose, whoever brought the copy. Before the software has found it there, and when it stands only in another feed of this issuer, it is shown and does not count.
-- Of those of one issuer for one target and name, only the one with the latest `issued_at` counts. Of two different ones with the same instant, neither asks for an effect.
-- One that was signed under a delegation that has been revoked or has ended through a newer identity record (WIR-023) no longer counts, whatever its `issued_at`. The issuer signs again what it still means.
+- An advisory counts only after the software finds it in the feed that the operator chose, whoever brought the copy. Show it even before then. After a change of feed, check the new feed first.
+- For one issuer, target and name, only the advisory with the latest `issued_at` counts. If two different advisories have that instant, neither counts.
+- An advisory stops counting when its delegation is revoked or ends through a newer identity record (WIR-023). Keep the latest `issued_at`. An earlier advisory cannot take its place and a tie stays a tie. The issuer signs again what it still means with a later `issued_at`.
 - The software keeps those that count as its own data, at most 1,024 for each issuer, whatever its region is and however many others stand under the same key. When there are more, those with an effect and then the newest stay, and it tells the operator.
 - It shows the issuer, target, name, effect, reason and `issued_at` to the operator as soon as it holds the advisory, also when there is no repair yet. The reason is text. Because of it, software fetches, installs and runs nothing.
 
