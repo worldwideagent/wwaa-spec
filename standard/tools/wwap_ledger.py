@@ -2029,8 +2029,10 @@ def may_delete(rows, entries, position, keep_seconds, covered):
 # LDG-063 and LDG-064: from one book to another
 def check_ways(manifest):
     """LDG-063: what a writer states about its books. Returns {book: {"from", "to"}}."""
-    stated = manifest.get("extensions", {}).get("book-ways/1", [])
-    if stated and (not core.fits(stated, "book-ways/1") or "book-ways/1" in manifest.get("critical_extensions", ())):
+    if "book-ways/1" not in manifest.get("extensions", {}):
+        return {}
+    stated = manifest["extensions"]["book-ways/1"]
+    if not core.fits(stated, "book-ways/1") or "book-ways/1" in manifest.get("critical_extensions", ()):
         raise Refused("MALFORMED", "book-ways/1")
     _sorted(stated, lambda x: x["book"])
     for item in stated:
@@ -2064,7 +2066,9 @@ def find_ways(stated, clearing, first, last, asset_id, exponent):
 def amount_to_move(price, free, opens_with):
     """LDG-064: what the caller brings to the book of the quote. free is null when it has no account there."""
     missing = int(price) - int(free or 0)
-    return str(max(missing, int(opens_with)) if free is None else max(missing, 0))
+    if missing <= 0:
+        return "0"
+    return str(max(missing, int(opens_with)) if free is None else missing)
 
 
 # LDG-031 to LDG-037: with the other documents
