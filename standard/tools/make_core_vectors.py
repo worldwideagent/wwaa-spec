@@ -154,7 +154,8 @@ def encoding():
     lists = lambda n: '{"a":' + "[" * (n - 1) + "]" * (n - 1) + "}"
     ok = lambda t: {"canonical": t.encode("utf-8").hex()}
     bad = refused("MALFORMED")
-    write("encoding", "Received bytes in hexadecimal, and their canonical bytes or the refusal.", [
+    write("encoding", "Read bytes as hexadecimal. Return an object with canonical (the canonical bytes "
+          "in lowercase hexadecimal) or error (the refusal code).", [
         text("order-and-space", ' { "b" : 1 , "a" : [ true , null ] } ', ok('{"a":[true,null],"b":1}')),
         text("order-by-utf16", '{"\ufb33":1,"\U0001f600":2,"\u00f6":3,"1":4}', ok('{"1":4,"\u00f6":3,"\U0001f600":2,"\ufb33":1}')),
         text("escapes", r'{"a":"\u0041\/\u20ac\u000a\u001f\"\\"}', ok('{"a":"A/\u20ac\\n\\u001f\\"\\\\"}')),
@@ -180,7 +181,10 @@ def digests():
     show = lambda r: {"signed_bytes": core.signed_bytes(r).hex(), "digest": core.digest(r)}
     raw = lambda name, data: case(name, ["WIR-012"], {"digest": core.raw_digest(data)}, bytes=data.hex())
     public = bytes(range(32))
-    write("digests", "Signed bytes and digests of records, digests of raw bytes and key names. The records here show bytes only and are not complete records.", [
+    write("digests", "The records here show bytes only and are not complete records. Return an object. "
+          "For record return digest and signed_bytes (lowercase hexadecimal). When algorithm is given, "
+          "return only digest under that algorithm. For bytes (hexadecimal) return only the raw digest "
+          "as digest. For public_key (base64url) and suite return only key_id.", [
         case("record", ["WIR-011", "WIR-012"], show(record), record=record),
         case("signatures-do-not-count", ["WIR-011", "WIR-012"], show(record), record=signed),
         case("version-changes-the-label", ["WIR-011"], show(other), record=other),
@@ -223,7 +227,8 @@ def signatures():
     base = {"suite": "ml-dsa-65", "public_key": made["public_key"], "message": message.hex()}
     cases += [case("ml-dsa-65", ["WIR-014"], {"valid": True}, **base, signature=made["signature"]),
               case("ml-dsa-65-changed", ["WIR-014"], {"valid": False}, **base, signature=core.b64(bytes([value[0] ^ 1]) + value[1:]))]
-    write("signatures", "One signature for each suite and signatures that must fail. The cases of an optional suite are for implementations that have it.", cases)
+    write("signatures", "Read message as hexadecimal and public_key and signature as base64url. "
+          "Return an object with the boolean valid. Omit cases of a suite that you do not implement.", cases)
 
 
 def forms():
@@ -1476,7 +1481,9 @@ def frames():
     head = lambda operation, size: b"WWAP\x53" + bytes([operation]) + b"\x00\x00" + size.to_bytes(4, "big")
     loose = b'{"b":1, "a":2}'
     problem = {"type": "about:blank", "title": "Not found", "status": 404, "code": "OPERATION_NOT_FOUND"}
-    write("frames", "Whole frames in hexadecimal.", [
+    write("frames", "Read bytes as one whole frame in hexadecimal. Return an object with operation "
+          "(the numeric code), response (a boolean) and body (the decoded object), or with error "
+          "(the refusal code). A valid frame carrying a problem still has a body.", [
         f("request", good, {"operation": 33, "response": False, "body": body}), f("response", core.frame(33, body, True), {"operation": 33, "response": True, "body": body}),
         f("manifest-request", core.frame(32, {}), {"operation": 32, "response": False, "body": {}}), f("error-response", core.frame(35, problem, True), {"operation": 35, "response": True, "body": problem}),
         f("wrong-magic", change(0, 0x56), refused("MALFORMED")), f("wrong-version", change(4, 0x54), refused("MALFORMED")), f("unknown-operation", change(5, 200), refused("UNSUPPORTED_RECORD")),
