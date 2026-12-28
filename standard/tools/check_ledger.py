@@ -259,6 +259,9 @@ def key_limits(case, _):
 
 
 def quotes(case, records):
+    if "request" in case:
+        ledger.check_purchase(case["request"], case["quote"], case["acceptance"], records[case["book_record"]], case["at"], case["assets"])
+        return {"accepted": True}
     if "order" in case:
         return {"fee": ledger.check_order(case["order"], case["book"], case["writers"])}
     if "body" in case:
