@@ -2796,8 +2796,29 @@ def rebuilds():
     add("only-an-older-head", {"size": "3", "issued_at": at(11, 1), "missing": [], "conflicts": []}, "Nobody showed the newer one, so the report has the age.", checkpoints=[c2, c3], names=names[:3])
     add("tiles-of-another-history", WRONG, names=names[:4] + [name("x")])
     add("state-is-another-one", WRONG, checkpoints=[{**last, "state": state(R3)}])
+    add("missing-entries-do-not-hide-a-conflict", {**report, "conflicts": [0, 3], "missing": ["1", "4"]},
+        checkpoints=[other, last, c3, other], entries=[end, E0, E2, E0])
+    add("a-checkpoint-of-another-book", WRONG, checkpoints=[last, head([], [], at(9), book=name("other book"))])
+    add("a-later-issue-of-the-same-checkpoint", {**report, "issued_at": at(12, 32)},
+        checkpoints=[last, {**last, "issued_at": at(12, 32)}, c3])
+    short = {"size": "2", "issued_at": at(10, 1), "conflicts": [0], "missing": []}
+    add("two-histories-at-the-same-instant", short, "The tiles identify one history. Neither cancels the contradiction.",
+        checkpoints=[other, c2], names=names[:2], entries=[E1, E0])
+    add("two-histories-in-the-opposite-order", {**short, "conflicts": [1]},
+        checkpoints=[c2, other], names=names[:2], entries=[E1, E0])
+    wrong_state = {**last, "state": state(R3)}
+    add("same-history-and-a-wrong-state", WRONG, checkpoints=[last, wrong_state])
+    add("same-history-and-a-wrong-state-reversed", WRONG, checkpoints=[wrong_state, last])
+    new = turn([E0], at(11, 2))
+    changed = [E0, entry(1, "turn", at(11, 3), records=[digest(new)])]
+    latest = head(changed, R0, at(11, 4), epoch=1, writer=B)
+    pending = {"size": "2", "issued_at": at(11, 4), "missing": [], "conflicts": [], "longer": [1]}
+    add("an-earlier-epoch-has-more-entries", pending, "Ask for a path in the longer history before reporting a conflict.",
+        checkpoints=[latest, c3], names=[digest(e) for e in changed], entries=changed)
+    add("a-longer-history-and-a-gap", {**pending, "missing": ["0"], "longer": [0]},
+        checkpoints=[c3, latest], names=[digest(e) for e in changed], entries=changed[1:])
     write("rebuilds", "What a reader reports that rebuilds a book from several holders. checkpoints are covered ones, names are the digests in the lowest tiles of the newest one, and entries are those that were found. "
-          "missing has positions, and conflicts the places in checkpoints of those that the history does not extend.", cases)
+          "missing has positions. conflicts gives the indices of checkpoints whose prefixes disagree. longer, when needed, gives indices still needing a path in a longer history.", cases)
 
 
 def key_limits():

@@ -2029,16 +2029,38 @@ def start_from_state(name, checkpoint, rows, last_entry, tiles, carried=None, re
 
 def rebuild(name, checkpoints, names, entries, carried=None):
     """LDG-026: what a reader reports. checkpoints are covered ones from several holders, names the digests in the lowest tiles of the newest one, and entries what was found."""
-    newest = max(checkpoints, key=lambda c: (int(c["term"]), int(c["epoch"]), int(c["size"]), c["issued_at"]))
-    _fit((len(names), int(newest["size"])), (root(names), newest["root"]))
+    if not checkpoints:
+        raise Refused("EVIDENCE_MISSING", "no covered checkpoint")
+    for point in checkpoints:
+        _fit((point["book"], name))
+    order = lambda c: (int(c["term"]), int(c["epoch"]), int(c["size"]), c["issued_at"])
+    latest = max(map(order, checkpoints))
+    _fit((len(names), latest[2]))
+    history = root(names)
+    matching = [c for c in checkpoints if order(c) == latest and c["root"] == history]
+    if not matching:
+        raise Refused("BINDING_MISMATCH", "the tiles do not match a newest checkpoint")
+    newest = matching[0]
     found, book = {digest(e): e for e in entries}, Book(name, carried)
     missing = [str(i) for i, n in enumerate(names) if n not in found]
     if not missing:
         for n in names:
             book.enter(found[n])
             book.ended = False
-        _fit((book.state(), newest["state"]))
-    return {"size": newest["size"], "issued_at": newest["issued_at"], "missing": missing, "conflicts": [i for i, c in enumerate(checkpoints) if root(names[:int(c["size"])]) != c["root"]]}
+        rebuilt = book.state()
+        for point in matching:
+            _fit((rebuilt, point["state"]))
+    conflicts, longer = [], []
+    for i, point in enumerate(checkpoints):
+        size = int(point["size"])
+        if size > len(names):
+            longer.append(i)
+        elif root(names[:size]) != point["root"]:
+            conflicts.append(i)
+    report = {"size": newest["size"], "issued_at": newest["issued_at"], "missing": missing, "conflicts": conflicts}
+    if longer:
+        report["longer"] = longer
+    return report
 
 
 def may_delete(rows, entries, position, keep_seconds, covered):
