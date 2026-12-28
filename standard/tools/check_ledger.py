@@ -212,11 +212,12 @@ def conflicts(case, _):
     extra, start = (case.get("term"), case.get("not_accepted", ())), case.get("from")
     if "confirmed_term" not in case:  # two statements of a witness (LDG-053)
         return {"fault": ledger.is_conflict(*given)}
-    return {"fault": ledger.is_conflict(*given, *extra, start), "stops": ledger.stops(*given, case["confirmed_term"], *extra, case.get("rescued_terms", ()), start)}
+    return {"fault": ledger.is_conflict(*given, *extra, start), "stops": ledger.stops(*given, case["confirmed_term"], *extra, case.get("rescued_terms", ()), start, case.get("covered_in"))}
 
 
 def comparisons(case, _):
-    return {"do": ledger.compare_heads(case["relied"], case["shown"], case["waits"])}
+    shown = [{"holder": str(i), **item} for i, item in enumerate(case["shown"])]
+    return {"do": ledger.compare_heads(case["relied"], shown, case["waits"])}
 
 
 def transfers(case, records):
