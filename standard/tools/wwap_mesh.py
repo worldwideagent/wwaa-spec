@@ -1334,8 +1334,10 @@ def _smaller(a, b):
 
 
 def copies_after(brought):
-    """MSH-036, task 2. The seconds until a contact has its turn again. brought tells what came at each turn: new, nothing, or more when the contact had more than it sent."""
-    return wait_after([what != "nothing" for what in brought]) if brought and brought[-1] != "more" else 0
+    """MSH-036, task 2. Copy wait alone, independent of the contact wait under MSH-028."""
+    if not brought or brought[-1] in ("more", "interrupted"):
+        return 0
+    return wait_after([what != "nothing" for what in brought if what != "interrupted"])
 
 
 def checks_after(checks):

@@ -398,7 +398,7 @@ It signs the next revision, except of a withdrawal, at a random time between a q
 **MSH-036.** All background work runs from one timer, one action at a time. After each action the node waits a random time between 30 and 90 seconds. With fewer than 4 live contacts it waits between 5 and 15 seconds. The tasks that have work take turns:
 
 1. Publish one key that waits for it, or read one back that is due (MSH-035).
-2. Take the next contact with a region in the list of its own region whose wait is over. Copy from it what is new since the last time, with `after`, in the smaller one of both regions. Its waits begin again when it brought something new.
+2. In the list for the node's own region, take the next contact that has a region and whose wait is over. Copy what is new in the smaller of the two regions, using `after`. New records restart the waits. No reply or `BUSY` leaves the page or named record pending. Retry when MSH-028 permits, with the same `after` for a page. This adds no copy wait.
 3. Check one neighbour region whose wait is over (MSH-038). Its waits begin again when a contact there was gone or the count was below 12. When the count was below 4, or a contact there lost its place, it is due as soon as MSH-038 allows.
 4. Hand over one waiting parcel.
 5. Fetch one object that it agreed to keep.
