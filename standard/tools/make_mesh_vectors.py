@@ -1499,7 +1499,25 @@ def restarts():
             step("own-record-seen", {"tell": True, "sign": False}, revision="2", remembered="1", at=hours),
             live(hours + 900, 24 * hours), ask(24 * hours, ("68/5", False)),
             live(24 * hours + 900, 25 * hours), ask(25 * hours, ("68/5", True))],
-              "The day begins on seeing the record. No copy is offered during that day.", own="68/5")])
+              "The day begins on seeing the record. No copy is offered during that day.", own="68/5"),
+        story("a-copy-of-only-half", [37], [
+            step("started-new", at=0), live(0, 0),
+            step("copied-from", region="68/5", node="x", more=True, at=900),
+            step("copied-from", region="68/6", node="y", more=False, at=1800),
+            live(2700, 24 * hours),
+            ask(24 * hours, ("68/6", False), ("6c/6", False), ("68/5", False)),
+            step("copied-from", region="68/5", node="x", more=False, at=24 * hours + 900),
+            ask(24 * hours + 900, ("68/5", True))],
+              "The copy from y does not divide the waiting part. The offer from x is still open.", own="68/5"),
+        story("two-parts-added-at-once", [32, 37, 38], [
+            step("widened", region="6/3", at=0),
+            step("copied-from", region="6/3", node="x", more=True, at=0),
+            step("copied-from", region="60/5", node="y", more=False, at=900),
+            live(1800, 24 * hours),
+            ask(24 * hours, ("68/5", True), ("60/5", True), ("7/4", False), ("6/3", False)),
+            step("copied-from", region="6/3", node="x", more=False, at=24 * hours + 900),
+            ask(24 * hours + 900, ("6/3", True))],
+              "The new parts are two neighbour regions. One of them is copied in full from y.", own="68/5")])
 
 
 def timers():
