@@ -1450,7 +1450,13 @@ def restarts():
             step("copied-from", region="68/5", node="y", more=True, at=12 * hours + 900),
             live(12 * hours + 1800, 24 * hours),
             ask(24 * hours, ("68/5", True), ("60/5", False), ("6/4", False)),
-            live(24 * hours + 900, 36 * hours), ask(36 * hours, ("6/4", True))], own="68/5")])
+            live(24 * hours + 900, 36 * hours), ask(36 * hours, ("6/4", True))], own="68/5"),
+        story("a-source-at-the-end-of-the-wait", [37], [
+            step("started-new", at=0), live(0, 24 * hours - 900),
+            step("copied-from", region="68/5", node="x", more=True, at=24 * hours),
+            ask(24 * hours, ("68/5", False)),
+            step("copied-from", region="68/5", node="x", more=False, at=24 * hours + 900),
+            ask(24 * hours + 900, ("68/5", True))], own="68/5")])
 
 
 def timers():
