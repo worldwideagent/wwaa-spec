@@ -1436,10 +1436,14 @@ class Balance:
     def __init__(self, free):
         self.free, self.payments, self.returns, self.debts, self.lost = int(free), {}, {}, {}, 0
 
+    @staticmethod
+    def _final(payment, at):
+        return payment["reversible_until"] is not None and instant(at) >= instant(payment["reversible_until"])
+
     def tick(self, at):
         """Money waits until the rule of the rail lets nobody take it back."""
         for payment in self.payments.values():
-            payment["final"] = payment["reversible_until"] is not None and instant(at) >= instant(payment["reversible_until"])
+            payment["final"] = self._final(payment, at)
             if payment["final"]:
                 self._let(payment)
 
@@ -1463,7 +1467,7 @@ class Balance:
         self.free -= int(amount)
 
     def taken_back(self, paper, at):
-        """The same return changes nothing twice. As long as the payment is not final, it lowers what waits, then what is free, and the owner owes the rest. Everything else is the loss of the party."""
+        """A timely return lowers what waits, then what is free. The owner owes the rest up to the unreturned part of the payment."""
         if paper["name"] in self.returns:
             if self.returns[paper["name"]] != paper:
                 raise Refused("OPERATION_KEY_CONFLICT")
@@ -1471,7 +1475,9 @@ class Balance:
         payment, amount = self.payments.get(paper["for"]), int(paper["amount"])
         if payment is None:
             raise Refused("BINDING_MISMATCH", "nothing is known of this payment")
-        counts = 0 if payment["final"] else min(amount, payment["left"])
+        # The signed time determines who bears the loss. Only the current balance can pay.
+        late = self._final(payment, paper.get("issued_at", at))
+        counts = 0 if late else min(amount, payment["left"])
         waited = min(counts, payment["waits"])
         paid = min(counts - waited, self.free)
         payment.update(left=payment["left"] - counts, waits=payment["waits"] - waited)

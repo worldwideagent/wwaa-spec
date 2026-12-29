@@ -1499,7 +1499,9 @@ def balances():
     wrong, poor, end_day = refused("BINDING_MISMATCH"), refused("FUNDS_NOT_AVAILABLE"), "03-01"
     run = lambda name, *steps, free="0", rules=("WIR-059",): {"id": name, "requirements": [*rules], "free": free, "steps": list(steps)}
     both = ("WIR-055", "WIR-059")
-    write("balances", "One owner and one asset at a party without a book (WIR-059). free is the starting amount available to spend. at is when the step happens. For a new record it is also issued_at. A repeated digest is the same record with its original issued_at. "
+    before = "2027-02-28T23:59:59Z"
+    large = 9007199254740993
+    write("balances", "One owner and one asset at a party without a book (WIR-059). free is the starting amount available to spend. at is when the step happens. A new record has issued_at equal to at unless the paper gives an earlier issued_at. A repeated digest keeps its original issued_at. In this exercise collect pays debts in arrival order. "
           'Return one object per step. For a refusal return only {"error": "CODE"}. Otherwise return free (available), waits (held back), owes (debt of the owner), lost (loss of the party) and listed. '
           'Write amounts as decimal strings. listed is an array sorted by digest, empty when nothing is open. Each row has only digest and open, for example {"digest": "payment-2", "open": "0"}. '
           "For each payment that can still be taken back, open is the part that waits, even when zero. For each return on which the owner still owes money, open is the debt. "
@@ -1528,6 +1530,25 @@ def balances():
             comes(view(1000, owes=1500, listed=[debt(1500)]), until="2027-01-20T00:00:00Z", day="01-20", number=2, amount=1000), step("collect", "01-20", view(0, owes=500, listed=[debt(500)])), rules=both),
         run("money-that-waits-pays-no-debt", comes(view(2000)), spend("01-03", 2000, view(0)), back("01-09", view(0, owes=2000, listed=[debt(2000)])),
             comes(view(0, 1000, 2000, [waiting(1000, 2), debt(2000)]), True, day="01-20", number=2, amount=1000), step("collect", "01-21", view(0, 1000, 2000, [waiting(1000, 2), debt(2000)]))),
+        run("signed-before-the-end-but-delivered-after-spending", comes(view(0, 2000), True),
+            step("tick", "03-01", view(2000, listed=[])), spend("03-02", 1500, view(500, listed=[])),
+            back("03-03", view(0, owes=1300, listed=[debt(1300)]), 1800, issued_at=before),
+            back("03-04", view(0, owes=1300, listed=[debt(1300)]), 1800, issued_at=before),
+            back("03-05", view(0, owes=1500, listed=[debt(1300), debt(200, 2)], lost=200), 400, 2, issued_at=before), rules=both),
+        run("signed-at-the-end-but-delivered-after-spending", comes(view(0, 2000), True),
+            spend("03-02", 1500, view(500, listed=[])),
+            back("03-03", view(500, listed=[], lost=1800), 1800, issued_at=end)),
+        run("name-already-used-and-payment-unknown", comes(view(2000)), back("01-03", view(1300), 700),
+            back("01-04", refused("OPERATION_KEY_CONFLICT"), 700, 2, what="payment-9", name="outside:bank/1"),
+            back("01-05", wrong, 700, 3, what="payment-9"), step("tick", "01-06", view(1300))),
+        run("collect-in-arrival-order-list-in-digest-order", comes(view(2000)), spend("01-03", 2000, view(0)),
+            back("01-04", view(0, owes=700, listed=[waiting(0), debt(700, 2)]), 700, 2),
+            back("01-05", view(0, owes=2000, listed=[debt(1300), debt(700, 2)]), 1300),
+            comes(view(1000, owes=2000, listed=[debt(1300), debt(700, 2)]), until=end, day="03-02", number=2, amount=1000),
+            step("collect", "03-03", view(0, owes=1000, listed=[debt(1000)])), rules=both),
+        run("one-unit-above-two-to-the-53", comes(view(large), amount=large),
+            spend("01-03", large + 1, poor), spend("01-04", large - 1, view(1)),
+            back("01-05", view(0, owes=large - 1, listed=[debt(large - 1)]), large)),
     ])
 
 
