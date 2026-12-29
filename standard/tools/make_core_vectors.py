@@ -729,6 +729,10 @@ def exchange():
     set_apart = bank_receipt(1, 0, 0, 2000000)
     bank_paid = bank_receipt(2, 2000000, 0, 0, set_apart)
 
+    def shared(*parts):
+        payees = [dict(offer["terms"]["payees"][i], amount=str(value)) for i, value in parts]
+        return bank_receipt(2, sum(n for _, n in parts), 0, 0, set_apart, answer_digest=core.digest(lower), payees=payees)
+
     def operation(state, revision, signer="provider-desk", taken=acceptance, **changes):
         return sign({"type": "wwap.operation", "version": 1, "operation_id": ident("operation id"), "operation_key": agree["operation_key"], "issuer": them,
                      "caller": me, "acceptance_digest": core.digest(taken), "state": state, "revision": str(revision), "recorded_at": "2026-12-22T10:01:02Z",
@@ -820,7 +824,11 @@ def exchange():
         "receipt": paid, "receipt-2": returned,
         "receipt-by-keeper-after-a-pause": bank_receipt(2, 0, 0, 2000000, set_apart, extensions={"charge-until/1": "2026-12-22T11:25:20Z"}, recorded_at="2026-12-22T10:21:01Z"),
         "receipt-same-reservation": bank_receipt(1, 0, 0, 2000000, receipt_id=ident("other receipt")),
-        "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": bank_receipt(2, 1700000, 0, 0, set_apart, answer_digest=core.digest(lower), payees=[dict(p, amount=x) for p, x in zip(offer["terms"]["payees"], ("1700000", "0"))]),
+        "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": shared((0, 1700000), (1, 0)),
+        "receipt-one-unit-moved": shared((0, 1699999), (1, 1)),
+        "receipt-reordered": shared((1, 0), (0, 1700000)),
+        "receipt-split": shared((0, 700000), (0, 1000000)),
+        "receipt-source-over-quote": shared((1, 150000), (0, 1699999), (1, 150001)),
         "acceptance-root": accept("caller-root"), "acceptance-asker": accept("caller-asker"), "acceptance-timed": accept("caller-timed"), "acceptance-self-made": accept("caller-self"),
         "acceptance-thief": accept("caller-thief"), "acceptance-stranger": accept("source-root"), "acceptance-two-keys": accept(["caller-agent", "caller-root"]),
         "acceptance-and-unknown-suite": accept(["caller-agent", "future-caller"]), "acceptance-only-unknown-suite": accept("future-caller"),
@@ -1034,6 +1042,10 @@ def exchange():
         at_bank("answer-that-leaves-out-a-payee", ["WIR-041"], bad, "answer-kept-apart-short", "answer"), at_bank("receipt-with-a-lower-charge", ["WIR-036", "WIR-041"], GOOD, "receipt-by-keeper-lower", "receipt"),
         dict(at_bank("receipt-with-the-charge-of-the-answer", ["WIR-041"], GOOD, "receipt-by-keeper-lower", "receipt"), answer="answer-kept-apart-lower"),
         dict(at_bank("receipt-with-more-than-the-answer-states", ["WIR-041"], bad, "receipt-by-keeper-above-the-answer", "receipt"), answer="answer-kept-apart-lower"),
+        dict(at_bank("right-total-but-one-unit-for-the-wrong-payee", ["WIR-036", "WIR-041"], bad, "receipt-one-unit-moved", "receipt"), answer="answer-kept-apart-lower"),
+        dict(at_bank("payees-in-another-order", ["WIR-036", "WIR-041"], GOOD, "receipt-reordered", "receipt"), answer="answer-kept-apart-lower"),
+        dict(at_bank("split-payment-with-no-row-for-an-unpaid-source", ["WIR-036", "WIR-041"], GOOD, "receipt-split", "receipt"), answer="answer-kept-apart-lower"),
+        at_bank("split-source-above-quote-before-answer", ["WIR-036"], bad, "receipt-source-over-quote", "receipt"),
         at_bank("receipt-with-an-unknown-critical-extension", ["WIR-005", "WIR-027"], refused("UNSUPPORTED_CRITICAL"), "receipt-by-keeper-gift", "receipt"),
         r("accepted-with-an-answer", ["WIR-034"], bad, "operation-accepted-with-an-answer", "operation"),
         at_bank("receipt-with-a-new-delivery-time", ["WIR-036", "WIR-057"], GOOD, "receipt-by-keeper-after-a-pause", "receipt"),
@@ -1347,6 +1359,8 @@ def exchange():
         hold("provider-failed-after-the-record-keeper-refused", amounts(0, 0, 2100000), "refused-by-keeper", "operation-failed-kept-apart", **separate),
         hold("receipt-charges-more-than-the-answer-states", amounts(0, 2000000, 100000, mismatch), "answer-kept-apart-lower", "receipt-by-keeper", "receipt-by-keeper-above-the-answer", **separate),
         hold("lower-charge-in-an-answer-that-came-last", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-by-keeper-above-the-answer", "answer-kept-apart-lower", **separate),
+        hold("one-unit-moved-within-the-quote", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-one-unit-moved", **separate),
+        hold("one-unit-moved-above-the-answer", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-one-unit-moved", "answer-kept-apart-lower", **separate),
         hold("answer-to-another-acceptance-beside-the-receipt", amounts(2000000, 0, 0, mismatch), "answer-generous-nothing", "receipt"),
         hold("record-keeper-charged-less", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-by-keeper-lower", **separate), hold("free-service", amounts(0, 0, 0), "operation-free-ready", quote="quote-free", to="acceptance-free"),
     ], records)

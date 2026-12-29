@@ -689,11 +689,19 @@ def check_reply(quote, acceptance, record, data=None, answer=None):
             raise Refused("BINDING_MISMATCH", "provider or rail")
         if returned[2] > charged[2] or charged[2] + still[2] > price[2]:
             raise Refused("BINDING_MISMATCH", "receipt amounts")
-        if ([(p["identity"], p["role"]) for p in record["payees"]] != [(p["identity"], p["role"]) for p in quote["terms"]["payees"]]
-                or sum(int(p["amount"]) for p in record["payees"]) != charged[2]):
+        if sum(int(p["amount"]) for p in record["payees"]) != charged[2]:
             raise Refused("BINDING_MISMATCH", "payees do not add up")
-        if answer is not None and charged[2] > sum(charges(quote, answer)):
-            raise Refused("BINDING_MISMATCH", "charged more than the answer states")
+        if answer is not None and (record["answer_digest"] is None or not names(record["answer_digest"], answer)):
+            raise Refused("BINDING_MISMATCH", "the receipt names another answer")
+        left = {}
+        for row, limit in zip(quote["terms"]["payees"], charges(quote, answer)):
+            pair = row["identity"], row["role"]
+            left[pair] = left.get(pair, 0) + limit
+        for row in record["payees"]:
+            pair = row["identity"], row["role"]
+            if pair not in left or int(row["amount"]) > left[pair]:
+                raise Refused("BINDING_MISMATCH", "a payee exceeds its share")
+            left[pair] -= int(row["amount"])
         if (record["revision"] == "1") != (record["previous"] is None):
             raise Refused("BINDING_MISMATCH", "first revision")
     if record["type"] == "wwap.operation":
