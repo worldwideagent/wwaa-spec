@@ -1078,10 +1078,12 @@ class Provider(Books):
         self._late(found, at)
         return found["state"]
 
-    def store(self, operation_key, at):
+    def store(self, operation_key, at, answer=None):
         """The provider has stored its signed answer. It has not charged or sent anything yet."""
         found = self._by_key(operation_key, at)
-        self._new(found, at)
+        self._new(found, at, answer=answer)
+        if answer is not None:
+            found["stored_answer"] = answer
         found["stored"] = found["state"] in ("accepted", "unknown") and instant(at) < found["due"]
         return found["state"]
 
@@ -1102,6 +1104,8 @@ class Provider(Books):
         found = self._by_key(operation_key, at)
         if state not in {"accepted": ("ready", "failed", "unknown"), "unknown": ("ready", "failed")}.get(found["state"], ()):
             raise Refused("BINDING_MISMATCH", "state change")
+        if state == "ready" and answer is None:
+            answer = found.get("stored_answer")
         self._new(found, at, newest, answer)
         issued = self._issued(self.quotes[found["quote"]], found["acceptance"], stored, state) if stored else {}
         self._end(found, state, at, answer)
