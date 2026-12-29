@@ -1448,6 +1448,9 @@ class Coverage:
     def contact(self, at):
         """A contact answers."""
         self._alone(at)
+        self._answered(at)
+
+    def _answered(self, at):
         if self.last is None or at - self.last >= 1800:
             self.live = at
         self.last = at
@@ -1458,11 +1461,12 @@ class Coverage:
 
     def copied(self, wanted, node, covers, more, at):
         """The live contact node answered a question about this region while the node copies."""
+        self._alone(at)
         for p in self.parts:
             if covers and inside(p["part"], wanted):
                 p["copying"].add(node)
                 p["copied"] |= not more
-        self.contact(at)
+        self._answered(at)
 
     def loses(self, node):
         """The contact is no longer live."""
