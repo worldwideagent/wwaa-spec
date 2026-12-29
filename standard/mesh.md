@@ -468,7 +468,11 @@ When a key is full, one record leaves, which can be the new one. It comes from t
 
 **MSH-040.** The critical extension `filter/1` in a `wwap.find` asks for listings with certain properties. It is an object with any of these members: `kinds`, `availability`, `places`, `languages`, `evidence` (kinds) and `issuers`, each 1 to 16 sorted values, `max_price` (money), and `facts`, 1 to 8 objects `{"name", "op", "value"}` with `op` `eq`, `le` or `ge`, the last two for integers only. A listing matches when every member matches. Inside an array one match is enough, except in `facts`, where all must match, byte by byte. What the listing leaves out does not match, nor does a price in another asset or with another exponent.
 
+With `filter/1` the question asks only for listings, even when `types` is empty or names several types. Both restrictions apply. The asker refuses an item of an unrequested type or a returned listing that fails the filter with `BINDING_MISMATCH`. It checks the type in `items` even when the record did not fit in `with`.
+
 **MSH-041.** A node with the role `directory` holds listings of the whole space, whatever its region, sets `covers` for questions about listings alone, and implements `filter/1`. It MUST accept valid listings from anyone, return complete signed records and honour withdrawals. The criteria by which it refuses something (MSH-066) and the refusal lists that it follows stand in the `summary` of a listing of its own, and hold for all issuers alike.
+
+For example, an operator tells a reader that its listing is called `policy`. The reader asks for `wwap.listing` at the directory's full `id` key (MSH-002). Among the verified records it takes the summary for that issuer and `listing_id`, subject to replacement and withdrawal (MSH-006 and MSH-007). A missing listing leaves the policy unknown.
 
 **MSH-042.** A client SHOULD ask at least two directories of different operators, if possible two that do not follow the same refusal list, and SHOULD remember those that served it well. It asks these in addition to the lookup and does not count them among the 8. It SHOULD get at least one directory from a person or a card.
 

@@ -861,6 +861,16 @@ def finds():
     f("another-part-is-not-complete", find(), ["pumps"], setup=own("08/5", held_back=["0b/8"]), received=["pumps"], rules=(19, 37))
     f("directory-covers-listings", find(types=["wwap.listing"]), ["pumps"], setup=own("68/5", directory=True), received=["pumps"], rules=(41,))
     f("directory-does-not-cover-the-rest", find(), ["pumps"], covers=False, setup=own("68/5", directory=True), received=["pumps"], rules=(41,))
+    records["policy"] = listing(issuer=NODE, listing_id="policy", topics=["/lab/policy"], title="Directory policy",
+                                summary="No discretionary refusals. No refusal lists.", price=None)
+    directory = {"setup": own(None, directory=True, id=NODE), "received": ["role", "policy", "pumps"]}
+    by_id = full("id", NODE)
+    f("directory-policy-by-issuer", find(by_id, types=["wwap.listing"]), ["policy"], rules=(2, 19, 41), **directory)
+    f("directory-ordinary-issuer-question", find(by_id), ["role", "policy"], covers=False, rules=(2, 19, 41), **directory)
+    only = {"extensions": {"filter/1": {"issuers": [NODE]}}, "critical_extensions": ["filter/1"]}
+    f("filter-narrows-empty-types", find(by_id, **only), ["policy"], rules=(19, 40, 41), **directory)
+    f("filter-narrows-mixed-types", find("/0", types=["wwap.listing", "wwap.node"], **only), ["policy"], rules=(19, 40, 41), **directory)
+    f("filter-without-matches", find(**only), [], rules=(19, 40, 41), **directory)
     f("filter", find(types=["wwap.listing"], extensions={"filter/1": {"max_price": {**listing()["price"], "amount": "100"}}}, critical_extensions=["filter/1"]), ["cheap"], rules=(40,))
     f("filter-asks-only-for-listings", find("/0", extensions={"filter/1": {"availability": ["open"]}}, critical_extensions=["filter/1"]), ["pumps", "valves", "warm", "cheap", "free-text"], rules=(40,))
     cases.append(case("another-mesh", [18], UNWANTED, node=wide, received=["pumps"], question=find(mesh="factory-7"), at=day(1)))
@@ -911,6 +921,14 @@ def founds():
     f("covers-without-a-region-of-its-own", WRONG, body(region=None))
     offers = find(types=["wwap.listing"])
     f("a-directory-covers-listings", uses(a, b), body(offers, region="68/5"), offers, rules=(19, 41))
+    only = {"extensions": {"filter/1": {"issuers": [A]}}, "critical_extensions": ["filter/1"]}
+    filtered = find(**only)
+    mixed = find("/0", types=["wwap.listing", "wwap.node"], **only)
+    f("directory-covers-filtered", uses(a), body(filtered, (a,), region=None), filtered, rules=(19, 40, 41))
+    f("directory-covers-filtered-empty", uses(), body(filtered, (), region=None), filtered, rules=(19, 40, 41))
+    f("directory-covers-filtered-mixed", uses(a), body(mixed, (a,), region=None), mixed, rules=(19, 40, 41))
+    f("filtered-item-must-be-listing", WRONG, body(mixed, (node(),), sent=()), mixed, rules=(19, 40))
+    f("listing-does-not-match-filter", WRONG, body(filtered, (b,)), filtered, rules=(19, 40))
     few = find(limit=1)
     f("as-many-as-asked-for", uses(a), body(few, (a,)), few)
     f("more-than-asked-for", WRONG, body(few), few)
