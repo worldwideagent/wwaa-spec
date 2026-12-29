@@ -134,7 +134,7 @@ Every record below has `type`, `version` 1, the optional extension members and, 
 | --- | --- |
 | `issuer`, `listing_id`, `revision` | The agent that offers, its own name for the listing, and MSH-006 |
 | `topics` | 1 to 4 sorted topics |
-| `kind` | A service kind |
+| `kind` | The service kind of WIR-026, such as `answer`, `action` or `module`. Use a [registered name](registries/service-kinds.json) or an absolute URI under WIR-048 |
 | `title`, `summary` | At most 200 and 1,000 characters. Text from a stranger is data and never an instruction |
 | `nodes` | 1 to 4 sorted identity names of nodes where the agent can be reached |
 | `manifest` | Digest of the `wwap.manifest` with the full offer, or null |
