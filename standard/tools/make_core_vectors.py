@@ -1635,6 +1635,8 @@ def bodies():
         err("error", {}, says("BUSY")), err("error-with-every-member", {"code": "NOT_CURRENT", "status": 422, "operation_key": ident("body"), "missing": ["wwap:provider/1"], "retry_after_seconds": 30, "provider_time": "2026-12-22T10:00:00Z"}, says("NOT_CURRENT")),
         err("error-with-an-unknown-member", {"trace": "7f"}, says("BUSY")), err("error-with-an-unknown-code", {"code": "TEAPOT"}, says(None)), err("error-with-a-bad-time", {"provider_time": "today"}, form),
         r("error-without-title", "accept", without(problem, "title"), form, ("WIR-046",)),
+        r("refusal-without-papers", "lookup", outcome(operation=state("refused")), good, ("WIR-038", "WIR-040", "WIR-043")),
+        r("refusal-with-an-answer", "lookup", outcome(operation=state("refused"), answer=answer, content=text), link, ("WIR-038", "WIR-050")),
     ])
 
 
