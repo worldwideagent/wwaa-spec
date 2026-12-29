@@ -558,6 +558,11 @@ def near(contacts, wanted, bits, drawn):
 
 
 # 6 Find, get and put
+def listings_only(question):
+    """MSH-040 and MSH-041. A filter narrows even an empty list of types."""
+    return question["types"] == ["wwap.listing"] or "filter/1" in question.get("extensions", {})
+
+
 def question_part(question):
     """MSH-019. The last part of next."""
     rule = question.get("extensions", {}).get("filter/1")
@@ -802,7 +807,7 @@ class Store:
             signers.add(who)
             sent.append(name)
         more = len(found) > len(shown)
-        whole = "/0" if self.directory and question["types"] == ["wwap.listing"] else self.own  # MSH-041
+        whole = "/0" if self.directory and listings_only(question) else self.own
         reasons = []
         for name, x in self.met.items():
             if wanted is not None and any(inside(k, wanted) for k in x["keys"]) and (not question["types"] or x["type"] in question["types"]):
@@ -876,8 +881,10 @@ def check_found(question, body, holder, at):
     need(found["issuer"] == holder and found["query"] == digest(question) and ("signatures" in found) == question["sign"], "BINDING_MISMATCH", "another question or node")
     need(len(found["items"]) <= question["limit"] and all(item["type"] in (question["types"] or [item["type"]]) for item in found["items"]), "BINDING_MISMATCH", "not asked for")
     need(wanted is not None or not found["covers"] and not found["items"], "BINDING_MISMATCH", "no region was asked for")
-    listings = question["types"] == ["wwap.listing"]  # a directory covers them everywhere, MSH-041
-    need(not found["covers"] or listings or found["region"] is not None and inside(wanted, found["region"]), "BINDING_MISMATCH", "covers")
+    rule = question.get("extensions", {}).get("filter/1")
+    if rule is not None:
+        need(all(item["type"] == "wwap.listing" for item in found["items"]), "BINDING_MISMATCH", "filter asks for listings")
+    need(not found["covers"] or listings_only(question) or found["region"] is not None and inside(wanted, found["region"]), "BINDING_MISMATCH", "covers")
     need(found["next"].split(".")[2] == question_part(question), "BINDING_MISMATCH", "next")
     need(len(body["with"]) <= len(found["items"]), "BINDING_MISMATCH", "more records than listed")
     size = sum(len(canonical(r)) for r in body["with"])
@@ -889,6 +896,7 @@ def check_found(question, body, holder, at):
     for item, record in zip(found["items"], body["with"]):
         check_form(record, item["type"])
         need((item["name"], item["size"]) == (digest(record), str(len(canonical(record)))), "BINDING_MISMATCH", "another record")
+        need(rule is None or matches(rule, record), "BINDING_MISMATCH", "listing does not match the filter")
         need(record["type"] == "wwap.book-consent" or any(inside(key(*pair) + "/512", wanted) for pair in keys_of(record)), "BINDING_MISMATCH", "not under this key")
     return [digest(record) for record in body["with"] if seconds(at) < seconds(record.get("expires_at", FOR_GOOD))]
 
