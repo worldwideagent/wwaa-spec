@@ -839,6 +839,8 @@ def exchange():
         "receipt-by-keeper-after-a-pause": bank_receipt(2, 0, 0, 2000000, set_apart, extensions={"charge-until/1": "2026-12-22T11:25:20Z"}, recorded_at="2026-12-22T10:21:01Z"),
         "receipt-same-reservation": bank_receipt(1, 0, 0, 2000000, receipt_id=ident("other receipt")),
         "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": shared((0, 1700000), (1, 0)),
+        "receipt-for-another-answer": sign(dict(shared((0, 1700000), (1, 0)), answer_digest=core.digest(answer_to(apart))), "keeper-root"),
+        "receipt-split-second-name": shared((0, 700000), (0, 1000000), algorithm=SECOND),
         "receipt-one-unit-moved": shared((0, 1699999), (1, 1)),
         "receipt-one-unit-moved-second-name": shared((0, 1699999), (1, 1), algorithm=SECOND),
         "receipt-reordered": shared((1, 0), (0, 1700000)),
@@ -1124,6 +1126,15 @@ def exchange():
     shows = lambda name, record, time: step("show_receipt", {"receipt": core.digest(records[name])}, day(time), record=record)
     apart_too, elsewhere = {"of": "acceptance-kept-apart"}, {"quotes": ["quote-kept-apart"]}
     refused_there = lambda expect, time, **more: step("charge_refused", expect if isinstance(expect, dict) else is_(expect), day(time), **apart_too, **more)
+
+    def confirm_charge(name, wrong, right, **options):
+        # Both receipts have the right total. Only one settles the stored answer.
+        given = dict(apart_too, answer="answer-kept-apart-lower")
+        rules = ["WIR-034", "WIR-036", "WIR-041"]
+        return run(name, ["WIR-013", *rules] if options else rules,
+                   take("acceptance-kept-apart", is_("accepted")),
+                   finish("ready", bad, day("10:01:02"), newest=wrong, **given),
+                   finish("ready", at=day("10:01:03"), newest=right, **given), **elsewhere, **options)
     booked = [{"digest": core.raw_digest(b"payment 1"), "amount": money(300000), "booked_at": "2026-12-22T10:01:00Z"}]
     write("operations", "Messages in the order in which one provider decides them. The provider is the record keeper, unless the quote names another one, and balance is what the caller has there. "
           "Each step starts from the state that the steps before it left. The signatures were checked before this step, and delegation is null for a signature with an identity key. "
@@ -1149,6 +1160,9 @@ def exchange():
             take("acceptance-kept-apart", is_("accepted")),
             finish("ready", bad, day("10:01:02"), newest="keeper-receipt-other-provider", **apart_too),
             finish("ready", at=day("10:01:03"), newest="keeper-receipt-second-name", **apart_too), **elsewhere, **BOTH),
+        confirm_charge("keeper-charge-for-another-answer", "receipt-for-another-answer", "receipt-by-keeper-lower"),
+        confirm_charge("keeper-charge-one-unit-moved", "receipt-one-unit-moved", "receipt-split"),
+        confirm_charge("keeper-charge-second-name", "receipt-one-unit-moved-second-name", "receipt-split-second-name", **BOTH),
         run("same-acceptance-twice", ["WIR-033"], done, done), run("repeat-after-expiry", ["WIR-033"], done, take("acceptance", is_("accepted"), "2026-12-22T10:05:20Z")),
         run("same-key-other-bytes", ["WIR-033"], done, take("acceptance-changed", conflict)),
         run("last-second", ["WIR-009"], take("acceptance", is_("accepted"), "2026-12-22T10:05:19Z")), run("first-delivery-too-late", ["WIR-009", "WIR-033"], take("acceptance", stale, "2026-12-22T10:05:20Z")),
