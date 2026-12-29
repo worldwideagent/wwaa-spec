@@ -428,20 +428,18 @@ No time of day and no event that many nodes see together starts work.
 
 **MSH-037.** A node copies revocations and identity records first, then records of books, then node records, then the rest, and notices last. It asks for notices in questions of their own. While other records wait, every tenth copying action does this and no other. A node whose store reaches the limit that the owner set makes room as MSH-038 says. When that is not enough, it stops copying, keeps what it has and tells the owner.
 
-A complete part stays complete until a wait starts
+A node waits for its whole region at the first start. A new wait for the whole region replaces all earlier waits
 
-- at the first start,
-- when the region grows, for the new part,
 - when the node starts from a backup or an older store,
 - when copying stops for lack of room, or
 - more than 24 hours after the last answer from any contact.
 
-Each part keeps its state, start time and copy progress through a region change or an ordinary restart.
+When the region grows, only the new part begins to wait. Through a region change or an ordinary restart, each part that stays keeps its state, start time and copy progress. A complete part stays complete until a new wait starts for it.
 
 On each answer, apply any silence first. Count the answer and any copy it offers. Then end a wait if both tests pass
 
 - During this wait the node has had room and a live contact for 24 continuous hours. A gap of at least 30 minutes between answers restarts that count.
-- No live contact has answered `covers` true for the part, or the node has finished one such copy, with `more` false for every group, including notices.
+- During this wait no live contact has answered `covers` true for the part, or the node has finished one such copy, with `more` false for every group, including notices.
 
 **MSH-064.** A node that meets a record of its own with a higher revision than it remembers has started from an old copy, or somebody else uses its key. It MUST tell the operator, act as after a start from a backup, and sign nothing until the operator has confirmed that no second copy runs.
 

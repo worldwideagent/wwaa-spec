@@ -1475,7 +1475,31 @@ def restarts():
             ask(back + 24 * hours, ("68/5", True), ("60/5", False)),
             live(back + 24 * hours + 900, back + 24 * hours + 900),
             ask(back + 24 * hours + 900, ("6/4", True))],
-              "The first reply comes 15 minutes after the change. The original part stays complete.", own="68/5")])
+              "The first reply comes 15 minutes after the change. The original part stays complete.", own="68/5"),
+        story("the-store-fills-during-a-copy", [37, 38], [
+            step("started-new", at=0), live(0, 0),
+            step("copied-from", region="68/5", node="x", more=True, at=900),
+            step("widened", region="6/4", at=1800), live(1800, 1800),
+            step("store-full", at=2700), live(2700, hours), step("store-has-room", at=hours),
+            live(hours + 900, 24 * hours), ask(24 * hours, ("68/5", False), ("60/5", False)),
+            live(24 * hours + 900, 25 * hours), ask(25 * hours, ("6/4", True))],
+              "The new wait is for the whole region. Nobody offers it after the stop.", own="68/5"),
+        story("the-backup-lacks-a-finished-copy", [37], [
+            step("started-new", at=0), live(0, 0),
+            step("copied-from", region="68/5", node="x", more=False, at=900),
+            step("started-from-old-copy", at=1800), live(1800, 1800),
+            step("copied-from", region="68/5", node="y", more=True, at=2700),
+            live(3600, 25 * hours), ask(25 * hours, ("68/5", False)),
+            step("copied-from", region="68/5", node="y", more=False, at=25 * hours + 900),
+            ask(25 * hours + 900, ("68/5", True))], own="68/5"),
+        story("a-newer-own-record-during-a-copy", [37, 64], [
+            step("started-new", at=0), live(0, 0),
+            step("copied-from", region="68/5", node="x", more=True, at=900),
+            live(1800, hours),
+            step("own-record-seen", {"tell": True, "sign": False}, revision="2", remembered="1", at=hours),
+            live(hours + 900, 24 * hours), ask(24 * hours, ("68/5", False)),
+            live(24 * hours + 900, 25 * hours), ask(25 * hours, ("68/5", True))],
+              "The day begins on seeing the record. No copy is offered during that day.", own="68/5")])
 
 
 def timers():

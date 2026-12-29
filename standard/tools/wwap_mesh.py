@@ -1432,6 +1432,8 @@ class Coverage:
 
     def hold_back(self, part, at):
         """From now on the node may not hold this part completely."""
+        if part == self.own:
+            self.parts.clear()
         self.parts.append({"part": part, "since": at, "copying": set(), "copied": False})
 
     def widen(self, wider, at):
