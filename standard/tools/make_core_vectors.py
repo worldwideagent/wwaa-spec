@@ -295,7 +295,9 @@ def forms():
     replaced = ["TRD-014", "WIR-034"]
     implemented = lambda name, expect, value, rules=replaced: dict(look(name, ["WIR-005"], expect, extensions={note: value}, critical_extensions=[note]), implements={note: {"replaces": rules, "definition": c}})
     hexes = a.split(":")[1]
-    write("forms", "The structure of one record. The signatures are placeholders in an unknown suite and are not checked here. "
+    write("forms", "The structure of one record. expected_type is the type needed here (WIR-003 and WIR-011). "
+          "Check the spelling and order of purposes. This check grants no authority. "
+          "Check the form of signatures, but do not verify them. "
           "algorithms names the digest algorithms that the reader implements, and is left out when it is shake256-512 alone. "
           "implements holds the extensions under a URI that the reader implements, each with the rules that it replaces and the digest of its definition. "
           "fill says that the text replace is repeated until the canonical record has size bytes.", [
@@ -344,8 +346,9 @@ def forms():
         sell("documents", ["WIR-030"], GOOD, terms=dict(quote["terms"], documents=papers)), sell("documents-not-sorted", ["WIR-030"], bad, terms=dict(quote["terms"], documents=papers[::-1])),
         sell("documents-of-2097152-bytes", ["WIR-030"], GOOD, terms=sized(2097151, 1)), sell("documents-above-2097152-bytes", ["WIR-030"], bad, terms=sized(2097151, 2)),
         look("null-in-place-of-an-absent-member", ["WIR-004"], bad, extensions=None),
-        give("one-asset-twice", ["WIR-022"], bad, limits=[limits[0], limits[0]]), give("no-purpose", ["WIR-022"], bad, purposes=[]),
-        give("name-of-256-characters", ["WIR-048"], GOOD, purposes=["a" * 256]), give("name-of-257-characters", ["WIR-048"], bad, purposes=["a" * 257]),
+        give("one-asset-twice", ["WIR-022"], bad, limits=[limits[0], limits[0]]), give("no-purpose", ["WIR-022"], bad, purposes=[], limits=[]),
+        give("name-of-256-characters", ["WIR-048"], GOOD, purposes=["a" * 256], limits=[]),
+        give("name-of-257-characters", ["WIR-048"], bad, purposes=["a" * 257], limits=[]),
         give("recovery-for-30-days", ["WIR-022"], GOOD, **month, expires_at="2027-01-21T10:00:00Z"), give("recovery-above-30-days", ["WIR-022"], bad, **month, expires_at="2027-01-21T10:00:01Z"),
         form("manifest", ["WIR-025"], GOOD, manifest), case("manifest-without-payment", ["WIR-025"], bad, expected_type="wwap.manifest", record=without(manifest, "payment")),
         form("manifest-with-no-way-to-pay", ["WIR-025"], bad, manifest, payment=[]), form("manifest-with-one-pair-twice", ["WIR-025"], bad, manifest, payment=[pairs[0], pairs[0]]),
@@ -357,7 +360,8 @@ def forms():
         serves("service-without-rights", bad, without(service, "rights")), serves("service-with-another-member", bad, {**service, "discount": 5}), serves("service-with-a-hint-that-names-no-asset", bad, {**service, "price_hint": "5"}),
         reached("locators", GOOD, https="https://provider.example", frame_websocket="wss://provider.example:8443", frame_stream="tls://192.0.2.7:9754"), reached("locator-with-a-path", bad, https="https://provider.example/wwap"),
         reached("locator-with-another-scheme", bad, https="http://provider.example"), form("binding-that-is-not-registered", ["WIR-048"], GOOD, manifest, endpoints={"urn:example:radio/1": ["station 7, every evening"]}),
-        form("suite-that-is-not-registered", ["WIR-048"], GOOD, manifest, suites=[FAST, FUTURE]), give("purpose-that-is-not-registered", ["WIR-048"], GOOD, purposes=["ask", "urn:example:paint/1"]),
+        form("suite-that-is-not-registered", ["WIR-048"], GOOD, manifest, suites=[FAST, FUTURE]),
+        give("purpose-that-is-not-registered", ["WIR-048"], GOOD, purposes=["ask", "urn:example:paint/1"], limits=[]),
         form("revocation", ["WIR-023"], GOOD, stop), form("revocation-with-an-extension", ["WIR-023"], GOOD, stop, extensions={note: "blue"}), form("revocation-with-a-critical-extension", ["WIR-023"], bad, stop, extensions={note: "blue"}, critical_extensions=[note]),
         renamed("rehash-in-an-unknown-algorithm", GOOD, "future-512"), renamed("rehash", GOOD, SECOND, **BOTH), renamed("rehash-is-never-critical", bad, SECOND, ["rehash/1"], **BOTH),
         form("answer-of-2097152-bytes", ["WIR-035"], GOOD, answer, content={"media_type": "text/plain", "size": "2097152", "digest": c}), form("answer-above-2097152-bytes", ["WIR-035"], bad, answer, content={"media_type": "text/plain", "size": "2097153", "digest": c}),

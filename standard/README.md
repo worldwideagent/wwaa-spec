@@ -78,6 +78,8 @@ For the groups below, return one object per case. If the check fails, return onl
 | `manifests` | `identity` and `sequence` as strings |
 | `bodies` | `{"body":"success"}` or, for a well-formed error message, `body` set to `"error"` and `code` set to the known code or null |
 
+In `core/forms`, check the structure of one record. A purpose can have the right spelling without giving a key any authority. Compare `type` with `expected_type`. An unknown record type gives `UNSUPPORTED_RECORD` (WIR-003). A known type in the wrong place, such as a lookup in place of a close, gives `BINDING_MISMATCH` (WIR-011).
+
 In `core/replies`, `accepted` says that the record passes the check. Even a provider's signed refusal can pass. Read `content` as hexadecimal when present.
 
 - With `beside`, add the boolean `counts` from [WIR-050](core.md). Even an empty array calls for this field. An answer can pass on its own and still give `{"accepted":true,"counts":false}` while the caller lacks a matching decision.
