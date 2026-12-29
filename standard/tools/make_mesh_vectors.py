@@ -1517,7 +1517,14 @@ def restarts():
             ask(24 * hours, ("68/5", True), ("60/5", True), ("7/4", False), ("6/3", False)),
             step("copied-from", region="6/3", node="x", more=False, at=24 * hours + 900),
             ask(24 * hours + 900, ("6/3", True))],
-              "The new parts are two neighbour regions. One of them is copied in full from y.", own="68/5")])
+              "The new parts are two neighbour regions. One of them is copied in full from y.", own="68/5"),
+        story("the-operator-has-not-confirmed", [37, 64], [
+            step("own-record-seen", {"tell": True, "sign": False}, revision="2", remembered="1", at=0),
+            live(0, 12 * hours),
+            step("own-record-seen", {"tell": True, "sign": False}, revision="2", remembered="1", at=12 * hours),
+            live(12 * hours + 900, 24 * hours), ask(24 * hours, ("68/5", True)),
+            step("own-record-seen", {"tell": False, "sign": False}, revision="1", remembered="1", at=24 * hours)],
+              "Seeing the same revision again does not restart the day. Neither the passing day nor the older record permits signing.", own="68/5")])
 
 
 def timers():
