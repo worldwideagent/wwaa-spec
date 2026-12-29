@@ -577,7 +577,8 @@ def overlap(a, b):
 class Store:
     """The records that a node lists. Signatures count as checked, and signers are those whose evidence the node has, or null for everybody."""
 
-    def __init__(self, own="/0", mesh="public", order="a", signers=None, evidence=None, held_back=(), directory=False):
+    def __init__(self, own="/0", mesh="public", order="a", signers=None, evidence=None, held_back=(), directory=False, id=None):
+        self.id = id
         self.directory, self.grants = directory, {}
         self.own, self.mesh, self.order, self.signers, self.evidence, self.held_back = own, mesh, order, signers, evidence or {}, held_back
         self.listed, self.marks, self.received, self.ended, self.newest, self.nonces = {}, {}, 0, [], {}, {}
@@ -779,6 +780,8 @@ class Store:
         check_form(question, "wwap.find")
         need(question["mesh"] == self.mesh, "NOT_WANTED", "another mesh")
         if question["issuer"]:
+            if self.id is not None:
+                need(question["audience"] == self.id, "BINDING_MISMATCH", "another node")
             need(abs(seconds(at) - seconds(question["issued_at"])) <= 300 and (question["issuer"], question["nonce"]) not in self.nonces, "NOT_CURRENT", "time or nonce")
             self.nonces[question["issuer"], question["nonce"]] = seconds(at)
         self.clear(at)

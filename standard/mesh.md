@@ -216,7 +216,7 @@ Of an advisory that counts, software also marks the uses since `applies_from` fo
 
 | Member | Rule |
 | --- | --- |
-| `issuer`, `audience` | Both null for an anonymous question, which has no `signatures`. A signed one names both and follows the time and nonce rules of WIR-038. The time of an anonymous one is not checked |
+| `issuer`, `audience` | Both null for an anonymous question, which has no `signatures`. A signed question names the asker and the node it asks. On the same mesh another node MUST refuse it with `BINDING_MISMATCH`. The time and nonce rules of WIR-038 apply only to signed questions |
 | `mesh` | A node of another mesh answers `NOT_WANTED` |
 | `region` | A region, or null to ask only for `near` |
 | `types` | 0 to 16 sorted record types. Empty means all |
@@ -224,7 +224,7 @@ Of an advisory that counts, software also marks the uses since `applies_from` fo
 | `limit` | Integer from 1 to 256: the most items |
 | `bytes` | Integer from 0 to 1,048,576: the most canonical bytes of listed records with their evidence in the answer |
 | `wait` | Integer from 0 to 50: seconds that the node may wait until something new arrives |
-| `sign` | Boolean: a signed answer is wanted |
+| `sign` | Boolean. True asks for a signed answer, even for an anonymous question |
 | `nonce`, `issued_at` | Identifier and instant |
 
 **MSH-019.** An answer is a `wwap.found` record. It is signed when `sign` was true, and otherwise has no `signatures`.
