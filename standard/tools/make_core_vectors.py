@@ -807,6 +807,7 @@ def exchange():
         "quote-by-bank": other_quote("by bank", **by_bank, request_digest=core.digest(pays_by_bank)), "quote-not-by-bank": other_quote("not by bank", request_digest=core.digest(pays_by_bank)),
         "quote-free-by-bank": other_quote("free by bank", price=money(0), rail="none", terms=terms(payees=[]), request_digest=core.digest(pays_by_bank)),
         "quote-mixes-two-ways": other_quote("mixed ways", **by_bank, request_digest=core.digest(three_ways)),
+        "quote-outlasts-request": other_quote("outlasts request", expires_at="2026-12-22T11:05:00Z"),
         "quote": quote, "quote-free": free, "quote-2": second, "quote-for-source": for_author, "quote-kept-apart": kept_apart,
         "quote-other-reservation": apart_second, "acceptance-other-reservation": accept_second,
         "acceptance": acceptance, "acceptance-generous": generous, "acceptance-kept-apart": apart, "acceptance-kept-apart-changed": accept(quote_digest=core.digest(kept_apart), max_total=money(2000001)),
@@ -987,6 +988,8 @@ def exchange():
         need("only-none-for-a-priced-service", ["WIR-028"], refused("NOT_AVAILABLE"), "request-free-only", manifest="manifest-free-and-paid"),
         need("only-none-for-a-free-service", ["WIR-028"], GOOD, "request-free-only", manifest="manifest-free-and-paid", free=True),
         need("a-common-pair-besides-none", ["WIR-028"], GOOD, "request-free-or-bank", manifest="manifest-free-and-paid"),
+        need("clock-300-seconds-behind", ["WIR-009"], GOOD, "request", at="2026-12-22T09:55:00Z"),
+        need("clock-301-seconds-behind", ["WIR-009"], refused("NOT_CURRENT"), "request", at="2026-12-22T09:54:59Z"),
     ], records)
 
     def signer(name, rules, expect, record, kind="wwap.acceptance", at=noon, chain=("caller",), by=("agent",), stopped=(), held=None, seen=None, noted=None):
@@ -1066,6 +1069,8 @@ def exchange():
         q("a-way-to-pay-that-the-request-names", ["WIR-029"], GOOD, "quote-by-bank", request="request-pays-by-bank"), q("a-way-to-pay-that-the-request-does-not-name", ["WIR-029", "WIR-050"], bad, "quote-not-by-bank", request="request-pays-by-bank"),
         q("free-although-the-request-names-a-way-to-pay", ["WIR-029"], GOOD, "quote-free-by-bank", request="request-pays-by-bank"),
         q("rail-and-record-keeper-from-two-pairs", ["WIR-029", "WIR-050"], bad, "quote-mixes-two-ways", request="request-three-ways-to-pay"),
+        q("at-request-expiry", ["WIR-029", "WIR-050"], GOOD, "quote-outlasts-request", "2026-12-22T11:00:00Z"),
+        q("at-later-quote-expiry", ["WIR-009", "WIR-050"], refused("QUOTE_EXPIRED"), "quote-outlasts-request", "2026-12-22T11:05:00Z"),
     ], records)
 
     r = lambda name, rules, expect, record, kind, **more: case(name, rules, expect, quote="quote", acceptance=more.pop("to", "acceptance"), record=record, expected_type="wwap." + kind, **more)
