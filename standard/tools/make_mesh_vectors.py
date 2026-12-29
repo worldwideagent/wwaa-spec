@@ -1416,7 +1416,7 @@ def restarts():
         ask(back + 24 * hours, ("68/5", False)),
         step("copied-from", region="68/5", node="x", more=False, at=back + 24 * hours + 900),
         ask(back + 24 * hours + 900, ("68/5", True))]
-    write("restarts", "What a node may answer with covers true. Except where a story says otherwise, its store is complete at the beginning.", [
+    write("restarts", "What a node may answer with covers true. Each story begins at the first step, which can be at any second. The store starts complete unless the story says otherwise. Only answers in the story count.", [
         story("ordinary-restart", [37], [ask(0, ("68/5", True), ("680/9", True), ("6/4", False), ("/0", False))], own="68/5"),
         story("first-start", [37], [step("started-new", at=0), ask(0, ("68/5", False)), live(900, 24 * hours), ask(24 * hours, ("68/5", False)), live(24 * hours + 900, 24 * hours + 900), ask(24 * hours + 900, ("68/5", True))], "The first contact answered after 900 seconds, and 24 hours count from there", own="68/5"),
         story("no-answer-for-1799-seconds", [27, 37], [step("started-new", at=0), live(0, 900), live(2699, 2699), live(3600, 24 * hours), ask(24 * hours, ("68/5", True))], own="68/5"),
@@ -1467,7 +1467,15 @@ def restarts():
         story("first-source-after-a-day-alone", [37], [live(0, 0), *after_silence],
               "The first reply after 25 hours of silence comes from x. It stays live but the copy takes over a day.", own="68/5"),
         story("a-question-before-the-first-source", [37], [live(0, 0), ask(back, ("68/5", False)), *after_silence],
-              "The same history with a question just before x answers. Asking cannot change the outcome.", own="68/5")])
+              "The same history with a question just before x answers. Asking cannot change the outcome.", own="68/5"),
+        story("wider-before-the-first-answer", [37, 38], [
+            step("widened", region="6/4", at=back),
+            ask(back, ("68/5", True), ("60/5", False)),
+            live(back + 900, back + 24 * hours),
+            ask(back + 24 * hours, ("68/5", True), ("60/5", False)),
+            live(back + 24 * hours + 900, back + 24 * hours + 900),
+            ask(back + 24 * hours + 900, ("6/4", True))],
+              "The first reply comes 15 minutes after the change. The original part stays complete.", own="68/5")])
 
 
 def timers():

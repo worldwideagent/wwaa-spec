@@ -234,7 +234,7 @@ Of an advisory that counts, software also marks the uses since `applies_from` fo
 | `issuer`, `query` | The answering node and the digest of the question |
 | `as_of` | Instant at which it looked |
 | `region` | The region of its present node record, or null |
-| `covers` | True when the region asked for lies inside `region` and MSH-037 does not hold it back. False when the question named none |
+| `covers` | True if the question names `region` itself or a region within it and no part asked for is waiting (MSH-037). Otherwise false. See MSH-041 for listings alone |
 | `items` | 0 to 256 objects `{"name", "type", "size"}`, in the order in which the node received the records. `size` is a counter and includes the signatures |
 | `next`, `more` | Where to go on, and whether more exists now or the node stopped early |
 | `near` | 0 to 16 objects `{"id", "at", "region"}`: whom to ask next, with `at` as in a card and the region of section 2 |
@@ -307,7 +307,7 @@ A client that starts from a card first asks anonymously for the `id` key of the 
 | These recent contacts have together at least 2 sources | `SINGLE_SOURCE` |
 | A node that publishes a record of its own has read it back from at least 3 covering nodes within the last 24 hours | `NOT_FINDABLE` |
 
-A contact is live when it is proven and answered within the last 30 minutes, and recent when it is proven and answered within the last 24 hours. Reasons are shown in the order of the table, and none in the state `off`. The node asks for its own record without a signature and over new connections, and through a second network if it has one.
+A proven contact is live if it answered less than 30 minutes ago, and recent if less than 24 hours ago. Reasons are shown in the order of the table, and none in the state `off`. The node asks for its own record without a signature and over new connections, and through a second network if it has one.
 
 Everything in this document works in `linked`. `joined` brings no trust, right or vote. With `SINGLE_SOURCE`, software MUST say that this source could be showing a false network.
 
@@ -428,17 +428,20 @@ No time of day and no event that many nodes see together starts work.
 
 **MSH-037.** A node copies revocations and identity records first, then records of books, then node records, then the rest, and notices last. It asks for notices in questions of their own. While other records wait, every tenth copying action does this and no other. A node whose store reaches the limit that the owner set makes room as MSH-038 says. When that is not enough, it stops copying, keeps what it has and tells the owner.
 
-A node answers with `covers` false for each part of its region that it may not hold completely. This begins
+A complete part stays complete until a wait starts
 
-- with its first start,
-- when its region grows, for the new part,
-- when it starts from a backup or an older copy of its store,
-- when it stops copying because its store is full, and
-- after more than 24 hours without a live contact.
+- at the first start,
+- when the region grows, for the new part,
+- when the node starts from a backup or an older store,
+- when copying stops for lack of room, or
+- more than 24 hours after the last answer from any contact.
 
-A change of region preserves the start time and copy progress for each part the node keeps. An ordinary restart changes nothing.
+Each part keeps its state, start time and copy progress through a region change or an ordinary restart.
 
-The wait ends when the node has had live contacts and room for 24 hours since it began. Count both the first answer after a silence and the answer that reaches the limit. If a live contact answers `covers` true for the part, the node must also finish copying it from one such contact. This means reaching `more` false for every group of records, including notices.
+On each answer, apply any silence first. Count the answer and any copy it offers. Then end a wait if both tests pass
+
+- During this wait the node has had room and a live contact for 24 continuous hours. A gap of at least 30 minutes between answers restarts that count.
+- No live contact has answered `covers` true for the part, or the node has finished one such copy, with `more` false for every group, including notices.
 
 **MSH-064.** A node that meets a record of its own with a higher revision than it remembers has started from an old copy, or somebody else uses its key. It MUST tell the operator, act as after a start from a backup, and sign nothing until the operator has confirmed that no second copy runs.
 
