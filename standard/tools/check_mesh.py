@@ -527,8 +527,11 @@ class _Mailbox(mesh.Mailbox):
         self._clear(seconds(at))
         self.get(name)
 
-    def ask_mailbox(self, region, asker, at):
-        return {"items": self.find(region, asker, at)}
+    def ask_mailbox(self, region, asker, at, limit=None, bytes=None, resume=False):
+        if limit is None:
+            return {"items": self.find(region, asker, at)}
+        answer, self.after = self.page(region, asker, at, self.after if resume else 0, limit, bytes)
+        return answer
 
     def received(self, record, at):
         return {"status": self.delivered(record, at)}
@@ -628,7 +631,7 @@ STEPS = {
     "list-heads": "The checkpoints of the book that the holder returns",
     "deliver": "A parcel arrives from this address group",
     "deliver-object": "A tile or piece of a file arrives with put, from any address group, in hexadecimal or as a pattern that is repeated",
-    "ask-mailbox": "A question about this region arrives, signed by asker or anonymous",
+    "ask-mailbox": "A question about this region arrives, signed by asker or anonymous. With limit and bytes, ask for wwap.parcel and give the names in items and with, and more. For resume true use the previous answer's next as after. Otherwise start at the beginning. Each question is fresh",
     "received": "This wwap.held record arrives",
     "get-by-name": "Somebody asks for this parcel with get",
 }

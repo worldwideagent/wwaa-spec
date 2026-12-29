@@ -1731,6 +1731,7 @@ class Mailbox:
 
     def __init__(self, space):
         self.space, self.held, self.done, self.seen = space, {}, {}, {}
+        self.following = dict.fromkeys(space, 0)
 
     def put(self, parcel, sender, at):
         """sender is the address group from which it came."""
@@ -1742,7 +1743,11 @@ class Mailbox:
         if name in self.seen:
             return "known"
         self._room(parcel["to"], sender, size)
-        self.held[name], self.seen[name] = {"to": parcel["to"], "wanted": first_parts(parcel["file"]), "parts": set(), "size": size, "sender": sender}, seconds(parcel["expires_at"])
+        to = parcel["to"]
+        self.held[name] = {"to": to, "wanted": first_parts(parcel["file"]), "parts": set(), "size": size,
+                           "sender": sender, "record_bytes": size, "position": self.following[to]}
+        self.following[to] += 1
+        self.seen[name] = seconds(parcel["expires_at"])
         return "kept"
 
     def _room(self, to, sender, size):
@@ -1757,6 +1762,19 @@ class Mailbox:
             need(asker and wanted == key("to", asker) + "/512", "NOT_AUTHORIZED", "only the recipient")
             return [name for name, x in self.held.items() if x["to"] == asker]
         return []
+
+    def page(self, wanted, asker, at, start, limit, room):
+        """MSH-019, MSH-022, MSH-046. Only the enclosed records count against room."""
+        names = [n for n in self.find(wanted, asker, at) if self.held[n]["position"] >= start]
+        listed, more = names[:limit], len(names) > limit
+        enclosed = []
+        for name in listed:
+            room -= self.held[name]["record_bytes"]
+            if room < 0:
+                break
+            enclosed.append(name)
+        following = self.held[listed[-1]]["position"] + 1 if listed else start
+        return {"items": listed, "with": enclosed, "more": more}, following
 
     def put_object(self, data, at):
         """A tile or piece of the file of a parcel, whoever brings it. A tile comes before those that it names."""

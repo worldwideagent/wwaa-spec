@@ -1768,8 +1768,27 @@ def parcels():
     look = lambda who, asker, *names_, at=day(1), refuse=None: step("ask-mailbox", refuse or {"items": [digest(records[n]) for n in names_]}, region=full("to", who), asker=asker, at=at)
     done = lambda who, *names_, state="delivered", at=day(1): step("received", {"status": "kept"}, record=held(1, issuer=who, count=len(names_), root=tree([digest(records[n]) for n in names_])[0], state=state), at=at)
     f = lambda what, *steps, space=8 * size, rules=(46,), note=None: story(what, rules, list(steps), note, space={A: space, B: space})
+
+    def page(limit, room, listed, sent, more=False, resume=False):
+        names = [digest(records[n]) for n in listed]
+        return step("ask-mailbox", {"items": names, "with": names[:sent], "more": more}, region=full("to", A),
+                    asker=A, at=day(1), limit=limit, bytes=room, resume=resume)
+
+    filed = len(canonical(records["filed"]))
     write("parcels", "A mailbox that serves two identities. space gives the bytes that each has, counted as canonical bytes of parcels and as bytes of their files.", [
         f("in-and-out", put("one", "g1"), put("for-b", "g1"), look(A, A, "one"), look(B, B, "for-b"), done(A, "one"), look(A, A)),
+        f("ask-again-from-the-same-position", put("one", "g1"), put("two", "g2"),
+          page(1, size - 1, ["one"], 0, True), page(1, size, ["one"], 1, True), page(1, size, ["two"], 1, resume=True),
+          rules=(18, 19, 22, 46), note="The first parcel did not fit. Ask again from the beginning before using next."),
+        f("both-listed-only-one-enclosed", put("one", "g1"), put("two", "g2"),
+          page(2, 2 * size - 1, ["one", "two"], 1), page(2, 2 * size, [], 0, resume=True),
+          page(2, 2 * size, ["one", "two"], 2), rules=(18, 19, 22, 46),
+          note="more is false. Following next skips the second parcel. Asking again from the start gets both."),
+        f("position-survives-delivery", put("one", "g1"), put("for-b", "g1"), put("two", "g2"),
+          page(1, size, ["one"], 1, True), done(A, "one"), page(1, size, ["two"], 1, resume=True), look(B, B, "for-b"),
+          rules=(18, 19, 46), note="Removing the first parcel leaves the position of the second one unchanged."),
+        f("the-tile-is-not-in-the-page", put("filed", "g1"), bring(tile.hex()), page(1, filed, ["filed"], 1),
+          space=4 * (filed + len(tile)), rules=(22, 46), note="The tile counts against storage. Only the parcel is enclosed."),
         story("different-allowances", [46], [
             put("one", "g1", status=BUSY), put("for-b", "g1"), put("for-b", "g1", status="known"),
             look(A, A), look(B, B, "for-b"),
