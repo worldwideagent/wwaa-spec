@@ -508,7 +508,7 @@ class Memory:
         self.last, self.known_at = at, self.known_at or at
         if asked_at:
             self.known_at = max(self.known_at, asked_at, key=instant)
-            if self.lost_at and instant(asked_at) >= instant(self.lost_at):
+            if self.lost_at and instant(asked_at) > instant(self.lost_at):
                 self.lost_at = None
         if sequence is not None and int(sequence) > int(self.sequence or "-1"):
             self.sequence, self.keeps = sequence, tuple(keeps)
