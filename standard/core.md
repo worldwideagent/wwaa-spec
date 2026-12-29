@@ -373,7 +373,7 @@ In `name`, the account has 1 to 64 printable ASCII characters without a space an
 - Nothing else changes. Because of a return the party MUST NOT change, delay or refuse a receipt, an amount set aside, a result, a payment to somebody else or another balance. There is one exception: an amount that the same owner set aside to take out (TRD-050 in WWAP Trade) and that the party has not sent. The party SHOULD refuse that payment first, and then enter the return.
 - A receipt for a purchase from this balance does not carry `reversible-until/1` because of a payment into the balance, and what a payee received is not marked.
 
-The same return again changes nothing. Its `name` with other content is refused with `OPERATION_KEY_CONFLICT`, and a return of an unknown payment with `BINDING_MISMATCH`.
+Check the `name` of a return first. The same return again changes nothing. If the name was used for different content, refuse the return with `OPERATION_KEY_CONFLICT`. If the name is new and the payment unknown, refuse it with `BINDING_MISMATCH`.
 
 Before an owner pays in, software MUST show when the money becomes free, and that money whose rule names no end may never become free. It shows which part of the balance can still be taken back and until when, and never adds money that waits to the money that can be spent. In a book, LDG-053 to LDG-056 give the exact entries, and the state of the book decides whether a payment is final there.
 
