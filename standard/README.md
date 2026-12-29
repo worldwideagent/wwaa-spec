@@ -66,6 +66,24 @@ Expect 9 passes, including the cases where a verifier must say the signature is 
 
 For a comparison from the text alone, give the implementer the documents, schemas, registries and exported inputs. Keep the original vectors and reference separate until answers are recorded. Passing selected groups says nothing about untested rules or exchange with a second program.
 
+### Reporting a Core check
+
+For the groups below, return one object per case. If the check fails, return only `error` with the refusal code. For example, a reply that names another acceptance gives `{"error":"BINDING_MISMATCH"}`. If the check passes, use these fields.
+
+| Group under `core/` | Result |
+| --- | --- |
+| `forms`, `signers`, `requests`, `quotes` | `{"accepted":true}` |
+| `replies` | `{"accepted":true}` with the additions below |
+| `identities` | `identity` and `sequence` as strings, `key_ids` in sorted order and `threshold` as a number |
+| `manifests` | `identity` and `sequence` as strings |
+| `bodies` | `{"body":"success"}` or, for a well-formed error message, `body` set to `"error"` and `code` set to the known code or null |
+
+In `core/replies`, `accepted` says that the record passes the check. Even a provider's signed refusal can pass. Read `content` as hexadecimal when present.
+
+- With `beside`, add the boolean `counts` from [WIR-050](core.md). Even an empty array calls for this field. An answer can pass on its own and still give `{"accepted":true,"counts":false}` while the caller lacks a matching decision.
+- With `first`, add the boolean `late_charge` from WIR-034. Keep the field when its value is false.
+- Otherwise return just `{"accepted":true}`. Never add either field to an object with `error`.
+
 ## How the documents change
 
 - **Three kinds of version.** Each document, each record type and each profile has its own version. The version of an implementation is a fourth number and has no meaning here.
