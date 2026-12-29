@@ -377,6 +377,8 @@ done:  at least 8 fitting nodes answered with covers true,
        otherwise      the caller has as many verified records as it wants
 ```
 
+For a topic, count each listing slot once. First apply replacement and withdrawal across the answers (MSH-006 and MSH-007). Count the slot only if one listing remains in use and matches the topic and any filter. Another copy adds nothing. A later answer can lower the count. A name in `items` alone does not count. A record fetched by name (MSH-022) can also be a withdrawal.
+
 A path has arrived when a fitting node answered on it with `covers` true. Until a node answers, its address group is that of the first address in its `at` that the client can and may use, and its region the one that was named. Then the address that was reached and the region in the answer count. A node that does not answer counts as asked. When another answer names it at an address that was not tried, it is asked once more and counts twice. A contact is asked at its proven address first. An answer that fails a check never ends a lookup. What the asking node holds itself belongs to the result, but it is no answer: it ends no lookup and counts as no copy (MSH-035). For identity records the `sequence` takes the place of the revision.
 
 The region in the question has 512 bits, or fewer to hide which key is wanted. To a node whose region does not contain the key, a client sends at most 8 bits more than that region has.
