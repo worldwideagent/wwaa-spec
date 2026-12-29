@@ -88,6 +88,26 @@ In `core/replies`, `accepted` says that the record passes the check. Even a prov
 - With `first`, add the boolean `late_charge` from WIR-034. Keep the field when its value is false.
 - Otherwise return just `{"accepted":true}`. Never add either field to an object with `error`.
 
+### Reporting a purchase step
+
+In `core/operations` and `core/record-keepers`, return one object for each step, in order. These objects are for the scorer only. On error return only `error` with the code. A signed refusal gives a state, for example `{"state":"refused"}` at the provider.
+
+| Step | Fields to report |
+| --- | --- |
+| `accept`, `store`, `finish`, `charge_refused`, `give_back`, or a provider's `lookup` or `close` | `state` of the operation at this time, including the effect of any delivery deadline (WIR-034) |
+| `refund` | `returns` as a decimal string. If 3 has already been returned and `amount` is `"5"`, report `{"returns":"2"}` |
+| `show_receipt` | `receipt`, the digest of the receipt in the reply, or null |
+| `sign_again` | `digest` of the original record as a string |
+| `open_operations` | Only `identity_sequence`, `revocations`, `operations`, `other`, `balances` and `more` from the list (WIR-055). Include empty arrays and false. |
+| `copy` | `copies` as a number, including the first copy |
+| `back_up`, `restore`, `rebuild`, `announce`, `crash`, `lose_note`, `start`, or `pause` without an acceptance | `operations` as a number, how many the responding copy holds |
+
+For a separate record keeper's `reserve`, `charge`, `lookup`, `close` or `pause` naming an acceptance, report the following together.
+
+- Give `state` as a string. Copy `charged` and `still_chargeable` from the current receipt as money objects. Give `payees` as an array of decimal strings, one amount per payee in quote order, including zeros. For example, two payees and an unused hold give `["0","0"]`.
+- If nothing was ever set aside there is no receipt. Both money fields are null and `payees` is empty. A charge of zero is different. It leaves the state `accepted` and the receipt shows zero in both money fields.
+- Include `charge_until` only while a pause has extended a hold that is still open. Use the instant from `charge-until/1` (WIR-057).
+
 ## How the documents change
 
 - **Three kinds of version.** Each document, each record type and each profile has its own version. The version of an implementation is a fourth number and has no meaning here.
