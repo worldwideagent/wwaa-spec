@@ -1324,14 +1324,19 @@ def check_list(question, reply, revocations=(), sequence="0"):
     for name, wanted in (("issuer", question["audience"]), ("caller", question["caller"]), ("nonce", question["nonce"])):
         if reply[name] != wanted:
             raise Refused("BINDING_MISMATCH", name)
-    if any(reply["issuer"] not in (item["provider"], item["record_keeper"]) for item in reply["operations"]):
-        raise Refused("BINDING_MISMATCH", "an operation of others")
+    for item in reply["operations"]:
+        if reply["issuer"] not in (item["provider"], item["record_keeper"]):
+            raise Refused("BINDING_MISMATCH", "the issuer is not a party to the operation")
+        if item["order_digest"] is None and reply["caller"] not in (item["caller"], item["provider"]):
+            raise Refused("BINDING_MISMATCH", "the operation does not concern the requester")
     digests = [item["acceptance_digest"] for item in reply["operations"]] + [item["digest"] for item in reply["other"]]
-    if any(item <= (question["after"] or "") for item in digests):
+    if (reply["more"] and not digests) or any(item <= (question["after"] or "") for item in digests):
         raise Refused("BINDING_MISMATCH", "not after the last digest")
+    listed = set(reply["revocations"])
     applied = int(reply["identity_sequence"]) >= int(sequence) and all(
-        digest(item) in reply["revocations"] and instant(item["effective_at"]) <= instant(reply["recorded_at"]) for item in revocations)
-    return {"change_applied": applied, "ask_after": max(digests, default=question["after"]) if reply["more"] else None}
+        instant(item["effective_at"]) <= instant(reply["recorded_at"]) and
+        any(digest(item, algorithm) in listed for algorithm in ALGORITHMS) for item in revocations)
+    return {"change_applied": applied, "ask_after": max(digests) if reply["more"] else None}
 
 
 def set_aside(quote, acceptance, records):

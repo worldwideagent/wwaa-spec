@@ -882,6 +882,16 @@ def exchange():
         "open-list-other-nonce": reply_list(nonce=ident("open")), "open-list-by-source": reply_list(signer="source-root", issuer=author), "open-list-to-source": reply_list(caller=author),
         "open-list-cut": reply_list(operations=[row(low)], other=others[:1], more=True), "open-list-cut-after-other": reply_list(operations=[row(low)], other=others, more=True),
         "open-list-rest": reply_list("2026-12-22T10:04:00Z", operations=[row(high)], other=others[1:]),
+        "open-list-empty": reply_list(operations=[]),
+        "open-list-empty-cut": reply_list(operations=[], more=True),
+        "open-list-empty-end": reply_list("2026-12-22T10:04:00Z", operations=[]),
+        "open-list-empty-middle": reply_list("2026-12-22T10:04:00Z", operations=[], more=True),
+        "open-list-other-alone": reply_list("2026-12-22T10:04:00Z", operations=[], other=others[1:], more=True),
+        "bank-list-for-provider": reply_list(signer="keeper-root", issuer=bank, caller=them, operations=[row(apart, keeper=bank)]),
+        "bank-list-for-stranger": reply_list(signer="keeper-root", issuer=bank, caller=author, operations=[row(apart, keeper=bank)]),
+        "bank-list-for-payee": reply_list(signer="keeper-root", issuer=bank, caller=author, operations=[row(ordered, by=None, order=order, keeper=bank)]),
+        "open-list-both-changes": reply_list(identity_sequence="1", revocations=[core.digest(stop_before)]),
+        "open-list-revocation-second-name": reply_list(revocations=[core.digest(stop_before, SECOND)]),
         "open-list-old-operation": reply_list("2026-12-22T10:04:00Z", operations=[row(low), row(high)], other=others[1:]), "open-list-old-debt": reply_list("2026-12-22T10:04:00Z", operations=[row(high)], other=others),
         "lookup-10:02:30": look("2026-12-22T10:02:30Z"), "lookup-of-mine-by-source": look("2026-12-22T10:02:30Z", signer="source-root", caller=author), "lookup-with-the-late-copy": look("2027-03-22T10:02:01Z", nonce=ident("late copy")),
         "quote-new": new_quote, "quote-new-free": new_free, "acceptance-new": accept_later(new_quote, "operation 3"), "acceptance-new-free": accept_later(new_free, "operation 4", "caller-free", max_total=money(0)),
@@ -1084,11 +1094,15 @@ def exchange():
         r("first-receipt-with-previous", ["WIR-036"], bad, "receipt-1-with-previous", "receipt"), r("second-receipt-without-previous", ["WIR-036"], bad, "receipt-2-without-previous", "receipt"),
     ], records)
 
-    has = lambda name, expect, record, question="open-10:02", revocations=(), sequence="0": case(name, ["WIR-055"], expect, question=question, list=record, revocations=list(revocations), identity_sequence=sequence)
+    def has(name, expect, record, question="open-10:02", revocations=(), sequence="0", **options):
+        rules = ["WIR-013", "WIR-055"] if "algorithms" in options else ["WIR-055"]
+        return case(name, rules, expect, question=question, list=record, revocations=list(revocations), identity_sequence=sequence, **options)
     learned = lambda applied=True, ask_after=None: {"change_applied": applied, "ask_after": ask_after}
     after = {"question": "open-after-first"}
+    both_changes = {"sequence": "1", "revocations": ["revocation-at-10:01"]}
     write("lists", "A caller compares a list of open operations with its question. revocations and identity_sequence are the last change of its own keys. change_applied says whether the issuer of the list already applies it. "
-          "Before that the caller buys no replacement. ask_after is the digest for the next question when the list was cut. The signatures were checked before this step.", [
+          "Before that the caller buys no replacement. ask_after is the last digest when the page was cut, otherwise null. "
+          "algorithms lists the supported digest algorithms when there is more than shake256-512. The signatures were checked before this step.", [
         has("list", learned(), "open-list"), has("revocation-not-applied", learned(False), "open-list", revocations=["revocation"]), has("revocation-applied", learned(), "open-list-revoked-at-10:01", revocations=["revocation-at-10:01"]),
         has("revocation-from-the-instant-of-the-list", learned(), "open-list-revoked-at-10:02", revocations=["revocation-at-10:02"]), has("revocation-still-to-come", learned(False), "open-list-revoked", revocations=["revocation"]),
         has("unrelated-revocation-still-to-come", learned(), "open-list-two-revocations", revocations=["revocation-at-10:01"]), has("one-of-two-revocations-still-to-come", learned(False), "open-list-two-revocations", revocations=["revocation-at-10:01", "revocation"]),
@@ -1097,6 +1111,18 @@ def exchange():
         has("answer-to-another-question", bad, "open-list-other-nonce"), has("list-by-someone-else", bad, "open-list-by-source"), has("list-for-someone-else", bad, "open-list-to-source"),
         has("list-was-cut", learned(ask_after=core.digest(low)), "open-list-cut"), has("list-was-cut-after-a-debt", learned(ask_after=others[1]["digest"]), "open-list-cut-after-other"),
         has("the-rest-of-the-list", learned(), "open-list-rest", **after), has("operation-that-is-not-after", bad, "open-list-old-operation", **after), has("allowance-that-is-not-after", bad, "open-list-old-debt", **after),
+        has("nothing-open", learned(), "open-list-empty"),
+        has("no-first-digest", bad, "open-list-empty-cut"),
+        has("nothing-after-the-last-digest", learned(), "open-list-empty-end", **after),
+        has("no-next-digest", bad, "open-list-empty-middle", **after),
+        has("only-a-debt-on-the-next-page", learned(ask_after=others[1]["digest"]), "open-list-other-alone", **after),
+        has("asked-by-the-provider", learned(), "bank-list-for-provider", "bank-open-by-provider"),
+        has("asked-by-a-stranger", bad, "bank-list-for-stranger", "bank-open-by-source"),
+        has("asked-by-a-payee-of-the-order", learned(), "bank-list-for-payee", "bank-open-by-source"),
+        has("waiting-for-new-keys", learned(False), "open-list-revoked-at-10:01", **both_changes),
+        has("waiting-for-a-revocation", learned(False), "open-list-new-keys", **both_changes),
+        has("both-changes-applied", learned(), "open-list-both-changes", **both_changes),
+        has("revocation-by-its-other-name", learned(), "open-list-revocation-second-name", revocations=["revocation-at-10:01"], **BOTH),
     ], records)
 
     step = lambda op, expect, at, **more: {"do": op, **more, "at": at, "expect": expect}
