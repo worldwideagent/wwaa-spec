@@ -434,9 +434,9 @@ A node waits for its whole region at the first start. A new wait for the whole r
 - when copying stops for lack of room, or
 - more than 24 hours after the last answer from any contact.
 
-When the region grows, only the new part begins to wait. Through a region change or an ordinary restart, each part that stays keeps its state, start time and copy progress. A complete part stays complete until a new wait starts for it.
+When the region grows, each added neighbour region of the old one (MSH-032) begins its own wait. Through a region change or an ordinary restart, each part that stays keeps its state, start time and copy progress. A complete part stays complete until a new wait starts for it.
 
-On each answer, apply any silence first. Count the answer and any copy it offers. Then end a wait if both tests pass
+On each answer, apply any silence first. Count the answer and any copy it offers. An offer or a copy counts only for parts it covers in full. A smaller copy does not divide a part. Then end a wait if both tests pass
 
 - During this wait the node has had room and a live contact for 24 continuous hours. A gap of at least 30 minutes between answers restarts that count.
 - During this wait no live contact has answered `covers` true for the part, or the node has finished one such copy, with `more` false for every group, including notices.
