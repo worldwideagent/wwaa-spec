@@ -1766,6 +1766,16 @@ def parcels():
     f = lambda what, *steps, space=8 * size, rules=(46,), note=None: story(what, rules, list(steps), note, space={A: space, B: space})
     write("parcels", "A mailbox that serves two identities. space gives the bytes that each has, counted as canonical bytes of parcels and as bytes of their files.", [
         f("in-and-out", put("one", "g1"), put("for-b", "g1"), look(A, A, "one"), look(B, B, "for-b"), done(A, "one"), look(A, A)),
+        story("different-allowances", [46], [
+            put("one", "g1", status=BUSY), put("for-b", "g1"), put("for-b", "g1", status="known"),
+            look(A, A), look(B, B, "for-b"),
+        ], "The smaller parcel does not fit. The larger fills its own quarter exactly.",
+            space={A: 4 * size - 1, B: 4 * len(canonical(records["for-b"]))}),
+        story("the-tile-counts-for-its-recipient", [46], [
+            put("filed", "g1"), put("for-b", "g1", status=BUSY), bring(tile.hex()), bring(parts[0], BUSY),
+            fetch(root), look(A, A, "filed"), look(B, B),
+        ], "Only the first recipient has room. The tile uses the last bytes of the group's quarter.",
+            space={A: 4 * (len(canonical(records["filed"])) + len(tile)), B: 4 * len(canonical(records["for-b"])) - 1}),
         f("only-the-recipient-asks", put("one", "g1"), look(A, B, refuse=NOT_YOU), look(A, None, refuse=NOT_YOU)),
         f("no-other-question-shows-it", put("one", "g1"), step("ask-mailbox", {"items": []}, region="/0", asker=A, at=day(1)), step("ask-mailbox", {"items": []}, region="/0", asker=None, at=day(1))),
         f("the-same-parcel-again", put("one", "g1"), put("one", "g2", status="known"), done(A, "one"), put("one", "g1", status="known"), look(A, A)), f("a-file-beside-a-parcel", bring(parts[0], UNWANTED), put("filed", "g1"), bring(tile.hex()), bring(parts[0]), bring(parts[0], "known"), bring(parts[1]), fetch(pieces[0]), step("get-by-name", refused("NOT_HELD"), parcel="filed"), put("one", "g1", status=BUSY), put("one", "g2"),
