@@ -1012,10 +1012,15 @@ class Provider(Books):
         """WIR-053: nothing new for this operation before the parties have shown what they hold."""
         return "behind" in found and self._incomplete(at)
 
+    def _check(self, found, record, kind):
+        if record is not None:
+            check_reply(self.quotes[found["quote"]], found["acceptance"], check_record(record, kind))
+
     def _new(self, found, at, newest=None):
         """WIR-053: whether the provider may decide something new about this operation. newest is what another record keeper shows when it is asked."""
         if self._waits(found, at) or newest is None and "before" in found and self._price(found)[1]:
             raise Refused("BUSY", "more can have happened than these books show")
+        self._check(found, newest, "wwap.receipt")
 
     def announce(self, record, at):
         """WIR-053: the provider publishes a manifest with records-lost/1."""
@@ -1094,6 +1099,7 @@ class Provider(Books):
         if state not in {"accepted": ("ready", "failed", "unknown"), "unknown": ("ready", "failed")}.get(found["state"], ()):
             raise Refused("BINDING_MISMATCH", "state change")
         self._new(found, at, newest)
+        self._check(found, answer, "wwap.answer")
         issued = self._issued(self.quotes[found["quote"]], found["acceptance"], stored, state) if stored else {}
         self._end(found, state, at, answer)
         self._signs(found, receipt)
@@ -1115,7 +1121,9 @@ class Provider(Books):
     def charge_refused(self, operation_key, at, newest=None, refusal=None):
         """WIR-034: another record keeper has refused the charge with NOT_AUTHORIZED, which alone changes nothing. newest is its newest receipt, and refusal its signed operation in state refused, when the provider holds them."""
         found = self._by_key(operation_key, at)
-        if refusal and (refusal["issuer"], refusal["state"], refusal["acceptance_digest"]) != (self.quotes[found["quote"]]["record_keeper"], "refused", found["acceptance_digest"]):
+        self._check(found, newest, "wwap.receipt")
+        self._check(found, refusal, "wwap.operation")
+        if refusal and (refusal["issuer"] != self.quotes[found["quote"]]["record_keeper"] or refusal["state"] != "refused"):
             raise Refused("BINDING_MISMATCH", "not the refusal of the record keeper")
         if refusal and found["state"] in ("accepted", "unknown") and not (newest and int(newest["charged"]["amount"])):
             self._end(found, "failed", at)
