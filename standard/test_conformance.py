@@ -16,6 +16,11 @@ def run(*args, data=""):
 
 
 class Conformance(unittest.TestCase):
+    def test_vector_index(self):
+        result = subprocess.run([sys.executable, "-I", "-B", HERE / "tools" / "make_index.py", "--check"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_example(self):
         group = "core/conversions"
         inputs = run("export", group)
