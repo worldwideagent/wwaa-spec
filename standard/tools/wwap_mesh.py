@@ -792,7 +792,8 @@ class Store:
             if (wanted is not None and x["position"] > start and any(inside(k, wanted) for k in x["keys"]) and record["type"] in (question["types"] or [record["type"]])
                     and (rule is None or record["type"] == "wwap.listing" and matches(rule, record))):
                 found.append((name, x))
-        shown, room, sent, signers = found[:question["limit"]], question["bytes"], [], set()
+        shown, room, sent = found[:question["limit"]], question["bytes"], []
+        signers = {self.id} if question["sign"] and self.id else set()
         for name, x in shown:
             who = x["record"].get("issuer")
             room -= len(canonical(x["record"])) + (0 if who in signers else self.evidence.get(who, 0))
@@ -878,7 +879,13 @@ def check_found(question, body, holder, at):
     listings = question["types"] == ["wwap.listing"]  # a directory covers them everywhere, MSH-041
     need(not found["covers"] or listings or found["region"] is not None and inside(wanted, found["region"]), "BINDING_MISMATCH", "covers")
     need(found["next"].split(".")[2] == question_part(question), "BINDING_MISMATCH", "next")
-    need(len(body["with"]) <= len(found["items"]) and sum(len(canonical(r)) for r in body["with"]) <= question["bytes"], "BINDING_MISMATCH", "more records than asked for")
+    need(len(body["with"]) <= len(found["items"]), "BINDING_MISMATCH", "more records than listed")
+    size = sum(len(canonical(r)) for r in body["with"])
+    for records in body["evidence"].values():
+        for record in records:
+            if not question["sign"] or (record.get("identity") or digest(record)) != holder:
+                size += len(canonical(record))
+    need(size <= question["bytes"], "BINDING_MISMATCH", "more bytes than asked for")
     for item, record in zip(found["items"], body["with"]):
         check_form(record, item["type"])
         need((item["name"], item["size"]) == (digest(record), str(len(canonical(record)))), "BINDING_MISMATCH", "another record")
