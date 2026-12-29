@@ -17,6 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "tools"))
+import make_index  # noqa: E402
 import wwap_core as core  # noqa: E402
 
 MODULES = {folder: importlib.import_module("check_" + folder) for folder in sorted(os.listdir(os.path.join(HERE, "vectors"))) if os.path.isdir(os.path.join(HERE, "vectors", folder))}
@@ -71,5 +72,7 @@ if __name__ == "__main__":
     unknown = [w for w in chosen if not any(fits(w, d, n) for d, n in groups)]
     if unknown:
         sys.exit("no such group: " + ", ".join(unknown))
+    if not chosen:
+        make_index.check()
     failed = sum(run(d, n) for d, n in groups if not chosen or any(fits(w, d, n) for w in chosen))
     sys.exit(1 if failed + sum(untested(d) for d in DOCUMENTS if not chosen or d in chosen) else 0)

@@ -37,6 +37,8 @@ The files that a program can read are here.
 
 Run the reference with `python3 standard/check.py`. It reports unsupported cases separately and exits with an error for a mismatch. All commands here run from the repository root with Python 3.9 or later and its standard library.
 
+The full run first checks [the vector index](vectors/index.json). To check just the index without writing files, run `python3 standard/tools/make_index.py --check`. After editing vectors, regenerate the index with `python3 standard/tools/make_index.py` before updating `SHA256SUMS` with `python3 standard/tools/checksums.py`.
+
 ## Test your own implementation
 
 Start with the nine exact amount conversions in [WIR-042](core.md). The [example adapter](examples/conversions.py) reads JSON on standard input and writes JSON on standard output. It needs no SDK or reference code. Replace the middle command with a program in any language.
