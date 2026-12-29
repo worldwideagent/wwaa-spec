@@ -1016,15 +1016,16 @@ class Provider(Books):
         if record is not None:
             check_reply(self.quotes[found["quote"]], found["acceptance"], check_record(record, kind))
 
-    def _new(self, found, at, newest=None, answer=None):
+    def _new(self, found, at, newest=None, answer=None, *, ready=False):
         """WIR-053: whether the provider may decide something new about this operation. newest is what another record keeper shows when it is asked."""
         if self._waits(found, at) or newest is None and "before" in found and self._price(found)[1]:
             raise Refused("BUSY", "more can have happened than these books show")
         self._check(found, answer, "wwap.answer")
         if newest is not None:
             receipt = check_record(newest, "wwap.receipt")
+            # A release and an accepted zero charge have the same amounts (WIR-034, 041).
             check_reply(self.quotes[found["quote"]], found["acceptance"], receipt,
-                        answer=answer if int(receipt["charged"]["amount"]) else None)
+                        answer=answer if ready or int(receipt["charged"]["amount"]) else None)
 
     def announce(self, record, at):
         """WIR-053: the provider publishes a manifest with records-lost/1."""
@@ -1106,7 +1107,7 @@ class Provider(Books):
             raise Refused("BINDING_MISMATCH", "state change")
         if state == "ready" and answer is None:
             answer = found.get("stored_answer")
-        self._new(found, at, newest, answer)
+        self._new(found, at, newest, answer, ready=state == "ready")
         issued = self._issued(self.quotes[found["quote"]], found["acceptance"], stored, state) if stored else {}
         self._end(found, state, at, answer)
         self._signs(found, receipt)

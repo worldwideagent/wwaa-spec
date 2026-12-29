@@ -713,7 +713,7 @@ def exchange():
 
     answer = answer_to()
     asks_for = lambda *amounts, taken=apart: answer_to(taken, extensions={"charge/1": [str(x) for x in amounts]}, critical_extensions=["charge/1"])
-    lower = asks_for(1700000, 0)
+    lower, zero = asks_for(1700000, 0), asks_for(0, 0)
 
     def receipt(revision, charged, returned, still, previous=None, signer="provider-desk", issuer=them, status="booked", taken=acceptance, **changes):
         paid = [dict(p, amount=str(charged * int(p["amount"]) // 2000000)) for p in offer["terms"]["payees"]]
@@ -814,7 +814,7 @@ def exchange():
         "acceptance-kept-apart-2": accept(quote_digest=core.digest(kept_apart), max_total=money(2100000), operation_key=second_key), "answer": answer,
         "quote-kept-apart-gift": with_gift, "acceptance-kept-apart-gift": accept(quote_digest=core.digest(with_gift)), "table": order, "quote-table": for_order, "acceptance-table": ordered,
         "table-2": sign(dict(order, order_id=ident("order 2")), "provider-desk"), "table-elsewhere": order_elsewhere, "quote-table-elsewhere": for_order_elsewhere, "acceptance-table-elsewhere": accept(operation_key=second_key, quote_digest=core.digest(for_order_elsewhere)),
-        "answer-kept-apart": answer_to(apart), "answer-kept-apart-lower": lower, "answer-kept-apart-nothing": asks_for(0, 0), "answer-kept-apart-above": asks_for(1700001, 0), "answer-kept-apart-short": asks_for(1700000),
+        "answer-kept-apart": answer_to(apart), "answer-kept-apart-lower": lower, "answer-kept-apart-nothing": zero, "answer-kept-apart-above": asks_for(1700001, 0), "answer-kept-apart-short": asks_for(1700000),
         "bank-lookup": ask_bank("2026-12-22T10:02:00Z"), "bank-lookup-by-provider": ask_bank("2026-12-22T10:02:00Z", "provider-root", caller=them), "bank-lookup-at-the-end": ask_bank("2026-12-22T10:15:20Z"),
         **{"bank-lookup-by-provider-" + time: ask_bank("2026-12-22T" + time + "Z", "provider-root", caller=them) for time in ("10:15:19", "10:15:20", "11:25:19", "11:25:20")}, "bank-lookup-by-source": ask_bank("2026-12-22T10:02:00Z", "source-root", caller=author),
         "bank-lookup-of-table-by-source": ask_table("source-root", author, ordered), "bank-lookup-of-table-by-arbiter": ask_table(["pair-1", "pair-2"], core.digest(pair), ordered),
@@ -839,6 +839,8 @@ def exchange():
         "receipt-by-keeper-after-a-pause": bank_receipt(2, 0, 0, 2000000, set_apart, extensions={"charge-until/1": "2026-12-22T11:25:20Z"}, recorded_at="2026-12-22T10:21:01Z"),
         "receipt-same-reservation": bank_receipt(1, 0, 0, 2000000, receipt_id=ident("other receipt")),
         "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": shared((0, 1700000), (1, 0)),
+        "receipt-accepted-zero": bank_receipt(2, 0, 0, 0, set_apart, answer_digest=core.digest(zero)),
+        "receipt-released": bank_receipt(2, 0, 0, 0, set_apart, recorded_at="2026-12-22T10:15:20Z"),
         "receipt-for-another-answer": sign(dict(shared((0, 1700000), (1, 0)), answer_digest=core.digest(answer_to(apart))), "keeper-root"),
         "receipt-split-second-name": shared((0, 700000), (0, 1000000), algorithm=SECOND),
         "receipt-one-unit-moved": shared((0, 1699999), (1, 1)),
@@ -1172,6 +1174,18 @@ def exchange():
         confirm_charge("keeper-charge-second-name", "receipt-one-unit-moved-second-name", "receipt-split-second-name", **BOTH),
         confirm_charge("stored-before-waiting", "receipt-for-another-answer", "receipt-by-keeper-lower", wait=True),
         confirm_charge("stored-before-waiting-second-name", "receipt-one-unit-moved-second-name", "receipt-split-second-name", wait=True, **BOTH),
+        run("accepted-zero-charge", ["WIR-034", "WIR-036", "WIR-041"],
+            take("acceptance-kept-apart", is_("accepted")),
+            store("10:01:00", is_("accepted"), answer="answer-kept-apart-nothing", **apart_too),
+            finish("unknown", at=day("10:01:01"), **apart_too),
+            finish("ready", at=day("10:15:21"), newest="receipt-accepted-zero", **apart_too), **elsewhere),
+        run("release-before-refusal", ["WIR-013", "WIR-034", "WIR-041", "WIR-054"],
+            take("acceptance-kept-apart", is_("accepted")),
+            store("10:01:00", is_("accepted"), answer="answer-kept-apart-nothing", **apart_too),
+            finish("unknown", at=day("10:01:01"), **apart_too),
+            refused_there("unknown", "10:15:21", newest="receipt-released"),
+            finish("ready", bad, day("10:15:22"), newest="receipt-released", **apart_too),
+            refused_there("failed", "10:15:23", newest="receipt-released", refusal="keeper-refusal-second-name"), **elsewhere, **BOTH),
         run("same-acceptance-twice", ["WIR-033"], done, done), run("repeat-after-expiry", ["WIR-033"], done, take("acceptance", is_("accepted"), "2026-12-22T10:05:20Z")),
         run("same-key-other-bytes", ["WIR-033"], done, take("acceptance-changed", conflict)),
         run("last-second", ["WIR-009"], take("acceptance", is_("accepted"), "2026-12-22T10:05:19Z")), run("first-delivery-too-late", ["WIR-009", "WIR-033"], take("acceptance", stale, "2026-12-22T10:05:20Z")),
@@ -1333,6 +1347,8 @@ def exchange():
         apart("answer-with-an-unknown-critical-extension", ["WIR-005", "WIR-027"], reserve, less(refused("UNSUPPORTED_CRITICAL"), "gift"), charge),
         apart("answer-asks-for-less", ["WIR-041"], reserve, less(view("accepted", 1700000, payees=["1700000", "0"]), "lower"), less(view("accepted", 1700000, payees=["1700000", "0"]), "lower", late)),
         apart("answer-asks-for-nothing", ["WIR-041"], reserve, less(view("accepted"), "nothing"), less(view("accepted"), "nothing", late)),
+        apart("zero-charge-stays-accepted-on-close", ["WIR-041", "WIR-054"], reserve, less(view("accepted"), "nothing"),
+              looks("bank-lookup-by-provider-10:15:20", view("accepted"), late), for_("close", view("accepted"), late)),
         apart("answer-asks-too-much-for-one-payee", ["WIR-041"], reserve, less(bad, "above"), charge), apart("answer-leaves-out-a-payee", ["WIR-041"], reserve, less(bad, "short"), charge),
         apart("close-first", ["WIR-033", "WIR-054"], for_("close", barred), for_("reserve", barred), for_("reserve", no, to="acceptance-kept-apart-changed"), for_("charge", no)), apart("close-while-reserved", ["WIR-054"], reserve, for_("close", set_aside), charge),
         apart("close-with-other-digest", ["WIR-038", "WIR-054"], reserve, for_("close", conflict, to="acceptance-kept-apart-changed", provider_agrees=True), charge),
