@@ -860,6 +860,10 @@ def finds():
     f("filter", find(types=["wwap.listing"], extensions={"filter/1": {"max_price": {**listing()["price"], "amount": "100"}}}, critical_extensions=["filter/1"]), ["cheap"], rules=(40,))
     f("filter-asks-only-for-listings", find("/0", extensions={"filter/1": {"availability": ["open"]}}, critical_extensions=["filter/1"]), ["pumps", "valves", "warm", "cheap", "free-text"], rules=(40,))
     cases.append(case("another-mesh", [18], UNWANTED, node=wide, received=["pumps"], question=find(mesh="factory-7"), at=day(1)))
+    directed = find(issuer=B, audience=NODE, **SIGNED)
+    f("signed-question-at-its-audience", directed, ["pumps"], setup={**wide, "id": NODE}, received=["pumps"])
+    cases.append(case("signed-question-at-another-node", [18], WRONG, node={**wide, "id": OTHER}, received=["pumps"],
+                      question=directed, at=day(1)))
     cases.append(case("every-page", [19], {"pages": [[digest(records[n]) for n in page] for page in (["pumps", "valves"], ["cheap", "free-text"])]}, "Each further question has next of the answer before it in after, until more is false",
                       pages=True, node=wide, received=everything, question=find(limit=2), at=day(1)))
     cases.append(case("last-page-is-smaller", [19], {"pages": [[digest(records[n]) for n in page] for page in (["pumps", "valves", "cheap"], ["free-text"])]}, pages=True, node=wide, received=everything, question=find(limit=3), at=day(1)))
@@ -872,7 +876,7 @@ def finds():
     resumed("other-nonce-and-limit-are-the-same-question", f"o1.17.{part(q)}", 17, find(nonce="another", limit=5, bytes=0))
     cases += [case(f"last-part-{i}", [19], {"last_part": part(question)}, part=True, question=question) for i, question in enumerate((q, {**q, "region": None}, find(types=["wwap.node"]), find(mesh="factory-7"),
               find(types=["wwap.listing"], extensions={"filter/1": {"kinds": ["answer"]}}, critical_extensions=["filter/1"])))]
-    write("finds", "Questions to a node with this region. received names the records in the order in which it got them. evidence gives the canonical bytes of the evidence of a signer. In next only the last part is compared. order is the name of the present order of a node, and from the position at which it goes on, 0 for the beginning.", cases, records)
+    write("finds", "Questions to a node with this region. For a signed question the signature counts as checked and node.id names the answering node. received names the records in the order in which it got them. evidence gives the canonical bytes of the evidence of a signer. In next only the last part is compared. order is the name of the present order of a node, and from the position at which it goes on, 0 for the beginning.", cases, records)
 
 
 def founds():
