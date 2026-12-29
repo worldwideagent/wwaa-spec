@@ -409,6 +409,8 @@ When several acceptances use the same operation key, provider and `record_keeper
 
 Use the highest `revision` on each line of receipts. Two different receipts of one revision start two lines. Follow `previous` to tell them apart. A correction naming a different predecessor from the one held for the preceding revision also shows a second line, even if its beginning is missing.
 
+Read the revisions in order. Compare all receipts of one revision with the same earlier lines. If there are earlier receipts but the preceding revision is missing, compare the `receipt_id` and amounts with the latest receipt on each line (WIR-036). If only one line fits, continue it. If several fit, keep them all and count the correction on its own. If none fits, refuse the correction.
+
 A refusal by the `record_keeper` frees everything if no receipt shows a charge. With more than one line, or a charge beside a refusal, the caller MUST keep the conflicting records, tell its user and use the line that frees least. If several free the same least amount, use the one that shows most spent.
 
 **WIR-054.** If the provider disappears, refuses, or passes the delivery time, and another party is the `record_keeper`, the caller sends the same `wwap.close` record to the `record_keeper`. Its `audience` remains the provider, and the `record_keeper` MUST accept it in that form. In `with` the caller sends the quote and the acceptance when it still has them, and an operation of the provider in state `failed` or `refused` when it holds one. The `record_keeper` needs neither quote nor acceptance to bar a key and has both for every amount that it set aside, so it MUST NOT refuse a close because they are missing.

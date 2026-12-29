@@ -725,6 +725,8 @@ def exchange():
     paid = receipt(1, 2000000, 0, 0)
     returned = receipt(2, 2000000, 500000, 0, paid, status="settled")
     nothing = receipt(1, 0, 0, 0)
+    opened = receipt(1, 0, 0, 2000000)
+    part_charge = receipt(2, 500000, 0, 0, opened)
     bank_receipt = lambda *given, **more: receipt(*given, signer="keeper-root", issuer=bank, taken=apart, rail="clearing", **more)
     set_apart = bank_receipt(1, 0, 0, 2000000)
     bank_paid = bank_receipt(2, 2000000, 0, 0, set_apart)
@@ -882,11 +884,14 @@ def exchange():
         "operation-accepted-kept-apart": operation("accepted", 1, taken=apart), "lookup-kept-apart": look("2026-12-22T10:02:30Z", acceptance_digest=core.digest(apart)),
         "receipt-by-keeper-paid": bank_paid, "receipt-by-keeper-refunded": bank_receipt(3, 2000000, 500000, 0, bank_paid, status="settled"),
         "refused-by-provider": operation("refused", 1, taken=apart), "refused-by-keeper": operation("refused", 1, taken=apart, signer="keeper-root", issuer=bank),
-        "receipt-nothing": nothing, "receipt-open": receipt(1, 0, 0, 2000000), "receipt-half": receipt(1, 1000000, 200000, 1000000), "receipt-generous": receipt(1, 2000000, 0, 0, taken=generous),
+        "receipt-nothing": nothing, "receipt-open": opened, "receipt-half": receipt(1, 1000000, 200000, 1000000), "receipt-generous": receipt(1, 2000000, 0, 0, taken=generous),
         "receipt-too-much": receipt(1, 2000000, 0, 1), "receipt-returned-too-much": receipt(1, 1000000, 1000001, 0), "receipt-stranger": receipt(1, 0, 0, 0, signer="source-root", issuer=author),
         "receipt-payees": receipt(1, 2000000, 0, 0, payees=[dict(offer["terms"]["payees"][0], amount="2000000"), dict(offer["terms"]["payees"][1], amount="1")]),
         "receipt-other-asset": sign(dict(paid, returned=money(0, asset="fiat:USD")), "provider-desk"), "receipt-other-rail": receipt(1, 2000000, 0, 0, rail="clearing"),
         "receipt-1-with-previous": receipt(1, 2000000, 0, 0, paid), "receipt-2-without-previous": receipt(2, 2000000, 500000, 0),
+        "receipt-2-small": part_charge,
+        "receipt-3-small-return": receipt(3, 500000, 500000, 0, part_charge, status="reversed"),
+        "receipt-3-return": receipt(3, 2000000, 2000000, 0, returned, status="reversed"),
         "receipt-2-falls": receipt(2, 0, 0, 0, paid), "receipt-2-rises": receipt(2, 1000000, 0, 0, nothing), "receipt-2-of-another": receipt(2, 2000000, 500000, 0, returned),
     }
     settle()
@@ -1353,6 +1358,13 @@ def exchange():
         hold("previous-names-the-same-revision-seen-later", amounts(1500000, 0, 500000, mismatch), "receipt-2-of-another", "receipt-2", "receipt"),
         hold("refusal-with-a-hold-and-a-charge", amounts(0, 2000000, 0), "receipt-open", "receipt-half", "operation-refused"),
         hold("refusal-cannot-clear-a-competing-hold", amounts(0, 2000000, 0), "operation-refused", "receipt", "receipt-open", "receipt-2"),
+        hold("one-line-with-a-gap", amounts(0, 0, 2000000), "receipt", "receipt-3-return"),
+        hold("only-one-line-fits-after-a-gap", amounts(0, 0, 2000000), "receipt-nothing", "receipt", "receipt-3-return"),
+        hold("no-line-fits-after-a-gap", amounts(2000000, 0, 0, mismatch), "receipt-half", "receipt", "receipt-3-small-return"),
+        hold("a-return-that-could-follow-either-line", amounts(0, 2000000, 0), "receipt-open", "receipt-half", "receipt-3-return"),
+        hold("two-returns-after-a-gap", amounts(800000, 1000000, 200000), "receipt-open", "receipt-half", "receipt-3-return", "receipt-3-small-return"),
+        hold("two-returns-before-the-older-receipts", amounts(800000, 1000000, 200000), "receipt-3-small-return", "receipt-3-return", "receipt-half", "receipt-open"),
+        hold("the-missing-revisions-arrive", amounts(0, 0, 2000000), "receipt", "receipt-open", "receipt-3-return", "receipt-3-small-return", "receipt-2", "receipt-2-small"),
         hold("provider-refuses-but-does-not-keep-the-record", amounts(0, 2100000, 0), "refused-by-provider", **separate), hold("record-keeper-refuses", amounts(0, 0, 2100000), "refused-by-keeper", **separate),
         hold("record-keeper-refuses-after-it-set-the-price-aside", amounts(0, 0, 2100000), "receipt-by-keeper", "refused-by-keeper", **separate), hold("record-keeper-set-the-price-aside", amounts(0, 2000000, 100000), "receipt-by-keeper", **separate),
         hold("record-keeper-states-a-new-delivery-time", amounts(0, 2000000, 100000), "receipt-by-keeper", "receipt-by-keeper-after-a-pause", **separate),
