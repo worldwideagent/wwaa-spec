@@ -844,6 +844,10 @@ def finds():
     f("the-first-that-does-not-fit-ends-it", find(bytes=size("pumps", "valves") - 1), ["pumps", "valves", "cheap", "free-text"], ["pumps"])
     f("evidence-counts-once-for-each-signer", find(bytes=size("pumps", "valves", "cheap") + 2000), ["pumps", "valves", "cheap", "free-text"], ["pumps", "valves", "cheap"], setup={**wide, "evidence": {A: 1000, C: 1000, D: 1000}})
     f("evidence-does-not-fit", find(bytes=size("pumps", "valves", "cheap") + 1999), ["pumps", "valves", "cheap", "free-text"], ["pumps", "valves"], setup={**wide, "evidence": {A: 1000, C: 1000, D: 1000}})
+    for label, who, signed, sent in (("signed-own", A, True, ["pumps"]), ("unsigned-own", A, False, []),
+                                     ("signed-other", NODE, True, [])):
+        f(label + "-evidence", find(sign=signed, bytes=size("pumps")), ["pumps"], sent,
+          setup={**wide, "id": who, "evidence": {A: 1000}}, received=["pumps"], rules=(18, 22))
     f("no-region", {**find(), "region": None}, [], covers=False)
     own = lambda text, **k: {"own": text, **k}  # the key of /ops/cryo begins with 0a, 0000 1010
     f("own-region-contains-the-key", find(), ["pumps"], setup=own("08/5"), received=["pumps"])
@@ -876,7 +880,7 @@ def finds():
     resumed("other-nonce-and-limit-are-the-same-question", f"o1.17.{part(q)}", 17, find(nonce="another", limit=5, bytes=0))
     cases += [case(f"last-part-{i}", [19], {"last_part": part(question)}, part=True, question=question) for i, question in enumerate((q, {**q, "region": None}, find(types=["wwap.node"]), find(mesh="factory-7"),
               find(types=["wwap.listing"], extensions={"filter/1": {"kinds": ["answer"]}}, critical_extensions=["filter/1"])))]
-    write("finds", "Questions to a node with this region. For a signed question the signature counts as checked and node.id names the answering node. received names the records in the order in which it got them. evidence gives the canonical bytes of the evidence of a signer. In next only the last part is compared. order is the name of the present order of a node, and from the position at which it goes on, 0 for the beginning.", cases, records)
+    write("finds", "Questions to a node with this region. node.id names the answering node. Signatures count as checked. received names the records in the order in which it got them. evidence gives the canonical bytes of the evidence of a signer. In next only the last part is compared. order is the name of the present order of a node, and from the position at which it goes on, 0 for the beginning.", cases, records)
 
 
 def founds():
@@ -917,6 +921,31 @@ def founds():
     f("more-bytes-than-asked-for", WRONG, body(small), small)
     exact = find(bytes=len(canonical(a)) + len(canonical(b)))
     f("exactly-the-bytes-asked-for", uses(a, b), body(exact), exact)
+    # One first identity record. Its name is the digest of the record itself.
+    suite = SIGNED["signatures"][0]["suite"]
+    key = {"suite": suite, "key_id": core.key_id(suite, bytes(3)), "public_key": "AAAA"}
+    mark = {"signatures": [{**SIGNED["signatures"][0], "key_id": key["key_id"]}]}
+    first = {**base.first("mesh budget", 1, ["future-budget"], base.commitment(1, "future-budget-next")),
+             "keys": [key], **mark}
+    owner = digest(first)
+    proof = {**NONE, "identity_records": [first]}
+    offer = listing(0, issuer=owner, **mark)
+    size = len(canonical(offer))
+    both = size + len(canonical(first))
+    for label, who, question, result in (
+            ("unsigned-own-exact", owner, find(bytes=both), uses(offer)),
+            ("unsigned-own-one-short", owner, find(bytes=both - 1), WRONG),
+            ("signed-question-unsigned-answer", owner, find(issuer=B, audience=owner, bytes=size, **SIGNED), WRONG),
+            ("signed-own-exact", owner, find(sign=True, bytes=size), uses(offer)),
+            ("signed-own-one-short", owner, find(sign=True, bytes=size - 1), WRONG),
+            ("signed-other-one-short", NODE, find(sign=True, bytes=both - 1), WRONG)):
+        signature = (mark if who == owner else SIGNED) if question["sign"] else {}
+        given = body(question, (offer,), issuer=who, **signature)
+        given["evidence"] = proof
+        f(label, result, given, question, who, (18, 19, 22))
+    empty = find(sign=True, bytes=0)
+    given = {**body(empty, (), issuer=owner, **mark), "evidence": proof}
+    f("signed-empty-no-allowance", uses(), given, empty, owner, (18, 19, 22))
     whom = {**find(), "region": None}
     f("items-without-a-region", WRONG, body(whom, (a,), covers=False), whom)
     f("only-near", uses(), body(whom, (), covers=False), whom)
