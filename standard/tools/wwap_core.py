@@ -1381,8 +1381,8 @@ def receipt_lines(receipts):
                 wrong += 1
                 continue
             good[name] = now
-            if fits:  # after a gap it can follow any line, so the one that frees less stays open
-                followed.add(min(fits, key=lambda e: _not_free(good[e])))
+            if len(fits) == 1:  # An ambiguous correction cannot end either line.
+                followed.add(fits[0])
     return good, followed, wrong
 
 
