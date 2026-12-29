@@ -441,7 +441,7 @@ On each answer, apply any silence first. Count the answer and any copy it offers
 - During this wait the node has had room and a live contact for 24 continuous hours. A gap of at least 30 minutes between answers restarts that count.
 - During this wait no live contact has answered `covers` true for the part, or the node has finished one such copy, with `more` false for every group, including notices.
 
-**MSH-064.** A node that meets a record of its own with a higher revision than it remembers has started from an old copy, or somebody else uses its key. It MUST tell the operator, act as after a start from a backup, and sign nothing until the operator has confirmed that no second copy runs.
+**MSH-064.** A node that meets a record of its own with a higher revision than it remembers has started from an old copy, or somebody else uses its key. It MUST tell the operator, act as after a start from a backup, and sign nothing until the operator has confirmed that no second copy runs. While confirmation is pending, further such records do not restart the wait in MSH-037.
 
 ### 8.3 Healing
 

@@ -1421,6 +1421,7 @@ class Coverage:
 
     def __init__(self, own):
         self.own, self.parts, self.live, self.last, self.room = own, [], None, None, 0
+        self.awaiting_confirmation = False
 
     def store_full(self, at):
         """The node stops copying."""
@@ -1477,9 +1478,10 @@ class Coverage:
 
     def own_record(self, revision, remembered, at):
         """MSH-064. A record of its own that is newer than what it remembers."""
-        if revision > remembered:
+        if revision > remembered and not self.awaiting_confirmation:
             self.hold_back(self.own, at)
-        return {"tell": revision > remembered, "sign": revision <= remembered}
+            self.awaiting_confirmation = True
+        return {"tell": revision > remembered, "sign": not self.awaiting_confirmation}
 
     def answer(self, wanted, at):
         self._alone(at)
