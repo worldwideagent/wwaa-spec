@@ -733,9 +733,9 @@ def exchange():
     set_apart = bank_receipt(1, 0, 0, 2000000)
     bank_paid = bank_receipt(2, 2000000, 0, 0, set_apart)
 
-    def shared(*parts):
+    def shared(*parts, algorithm="shake256-512"):
         payees = [dict(offer["terms"]["payees"][i], amount=str(value)) for i, value in parts]
-        return bank_receipt(2, sum(n for _, n in parts), 0, 0, set_apart, answer_digest=core.digest(lower), payees=payees)
+        return bank_receipt(2, sum(n for _, n in parts), 0, 0, set_apart, answer_digest=core.digest(lower, algorithm), payees=payees)
 
     def operation(state, revision, signer="provider-desk", taken=acceptance, **changes):
         return sign({"type": "wwap.operation", "version": 1, "operation_id": ident("operation id"), "operation_key": agree["operation_key"], "issuer": them,
@@ -826,10 +826,14 @@ def exchange():
         "bank-open-since-later": listing("2026-12-22T10:04:00Z", audience=bank, since="2026-12-22T10:01:01Z"),
         "bank-open-by-provider": listing("2026-12-22T10:02:00Z", "provider-root", audience=bank, caller=them), "bank-open-by-source": listing("2026-12-22T10:02:00Z", "source-root", audience=bank, caller=author),
         "receipt": paid, "receipt-2": returned,
+        "receipt-second-names": receipt(1, 2000000, 0, 0, acceptance_digest=core.digest(acceptance, SECOND), answer_digest=core.digest(answer, SECOND)),
+        "receipt-2-second-name": sign(dict(returned, previous=core.digest(paid, SECOND)), "provider-desk"),
+        "receipt-falls-second-name": sign(dict(falling, previous=core.digest(paid, SECOND)), "provider-desk"),
         "receipt-by-keeper-after-a-pause": bank_receipt(2, 0, 0, 2000000, set_apart, extensions={"charge-until/1": "2026-12-22T11:25:20Z"}, recorded_at="2026-12-22T10:21:01Z"),
         "receipt-same-reservation": bank_receipt(1, 0, 0, 2000000, receipt_id=ident("other receipt")),
         "receipt-by-keeper": set_apart, "receipt-by-keeper-lower": shared((0, 1700000), (1, 0)),
         "receipt-one-unit-moved": shared((0, 1699999), (1, 1)),
+        "receipt-one-unit-moved-second-name": shared((0, 1699999), (1, 1), algorithm=SECOND),
         "receipt-reordered": shared((1, 0), (0, 1700000)),
         "receipt-split": shared((0, 700000), (0, 1000000)),
         "receipt-source-over-quote": shared((1, 150000), (0, 1699999), (1, 150001)),
@@ -1044,6 +1048,8 @@ def exchange():
         counts("answer-beside-the-operation-that-names-it", True, "answer", "operation-ready", by=r), counts("answer-beside-an-operation-that-is-not-ready", False, "answer", "operation-accepted", by=r), counts("answer-alone", False, "answer", by=r),
         counts("answer-beside-the-receipt-that-names-it", True, "answer-kept-apart-lower", "receipt-by-keeper-lower"), counts("answer-beside-the-receipt-for-another-answer", False, "answer-kept-apart", "receipt-by-keeper-lower"),
         counts("answer-beside-a-receipt-without-a-charge", False, "answer-kept-apart", "receipt-by-keeper"),
+        r("charged-receipt-uses-two-other-names", ["WIR-013", "WIR-036", "WIR-050"], GOOD, "receipt-second-names", "receipt", answer="answer", **BOTH),
+        r("answer-and-receipt-name-one-acceptance-differently", ["WIR-013", "WIR-050"], {"accepted": True, "counts": True}, "answer", "answer", beside=["receipt-second-names"], **BOTH),
         late("answer-in-the-last-second", False), late("answer-too-late", True), late("answer-too-late-for-nothing", False),
         r("operation-accepted", ["WIR-034"], GOOD, "operation-accepted", "operation"), r("operation-ready", ["WIR-034"], GOOD, "operation-ready", "operation"), r("operation-failed", ["WIR-034"], GOOD, "operation-failed", "operation"),
         r("failed-without-receipt", ["WIR-034"], bad, "operation-failed-no-receipt", "operation"),
@@ -1340,6 +1346,7 @@ def exchange():
     ], records)
 
     hold = lambda name, expect, *found, **more: case(name, ["WIR-036", "WIR-041"], expect, quote=more.get("quote", "quote"), acceptance=more.get("to", "acceptance"), evidence=list(found))
+    both = lambda *args, **more: dict(hold(*args, **more), requirements=["WIR-013", "WIR-036", "WIR-041"], **BOTH)
     amounts = lambda spent, held, free, *errors: {"spent": str(spent), "held": str(held), "free": str(free), **({"errors": list(errors)} if errors else {})}
     mismatch, separate = "BINDING_MISMATCH", {"quote": "quote-kept-apart", "to": "acceptance-kept-apart"}
     write("set-aside", "The quote and acceptance are given. The signatures have been checked. Receive evidence in the order given, then use all of it (WIR-041). Return spent, held and free as decimal strings in the smallest unit. Only if records were refused, include errors, their codes in input order.", [
@@ -1383,6 +1390,10 @@ def exchange():
         hold("lower-charge-in-an-answer-that-came-last", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-by-keeper-above-the-answer", "answer-kept-apart-lower", **separate),
         hold("one-unit-moved-within-the-quote", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-one-unit-moved", **separate),
         hold("one-unit-moved-above-the-answer", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-one-unit-moved", "answer-kept-apart-lower", **separate),
+        both("refund-names-the-previous-receipt-differently", amounts(1500000, 0, 500000), "receipt", "receipt-2-second-name"),
+        both("previous-receipt-under-another-name-arrives-last", amounts(1500000, 0, 500000), "receipt-2-second-name", "receipt"),
+        both("changed-name-still-cannot-lower-the-charge", amounts(2000000, 0, 0, mismatch), "receipt", "receipt-falls-second-name"),
+        both("late-answer-under-another-name-limits-one-payee", amounts(0, 2000000, 100000, mismatch), "receipt-by-keeper", "receipt-one-unit-moved-second-name", "answer-kept-apart-lower", **separate),
         hold("answer-to-another-acceptance-beside-the-receipt", amounts(2000000, 0, 0, mismatch), "answer-generous-nothing", "receipt"),
         hold("record-keeper-charged-less", amounts(1700000, 0, 400000), "receipt-by-keeper", "receipt-by-keeper-lower", **separate), hold("free-service", amounts(0, 0, 0), "operation-free-ready", quote="quote-free", to="acceptance-free"),
     ], records)
