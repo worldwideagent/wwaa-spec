@@ -68,6 +68,24 @@ Expect 9 passes, including the cases where a verifier must say the signature is 
 
 For a comparison from the text alone, give the implementer the documents, schemas, registries and exported inputs. Keep the original vectors and reference separate until answers are recorded. Passing selected groups says nothing about untested rules or exchange with a second program.
 
+### Report the state of a Mesh node
+
+Try the [state example](examples/states.py) with `mesh/states`. Its inputs
+are observations of contacts already proven under [MSH-026](mesh.md).
+Report `state` and a list of `reasons` in the order of MSH-027. Include
+the failed tests even in `seeking`. Give an empty list in `off`.
+
+```sh
+python3 standard/conformance.py export mesh/states > inputs.json
+python3 standard/examples/states.py < inputs.json > answers.json
+python3 standard/conformance.py score mesh/states < answers.json
+```
+
+Expect 28 passes. For example, suppose four contacts with matching pins
+answered exactly 30 minutes ago. They still count toward address groups
+and sources. If the only live contact proved itself with a signed reply
+without a pin, the node is `linked`. It still reports `FEW_CONTACTS`.
+
 ### Reporting a Core check
 
 For the groups below, return one object per case. If the check fails, return only `error` with the refusal code. For example, a reply that names another acceptance gives `{"error":"BINDING_MISMATCH"}`. If the check passes, use these fields.
