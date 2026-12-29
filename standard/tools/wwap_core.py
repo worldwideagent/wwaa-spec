@@ -1322,7 +1322,8 @@ def set_aside(quote, acceptance, records):
     """WIR-041: what the caller has spent, still holds back and can use again. A bad record changes nothing."""
     total, price = int(acceptance["max_total"]["amount"]), int(quote["price"]["amount"])
     receipts, refused, errors = {}, False, []
-    answers = {digest(r): r for r in records if r["type"] == "wwap.answer" and _good(quote, acceptance, r)}
+    answers = {digest(r, algorithm): r for r in records if r["type"] == "wwap.answer" and _good(quote, acceptance, r)
+               for algorithm in ALGORITHMS}
     for record in records:
         try:
             check_reply(quote, acceptance, record, answer=answers.get(record.get("answer_digest")))
@@ -1362,6 +1363,9 @@ def _not_free(amounts):
 
 def receipt_lines(receipts):
     """WIR-036: the amounts of the receipts that keep the rules, those that another one follows, and how many were refused."""
+    # WIR-013. An earlier receipt can be named in several ways. Count it once.
+    other_names = {digest(record, algorithm): name for name, record in receipts.items()
+                   for algorithm in ALGORITHMS if algorithm != "shake256-512"}
     amounts, by_revision = {}, {}
     for name, record in receipts.items():
         amounts[name] = [int(record[n]["amount"]) for n in ("charged", "returned", "still_chargeable")]
@@ -1379,6 +1383,7 @@ def receipt_lines(receipts):
         gap = bool(newest) and not any(int(receipts[n]["revision"]) == revision - 1 for n in newest)
         for name in by_revision[revision]:
             previous = receipts[name]["previous"]
+            previous = other_names.get(previous, previous)
             if previous in receipts and (int(receipts[previous]["revision"]) + 1 != revision or not fits(previous, name)):
                 wrong += 1
                 continue
