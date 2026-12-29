@@ -91,7 +91,7 @@ def node(n=0, issuer=NODE, **k):
 
 
 def listing(n=0, issuer=A, **k):
-    r = {"type": "wwap.listing", "version": 1, "issuer": issuer, "listing_id": "pumps", "topics": ["/ops/cryo"], "kind": "assistance", "title": "Help with cryogenic pumps", "summary": "",
+    r = {"type": "wwap.listing", "version": 1, "issuer": issuer, "listing_id": "pumps", "topics": ["/ops/cryo"], "kind": "answer", "title": "Help with cryogenic pumps", "summary": "",
          "nodes": [NODE], "manifest": None, "price": {"asset_id": "fiat:EUR", "exponent": 2, "amount": "500"}, "payment": [], "availability": "open", "languages": ["de", "en"], "places": ["DE-BY", "IS"],
          "evidence": [], "facts": {}, **life(n), **SIGNED}
     return {**r, **k}
@@ -389,11 +389,11 @@ def forms():
     signed = find(issuer=B, audience=NODE, sign=True, **SIGNED)
     rule = lambda value, critical=("filter/1",): find(types=["wwap.listing"], extensions={"filter/1": value}, critical_extensions=list(critical))
     fact = lambda op, value: {"facts": [{"name": "urn:example:seats", "op": op, "value": value}]}
-    group("find", [("anonymous", find(), 18), ("signed", signed, 18), ("only-near", {**find(), "region": None}, 18), ("goes-on", find(after="o1.17." + part(find())), 19), ("largest", find(limit=256, bytes=1048576, wait=50), 18), ("filter", rule({"kinds": ["assistance"]}), 40),
-                   ("filter-with-every-member", rule({"kinds": ["assistance"], "availability": ["limited", "open"], "places": ["DE-BY"], "languages": ["de"], "evidence": ["wwap.observation"], "issuers": [A], "max_price": listing()["price"], **fact("ge", 40)}), 40)],
+    group("find", [("anonymous", find(), 18), ("signed", signed, 18), ("only-near", {**find(), "region": None}, 18), ("goes-on", find(after="o1.17." + part(find())), 19), ("largest", find(limit=256, bytes=1048576, wait=50), 18), ("filter", rule({"kinds": ["answer"]}), 40),
+                   ("filter-with-every-member", rule({"kinds": ["answer"], "availability": ["limited", "open"], "places": ["DE-BY"], "languages": ["de"], "evidence": ["wwap.observation"], "issuers": [A], "max_price": listing()["price"], **fact("ge", 40)}), 40)],
           ("issuer-without-signature", without(signed, "signatures"), 18, WRONG), ("signature-without-issuer", {**find(), **SIGNED}, 18, WRONG), ("issuer-without-audience", {**signed, "audience": None}, 18, WRONG), ("region", find("68/05"), 18, FORM),
           ("limit-zero", find(limit=0), 18, FORM), ("limit-257", find(limit=257), 18, FORM), ("bytes", find(bytes=1048577), 18, FORM), ("wait-51", find(wait=51), 18, FORM), ("types-not-sorted", find(types=["wwap.node", "wwap.feed"]), 18, FORM), ("after", find(after="17"), 19, FORM),
-          ("filter-not-critical", rule({"kinds": ["assistance"]}, ()), 40, FORM), ("empty-filter", rule({}), 40, FORM), ("filter-with-another-member", rule({"colour": ["blue"]}), 40, FORM), ("filter-not-sorted", rule({"kinds": ["b", "a"]}), 40, FORM), ("text-has-no-order", rule(fact("le", "a")), 40, FORM),
+          ("filter-not-critical", rule({"kinds": ["answer"]}, ()), 40, FORM), ("empty-filter", rule({}), 40, FORM), ("filter-with-another-member", rule({"colour": ["blue"]}), 40, FORM), ("filter-not-sorted", rule({"kinds": ["module", "answer"]}), 40, FORM), ("text-has-no-order", rule(fact("le", "a")), 40, FORM),
           ("unknown-critical-extension", find(extensions={"urn:example:x": 1}, critical_extensions=["urn:example:x"]), 18, UNKNOWN))
     q, near = find(), {"id": OTHER, "at": [{"binding": "https", "address": "https://198.51.100.7"}], "region": "0a/8"}
     placed = lambda *spots: {"extensions": {"placement/1": list(spots)}, "critical_extensions": ["placement/1"]}
@@ -871,7 +871,7 @@ def finds():
     resumed("after-of-another-question", f"o1.17.{part(find(types=['wwap.node']))}", 0)
     resumed("other-nonce-and-limit-are-the-same-question", f"o1.17.{part(q)}", 17, find(nonce="another", limit=5, bytes=0))
     cases += [case(f"last-part-{i}", [19], {"last_part": part(question)}, part=True, question=question) for i, question in enumerate((q, {**q, "region": None}, find(types=["wwap.node"]), find(mesh="factory-7"),
-              find(types=["wwap.listing"], extensions={"filter/1": {"kinds": ["assistance"]}}, critical_extensions=["filter/1"])))]
+              find(types=["wwap.listing"], extensions={"filter/1": {"kinds": ["answer"]}}, critical_extensions=["filter/1"])))]
     write("finds", "Questions to a node with this region. received names the records in the order in which it got them. evidence gives the canonical bytes of the evidence of a signer. In next only the last part is compared. order is the name of the present order of a node, and from the position at which it goes on, 0 for the beginning.", cases, records)
 
 
@@ -926,12 +926,12 @@ def filters():
     price = lambda amount, asset="fiat:EUR", exponent=2: {"asset_id": asset, "exponent": exponent, "amount": str(amount)}
     records = {"full": listing(facts={"urn:example:seats": 40, "urn:example:colour": "blue"}, evidence=[{"kind": "wwap.observation", "digest": name("o")}]), "little": listing(price=None, languages=[], places=[])}
     seats = lambda op, value, name_="urn:example:seats": {"name": name_, "op": op, "value": value}
-    rows = [("kind", {"kinds": ["assistance"]}, True), ("other-kind", {"kinds": ["compute"]}, False), ("one-of-two", {"kinds": ["assistance", "compute"]}, True), ("availability", {"availability": ["closed"]}, False), ("place", {"places": ["DE-BY"]}, True),
+    rows = [("kind", {"kinds": ["answer"]}, True), ("other-kind", {"kinds": ["module"]}, False), ("one-of-two", {"kinds": ["answer", "module"]}, True), ("availability", {"availability": ["closed"]}, False), ("place", {"places": ["DE-BY"]}, True),
             ("wider-place-is-another-text", {"places": ["DE"]}, False), ("language", {"languages": ["en", "fr"]}, True), ("language-in-capitals-is-another-text", {"languages": ["EN"]}, False), ("evidence", {"evidence": ["wwap.observation"]}, True), ("issuer", {"issuers": [B]}, False),
             ("price-equal", {"max_price": price(500)}, True), ("price-lower", {"max_price": price(499)}, False), ("other-asset", {"max_price": price(900, "fiat:CHF")}, False), ("other-exponent", {"max_price": price(5000, exponent=3)}, False),
             ("fact-equal", {"facts": [seats("eq", 40)]}, True), ("fact-at-least", {"facts": [seats("ge", 41)]}, False), ("fact-at-most", {"facts": [seats("le", 40)]}, True), ("fact-above-the-most", {"facts": [seats("le", 39)]}, False), ("fact-as-text", {"facts": [seats("eq", "40")]}, False), ("fact-of-text", {"facts": [seats("eq", "blue", "urn:example:colour")]}, True),
             ("text-has-no-order", {"facts": [seats("ge", 1, "urn:example:colour")]}, False), ("fact-that-is-missing", {"facts": [seats("le", 5, "urn:example:doors")]}, False), ("both-facts", {"facts": [seats("ge", 40), seats("eq", "blue", "urn:example:colour")]}, True), ("one-of-two-facts", {"facts": [seats("ge", 50), seats("eq", "blue", "urn:example:colour")]}, False),
-            ("every-member-has-to-match", {"kinds": ["assistance"], "languages": ["fr"]}, False)]
+            ("every-member-has-to-match", {"kinds": ["answer"], "languages": ["fr"]}, False)]
     cases = [case(what, [40], {"matches": yes}, filter=rule, listing="full") for what, rule, yes in rows]
     cases += [case("left-out-" + what, [40], {"matches": False}, filter=rule, listing="little") for what, rule in (("price", {"max_price": price(500)}), ("language", {"languages": ["de"]}), ("place", {"places": ["IS"]}), ("evidence", {"evidence": ["wwap.observation"]}))]
     write("filters", "Whether a listing matches the value of filter/1.", cases, records)
