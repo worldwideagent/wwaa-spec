@@ -1426,7 +1426,31 @@ def restarts():
         story("old-copy-of-the-store", [37], [step("started-from-old-copy", at=0), ask(0, ("68/5", False))], own="68/5"),
         story("alone-for-a-day", [37], [live(0, 900), ask(24 * hours + 900, ("68/5", True)), ask(24 * hours + 901, ("68/5", False)), live(25 * hours, 25 * hours), ask(25 * hours, ("68/5", False)), live(25 * hours + 900, 49 * hours), ask(49 * hours, ("68/5", True))], own="68/5"),
         story("contacts-with-a-gap", [37], [step("started-new", at=0), live(0, 20 * hours), live(21 * hours, 40 * hours), ask(40 * hours, ("68/5", False)), live(40 * hours + 900, 45 * hours), ask(45 * hours, ("68/5", True))], "The 24 hours begin again after a gap of more than 30 minutes", own="68/5"),
-        story("own-record-is-newer", [64], [step("own-record-seen", {"tell": False, "sign": True}, revision="1797940800", remembered="1797940800", at=0), ask(0, ("68/5", True)), step("own-record-seen", {"tell": True, "sign": False}, revision="1797940801", remembered="1797940800", at=0), ask(0, ("68/5", False))], own="68/5")])
+        story("own-record-is-newer", [64], [step("own-record-seen", {"tell": False, "sign": True}, revision="1797940800", remembered="1797940800", at=0), ask(0, ("68/5", True)), step("own-record-seen", {"tell": True, "sign": False}, revision="1797940801", remembered="1797940800", at=0), ask(0, ("68/5", False))], own="68/5"),
+        story("each-widening-has-its-own-day", [37, 38], [
+            step("started-new", at=0), live(0, 6 * hours),
+            step("widened", region="6/4", at=6 * hours), live(6 * hours + 900, 12 * hours),
+            step("widened", region="6/3", at=12 * hours), live(12 * hours + 900, 24 * hours),
+            ask(24 * hours, ("68/5", True), ("60/5", False), ("7/4", False), ("6/4", False)),
+            live(24 * hours + 900, 30 * hours),
+            ask(30 * hours, ("6/4", True), ("7/4", False), ("6/3", False)),
+            live(30 * hours + 900, 36 * hours), ask(36 * hours, ("6/3", True))], own="68/5"),
+        story("widening-during-a-copy", [37, 38], [
+            step("started-new", at=0), live(0, 900),
+            step("copied-from", region="68/5", node="x", more=True, at=1800),
+            live(2700, 12 * hours), step("widened", region="6/4", at=12 * hours),
+            live(12 * hours + 900, 36 * hours),
+            ask(36 * hours, ("68/5", False), ("60/5", True), ("6/4", False)),
+            step("copied-from", region="68/5", node="x", more=False, at=36 * hours + 900),
+            ask(36 * hours + 900, ("6/4", True))], own="68/5"),
+        story("widening-keeps-a-finished-copy", [37, 38], [
+            step("started-new", at=0), live(0, 900),
+            step("copied-from", region="68/5", node="x", more=False, at=1800),
+            live(2700, 12 * hours), step("widened", region="6/4", at=12 * hours),
+            step("copied-from", region="68/5", node="y", more=True, at=12 * hours + 900),
+            live(12 * hours + 1800, 24 * hours),
+            ask(24 * hours, ("68/5", True), ("60/5", False), ("6/4", False)),
+            live(24 * hours + 900, 36 * hours), ask(36 * hours, ("6/4", True))], own="68/5")])
 
 
 def timers():

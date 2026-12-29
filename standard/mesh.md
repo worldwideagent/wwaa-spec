@@ -436,7 +436,7 @@ A node answers with `covers` false for each part of its region that it may not h
 - when it stops copying because its store is full, and
 - after more than 24 hours without a live contact.
 
-It ends when the node has had live contacts and room for 24 hours since then. If a live contact answers `covers` true for the part, the node must also have copied it from such a contact until `more` was false. An ordinary restart changes nothing.
+A change of region preserves the start time and copy progress for each part the node keeps. The wait ends when the node has had live contacts and room for 24 hours since it began. If a live contact answers `covers` true for the part, the node must also have copied it from such a contact until `more` was false. An ordinary restart changes nothing.
 
 **MSH-064.** A node that meets a record of its own with a higher revision than it remembers has started from an old copy, or somebody else uses its key. It MUST tell the operator, act as after a start from a backup, and sign nothing until the operator has confirmed that no second copy runs.
 
