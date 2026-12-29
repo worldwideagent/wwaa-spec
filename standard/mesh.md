@@ -277,7 +277,7 @@ The results of a `put` come for `records` first, then for `objects`. In these tw
 | Order | Way in | Starts |
 | --- | --- | --- |
 | 1 | Remembered contacts | At once, or later as MSH-028 and MSH-036 say |
-| 2 | Card or pack from a person | At once |
+| 2 | Card or pack from a person | At once, subject to MSH-028 |
 | 3 | `near` and node records from a contact | With the first contact |
 | 4 | Local link, optional | When switched on |
 | 5 | Outside carriers, optional: a public hash table, a relay, a forum, radio, DNS, the web | After 60 s without a contact, when switched on |
@@ -324,12 +324,14 @@ Candidates that a person named outside a pack come first. After them, one with a
 | Connection attempts at once | 8. An attempt counts until the other side has answered as a node (MSH-026) or the attempt ends. One that brought no byte within 1 s goes on but no longer counts. An open TCP connection is neither an answer nor a byte. A name lookup runs beside them and delays none |
 | End of an attempt | After an error at once. Otherwise after 10 s without a byte from the other side, or 10 s more than the `wait` of the question, and after 600 s in any case |
 | Retry of a contact at its proven address, or of an address for 24 hours after a person gave it or last asked for it. A restart does not begin these hours again | Limit 30 s, doubled each time up to 3,600 s. The wait is random between 0 and the limit. A connection that comes from this address ends it, and so does the return of the node's own network while no contact is live. Former contacts follow MSH-036 instead |
-| First attempt after the machine starts or its network returns | Random between 0 and 60 s |
+| First outgoing attempt after the machine starts or its network returns | A returning node waits once, uniformly at random between 0 and 60 s |
 | All other attempts at one host that are open or failed | At one address (name, port and path) at least 600 s apart and at most 3 in 24 hours. At the whole host at most 4 open at once and at most 5 in 24 hours, and 3 more for each different identity that was proved there in these 24 hours, together at most 32 |
 | Places in the list of candidates | 1,024, of which one source fills at most 256, also when it is the only one. A candidate counts for its earliest source. Records that no contact brought fill at most 2 places for each address group from which they came. When the places are full, a new name is ignored, but not one from a person. The addresses that a person gave are tried first |
 | Hosts never used in the mesh `public` because a remote record names them | 0.0.0.0/8 and `::`, loopback, link-local and multicast addresses. Private and shared ones (100.64.0.0/10), unless the record came from this address itself, or over a connection that the node opened to an address of the same range |
 
 The host is the address to which the connection is opened, whatever the name, port and path, and in IPv6 its first 64 bits. An IPv4 address counts as such also in the IPv6 forms of section 2. The ranges are checked at the same point. An attempt fails when the other side does not prove the identity that was named. A proof ends the limit for attempts at one host only for the node that was proved, at this address. For all others at the host it goes on. When MSH-026 needs one more question, with `sign` true, and it follows an answer from the same host, it belongs to the same attempt. At another host it is an attempt of its own. `BUSY` is no failed attempt. The asker tries again after `retry_after_seconds`, or without it as in the retry row.
+
+One wait covers all peers, also for a reader with remembered contacts. A search, a card or a change to a record (MSH-035) can start work at once but cannot shorten this wait. A second network return replaces the pending wait with a new draw for all callers. Neither a program restart alone nor a new node's first card starts this wait.
 
 **MSH-029.** A node MUST keep its contacts across restarts, at least the 64 known longest, and tries them first. Of contacts that lost their place, keep the last 512 and up to 512 earlier ones. Among the earlier ones keep those with the longest time from first proof to last answer. When times are equal, keep the one that lost its place later. Keep the identity, last proven address and times of first proof and last answer of each until 400 days after that answer. It MUST NOT remove or shun a contact on the word of others.
 
@@ -721,10 +723,12 @@ The sizes and periods of sections 3 to 6 and the attempts at one host are fixed 
 | Three nodes, one with the role `mailbox`, without any other network publish, change and withdraw records and exchange a parcel | All three hold the newest records after one hour |
 | 6 and 22 nodes grew from the card of one node, which stops one minute after the last start | The others find every record that one of them holds |
 | The same, while one address offers each node 256 signed records of dead nodes | The same, 5 minutes after the stop |
-| 100 starts after a loss of power | The first attempts are spread evenly over 60 seconds |
+| 100 starts after a loss of power, with a remembered contact to try | The first attempts are spread evenly over 60 seconds |
 | The clock is wrong by 10 years | No valid record is destroyed, and the operator is told |
 | The operator refuses a listing that eight other nodes hold | One day later the node has not taken it again. Its answers for the topic carry `left-out/1`, and a lookup still finds the listing at the others |
 | The operator leaves | The withdrawal is published. No process, listener or timer is left |
+
+For each of the 100 starts, report the chosen wait, when it was chosen and when the first outgoing attempt began. Measure both times from the start of the node with the forward clock (MSH-031). Include late and missing attempts.
 
 A claim about the next scenarios MAY rest on a simulation, and then says so and names the share of the keys that a node covered. Its program is public, follows the numbered rules and agrees with real nodes at one size that both can do.
 
