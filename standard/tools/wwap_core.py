@@ -918,6 +918,7 @@ class Provider(Books):
     def accept(self, acceptance, at, delegation=None):
         scope, found = self._find(acceptance, digest(acceptance))
         if found:
+            self._late(found, at)
             self._signed_too(found, delegation)
             return found["state"]
         kept = self._quoted(acceptance)
@@ -1209,7 +1210,9 @@ class RecordKeeper(Books):
 
     def _book(self, found, charged, at):
         super()._book(found, charged, at)
-        self._changed({"charge": found["acceptance_digest"], "amount": str(charged)})
+        # A charge of zero and a refusal both free the entire hold. They are different decisions.
+        self._changed({"acceptance": found["acceptance_digest"], "state": found["state"], "at": at,
+                       "answer": found.get("answer"), "payees": [str(p) for p in found["payees"]]})
 
     def _signed_too(self, found, delegation):
         super()._signed_too(found, delegation)
@@ -1280,6 +1283,7 @@ class RecordKeeper(Books):
         if answer is not None:
             check_reply(quote, acceptance, check_record(answer, "wwap.answer"))
         found["payees"] = charges(quote, answer)
+        found["answer"] = digest(answer) if answer else None
         self._book(found, sum(found["payees"]), at)
 
     def close(self, acceptance, at, provider_agrees=False):
