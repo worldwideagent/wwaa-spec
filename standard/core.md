@@ -409,6 +409,8 @@ When several acceptances use the same operation key, provider and `record_keeper
 
 Use the highest `revision` on each line of receipts. Two different receipts of one revision start two lines. Follow `previous` to tell them apart. A correction naming a different predecessor from the one held for the preceding revision also shows a second line, even if its beginning is missing.
 
+First check each receipt on its own and against the quote, acceptance and answer. Among the receipts that pass, check each correction against the receipt it names, if present (WIR-036). A named receipt can show that a correction breaks a rule even if it too fails as a correction. A refused correction neither starts a line nor fills a gap.
+
 Read the revisions in order. Compare all receipts of one revision with the same earlier lines. If there are earlier receipts but the preceding revision is missing, compare the `receipt_id` and amounts with the latest receipt on each line (WIR-036). If only one line fits, continue it. If several fit, keep them all and count the correction on its own. If none fits, refuse the correction.
 
 A refusal by the `record_keeper` frees everything if no receipt shows a charge. With more than one line, or a charge beside a refusal, the caller MUST keep the conflicting records, tell its user and use the line that frees least. If several free the same least amount, use the one that shows most spent.

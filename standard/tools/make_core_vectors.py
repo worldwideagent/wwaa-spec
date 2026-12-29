@@ -727,6 +727,8 @@ def exchange():
     nothing = receipt(1, 0, 0, 0)
     opened = receipt(1, 0, 0, 2000000)
     part_charge = receipt(2, 500000, 0, 0, opened)
+    falling = receipt(2, 0, 0, 0, paid)
+    same_revision = receipt(2, 2000000, 500000, 0, returned)
     bank_receipt = lambda *given, **more: receipt(*given, signer="keeper-root", issuer=bank, taken=apart, rail="clearing", **more)
     set_apart = bank_receipt(1, 0, 0, 2000000)
     bank_paid = bank_receipt(2, 2000000, 0, 0, set_apart)
@@ -892,7 +894,10 @@ def exchange():
         "receipt-2-small": part_charge,
         "receipt-3-small-return": receipt(3, 500000, 500000, 0, part_charge, status="reversed"),
         "receipt-3-return": receipt(3, 2000000, 2000000, 0, returned, status="reversed"),
-        "receipt-2-falls": receipt(2, 0, 0, 0, paid), "receipt-2-rises": receipt(2, 1000000, 0, 0, nothing), "receipt-2-of-another": receipt(2, 2000000, 500000, 0, returned),
+        "receipt-2-falls": falling, "receipt-2-rises": receipt(2, 1000000, 0, 0, nothing), "receipt-2-of-another": same_revision,
+        "receipt-3-different-id": receipt(3, 2000000, 2000000, 0, returned, status="reversed", receipt_id=ident("another receipt")),
+        "receipt-3-after-fall": receipt(3, 2000000, 2000000, 0, falling, status="reversed"),
+        "receipt-3-after-same-revision": receipt(3, 2000000, 2000000, 0, same_revision, status="reversed"),
     }
     settle()
     records["acceptance-one-bad-signature"] = spoiled(records["acceptance-two-keys"], 1)
@@ -1359,6 +1364,11 @@ def exchange():
         hold("refusal-with-a-hold-and-a-charge", amounts(0, 2000000, 0), "receipt-open", "receipt-half", "operation-refused"),
         hold("refusal-cannot-clear-a-competing-hold", amounts(0, 2000000, 0), "operation-refused", "receipt", "receipt-open", "receipt-2"),
         hold("one-line-with-a-gap", amounts(0, 0, 2000000), "receipt", "receipt-3-return"),
+        hold("a-refused-correction-leaves-a-gap", amounts(0, 0, 2000000, mismatch), "receipt", "receipt-2-falls", "receipt-3-return"),
+        hold("a-refused-correction-cannot-start-a-line", amounts(2000000, 0, 0, mismatch, mismatch), "receipt-3-small-return", "receipt-2-falls", "receipt"),
+        hold("a-gap-cannot-change-the-receipt-id", amounts(2000000, 0, 0, mismatch), "receipt", "receipt-3-different-id"),
+        hold("the-named-receipt-shows-the-charge-could-not-rise", amounts(2000000, 0, 0, mismatch, mismatch), "receipt", "receipt-2-falls", "receipt-3-after-fall"),
+        hold("another-valid-predecessor-is-on-its-own-line", amounts(1500000, 0, 500000, mismatch), "receipt", "receipt-2", "receipt-2-of-another", "receipt-3-after-same-revision"),
         hold("only-one-line-fits-after-a-gap", amounts(0, 0, 2000000), "receipt-nothing", "receipt", "receipt-3-return"),
         hold("no-line-fits-after-a-gap", amounts(2000000, 0, 0, mismatch), "receipt-half", "receipt", "receipt-3-small-return"),
         hold("a-return-that-could-follow-either-line", amounts(0, 2000000, 0), "receipt-open", "receipt-half", "receipt-3-return"),

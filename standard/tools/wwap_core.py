@@ -1362,27 +1362,36 @@ def _not_free(amounts):
 
 def receipt_lines(receipts):
     """WIR-036: the amounts of the receipts that keep the rules, those that another one follows, and how many were refused."""
+    amounts, by_revision = {}, {}
+    for name, record in receipts.items():
+        amounts[name] = [int(record[n]["amount"]) for n in ("charged", "returned", "still_chargeable")]
+        by_revision.setdefault(int(record["revision"]), []).append(name)
+
+    def fits(earlier, later):
+        paid, back, held = amounts[earlier]
+        charged, returned, still = amounts[later]
+        return (receipts[earlier]["receipt_id"] == receipts[later]["receipt_id"] and
+                charged >= paid and returned >= back and charged + still <= paid + held)
+
     good, followed, wrong = {}, set(), 0
-    for revision in sorted({int(record["revision"]) for record in receipts.values()}):
-        before = [name for name, record in receipts.items() if int(record["revision"]) == revision - 1]
+    for revision in sorted(by_revision):
         newest = [name for name in good if name not in followed]
-        for name, record in receipts.items():
-            if int(record["revision"]) != revision:
-                continue
-            previous = receipts.get(record["previous"])
-            if previous and (int(previous["revision"]) + 1 != revision or previous["receipt_id"] != record["receipt_id"]):
+        gap = bool(newest) and not any(int(receipts[n]["revision"]) == revision - 1 for n in newest)
+        for name in by_revision[revision]:
+            previous = receipts[name]["previous"]
+            if previous in receipts and (int(receipts[previous]["revision"]) + 1 != revision or not fits(previous, name)):
                 wrong += 1
                 continue
-            charged, returned, still = now = [int(record[n]["amount"]) for n in ("charged", "returned", "still_chargeable")]
-            linked = record["previous"] in before
-            earlier = [record["previous"]] if linked and record["previous"] in good else newest if linked or not before else []  # else a second line without its beginning
-            fits = [e for e in earlier if charged >= good[e][0] and returned >= good[e][1] and charged + still <= good[e][0] + good[e][2]]
-            if earlier and not fits:
-                wrong += 1
-                continue
-            good[name] = now
-            if len(fits) == 1:  # An ambiguous correction cannot end either line.
-                followed.add(fits[0])
+            if previous in good:
+                followed.add(previous)
+            elif gap:
+                possible = [n for n in newest if fits(n, name)]
+                if not possible:
+                    wrong += 1
+                    continue
+                if len(possible) == 1:
+                    followed.add(possible[0])
+            good[name] = amounts[name]
     return good, followed, wrong
 
 
