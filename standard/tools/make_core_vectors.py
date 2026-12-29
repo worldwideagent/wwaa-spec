@@ -1127,12 +1127,19 @@ def exchange():
     apart_too, elsewhere = {"of": "acceptance-kept-apart"}, {"quotes": ["quote-kept-apart"]}
     refused_there = lambda expect, time, **more: step("charge_refused", expect if isinstance(expect, dict) else is_(expect), day(time), **apart_too, **more)
 
-    def confirm_charge(name, wrong, right, **options):
+    def confirm_charge(name, wrong, right, *, wait=False, **options):
         # Both receipts have the right total. Only one settles the stored answer.
         given = dict(apart_too, answer="answer-kept-apart-lower")
         rules = ["WIR-034", "WIR-036", "WIR-041"]
+        steps = [take("acceptance-kept-apart", is_("accepted"))]
+        if wait:
+            rules.insert(1, "WIR-035")
+            steps += [store("10:01:00", bad, answer="answer-to-source", **apart_too),
+                      store("10:01:00", is_("accepted"), **given),
+                      finish("unknown", at=day("10:01:01"), **apart_too)]
+            given = apart_too
         return run(name, ["WIR-013", *rules] if options else rules,
-                   take("acceptance-kept-apart", is_("accepted")),
+                   *steps,
                    finish("ready", bad, day("10:01:02"), newest=wrong, **given),
                    finish("ready", at=day("10:01:03"), newest=right, **given), **elsewhere, **options)
     booked = [{"digest": core.raw_digest(b"payment 1"), "amount": money(300000), "booked_at": "2026-12-22T10:01:00Z"}]
@@ -1163,6 +1170,8 @@ def exchange():
         confirm_charge("keeper-charge-for-another-answer", "receipt-for-another-answer", "receipt-by-keeper-lower"),
         confirm_charge("keeper-charge-one-unit-moved", "receipt-one-unit-moved", "receipt-split"),
         confirm_charge("keeper-charge-second-name", "receipt-one-unit-moved-second-name", "receipt-split-second-name", **BOTH),
+        confirm_charge("stored-before-waiting", "receipt-for-another-answer", "receipt-by-keeper-lower", wait=True),
+        confirm_charge("stored-before-waiting-second-name", "receipt-one-unit-moved-second-name", "receipt-split-second-name", wait=True, **BOTH),
         run("same-acceptance-twice", ["WIR-033"], done, done), run("repeat-after-expiry", ["WIR-033"], done, take("acceptance", is_("accepted"), "2026-12-22T10:05:20Z")),
         run("same-key-other-bytes", ["WIR-033"], done, take("acceptance-changed", conflict)),
         run("last-second", ["WIR-009"], take("acceptance", is_("accepted"), "2026-12-22T10:05:19Z")), run("first-delivery-too-late", ["WIR-009", "WIR-033"], take("acceptance", stale, "2026-12-22T10:05:20Z")),
