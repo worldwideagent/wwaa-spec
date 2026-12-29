@@ -220,7 +220,7 @@ STEPS = {
     "lookup": "A signed question for the state arrives",
     "close": "A close arrives",
     "open_operations": "A question for open operations arrives. evidence names the new revocations and identity records that come with it. room is the largest number of rows in both lists of the reply together",
-    "finish": "The provider itself changes the state. When no answer is named, it has no extension. receipt is the receipt that the provider signs with it, when it keeps the payment record itself",
+    "finish": "The provider itself changes the state. When no answer is named, it has no extension. receipt is what the provider signs when it keeps the payment record itself. newest is the latest receipt it holds from another record keeper. Check a charge against the named answer before reporting ready",
     "refund": "The provider wants the caller to have amount back in total. returns is what goes back now. receipt is the revision that the provider signs for it, when it keeps the payment record itself. newest is the newest receipt of another record keeper, and is left out when that party did not answer",
     "charge_refused": "Another record keeper has refused the charge with NOT_AUTHORIZED. newest is its newest receipt, and refusal its signed operation in state refused. Each is left out when the provider does not hold it",
     "show_receipt": "A signed question for the state arrives. The result is the digest of the receipt in the reply",
