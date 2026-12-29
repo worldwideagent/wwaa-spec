@@ -645,8 +645,8 @@ def check_request(manifest, request, data, at, free=False):
         raise Refused("BINDING_MISMATCH", "input bytes")
     if not set(request["required_profiles"]) <= set(manifest["profiles"]):
         raise Refused("UNSUPPORTED_PROFILE", ", ".join(sorted(set(request["required_profiles"]) - set(manifest["profiles"]))))
-    priced = not free and any(pair["rail"] != "none" for pair in manifest["payment"])
-    if priced and request["payment"] and not any(pair in manifest["payment"] for pair in request["payment"]):
+    paid = [pair for pair in manifest["payment"] if pair["rail"] != "none"]
+    if not free and paid and request["payment"] and not any(pair in paid for pair in request["payment"]):
         raise Refused("NOT_AVAILABLE", "no common way to pay")
     _current(request, at)
 

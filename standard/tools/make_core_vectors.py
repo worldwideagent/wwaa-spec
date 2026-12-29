@@ -942,6 +942,12 @@ def exchange():
                   "effective_at": "2026-12-22T09:30:00Z", "reason": "Replaced"}, "provider-root")
     settle()
     show = lambda **changes: sign(dict(manifest, **changes), "provider-desk")
+    no_price = {"rail": "none", "record_keeper": them}
+    records.update({
+        "manifest-free-and-paid": show(payment=[no_price, *manifest["payment"]]),
+        "request-free-only": sign(dict(ask, payment=[no_price]), "caller-agent"),
+        "request-free-or-bank": sign(dict(ask, payment=[no_price, by_bank]), "caller-agent"),
+    })
     records.update({"manifest": show(), "manifest-6": show(revision="6"), "manifest-7-other": show(services=[]), "manifest-8": show(revision="8"), "manifest-now": show(revision=str(core.seconds(manifest["issued_at"]))), "manifest-ahead": show(revision=str(core.seconds(manifest["issued_at"]) + 1)), "manifest-other-issuer": show(issuer=author), "manifest-without-a-price": show(payment=[{"rail": "none", "record_keeper": them}], services=manifest["services"][:1]),
                     "manifest-no-identity-0": sign(dict(manifest, issuer=me, identity_records=[records["caller-1"]], delegations=[]), "caller-next"),
                     "manifest-service-twice": show(services=[manifest["services"][0]] * 2), "manifest-asset-twice": show(assets=[manifest["assets"][0], dict(manifest["assets"][0], exponent=2)]),
@@ -968,7 +974,7 @@ def exchange():
     ], records)
 
     need = lambda name, rules, expect, record, at=noon, data=question, manifest="manifest", **more: case(name, rules, expect, manifest=manifest, request=record, input=data.hex(), at=at, **more)
-    write("requests", "A provider checks a request and its input bytes against its own manifest. free says that the provider asks no price for this service. The signatures were checked before this step.", [
+    write("requests", "A provider checks a request and its input bytes against its own manifest. The service has a price unless free is true or the manifest lists only the rail none. The signatures were checked before this step.", [
         need("request", ["WIR-028"], GOOD, "request"), need("optional-profile-not-supported", ["WIR-027"], GOOD, "request-wish"),
         need("required-profile-not-supported", ["WIR-027"], refused("UNSUPPORTED_PROFILE"), "request-profile"), need("other-audience", ["WIR-028"], bad, "request-other-audience"),
         need("unknown-service", ["WIR-028"], bad, "request-unknown-service"), need("use-not-offered", ["WIR-028"], refused("USE_NOT_OFFERED"), "request-other-use"), need("media-type-not-offered", ["WIR-028"], bad, "request-other-media-type"),
@@ -977,6 +983,10 @@ def exchange():
         need("a-way-to-pay-in-common", ["WIR-028"], GOOD, "request-pays-by-bank"), need("the-last-of-three-ways-to-pay", ["WIR-028"], GOOD, "request-three-ways-to-pay"),
         need("same-rail-another-record-keeper", ["WIR-028"], refused("NOT_AVAILABLE"), "request-pays-by-another-bank"), need("same-record-keeper-another-rail", ["WIR-028"], refused("NOT_AVAILABLE"), "request-pays-in-shells"),
         need("free-service-and-another-way-to-pay", ["WIR-028"], GOOD, "request-pays-by-another-bank", free=True), need("provider-without-any-price", ["WIR-025", "WIR-028"], GOOD, "request-pays-by-bank", manifest="manifest-without-a-price"),
+        need("no-preference-for-a-priced-service", ["WIR-028"], GOOD, "request", manifest="manifest-free-and-paid"),
+        need("only-none-for-a-priced-service", ["WIR-028"], refused("NOT_AVAILABLE"), "request-free-only", manifest="manifest-free-and-paid"),
+        need("only-none-for-a-free-service", ["WIR-028"], GOOD, "request-free-only", manifest="manifest-free-and-paid", free=True),
+        need("a-common-pair-besides-none", ["WIR-028"], GOOD, "request-free-or-bank", manifest="manifest-free-and-paid"),
     ], records)
 
     def signer(name, rules, expect, record, kind="wwap.acceptance", at=noon, chain=("caller",), by=("agent",), stopped=(), held=None, seen=None, noted=None):
