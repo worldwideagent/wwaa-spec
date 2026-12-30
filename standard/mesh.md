@@ -249,7 +249,22 @@ Nothing may be left out because of price, payment, reputation or preference, exc
 
 The level of a node for a key or region is the highest for a fitting node. Below that, more shared bits are a higher level, and with equally many shared bits a covering node comes before the others.
 
-**MSH-021.** `get` returns the exact bytes of one object by name, or `NOT_HELD`. `put` offers 1 to 16 objects of together at most 1,048,576 bytes, without counting their evidence. Not counted among the 16 are at most 80 records that come with a new term of a book: its consents and the statements `stop` and `rescue` about it (MSH-044). Another number of objects is refused with `MALFORMED`. The answer has one result for each, in order: `{"name", "status", "code", "known"}`. `status` is `kept`, `known` when the node has it already, or `refused`. `code` is an error code when `status` is `refused`, and otherwise null. A record that the node dropped for want of room is taken again like a new one, and one that it refuses by choice is not (MSH-066). `known` is the digest in the mark of the slot when a lower or contradicting revision is refused, and otherwise null. Too many bytes, also in one object, refuse the whole `put` with `TOO_LARGE`. A node MAY refuse anything, for lack of room with `BUSY`. An object that is no record it keeps only when its operator agreed to keep this file, or when it needs the object for a book, feed or parcel that it holds. Others it refuses with `NOT_WANTED`, so that nobody can leave files at strangers. It MUST verify a record completely before it lists it, and also lists its evidence.
+**MSH-021.** `get` asks for one object by name. Return its exact bytes if held. For a refusal by choice return `NOT_WANTED` unless MSH-066 requires `NOT_HELD`. For any other missing object return `NOT_HELD`. Ending a refusal does not restore a copy.
+
+`put` offers 1 to 16 objects totalling at most 1,048,576 bytes, excluding evidence. Up to 80 records accompanying a new term of a book do not count toward the 16. These are its consents and the statements `stop` and `rescue` about it (MSH-044). Refuse the whole `put` with `MALFORMED` for a wrong number of objects or `TOO_LARGE` for too many bytes, even in a single object.
+
+The reply to an accepted `put` has one result per object, in offer order (MSH-022).
+
+| Member | Value |
+| --- | --- |
+| `name` | The name of the offered object |
+| `status` | `kept`, `known` if already held, or `refused` |
+| `code` | The error code if refused, otherwise null |
+| `known` | The digest in the slot mark if a lower or contradicting revision was refused, otherwise null |
+
+A node MAY refuse any object. Use `BUSY` for lack of room. Treat a record dropped for lack of room as new on the next offer. A refusal by choice still gives `NOT_WANTED` (MSH-066).
+
+Keep an object other than a record only if the operator agreed to keep the file or the node needs the object for a book, feed or parcel it holds. Otherwise refuse it with `NOT_WANTED`. A node MUST verify a record completely before listing it and also lists its evidence.
 
 **MSH-022.** The bodies are JSON as in WIR-043. `base` is the address in the locator.
 
