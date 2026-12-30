@@ -46,6 +46,39 @@ class Conformance(unittest.TestCase):
         self.assertEqual(result["groups"][groups[0]]["failed_ids"], ["slh-dsa-shake-128f"])
         self.assertEqual(run("score", *groups, data="{}").returncode, 1)
 
+    def test_only_the_named_lists_allow_a_different_order(self):
+        examples = [
+            ("copies", "each-copy-is-spoiled-elsewhere", "key_ids", True),
+            ("heads", "root-tile-of-a-wrong-length", "listed", True),
+            ("timers", "a-contact-elsewhere-gets-no-first-offer", "before_the_lookup", True),
+            ("timers", "the-first-turn-offers-before-it-looks", "after_the_lookup", False),
+        ]
+        for group, name, field, free in examples:
+            with self.subTest(group=group, field=field):
+                path = HERE / "vectors" / "mesh" / (group + ".json")
+                cases = json.loads(path.read_bytes())["cases"]
+                case = next(c for c in cases if c["id"] == name)
+                answer = [s["expect"] for s in case["steps"]] if "steps" in case else case["expect"]
+                result = answer[-1] if isinstance(answer, list) else answer
+                items = result[field]
+                self.assertEqual(len(set(items)), 2)
+
+                def passes():
+                    selected = "mesh/" + group
+                    report = run("score", selected, data=json.dumps({selected: {name: answer}}))
+                    return json.loads(report.stdout)["pass"]
+
+                items.reverse()
+                self.assertEqual(passes(), int(free))
+                if isinstance(answer, list):
+                    answer.reverse()
+                    self.assertEqual(passes(), 0)
+                    answer.reverse()
+                items[0] = items[1]
+                self.assertEqual(passes(), 0)
+                items.pop()
+                self.assertEqual(passes(), 0)
+
     def test_bad_selection_or_answers(self):
         self.assertEqual(run("export", "core/typo").returncode, 2)
         for text in ('{', '{"trade/shares":{}}', '{"core/conversions":{"typo":null}}',
