@@ -1171,7 +1171,7 @@ def states():
     c = lambda i, group=None, source="card 1", pin=True, answered=60: {"id": f"c{i}", "group": group or f"g{i}", "sources": [source] if isinstance(source, str) else source, "pin": pin, "answered": answered}
     good = [c(1), c(2), c(3), c(4, source="card 2")]
     f = lambda what, state, reasons, contacts_, on=True, own=True, back=3: case(what, [27], {"state": state, "reasons": reasons}, on=on, contacts=contacts_, own_record=own, read_back=back)
-    write("states", "Each contact is already proven. answered is the number of seconds since its last answer. A negative number here means a stored instant ahead of a confirmed time. confirmed gives the seconds since confirmation. before_the_start marks an answer from before the program started. pin says whether the TLS key matched a pin. read_back counts covering nodes that returned the own record in the last 24 hours. Give state and the ordered list of reasons.", [
+    write("states", "Each contact is already proven. answered is the number of seconds since its last answer. confirmed gives the seconds since confirmation. before_the_start marks an answer from before the program started. pin says whether the TLS key matched a pin. read_back counts covering nodes that returned the own record less than 24 hours ago. In its place, returned gives the seconds since the last such return by each covering node. Negative values in answered or returned mark stored times ahead of the confirmed time. Give state and the ordered list of reasons.", [
         f("joined", "joined", [], good), f("off", "off", [], good, on=False), f("off-without-contacts", "off", [], [], on=False), f("nobody", "seeking", ["FEW_CONTACTS", "FEW_NETWORKS", "SINGLE_SOURCE", "NOT_FINDABLE"], [], back=0),
         f("contacts-that-are-silent", "seeking", ["FEW_CONTACTS"], [{**x, "answered": 1801} for x in good]), f("answered-1799-seconds-ago", "joined", [], [{**x, "answered": 1799} for x in good]), f("answered-30-minutes-ago", "seeking", ["FEW_CONTACTS"], [{**x, "answered": 1800} for x in good]),
         *(case(f"answer-ahead-of-a-time-confirmed-{ago}-seconds-ago", [27, 31], {"state": state, "reasons": reasons}, on=True, contacts=[c(1, answered=-315360000)] + good[1:], own_record=True, read_back=3, confirmed=ago) for ago, state, reasons in ((1799, "joined", []), (1800, "linked", ["FEW_CONTACTS"]), (1801, "linked", ["FEW_CONTACTS"]))),
@@ -1183,6 +1183,14 @@ def states():
         f("without-a-matching-pin", "linked", ["FEW_CONTACTS"], good[1:] + [c(1, pin=False)]), f("second-source-without-a-pin", "linked", ["SINGLE_SOURCE"], [c(i) for i in range(4)] + [c(5, source="card 2", pin=False)]),
         f("only-live-contact-proved-without-a-pin", "linked", ["FEW_CONTACTS"],
           [{**x, "answered": 1800} for x in good] + [c(5, pin=False)]),
+        *(case(f"third-return-{age}-seconds-ago", [27], {"state": state, "reasons": reasons},
+               on=True, contacts=good, own_record=True, returned={"a": 60, "b": 3500, "c": age})
+          for age, state, reasons in ((86399, "joined", []), (86400, "linked", ["NOT_FINDABLE"]),
+                                      (86401, "linked", ["NOT_FINDABLE"]))),
+        *(case(f"return-ahead-of-a-time-confirmed-{age}-seconds-ago", [27, 31],
+               {"state": state, "reasons": reasons}, on=True, contacts=good, own_record=True,
+               returned={"a": -7200, "b": 10, "c": 15}, confirmed=age)
+          for age, state, reasons in ((86399, "joined", []), (86400, "linked", ["NOT_FINDABLE"]))),
         f("read-back-from-two", "linked", ["NOT_FINDABLE"], good, back=2), f("no-record-of-its-own", "joined", [], good, own=False, back=0), f("everything-at-once", "linked", ["FEW_CONTACTS", "FEW_NETWORKS", "SINGLE_SOURCE", "NOT_FINDABLE"], [c(1)], back=0)])
 
 

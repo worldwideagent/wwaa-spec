@@ -81,10 +81,16 @@ python3 standard/examples/states.py < inputs.json > answers.json
 python3 standard/conformance.py score mesh/states < answers.json
 ```
 
-Expect 28 passes. For example, suppose four contacts with matching pins
+Expect 33 passes. For example, suppose four contacts with matching pins
 answered exactly 30 minutes ago. They still count toward address groups
 and sources. If the only live contact proved itself with a signed reply
 without a pin, the node is `linked`. It still reports `FEW_CONTACTS`.
+
+Suppose three covering nodes returned the node's own record 60, 3,500
+and 86,400 seconds ago. Only two count, so report `NOT_FINDABLE`.
+The examples give the count in `read_back` or the ages by node in
+`returned`. If an observation lay ahead of the time an operator
+confirmed, count from that confirmation.
 
 ### Reporting a Core check
 
