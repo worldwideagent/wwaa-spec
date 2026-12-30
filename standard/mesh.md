@@ -245,7 +245,7 @@ The asker refuses an answer with `BINDING_MISMATCH` when its `query` or `issuer`
 
 Nothing may be left out because of price, payment, reputation or preference, except what the operator refuses by choice, and then the answer says so (MSH-066). Only an answer with the critical extension `placement/1` may have another order. It has one object for each item in the same order: `{"status", "payer", "amount"}` with `status` `none`, `paid` or `unknown`, the identity that paid and the money, or null for both. The same holds for a `wwap.answer` whose content is a ranking, with one object for each ranked entry. A missing or unsigned placement is shown as unknown.
 
-**MSH-020.** `near` holds only nodes that the answering node has itself proven and that answered it within the last 24 hours, under the group limit. When a region was asked for, the first places, at most 8, go to the half of these nodes that it has known longest, rounded up: a higher level first, and in one level the node known longer. The other places are drawn at random from all that are left, and only then put in order, a higher level first. For `region` null all places are drawn.
+**MSH-020.** `near` holds only nodes that the answering node has itself proven and that answered it less than 24 hours ago, under the group limit. When a region was asked for, the first places, at most 8, go to the half of these nodes that it has known longest, rounded up: a higher level first, and in one level the node known longer. The other places are drawn at random from all that are left, and only then put in order, a higher level first. For `region` null all places are drawn.
 
 The level of a node for a key or region is the highest for a fitting node. Below that, more shared bits are a higher level, and with equally many shared bits a covering node comes before the others.
 
@@ -309,7 +309,7 @@ A client that starts from a card first asks anonymously for the `id` key of the 
 | At least 4 live contacts whose TLS key matched a pin | `FEW_CONTACTS` |
 | The recent contacts whose TLS key matched a pin lie in at least 3 address groups | `FEW_NETWORKS` |
 | These recent contacts have together at least 2 sources | `SINGLE_SOURCE` |
-| A node that publishes a record of its own has read it back from at least 3 covering nodes within the last 24 hours | `NOT_FINDABLE` |
+| If the node publishes its own record, at least 3 covering nodes returned it to the node less than 24 hours ago | `NOT_FINDABLE` |
 
 A proven contact is live if it answered less than 30 minutes ago, and recent if less than 24 hours ago. Reasons are shown in the order of the table, and none in the state `off`. The node asks for its own record without a signature and over new connections, and through a second network if it has one.
 
@@ -347,7 +347,9 @@ A start is a reading, including a restart. While free of doubt the node stores t
 
 In doubt the node MUST tell the operator and keep the stored instant. It MUST NOT sign and MUST NOT delete a record because its period ended. It still answers with its wall clock in `as_of`. When asked for `sign` true while it cannot sign, it answers `BUSY`.
 
-Doubt ends when the operator confirms the time, or when the wall clock is past the stored instant and within 300 seconds of a majority of the node's recent contact clocks. At least one contact must count for this second test. The node stores the time on its wall clock. Stored instants ahead of a confirmed time are set to it.
+Doubt ends when the operator confirms the current wall clock reading. It also ends when the wall clock is past the stored instant and within 300 seconds of more than half the recent contact clocks. At least one contact must count for this second test.
+
+Store this reading. If a stored time for a past local event, such as a contact's last answer, is later, set it to this reading. Leave signed records and waits on the forward clock unchanged.
 
 A recent contact's clock is `as_of` of its last answer plus the time since then on the forward clock. Count it only if the answer came since the start and the two clocks of the node show elapsed times since that answer within 300 seconds of each other. Compare the two elapsed times at each reading.
 

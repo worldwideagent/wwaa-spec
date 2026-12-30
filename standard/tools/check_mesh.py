@@ -315,7 +315,8 @@ def sources(case, _):
 
 
 def states(case, _):
-    return mesh.node_state(case["on"], case["contacts"], case["own_record"], case["read_back"], case.get("confirmed", 0))
+    returns = case["returned"] if "returned" in case else case["read_back"]
+    return mesh.node_state(case["on"], case["contacts"], case["own_record"], returns, case.get("confirmed", 0))
 
 
 class _Attempts(mesh.Attempts):

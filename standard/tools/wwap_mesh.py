@@ -916,9 +916,14 @@ def prove(pins, shown, evidence, address, signed, answered):
 
 
 def node_state(on, contacts, own_record, read_back, confirmed=0):
-    """MSH-027. read_back counts the covering nodes that returned the own record within 24 hours. A negative answered lies ahead of the clock and is set to the time that was confirmed so many seconds ago (MSH-031)."""
-    live = [c for c in contacts if (c["answered"] if c["answered"] >= 0 else confirmed) < 1800]
-    recent = [c for c in contacts if c["pin"] and (c["answered"] if c["answered"] >= 0 else confirmed) < DAY]
+    """MSH-027 and MSH-031. Count each covering node once."""
+    def age(seconds):
+        return seconds if seconds >= 0 else confirmed
+
+    live = [c for c in contacts if age(c["answered"]) < 1800]
+    recent = [c for c in contacts if c["pin"] and age(c["answered"]) < DAY]
+    if isinstance(read_back, dict):
+        read_back = sum(age(seconds) < DAY for seconds in read_back.values())
     tests = (("FEW_CONTACTS", sum(c["pin"] for c in live) >= 4), ("FEW_NETWORKS", len({c["group"] for c in recent}) >= 3), ("SINGLE_SOURCE", len({x for c in recent for x in c["sources"]}) >= 2),
              ("NOT_FINDABLE", not own_record or read_back >= 3))
     reasons = [name for name, passed in tests if on and not passed]
