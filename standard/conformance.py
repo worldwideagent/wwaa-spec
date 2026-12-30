@@ -44,7 +44,19 @@ def unique(pairs):
     return obj
 
 
-def exact(value):
+# These groups explicitly leave the order of one result field free.
+FREE_ORDER = {"mesh/copies": "key_ids", "mesh/heads": "listed", "mesh/timers": "before_the_lookup"}
+
+
+def exact(value, group=None):
+    if field := FREE_ORDER.get(group):
+        def ordered(row):
+            items = row.get(field) if isinstance(row, dict) else None
+            if isinstance(items, list) and all(isinstance(item, str) for item in items):
+                return {**row, field: sorted(items)}
+            return row
+
+        value = [ordered(step) for step in value] if isinstance(value, list) else ordered(value)
     # Python equality would accept true in place of 1, including inside a step.
     return json.dumps(value, sort_keys=True, allow_nan=False)
 
@@ -59,7 +71,7 @@ def score(files, answers):
         given = answers.get(name, {})
         if not isinstance(given, dict) or given.keys() - wanted.keys():
             raise ValueError(f"{name}: expected an object keyed by known case IDs")
-        failed = [key for key in wanted if key in given and exact(given[key]) != exact(wanted[key])]
+        failed = [key for key in wanted if key in given and exact(given[key], name) != exact(wanted[key], name)]
         missing = [key for key in wanted if key not in given]
         counts = {"pass": len(given) - len(failed), "fail": len(failed), "unsupported": len(missing)}
         groups[name] = dict(counts, failed_ids=failed, unsupported_ids=missing)
