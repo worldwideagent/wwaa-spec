@@ -132,6 +132,35 @@ For a separate record keeper's `reserve`, `charge`, `lookup`, `close` or `pause`
 - If nothing was ever set aside there is no receipt. Both money fields are null and `payees` is empty. A charge of zero is different. It leaves the state `accepted` and the receipt shows zero in both money fields.
 - Include `charge_until` only while a pause has extended a hold that is still open. Use the instant from `charge-until/1` (WIR-057).
 
+### Reporting a Ledger step
+
+Use the exported inputs alone. The reference receives the same inputs and
+uses the same comparison as `score`. The optional `also` field asks for an
+extra observation in the test result. It is never a field of a signed
+record. For example, `{"do":"enter","entry":"e0","also":"rows"}` asks to
+see every row after entering the shared record named `e0`.
+
+| Input | Result |
+| --- | --- |
+| `enter` | Return `size`, `root` and `state`. With `"also":"rows"`, include all `rows` sorted by their canonical bytes. |
+| `enter-at` | Return the selected book's `rows` in the same order, omitting rows of kind `name`. Include `outside` whenever the group is `ledger/outside` or the step asks for `"also":"outside"`. Return an empty array when it has no items. |
+| `propose` or `confirm` with `"also":"note"` | Include the standby member's `note` after the step, even on refusal. Report `rescue_round`, `rescue_seen` and `rescue_locked`, using null for an unset value. |
+| A writer choosing from `replies` | Return `start`. If any item in `tried` includes `last_covered`, also return the newest `last_covered` even when `start` is null. |
+
+A refused entry gives just `error`. A member that refuses a stale or
+conflicting proposed history and sends evidence back reports both
+`"error":"NOT_CURRENT"` and `sends` (LDG-016, LDG-060 and LDG-061).
+An old timestamp alone does not call for `sends`.
+
+- For the member's history, give `covered` and `confirmed` as a checkpoint
+  and its `cosigns`, and `turn` as a record and its `cosigns`. Use null for
+  each absent proof. Include the `entries` after the covered prefix through
+  the confirmed one and the `papers` needed to check them. Use an empty
+  array and an empty object when there are none.
+- For a standby member returning its existing lock, give the locked
+  `record` and its `cosigns` instead. When the member reports a later round,
+  include `round` with the error.
+
 ## How the documents change
 
 - **Three kinds of version.** Each document, each record type and each profile has its own version. The version of an implementation is a fourth number and has no meaning here.

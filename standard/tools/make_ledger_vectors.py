@@ -237,8 +237,8 @@ def after(entries, rows, full=False):
     return {"size": str(len(entries)), "root": root([digest(e) for e in entries]), "state": state(rows), **({"rows": sorted(rows, key=canonical)} if full else {})}
 
 
-def enter(item, expect):
-    return {"do": "enter", "entry": item, "expect": expect}
+def enter(item, expect, **more):
+    return {"do": "enter", "entry": item, **more, "expect": expect}
 
 
 # One group after the other
@@ -365,7 +365,7 @@ def quorums():
 
 def books():
     records = {"deposit": E0, "hold": E1, "release": E2, "later-deposit": E3}
-    cases = [story("ordinary-day", [3, 4, 6, 7, 41], [enter(n, after(DAY[:i + 1], ROWS[i], True)) for i, n in enumerate(records)],
+    cases = [story("ordinary-day", [3, 4, 6, 7, 41], [enter(n, after(DAY[:i + 1], ROWS[i], True), also="rows") for i, n in enumerate(records)],
                    "The names of the quote and of the order leave with the entry at 12:00. The total of the working key stays until its delegation ends.")]
     two, release = [enter("deposit", after(DAY[:1], R0)), enter("hold", after(DAY[:2], R1))], enter("release", after(DAY[:3], R2))
 
@@ -789,6 +789,18 @@ def _signed_certificates():
             case("light-replacement-signed-with-a-working-key-for-another-purpose", [14, 59], NOT_YOU, "The key of the promoted member has the purpose serve alone.", **given, delegations=[*("delegation-" + x for x in who[:3]), "delegation-for-another-purpose"])], records
 
 
+def behind(covered=None, *, confirmed=None, accepted_turn=None, entries=(), papers=None,
+           covering=(A, B, D), seeing=(A, C, D)):
+    """The evidence returned by the member when the requested history is behind."""
+    return {**NOT_NOW, "sends": {
+        "covered": {"checkpoint": covered, "cosigns": all_say(covering, "checkpoint", covered)} if covered else None,
+        "turn": {"record": accepted_turn, "cosigns": all_say(covering, "turn", accepted_turn)} if accepted_turn else None,
+        "confirmed": {"checkpoint": confirmed, "cosigns": all_say(seeing, "seen", confirmed)} if confirmed else None,
+        "entries": list(entries),
+        "papers": papers or {},
+    }}
+
+
 def members():
     """Member c is asked. a writes, b can follow."""
     records, cases = {"book": FIRST, "e0": E0, "e1": E1, "e2": E2, **PAPERS}, []
@@ -980,11 +992,13 @@ def members():
     cases.append(story("planned-turn-back-changes-no-order", [16], [turned(first_b, now(0)), turned(to_a, now(0)), of(A, 3, 0), of(B, 3, 149), of(D, 3, 0), of(A, 4, 150)],
                        "b came last without a planned turn, so d is still the next. Otherwise a and b could pass the book to and fro for ever.", member=C, book=third))
     add("turn-to-somebody-else", [15, 16], both + [ask({**t1, "writer": D}, at(10, 20), NOT_YOU)])
-    add("start-leaves-out-what-is-confirmed", [16], both + [ask(turn(DAY[:1], at(10, 20), covered=at(9, 1)), at(10, 20), NOT_NOW)])
+    confirmed_c2 = behind(c1, confirmed=c2, entries=[E1], papers={digest(ORDER): ORDER})
+    covered_c2 = behind(c2, confirmed=c2)
+    add("start-leaves-out-what-is-confirmed", [16], both + [ask(turn(DAY[:1], at(10, 20), covered=at(9, 1)), at(10, 20), confirmed_c2)])
     with_other = turn([E0, other], at(10, 20), covered=at(9, 1))
-    add("start-contradicts-what-is-confirmed", [16], both + [ask(with_other, at(10, 20), NOT_NOW, ["other"])])
+    add("start-contradicts-what-is-confirmed", [16], both + [ask(with_other, at(10, 20), confirmed_c2, ["other"])])
     longer_other = turn([E0, other, E2], at(11, 20), covered=at(9, 1))
-    add("longer-start-contradicts-what-is-confirmed", [16], both + [ask(longer_other, at(11, 20), NOT_NOW, ["other", "e2"], proof=all_say((A, B, D), "turn", longer_other))])
+    add("longer-start-contradicts-what-is-confirmed", [16], both + [ask(longer_other, at(11, 20), confirmed_c2, ["other", "e2"], proof=all_say((A, B, D), "turn", longer_other))])
     longer = turn(DAY[:3], at(11, 20), covered=at(9, 1))
     add("start-with-entries-of-others", [16], both + [ask(longer, at(11, 20), MISSING, proof=shown("c3", (A,))), ask(longer, at(11, 20), MISSING, ["e2"]), ask(longer, at(11, 20), MISSING, ["e2"], proof=shown("c2")), ask(longer, at(11, 20), TURN, ["e2"], proof=shown("c3"))],
         "The entries are not enough. Statements of members have to show that exactly this history was checked.")
@@ -1008,7 +1022,7 @@ def members():
     seen_by_others = shown(checkpoint_of([E0, E1, {**E2, "nonce": "other"}], R2, at(11, 1)))
     add("start-with-another-unconfirmed-entry", [16, 40], both + [cover("c2", 2), look("c3", at(11, 1), ["e2"], SEEN), ask(unseen, at(11, 20), MISSING, proof=seen_by_others), ask(unseen, at(11, 20), TURN, [{**E2, "nonce": "other"}], proof=seen_by_others)],
         "Member c has only seen entry 2 and not confirmed it, so it can still accept another one.")
-    add("start-of-the-same-size-contradicts", [16], both + [ask(with_other, at(10, 20), NOT_NOW)])
+    add("start-of-the-same-size-contradicts", [16], both + [ask(with_other, at(10, 20), confirmed_c2)])
     add("turn-of-another-book", [15, 16], both + [ask({**t1, "book": name("x")}, at(10, 20), WRONG)])
     add("turn-of-a-later-term", [15, 16], both + [ask({**t1, "term": "1"}, at(10, 20), MISSING)])
     new = next_term(DAY[:3])[0]
@@ -1018,7 +1032,7 @@ def members():
     numbered = {**t1, "epoch": str(seconds(at(10, 20)))}
     add("number-ahead-of-the-clock", [15, 16], both + [ask(numbered, at(10, 19, 59), NOT_NOW), ask(numbered, at(10, 20), TURN)], "Otherwise a writer could take a number ahead of all honest clocks, and an honest writer would come too late.")
     add("turn-with-an-old-instant", [16], both + [ask("t1", at(10, 25, 1), NOT_NOW), ask("t1", at(10, 25), TURN)])
-    add("older-covered-one-arrives-later", [16], both + [cover("c2", 2), cover("c1", 2), ask(turn(DAY[:2], at(11, 20), covered=at(9, 1)), at(11, 20), NOT_NOW), ask(turn(DAY[:2], at(11, 20), covered=at(10, 1)), at(11, 20), TURN)])
+    add("older-covered-one-arrives-later", [16], both + [cover("c2", 2), cover("c1", 2), ask(turn(DAY[:2], at(11, 20), covered=at(9, 1)), at(11, 20), covered_c2), ask(turn(DAY[:2], at(11, 20), covered=at(10, 1)), at(11, 20), TURN)])
     early = turn(DAY[:2], at(10, 5), covered=at(9, 1))
     voted_out = both + [ask(early, at(10, 5), NOT_YOU), ask(early, at(10, 5), TURN, ended=at(10, 4))]
     cases.append(story("voted-out-writer-accepts-another", [16], voted_out, "Member a is the writer, and at 10:04 another member refused it with EPOCH_ENDED. Without its statement three members of four could be missing one.", member=A, book="book"))
@@ -1040,11 +1054,11 @@ def members():
     add("covering-statements-come-with-the-repetition", [16, 44], both + [ask(turn(DAY[:2], at(10, 10), covered=at(9, 1)), at(10, 10), NOT_YOU), covers(hourly[0]), ask(turn(DAY[:2], at(10, 20), covered=at(10, 1)), at(10, 20), NOT_YOU)],
         "The first message with these statements was lost. Without the second one the writer would be silent for c from 10:11 on.")
     add("refusal-of-somebody-else-is-no-reason", [16], both + [ask(early, at(10, 5), NOT_YOU, ended=at(10, 4))], "Member c is not the writer.")
-    add("newest-covered-checkpoint", [15, 16], both + [cover("c2", 2), ask("t1", at(10, 20), NOT_NOW)], "The new writer has to know the covered checkpoint of 10:01.")
+    add("newest-covered-checkpoint", [15, 16], both + [cover("c2", 2), ask("t1", at(10, 20), covered_c2)], "The new writer has to know the covered checkpoint of 10:01.")
     ahead = turn(DAY[:2], at(11, 12), covered=at(10, 1))
     add("newer-covered-checkpoint-not-shown", [16], both + [ask(ahead, at(11, 12), MISSING), cover("c2", 2), ask(ahead, at(11, 12), TURN)])
     add("same-epoch-twice", [16], both + [ask("t1", at(10, 20), TURN), ask({**t1, "issued_at": at(10, 21)}, at(10, 21), ENDED)])
-    add("valid-turn-replaces-what-was-confirmed", [16], both + [turned(with_other, now(2), ["other"]), ask(turn(DAY[:2], at(10, 40), 2, A, at(9, 1), "planned"), at(10, 40), NOT_NOW, ["e1"], signed=[A, B])],
+    add("valid-turn-replaces-what-was-confirmed", [16], both + [turned(with_other, now(2), ["other"]), ask(turn(DAY[:2], at(10, 40), 2, A, at(9, 1), "planned"), at(10, 40), behind(c1, accepted_turn=with_other, entries=[other], papers={digest(ORDER): ORDER}), ["e1"], signed=[A, B])],
         "Member c had confirmed e1, but no quorum had. The valid turn starts with another entry, and from then on it counts.")
     add("turn-without-a-quorum", [15], both + [turned("t1", NOT_YOU, who=(B, D))])
     add("two-valid-turns-for-one-epoch", [16, 24], both + [turned("t1", now(2)), turned({**t1, "issued_at": at(10, 21)}, CONFLICT)])
@@ -1274,10 +1288,10 @@ def _members_dead_writer(records, begin, both, other, other_rows, look, show, co
     prep_x = [{**look(c1x, at(9, 1), [e0x], SEEN), "papers": [bank_x]}, show(c1x, (A, B, C), YES), {**cover("c1", 1), "checkpoint": c1x, "cosigns": all_say((A, B, D), "checkpoint", c1x)},
               {**look(c2x_ok, at(10, 1), [e1x], SEEN), "papers": [ORDER]}, show(c2x_ok, (A, C, D), YES)]
     out.append(story("valid-turn-of-revoked-writer-followed", [9, 16], prep_x + [
-        turned(tx, now(2), [otherx], who=(A, B, D)), ask(tb_e1, at(11, 35), NOT_NOW, [e1x]), ask(tb_other, at(11, 35), TURN)],
+        turned(tx, now(2), [otherx], who=(A, B, D)), ask(tb_e1, at(11, 35), behind(c1x, accepted_turn=tx, entries=[otherx], papers={digest(ORDER): ORDER}), [e1x]), ask(tb_other, at(11, 35), TURN)],
         "Writer new is revoked, but three turn statements still count, so member c follows tx.", member=C, book=with_x, not_accepted=[digest(tx)]))
     out.append(story("turn-of-revoked-writer-with-two-statements", [9, 16], prep_x + [
-        turned(tx, NOT_YOU, [otherx], who=(A, B, D)), ask(tb_other, at(11, 35), NOT_NOW, [otherx], proof=all_say((A, B), "turn", tx))],
+        turned(tx, NOT_YOU, [otherx], who=(A, B, D)), ask(tb_other, at(11, 35), behind(c1x, confirmed=c2x_ok, entries=[e1x], papers={digest(ORDER): ORDER}), [otherx], proof=all_say((A, B), "turn", tx))],
         "Only two turn statements count (d's is not accepted), so c does not follow tx and refuses its start.", member=C, book=with_x, not_accepted=[digest(tx), digest(say(D, "turn", tx))]))
 
     # second review, case 10 (member side): oversized start evidence arrives in two copies
@@ -1669,7 +1683,7 @@ def rescues():
     proof_2, proof_3 = {"checkpoint": c2, "cosigns": all_say((A, B, D), "checkpoint", c2)}, {"checkpoint": c3, "cosigns": all_say((A, C, D), "seen", c3)}
     old("leaves-out-what-this-member-confirmed", [60], seen + [stop("rescue-2", G_LINE[:2], {**NOT_NOW, "sends": {"covered": proof_2, "turn": None, "confirmed": proof_3, "entries": [G2], "papers": {digest(EVENT): EVENT}}}), stop(rescued(G_LINE, at(10, 1)), G_LINE, STOP)],
         "Nobody has to confirm the refusal, because it signs nothing. With what the member sends, the others can propose the longer history.", **begin)
-    old("leaves-out-what-was-covered", [60], [stop("rescue-2", G_LINE[:2], NOT_NOW), stop("rescue-3", G_LINE, STOP)])
+    old("leaves-out-what-was-covered", [60], [stop("rescue-2", G_LINE[:2], behind()), stop("rescue-3", G_LINE, STOP)])
     only_two = dict(holds=["g0", "g1"], covered=at(10, 1))
     longer = rescued(G_LINE, at(10, 1))
     more = lambda expect, who, statement="seen", **k: stop(longer, G_LINE, expect, **{**dict(entries=["g2"], proof=all_say(who, statement, c3)), **k})
@@ -1679,9 +1693,9 @@ def rescues():
     next_seal = head(G_LINE + [{**E3, "book": GB, "records": [digest(G_CASH)]}], R3, at(12, 1), book=GB)
     t1 = turn(G_LINE, at(12, 2), covered=at(11, 1), book=GB)
     old("no-ordinary-statement-after-stop", [11, 60], [agrees, look(next_seal, at(12, 1), [{**E3, "book": GB, "records": [digest(G_CASH)]}], ENDED), show(c3, (A, B, C), ENDED), ask(t1, at(12, 2), ENDED), stop("rescue-3", G_LINE, STOP)])
-    old("later-one-extends-the-first", [60], [stop("rescue-2", G_LINE[:2], STOP), stop("rescue-1", G_LINE[:1], NOT_NOW), stop(longer, G_LINE, STOP, entries=["g2"], proof=all_say((A, D), "seen", c3))], **only_two)
+    old("later-one-extends-the-first", [60], [stop("rescue-2", G_LINE[:2], STOP), stop("rescue-1", G_LINE[:1], behind()), stop(longer, G_LINE, STOP, entries=["g2"], proof=all_say((A, D), "seen", c3))], **only_two)
     unproven = [look("c1", at(9, 1), ["g0"], SEEN), show("c1", (A, B, C), YES), cover("c1", now(1)), look("c2", at(10, 1), ["g1"], SEEN), show("c2", (A, C, D), YES), stop(rescued(G_LINE[:2], at(9, 1)), G_LINE[:2], STOP)]
-    old("turn-takes-the-place-of-the-first", [16, 60], unproven + [stop("rescue-1", G_LINE[:1], NOT_NOW), turned(turn(G_LINE[:1], at(10, 20), covered=at(9, 1), book=GB), now(1)), stop("rescue-1", G_LINE[:1], STOP)],
+    old("turn-takes-the-place-of-the-first", [16, 60], unproven + [stop("rescue-1", G_LINE[:1], behind(c1, confirmed=c2, entries=[G1], papers={digest(ORDER): ORDER})), turned(turn(G_LINE[:1], at(10, 20), covered=at(9, 1), book=GB), now(1)), stop("rescue-1", G_LINE[:1], STOP)],
         "Nothing covered the second entry. A valid turn for a higher epoch began without it, so a rescue can too.", **begin)
     in_epoch_1 = turn(G_LINE[:2], at(10, 20), covered=at(9, 1), book=GB)
     old("turn-with-the-same-history", [16, 60], unproven + [turned(in_epoch_1, now(2)), stop("rescue-1", G_LINE[:1], {**NOT_NOW, "sends": {"covered": {"checkpoint": c1, "cosigns": all_say((A, B, D), "checkpoint", c1)}, "turn": {"record": in_epoch_1, "cosigns": all_say((A, B, D), "turn", in_epoch_1)},
@@ -1721,10 +1735,10 @@ def rescues():
         record_ = full(record)
         expect = {**expect, **({"note": noted} if noted else {})}
         return {"do": "propose", "book_record": record, "round": str(number), "proposer": RESERVE[number % 4], "from": place(line), "at": when, "person": person, "stops": for_rescue("stop", record_, line, old), "consents": consents(record_),
-                "ready": ready(record_, place(line), record_["members"]), "entries": [], **k, "expect": expect}
+                "ready": ready(record_, place(line), record_["members"]), "entries": [], **k, **({"also": "note"} if noted else {}), "expect": expect}
 
     def confirm(record, line, expect, number=ROUND, when=BEGINS, noted=None, who=(RESERVE[0], RESERVE[1], RESERVE[3]), **k):
-        return {"do": "confirm", "book_record": record, "round": str(number), "from": place(line), "at": when, "seen": for_rescue("rescue-seen", full(record), line, who, number), **k, "expect": {**expect, **({"note": noted} if noted else {})}}
+        return {"do": "confirm", "book_record": record, "round": str(number), "from": place(line), "at": when, "seen": for_rescue("rescue-seen", full(record), line, who, number), **k, **({"also": "note"} if noted else {}), "expect": {**expect, **({"note": noted} if noted else {})}}
 
     def standby(what, rules, steps, note=None, **k):
         cases.append(story(what, rules, steps, note, **{**dict(standby_member=asked, book="book", holds=["g0", "g1", "g2"], covered=at(11, 1)), **k}))
@@ -1765,7 +1779,7 @@ def rescues():
         "The statements are all for two entries. This member checked three.")
     standby("locked-record-comes-first", [61], [first, agreed, propose(second, G_LINE, refuses, number=ROUND + 1, when=later(10), noted=note(ROUND, b3, (ROUND, b3))), propose("rescue-3", G_LINE, READY, number=ROUND + 2, when=later(20)), confirm("rescue-3", G_LINE, LOCKS, number=ROUND + 2, when=later(20))],
             "The answer has the locked record with the statements that locked it, so the next one can propose it again.")
-    standby("later-round-opens-the-lock", [61], [first, agreed, propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457(ROUND)), propose(second, G_LINE, NOT_NOW, number=ROUND + 2, when=later(20), seen=in_457()[:2]), propose(second, G_LINE, READY, number=ROUND + 2, when=later(20), seen=in_457())],
+    standby("later-round-opens-the-lock", [61], [first, agreed, propose(second, G_LINE, refuses, number=ROUND + 2, when=later(20), seen=in_457(ROUND)), propose(second, G_LINE, refuses, number=ROUND + 2, when=later(20), seen=in_457()[:2]), propose(second, G_LINE, READY, number=ROUND + 2, when=later(20), seen=in_457())],
             "Enough others gave rescue-seen for the second record in the round after the lock.")
     def part(seen, expect=MISSING, **k):
         return confirm("rescue-3", G_LINE, expect, seen=seen, **k)
@@ -1795,7 +1809,7 @@ def rescues():
         "The record has not changed. The votes from the earlier round do not carry over.")
     standby("confirms-only-what-it-has-seen", [61], [confirm("rescue-3", G_LINE, MISSING, noted=nothing)])
     standby("too-early-for-a-standby-member", [61], [propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, NOT_NOW, number=ROUND - 6, when=at(11, 0, 59, day=4)), propose({**b3, "issued_at": at(10, 55, day=4)}, G_LINE, READY, number=ROUND - 6, when=at(11, 1, day=4))])
-    standby("standby-member-knows-a-longer-covered-history", [60, 61], [propose("rescue-2", G_LINE[:2], NOT_NOW, noted=nothing)])
+    standby("standby-member-knows-a-longer-covered-history", [60, 61], [propose("rescue-2", G_LINE[:2], behind(entries=G_LINE), noted=nothing)])
     standby("statement-of-an-old-member-is-missing", [61], [propose("rescue-3", G_LINE, MISSING, old=(A,)), first])
     def pieces(expect, **k):
         return propose("rescue-3", G_LINE, expect, **{"stops": [], "ready": [], "consents": [], **k})
@@ -1984,7 +1998,11 @@ def competitions():
     add("older-turn-again-after-the-change", [ask([], [E0], TURN), ask([], [E0], TURN), over, ask([], [E0], ENDED)], "The start of this turn is shorter than the history that ended the term.", (21, 36))
     add("payment-after-the-change", changed + [look(head([E0, end, late], R1, at(9, 33)), [late], ENDED, at(9, 33))])
     add("change-without-its-papers", [look("with-change", ["change"], MISSING)])
-    add("successor-leaves-out-the-payment", paid + [show("with-payment"), ask(["change"], [E0, end], NOT_NOW, **change), ask([], [E0, pay], TURN)], "A confirmed payment survives the loss of the writer.", (16, 20))
+    sent_payment = behind(c1, confirmed=with_pay, covering=(A, B, C), seeing=(A, B, C), entries=[pay],
+                          papers={digest(ORDER): ORDER})
+    sent_change = behind(c1, confirmed=with_end, covering=(A, B, C), seeing=(A, B, C), entries=[end],
+                         papers={digest(new): new, "consents": change["consents"], "ready": change["ready"]})
+    add("successor-leaves-out-the-payment", paid + [show("with-payment"), ask(["change"], [E0, end], sent_payment, **change), ask([], [E0, pay], TURN)], "A confirmed payment survives the loss of the writer.", (16, 20))
     in_new_term, at_two = head([E0, end], R0, at(9, 32), term=1), [{**r, "position": "2"} if r["row"] == "name" and r["position"] == "1" else r for r in R1]
     cases.append(story("payment-after-the-change-in-the-new-term", [20, 21], [look(in_new_term, [], SEEN, at(9, 32)), look(head([E0, end, late], at_two, at(9, 33), term=1), [late], SEEN, at(9, 33))],
                        "The new member holds the history with the change of members, and its covered checkpoint is from 09:31.", member=NEW, book="next-book", holds=["e0", "change"], covered=at(9, 31)))
@@ -1995,7 +2013,7 @@ def competitions():
     cases.append(story("pause-around-the-end-of-a-term", [19, 21], [look(head([E0, end], R0, at(10, 40), term=1), [], NOT_NOW, at(10, 40)), look(head([E0, end, states_it], R0 + [name_row("pause", 2)], at(10, 40), term=1), [states_it], SEEN, at(10, 40))],
                        "A successor brought the end of the term to a quorum at 10:16, but the last entry is from 09:30. The time counts from there.", member=NEW, book="next-book", holds=["e0", "change"], covered=at(10, 16)))
     finish = turn([E0, end], at(10, 15), covered=at(9, 1))
-    add("successor-completes-the-change", changed + [show("with-change"), ask(["payment"], [E0, pay], NOT_NOW), ask([], [E0, end], TURN),
+    add("successor-completes-the-change", changed + [show("with-change"), ask(["payment"], [E0, pay], sent_change), ask([], [E0, end], TURN),
                                                      {"do": "turned", "turn": finish, "cosigns": all_say((B, C, D), "turn", finish), "entries": [], "expect": {"confirmed": "2"}},
                                                      look(head([E0, end], R0, at(10, 16), 1, B), [], SEEN, at(10, 16))], "The new writer adds nothing and brings the same end of the term to a quorum.", (17, 21))
     add("payment-that-was-only-seen", paid + [ask(["change"], [E0, end], TURN, proof=all_say((A, D), "seen", with_end), **change)], "Nobody had confirmed the payment, so it was not covered. The parties send it again in the next term.", (16, 40))
@@ -2708,7 +2726,7 @@ def transfers():
     paper = paid_out("outside:bank/1/18", bank, 2000)
     returns = lambda position: outside_step(position, at(12), [paper, bank], [(paper["name"], None), (bank["name"], "0")], [("reversible", "free", 2000), (BUYER, "free", -1300), ("missing", "free", -700)], P)
     from_n = lambda position: outside_step(position, at(12), [paper, bank], [(paper["name"], None), (bank["name"], "0")], [("reversible", "free", 2000), (BUYER, "free", -1300), (to, "free", -700)], P)
-    lent = [at_book(P, comes, shows([has(2000), risk(2000)], (2000, 0)), bank), at_book(P, "p1", [has(2000), risk(2000), limit_row(Q, 0)]), *begin[2:],
+    lent = [at_book(P, comes, shows([has(2000), risk(2000)], (2000, 0)), bank, also="outside"), at_book(P, "p1", [has(2000), risk(2000), limit_row(Q, 0)]), *begin[2:],
             at_book(P, "o1", [has(1300), risk(2000), limit_row(Q, 0), balance(to, "held", 700), counters(Q, 1), t0], "t1", "n1")]
     arrived = [balance(MAKER, "free", 700), balance(of_p, "free", -700), counters(P, taken=1)]
     alone = lambda what, rules, steps, note: cases.append(story(what, rules, steps, note, books=[P, Q], rules="rules"))
@@ -2716,15 +2734,15 @@ def transfers():
     spent_there = at_book(Q, pays_on, [balance(FRIEND, "free", 800), balance("own", "free", -100), limit_row(P, 1000), balance(of_p, "free", -700), counters(P, taken=1)], EVENT)
     alone("taken-back-after-the-money-reached-another-book", [28, 55, 56], lent + got + [
         at_book(P, settled(3, at(10, 11), o1, i1, 700), [has(1300), risk(2000), limit_row(Q, 0), balance(to, "free", 700), counters(Q, 1)], "i1"), at_book(P, from_n(4), WRONG, paper, bank),
-        at_book(P, returns(4), shows([gone(700), limit_row(Q, 0), balance(to, "free", 700), counters(Q, 1)], (0, 700)), paper, bank), spent_there],
+        at_book(P, returns(4), shows([gone(700), limit_row(Q, 0), balance(to, "free", 700), counters(Q, 1)], (0, 700)), paper, bank, also="outside"), spent_there],
         "p still owes n 700, although the bank took back what p had for it. The payee at n keeps the money and can spend it. n loses nothing by this, and would lose at most its limit if p never paid. p cannot make n pay.")
-    alone("taken-back-while-the-money-is-on-its-way", [30, 55, 56], lent + [at_book(P, returns(3), shows([gone(700), limit_row(Q, 0), balance(to, "held", 700), counters(Q, 1), t0], (0, 700)), paper, bank), *got,
-        at_book(P, settled(4, at(12, 11), o1, i1, 700), shows([gone(700), limit_row(Q, 0), balance(to, "free", 700), counters(Q, 1)], (0, 700)), "i1"), spent_there],
+    alone("taken-back-while-the-money-is-on-its-way", [30, 55, 56], lent + [at_book(P, returns(3), shows([gone(700), limit_row(Q, 0), balance(to, "held", 700), counters(Q, 1), t0], (0, 700)), paper, bank, also="outside"), *got,
+        at_book(P, settled(4, at(12, 11), o1, i1, 700), shows([gone(700), limit_row(Q, 0), balance(to, "free", 700), counters(Q, 1)], (0, 700)), "i1", also="outside"), spent_there],
         "The transfer goes on. The end is the same as when the return came later.")
     refuses = refusal(2, at(12, 5), T1, o1)
-    returned = [at_book(P, returns(3), shows([gone(700), limit_row(Q, 0), balance(to, "held", 700), counters(Q, 1), t0], (0, 700)), paper, bank), at_book(Q, refuses, far + [counters(P, taken=1, refused_now=1)], "t1", "o1", doubt=True),
-                at_book(P, back(4, at(12, 10), T1, o1, refuses), shows([has(700), gone(700), limit_row(Q, 0), counters(Q, 1, 1)], (0, 700)), refuses, "o1")]
-    alone("taken-back-and-then-refused-by-the-other-book", [30, 55], lent + returned + [at_book(P, outside_step(5, at(12, 11), [bank], [(bank["name"], "3")], [(BUYER, "free", -700), ("missing", "free", 700)], P), shows([limit_row(Q, 0), counters(Q, 1, 1)]), bank)],
+    returned = [at_book(P, returns(3), shows([gone(700), limit_row(Q, 0), balance(to, "held", 700), counters(Q, 1), t0], (0, 700)), paper, bank, also="outside"), at_book(Q, refuses, far + [counters(P, taken=1, refused_now=1)], "t1", "o1", doubt=True),
+                at_book(P, back(4, at(12, 10), T1, o1, refuses), shows([has(700), gone(700), limit_row(Q, 0), counters(Q, 1, 1)], (0, 700)), refuses, "o1", also="outside")]
+    alone("taken-back-and-then-refused-by-the-other-book", [30, 55], lent + returned + [at_book(P, outside_step(5, at(12, 11), [bank], [(bank["name"], "3")], [(BUYER, "free", -700), ("missing", "free", 700)], P), shows([limit_row(Q, 0), counters(Q, 1, 1)]), bank, also="outside")],
         "The money comes back to the owner, who owes it to the record keeper of p.")
     # The payment of a debt between two books
     may_return = paid_in("outside:bank/wire 5", of_p, 1000, Q, until=end)
@@ -2735,9 +2753,9 @@ def transfers():
     at_n = [*people, *counted]
     wire_returns = lambda *moves: outside_step(7, at(9, day=25), [wire_back, may_return], [(wire_back["name"], None), (may_return["name"], "6")], [("own", "free", 1000), *moves], Q)
     add("payment-of-a-debt-is-taken-back", [28, 54, 55, 56], whole + closed + [
-        at_book(Q, ends, shows(at_n + [balance("own", "free", -100), balance(of_p, "free", -1000)])), at_book(Q, takes("reversible", "held"), NOT_YOU, may_return), at_book(Q, takes("reversible"), NOT_YOU, may_return), at_book(Q, takes("own"), NOT_YOU, may_return),
-        at_book(Q, settled_at_last, shows(at_n + [balance("own", "free", -1100)]), may_return), at_book(P, pays_debt, base[1:] + [balance("own", "free", -4000), has(4000), counters(Q, 3, 1)], settled_at_last),
-        at_book(Q, wire_returns((of_p, "free", -1000)), WRONG, wire_back, may_return), at_book(Q, wire_returns(("missing", "free", -1000)), shows(at_n + [balance("own", "free", -100), gone(1000)], (0, 1000)), wire_back, may_return)],
+        at_book(Q, ends, shows(at_n + [balance("own", "free", -100), balance(of_p, "free", -1000)]), also="outside"), at_book(Q, takes("reversible", "held"), NOT_YOU, may_return), at_book(Q, takes("reversible"), NOT_YOU, may_return), at_book(Q, takes("own"), NOT_YOU, may_return),
+        at_book(Q, settled_at_last, shows(at_n + [balance("own", "free", -1100)]), may_return, also="outside"), at_book(P, pays_debt, base[1:] + [balance("own", "free", -4000), has(4000), counters(Q, 3, 1)], settled_at_last),
+        at_book(Q, wire_returns((of_p, "free", -1000)), WRONG, wire_back, may_return), at_book(Q, wire_returns(("missing", "free", -1000)), shows(at_n + [balance("own", "free", -100), gone(1000)], (0, 1000)), wire_back, may_return, also="outside")],
         "Only money that is final pays a debt between books. The date was wrong, and the record keeper of n, whose witness signed it, carries the loss. p has paid.")
     # How long one book may owe another
     a_day = {**allowed, "owed_for_seconds": 86400}
@@ -2852,9 +2870,9 @@ def clearing():
     paper = paid_out("outside:bank/back to p", from_p, 1500)
     takes_back = outside_step(3, at(12), [paper, from_p], [(paper["name"], None), (from_p["name"], "0")], [("own", "free", 1500), ("missing", "free", -1500)], CLEAR)
     middle, passed = [balance("missing", "free", -1500), limit_row(P, 0), limit_row(Q, 0)], through(5, at(12, 10), T2, o2, 1)
-    way = one + [credit, at_book(CLEAR, takes_back, shows(middle + [balance(of_p, "free", 800), balance(to, "held", 700), counters(P, taken=1), counters(Q, 1), transit(Q, 0, BUYER, 700)], (0, 1500)), paper, from_p),
-                 at_book(CLEAR, settled(4, at(12, 9), s1, i1, 700), shows(middle + [balance(of_p, "free", 800), balance(to, "free", 700), counters(P, taken=1), counters(Q, 1)], (0, 1500)), "i1"), both[0],
-                 at_book(CLEAR, passed, shows(middle + [balance(of_p, "free", 200), balance(to, "free", 700), balance(to, "held", 600), counters(P, taken=2), counters(Q, 2), transit(Q, 1, BUYER, 600)], (0, 1500)), "t2", "o2", "n1")]
+    way = one + [credit, at_book(CLEAR, takes_back, shows(middle + [balance(of_p, "free", 800), balance(to, "held", 700), counters(P, taken=1), counters(Q, 1), transit(Q, 0, BUYER, 700)], (0, 1500)), paper, from_p, also="outside"),
+                 at_book(CLEAR, settled(4, at(12, 9), s1, i1, 700), shows(middle + [balance(of_p, "free", 800), balance(to, "free", 700), counters(P, taken=1), counters(Q, 1)], (0, 1500)), "i1", also="outside"), both[0],
+                 at_book(CLEAR, passed, shows(middle + [balance(of_p, "free", 200), balance(to, "free", 700), balance(to, "held", 600), counters(P, taken=2), counters(Q, 2), transit(Q, 1, BUYER, 600)], (0, 1500)), "t2", "o2", "n1", also="outside")]
     add("taken-back-behind-a-clearing-book", [50, 55, 56], way, "The bank takes back what p paid in, after it was final and 700 of it reached n. The record keeper of the clearing book carries the loss, and everybody sees it. p keeps what it paid for, and nothing changes at n.")
     write("clearing", "Payments that pass a clearing book. " + ENTER_AT, cases, records)
 
@@ -2876,7 +2894,7 @@ def older_ledgers():
         cases.append(story(what, [48], steps, note, book_record="book"))
     proof = name("proof under the older rules")
     claim = entry(2, "post", at(10), book, records=[proof], names=[called(proof)], by=FRIEND, postings=postings((FRIEND, "free", 200), (old, "free", -200)))
-    add("taken-over-and-claimed", [one, two, enter(claim, after([c0, c1, claim], [r for r in final(1) if r.get("account") != old] + [balance(FRIEND, "free", 200), name_row(proof, 2)], True))],
+    add("taken-over-and-claimed", [one, two, enter(claim, after([c0, c1, claim], [r for r in final(1) if r.get("account") != old] + [balance(FRIEND, "free", 200), name_row(proof, 2)], True), also="rows")],
         "The owner of account-0042 shows an identity later and gets the money.")
     add("payment-before-the-end", [one, enter(extra(book, 1, at(9, 1)), WRONG), two])
     add("carry-after-the-end", [one, two, enter(entry(2, "carry", at(9, 2), book, postings=postings((BUYER, "free", 1), ("own", "free", -1))), WRONG)])
@@ -2898,7 +2916,7 @@ def older_ledgers():
     held = [balance(FRIEND, "held", 60), balance("reversible", "held", -60), name_row(risky["name"], 0)]
     takes = book_record(carried={"last": "block 9", "state": state(held), "keeper": KEEPER}, nonce="book-4")
     came = lent(digest(takes))
-    cases.append(story("money-that-can-still-be-taken-back", [48, 54], [enter(came, after([came], held, True))], "The payment keeps its name and its record, so that the last step or a return finds it.", book_record=takes))
+    cases.append(story("money-that-can-still-be-taken-back", [48, 54], [enter(came, after([came], held, True), also="rows")], "The payment keeps its name and its record, so that the last step or a return finds it.", book_record=takes))
     write("older-ledgers", "A book that takes over an older ledger. Its balances are posted first, against own. Steps as in the group books, and book_record is the first record of the book.", cases, {"book": record, "c0": c0, "c1": c1})
 
 

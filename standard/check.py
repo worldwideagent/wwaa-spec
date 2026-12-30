@@ -16,7 +16,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "tools"))
+import conformance  # noqa: E402
 import make_index  # noqa: E402
 import wwap_core as core  # noqa: E402
 
@@ -26,8 +28,8 @@ DOCUMENTS = {folder: module.GROUPS for folder, module in MODULES.items()}
 
 def run(document, name):
     function = DOCUMENTS[document][name][0]
-    with open(os.path.join(HERE, "vectors", document, name + ".json"), "rb") as file:
-        data = core.parse_file(file.read())
+    group = f"{document}/{name}"
+    data, answers = conformance.split(conformance.VECTORS / (group + ".json"))
     failed = skipped = 0
     for case in data["cases"]:
         core.ALGORITHMS[:] = case.get("algorithms", ["shake256-512"])  # the digest algorithms that the reader of this case implements
@@ -38,8 +40,8 @@ def run(document, name):
         if result is None:
             skipped += 1
             continue
-        wanted = [step["expect"] for step in case["steps"]] if "steps" in case else case["expect"]
-        if result != wanted:
+        wanted = answers[case["id"]]
+        if conformance.exact(result, group) != conformance.exact(wanted, group):
             failed += 1
             print(f"FAIL {document}/{name}/{case['id']}: expected {json.dumps(wanted)[:300]}, got {json.dumps(result)[:300]}")
     passed = len(data["cases"]) - failed - skipped
