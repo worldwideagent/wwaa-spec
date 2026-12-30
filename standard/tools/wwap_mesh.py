@@ -1099,8 +1099,9 @@ class Clock:
 
     def __init__(self, stored, wall, forward):
         self.stored, self.wall, self.offset = wall if stored is None else stored, wall, wall - forward
-        self.doubt = wall < self.stored - 300 or wall > self.stored + DAY
+        self.doubt = wall > self.stored + DAY
         self.answers = {}
+        self.see(wall, forward)
 
     def heard_from(self, name, as_of, wall, forward):
         """An answer of a contact arrives. Only its last one counts."""
@@ -1113,7 +1114,7 @@ class Clock:
     def see(self, wall, forward, contacts=(), others=()):
         """contacts has the clocks of recent contacts now, beside those that heard_from knows, and others as_of of the other nodes that answered."""
         contacts = [*contacts, *self._recent(wall, forward)]
-        self.doubt |= abs(wall - forward - self.offset) > 300
+        self.doubt |= wall < self.stored - 300 or abs(wall - forward - self.offset) > 300
         self.wall, self.offset = wall, wall - forward
         if wall > self.stored and 2 * sum(abs(wall - c) <= 300 for c in contacts) > len(contacts):
             self.doubt = False
@@ -1128,7 +1129,7 @@ class Clock:
 
     def confirm(self):
         """The operator says that the wall clock is right."""
-        self.doubt, self.stored = False, min(self.stored, self.wall)
+        self.doubt, self.stored = False, self.wall
 
     def answer(self, sign):
         """The as_of of an answer, or BUSY for a question that wants a signed one."""

@@ -1248,7 +1248,7 @@ def clocks():
     asks = lambda expect, sign: step("question", expect, sign=sign)
     heard = lambda name, as_of, wall, forward: step("heard-from", name=name, as_of=as_of, wall=wall, forward=forward)
     f = lambda what, stored, *steps, note=None: story(what, [31], list(steps), note, stored=stored, wall=1000000, forward=50)
-    write("clocks", "stored is the last instant that the node stored, or null at its first start, wall and forward are its clocks at the start. A node whose clock is not in doubt stores its wall clock each time when it looks. contacts has the clocks of recent contacts at this instant, and heard-from is an answer of one contact, which the node carries on by itself.", [
+    write("clocks", "All times are in seconds. stored is the last stored instant or null at first start. wall and forward are the two readings at start. heard-from records a contact's answer. contacts supplies additional recent contact clocks now, others supplies clocks of other nodes that answered. For clocks return tell, sign and delete (warn the operator, may sign, may delete expired records). For question return as_of or error. Other steps return accepted.", [
         f("good", 999000, s(1000100, 150), s(1000400, 450)), f("earlier-than-the-last-instant", 1000401, doubt(1000100, 150), step("confirm-time"), s(1000200, 250)),
         f("contacts-agree-with-a-clock-that-went-back", 1000401, doubt(1000000, 50, contacts=[1000000] * 5), s(1000402, 452, contacts=[1000402]), note="The clock has to pass the stored instant first"),
         f("one-second-earlier", 1000001, s(1000000, 50, False, False), s(1000100, 150)), f("300-seconds-earlier", 1000300, s(1000000, 50, False, False), asks(BUSY, True), s(1000300, 350), asks({"as_of": 1000300}, True)),
@@ -1269,7 +1269,20 @@ def clocks():
         f("answers-from-before-a-sleep", 999000, heard("a", 1000100, 1000100, 150), heard("b", 1000100, 1000100, 150), doubt(1028910, 160), heard("c", 1028920, 1028920, 170), s(1028930, 180), note="The machine slept for 8 hours, and its first clock stood still. The answers of a and b do not count any more, so c ends the doubt"),
         f("short-sleeps-up-to-300-seconds", 999000, heard("a", 1000099, 1000100, 150), s(1000260, 160), s(1000420, 170, True, True, False), note="Two sleeps of 150 seconds. The clock of a is still carried on, now 301 seconds behind"),
         f("short-sleeps-of-301-seconds", 999000, heard("a", 1000099, 1000100, 150), s(1000260, 160), s(1000421, 170), note="The answer of a does not count any more"),
-        f("contacts-differ-by-300", 999000, s(1000000, 50, contacts=[1000300, 999700]))])
+        f("contacts-differ-by-300", 999000, s(1000000, 50, contacts=[1000300, 999700])),
+        f("small-steps-back-together-exceed-300", 1000000, s(999850, 51, sign=False), s(999700, 52, sign=False),
+          doubt(999699, 53), doubt(1000000, 354, contacts=[1000000]), asks(BUSY, True), s(1000001, 355, contacts=[1000001])),
+        f("one-second-back-after-300-seconds", 999000, s(1000060, 110), doubt(1000059, 410), asks(BUSY, True),
+          asks({"as_of": 1000059}, False), doubt(1000061, 412), step("confirm-time"), s(1000062, 413)),
+        f("one-second-back-after-299-seconds", 999000, s(1000060, 110), s(1000059, 409, sign=False), s(1000060, 410)),
+        f("restart-301-seconds-behind", 999000, s(1000060, 110), step("starts-again", wall=999759, forward=50),
+          doubt(999760, 51), asks(BUSY, True), s(1000061, 352, contacts=[1000061])),
+        f("restart-sets-the-first-reading", 1000000, step("starts-again", wall=1000060, forward=0),
+          s(1000059, 1, sign=False), s(1000060, 2)),
+        f("confirmed-time-survives-a-restart", 900000, doubt(1000000, 50), step("confirm-time"),
+          step("starts-again", wall=1000001, forward=0), s(1000002, 1)),
+        f("contact-clock-counts-again", 999900, heard("a", 1000000, 1000000, 50), doubt(1000301, 50),
+          s(1000001, 51), asks({"as_of": 1000001}, True))])
 
 
 # 8 Lookup, publishing and repair
