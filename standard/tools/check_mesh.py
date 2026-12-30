@@ -607,7 +607,7 @@ STEPS = {
     "addresses": "Somebody names a node at these addresses, and person tells whether that was a person. tried has all its addresses in the order in which they are tried",
     "proved": "The other side of the last attempt at this address proved the identity that was named",
     "answers-busy": "The other side of the last attempt at this address answered BUSY. wait is the shortest and the longest time in seconds until it is asked again",
-    "clocks": "The node looks at its two clocks, at as_of of its live contacts and at that of others that answered, all in seconds. tell: it tells the operator. sign, delete: it may go on doing this",
+    "clocks": "Compare the wall and forward clocks and the clocks of recent contacts. tell means warn the operator, sign means the node may sign and delete means it may delete expired records",
     "confirm-time": "The operator confirms the time that the wall clock shows",
     "question": "A question arrives. sign tells whether it wants a signed answer. as_of is that of the answer",
     "starts-again": "The node stops and starts again with these clocks and the instant that it has stored",

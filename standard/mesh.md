@@ -337,13 +337,23 @@ One wait covers all peers, also for a reader with remembered contacts. A search,
 
 **MSH-030.** Local discovery MUST be off until the operator switches it on. It uses DNS-SD over multicast DNS (RFC 6763, RFC 6762) with the service type `_wwap._tcp`, a random instance and host name for each start and the single TXT entry `txtvers=1`. It MUST NOT carry an identity, the name of a person or machine, or an offer. The service is the binding `https` at the host and port of the SRV record, without a path prefix. The client asks a `find` with `region` null, takes `issuer` of the answer as a hint and goes on with MSH-026. For points 2 and 3 there, this address counts as a locator of the node record, with the pins of all its `https` locators.
 
-**MSH-031.** A node measures durations with a clock that only runs forward. Its wall clock is in doubt when it is more than 300 seconds earlier than the last instant that the node stored, at a start more than a day later, or jumps by more than 300 seconds against the first clock. The node MUST tell the operator. Until the operator has confirmed the time, it MUST NOT sign, MUST NOT delete a record because its period ended, and keeps the stored instant. This also ends as soon as the clock is past the stored instant again and within 300 seconds of the clocks of most of its recent contacts, and of at least one. In the meantime the node answers questions with its own clock in `as_of`, and one with `sign` true with `BUSY`.
+**MSH-031.** A node measures durations with a clock that only runs forward. Its wall clock is in doubt if any of these conditions holds.
 
-The clock of a recent contact is `as_of` of its last answer, carried on by the first clock. It counts here only when this answer came since the start, and only while the wall clock has not moved by more than 300 seconds against the first clock since that answer, as it does when the machine sleeps and the first clock stands still.
+- It is more than 300 seconds earlier than the stored instant, even after several small steps.
+- At a start it is more than a day later than the stored instant.
+- Since the previous reading in this run the changes in the two clocks differ by more than 300 seconds. Count a step back as a negative change.
+
+A start is a reading, including a restart. While free of doubt the node stores the later of its wall clock and the stored instant, starting with its first reading. After a small step back it signs nothing until the stored instant.
+
+In doubt the node MUST tell the operator and keep the stored instant. It MUST NOT sign and MUST NOT delete a record because its period ended. It still answers with its wall clock in `as_of`. When asked for `sign` true while it cannot sign, it answers `BUSY`.
+
+Doubt ends when the operator confirms the time, or when the wall clock is past the stored instant and within 300 seconds of a majority of the node's recent contact clocks. At least one contact must count for this second test. The node stores the time on its wall clock. Stored instants ahead of a confirmed time are set to it.
+
+A recent contact's clock is `as_of` of its last answer plus the time since then on the forward clock. Count it only if the answer came since the start and the two clocks of the node show elapsed times since that answer within 300 seconds of each other. Compare the two elapsed times at each reading.
 
 When many nodes are hostile, they can be most of those that answered in the first hours after a start. A doubt then also ends when the clock is wrong in the same way as theirs. In these hours only the confirmation of the operator ends a doubt safely.
 
-After a smaller step back the node signs nothing until the stored instant. Stored instants ahead of a confirmed time are set to it. When the clock differs by more than 300 seconds from the clocks of most of its recent contacts, or without one that counts from `as_of` of most nodes that answered, the node also tells the operator and deletes nothing for this reason, but goes on working.
+When the wall clock differs by more than 300 seconds from the clocks of most of its recent contacts, the node also tells the operator and deletes nothing because a period ended. It otherwise goes on working. Without a contact that counts, use `as_of` of the other nodes that answered for this test.
 
 ## 8. Lookup, publishing and repair
 
