@@ -55,7 +55,7 @@ def quorums(case, _):
 def _entries(book, steps, records):
     def enter(step):
         book.enter(ledger.check_form(_record(step["entry"], records), "wwap.entry"))
-        rows = {"rows": sorted(book.rows.values(), key=canonical)} if "rows" in step["expect"] else {}
+        rows = {"rows": sorted(book.rows.values(), key=canonical)} if step.get("also") == "rows" else {}
         return {"size": str(book.size), "root": book.root, "state": book.state(), **rows}
     return _steps(enter, steps)
 
@@ -106,7 +106,7 @@ def members(case, records):
         book = term["book"] or digest(term)
         base = [_record(e, records) for e in case.get("base", ())]
         start = ledger.next_start(case["replies"], case["tried"], term, book, case.get("not_accepted", ()), base)
-        if "last_covered" in case["expect"]:
+        if any("last_covered" in attempt for attempt in case["tried"]):
             return {"start": start, "last_covered": ledger.newest_covered(case["replies"], term, book)}
         return {"start": start}
     kind, who = (ledger.Standby, case["standby_member"]) if "standby_member" in case else (ledger.Member, case["member"])
@@ -129,8 +129,12 @@ def members(case, records):
         try:
             got = act(step)
         except core.Refused as error:
-            got = {"error": error.code, **({"sends": error.shown} if "sends" in step["expect"] and isinstance(error, ledger.Behind) else {}), **({"round": error.round} if isinstance(error, ledger.LaterRound) else {})}
-        if "note" in step["expect"]:
+            got = {"error": error.code}
+            if isinstance(error, ledger.Behind):
+                got["sends"] = error.shown
+            if isinstance(error, ledger.LaterRound):
+                got["round"] = error.round
+        if step.get("also") == "note":
             got["note"] = member.note()
         if member.keys and "statement" in got:  # after new keys the reply also says with which keys the member signed
             subject = digest(_record(step["turn" if step["do"] == "ask-turn" else "checkpoint"], records))
@@ -220,7 +224,7 @@ def comparisons(case, _):
     return {"do": ledger.compare_heads(case["relied"], shown, case["waits"])}
 
 
-def transfers(case, records):
+def transfers(case, records, *, outside=False):
     """The groups rules, outside, transfers and clearing."""
     all_books = {name: ledger.Book(name) for name in case["books"]}
 
@@ -230,8 +234,15 @@ def transfers(case, records):
         ledger.check_papers(book, entry, {digest(r): r for r in (_record(x, records) for x in step["shown"])}, rules, step.get("doubt", False), [digest(_record(x, records)) for x in step.get("unproven", ())], case.get("writers", ()))
         ledger.check_rules(book, entry, rules)
         book.enter(entry)
-        return {"rows": sorted((r for r in book.rows.values() if r["row"] != "name"), key=canonical), **({"outside": book.outside()} if "outside" in step["expect"] else {})}
+        result = {"rows": sorted((r for r in book.rows.values() if r["row"] != "name"), key=canonical)}
+        if outside or step.get("also") == "outside":
+            result["outside"] = book.outside()
+        return result
     return _steps(do, case["steps"])
+
+
+def outside(case, records):
+    return transfers(case, records, outside=True)
 
 
 def starts(case, _):
@@ -309,7 +320,7 @@ def reads(case, records):
 READER, CALLER, MEMBER, STANDBY, WRITER = ["wwap:book-reader/1"], ["wwap:book-caller/1"], ["wwap:book-member/1"], ["wwap:book-standby/1"], ["wwap:book-writer/1"]
 GROUPS = {
     "forms": (forms, READER), "quorums": (quorums, READER), "books": (books, READER), "histories": (histories, READER), "states": (states, READER), "certificates": (certificates, READER),
-    "older-entries": (older_entries, READER), "conflicts": (conflicts, READER), "rules": (transfers, READER), "outside": (transfers, READER), "older-ledgers": (older_ledgers, READER), "starts": (starts, READER), "rebuilds": (rebuilds, READER), "reads": (reads, READER), "lists": (lists, READER), "pauses": (pauses, READER),
+    "older-entries": (older_entries, READER), "conflicts": (conflicts, READER), "rules": (transfers, READER), "outside": (outside, READER), "older-ledgers": (older_ledgers, READER), "starts": (starts, READER), "rebuilds": (rebuilds, READER), "reads": (reads, READER), "lists": (lists, READER), "pauses": (pauses, READER),
     "members": (members, MEMBER), "competitions": (members, MEMBER), "rescues": (members, MEMBER + STANDBY), "restarts": (restarts, MEMBER + STANDBY), "member-changes": (member_changes, MEMBER), "replacements": (replacements, MEMBER),
     "key-limits": (key_limits, WRITER), "quotes": (quotes, CALLER + WRITER), "ways": (book_ways, CALLER + WRITER),
     "transfers": (transfers, ["wwap:book-transfer/1"]), "comparisons": (comparisons, ["wwap:book-transfer/1"]), "clearing": (transfers, ["wwap:book-clearing/1"]),

@@ -1,10 +1,13 @@
 """Exercise the command line against published input, including multi-step cases."""
 
+import io
 import json
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +19,36 @@ def run(*args, data=""):
 
 
 class Conformance(unittest.TestCase):
+    def test_reference_receives_only_inputs(self):
+        with patch.object(sys, "path", [str(HERE), *sys.path]):
+            import check
+
+        observed = []
+
+        def inspect(case, records):
+            self.assertNotIn("expect", case)
+            for step in case.get("steps", []):
+                self.assertNotIn("expect", step)
+                if "also" in step:
+                    observed.append((step["do"], step["also"]))
+            return None
+
+        for name in ("books", "members", "rescues", "transfers", "clearing"):
+            with patch.dict(check.DOCUMENTS["ledger"], {name: (inspect, [])}), redirect_stdout(io.StringIO()):
+                self.assertEqual(check.run("ledger", name), 0)
+        self.assertEqual(set(observed), {("enter", "rows"), ("enter-at", "outside"),
+                                        ("propose", "note"), ("confirm", "note")})
+
+    def test_reference_uses_the_same_json_types(self):
+        with patch.object(sys, "path", [str(HERE), *sys.path]):
+            import check
+
+        def invalid_type(case, records):
+            return {"valid": 1} if case["id"] == "slh-dsa-shake-128f" else None
+
+        with patch.dict(check.DOCUMENTS["core"], {"signatures": (invalid_type, [])}), redirect_stdout(io.StringIO()):
+            self.assertEqual(check.run("core", "signatures"), 1)
+
     def test_vector_index(self):
         result = subprocess.run([sys.executable, "-I", "-B", HERE / "tools" / "make_index.py", "--check"],
                                 capture_output=True, text=True)
